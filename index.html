@@ -283,6 +283,7 @@ document.getElementById('gloss').innerHTML=G.map(([t,d])=>`<div><dt>${t}</dt><dd
 
 /* ---------- our own scan data ---------- */
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const escBr=v=>esc(v).replace(/&lt;br&gt;/g,'<br>');
 const fx=(n,d=2)=>n==null?'—':Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const momCls=m=>m>=1?'b-ok':m<=-1?'b-red':'b-amb';
 const riskCls=r=>r>=3?'b-red':r==2?'b-amb':'b-ok';
@@ -415,10 +416,10 @@ async function renderFund(s,o){
   const name=(f&&f.longName)||(o&&o.name)||s;
   sum.innerHTML=`<div class="panel sum"><div class="sumhead"><div><div class="big" style="direction:ltr;text-align:start">${esc(s)}</div><div>${esc(name)}</div></div>
     <div class="lights"><div>${lt(tech[0])}<b>מגמה</b><span>${esc(tech[1])}</span></div><div>${lt(biz[0])}<b>העסק</b><span>${esc(biz[1])}</span></div><div>${lt(rk[0])}<b>סיכון</b><span>${esc(rk[1])}</span></div></div></div>
-    <p class="verdict">${esc(verdict)}</p>
+    <p class="verdict">${escBr(verdict)}</p>
     ${f&&f.he?`<h3>מי החברה ומה היא עושה</h3><p style="margin:0">${esc(f.he)}</p>`:f&&f.en?`<h3>מי החברה</h3><p class="ltr" style="margin:0;text-align:left">${esc(f.en)}</p>`:''}
     ${f?`<p class="hint">${[f.sector,f.industry,f.country].filter(Boolean).map(esc).join(' · ')}${f.fullTimeEmployees?` · ${Number(f.fullTimeEmployees).toLocaleString('en-US')} עובדים`:''}${f.website?` · <a href="${esc(f.website)}" target="_blank" rel="noopener">אתר החברה</a>`:''}</p>`:''}</div>`;
-  box.innerHTML=f?`<div class="panel"><h3>בריאות העסק (פונדמנטלס)</h3><table class="ma"><tbody>${rows.map(r=>`<tr><td>${lt(r.c)} ${esc(r.l)}<div class="hint">${esc(r.h)}</div></td><td class="n">${esc(r.v)}</td></tr>`).join('')}</tbody></table>
+  box.innerHTML=f?`<div class="panel"><h3>בריאות העסק (פונדמנטלס)</h3><table class="ma"><tbody>${rows.map(r=>`<tr><td>${lt(r.c)} ${esc(r.l)}<div class="hint">${escBr(r.h)}</div></td><td class="n">${esc(r.v)}</td></tr>`).join('')}</tbody></table>
     <p class="hint">ירוק = טוב, צהוב = בינוני, אדום = אזהרה.<br>נתונים מ- ${esc(ymd(f.asof))}${f.mostRecentQuarter?`, הרבעון האחרון שדווח הסתיים ב- ${fmtD(new Date(f.mostRecentQuarter*1000))}`:''}.</p></div>`
    :`<div class="panel"><h3>בריאות העסק (פונדמנטלס)</h3><p class="hint">עדיין אין לנו ניתוח מוכן למניה הזו (המערכת מכסה בהדרגה חברות מעל מיליארד דולר).<br>בינתיים, טבלת הדוחות של TradingView למטה מציגה את המספרים.</p></div>`;
   box.insertAdjacentHTML('beforeend',fhPanels(f));
