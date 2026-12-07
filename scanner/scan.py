@@ -1,0 +1,190 @@
+"""Nightly US market scan: moving averages, momentum, opportunity buckets.
+Free data only: Nasdaq public screener/earnings endpoints + Yahoo Finance via yfinance.
+Writes data/scan.json (top picks) and data/all.json (lookup for every scanned stock)."""
+import json, math, time, datetime as dt, sys
+import requests, pandas as pd, numpy as np, yfinance as yf
+
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36",
+      "Accept": "application/json, text/plain, */*", "Origin": "https://www.nasdaq.com", "Referer": "https://www.nasdaq.com/"}
+
+def num(s):
+    try:
+        return float(str(s).replace("$", "").replace(",", "").replace("%", "").strip())
+    except Exception:
+        return None
+
+def universe():
+    r = requests.get("https://api.nasdaq.com/api/screener/stocks?tableonly=true&limit=25&offset=0&download=true", headers=UA, timeout=60)
+    r.raise_for_status()
+    rows = r.json()["data"]["rows"]
+    out = {}
+    for x in rows:
+        sym = x["symbol"].strip().upper()
+        if not sym or "^" in sym or "/" in sym or " " in sym:
+            continue
+        price, mcap = num(x.get("lastsale")), num(x.get("marketCap"))
+        if not price or price < 1 or not mcap or mcap < 100e6:
+            continue
+        out[sym] = {"name": x.get("name", "").replace(" Common Stock", "").replace(" Class A", "")[:60],
+                    "mcap": mcap, "sector": x.get("sector") or "", "industry": x.get("industry") or "",
+                    "country": x.get("country") or ""}
+    return out
+
+def earnings(days=14):
+    res, today = {}, dt.date.today()
+    for i in range(days + 1):
+        d = today + dt.timedelta(days=i)
+        if d.weekday() > 4:
+            continue
+        try:
+            j = requests.get(f"https://api.nasdaq.com/api/calendar/earnings?date={d.isoformat()}", headers=UA, timeout=30).json()
+            for row in (j.get("data") or {}).get("rows") or []:
+                res.setdefault(row["symbol"].upper(), d.isoformat())
+        except Exception as e:
+            print("earnings", d, e, file=sys.stderr)
+        time.sleep(0.5)
+    return res
+
+def history(syms):
+    start = (dt.date.today() - dt.timedelta(days=420)).isoformat()
+    frames = {}
+    for i in range(0, len(syms), 200):
+        chunk = syms[i:i + 200]
+        for attempt in range(3):
+            try:
+                df = yf.download([s.replace(".", "-") for s in chunk], start=start, auto_adjust=True, group_by="ticker",
+                                 threads=True, progress=False)
+                break
+            except Exception as e:
+                print("retry", i, e, file=sys.stderr); time.sleep(20)
+        else:
+            continue
+        for s in chunk:
+            k = s.replace(".", "-")
+            try:
+                sub = df[k] if isinstance(df.columns, pd.MultiIndex) else df
+                sub = sub.dropna(subset=["Close"])
+                if len(sub) >= 60:
+                    frames[s] = sub
+            except Exception:
+                pass
+        print(f"history {i + len(chunk)}/{len(syms)} ok={len(frames)}", file=sys.stderr)
+        time.sleep(2)
+    return frames
+
+def r2(x, n=2):
+    return None if x is None or (isinstance(x, float) and (math.isnan(x) or math.isinf(x))) else round(float(x), n)
+
+def metrics(df):
+    c, v = df["Close"], df["Volume"]
+    p = c.iloc[-1]
+    ma = {n: (c.rolling(n).mean().iloc[-1] if len(c) >= n else None) for n in (50, 100, 150, 200)}
+    ma200_prev = c.rolling(200).mean().iloc[-21] if len(c) >= 221 else None
+    def ret(n):
+        return (p / c.iloc[-n - 1] - 1) * 100 if len(c) > n else None
+    hi, lo = c.iloc[-252:].max(), c.iloc[-252:].min()
+    avgv = v.iloc[-51:-1].mean()
+    d = c.diff()
+    up, dn = d.clip(lower=0).ewm(alpha=1/14, adjust=False).mean(), (-d.clip(upper=0)).ewm(alpha=1/14, adjust=False).mean()
+    rsi = 100 - 100 / (1 + up.iloc[-1] / dn.iloc[-1]) if dn.iloc[-1] else 100.0
+    last = d.iloc[-50:]; vv = v.iloc[-50:]
+    upv, dnv = vv[last > 0].sum(), vv[last < 0].sum()
+    ud = upv / dnv if dnv else None
+    return {"p": p, "chg": (p / c.iloc[-2] - 1) * 100, "ma50": ma[50], "ma100": ma[100], "ma150": ma[150], "ma200": ma[200],
+            "ma200up": (ma[200] is not None and ma200_prev is not None and ma[200] > ma200_prev),
+            "hi": hi, "lo": lo, "offhi": (p / hi - 1) * 100, "uplo": (p / lo - 1) * 100,
+            "r1m": ret(21), "r3m": ret(63), "r6m": ret(126), "r12m": ret(250),
+            "vr": (v.iloc[-1] / avgv) if avgv else None, "rsi": rsi, "ud": ud, "vol": v.iloc[-1], "avgv": avgv, "dvol": avgv * c.iloc[-50:].mean() if avgv else None}
+
+def momentum(m):
+    p, a50, a150, a200 = m["p"], m["ma50"], m["ma150"], m["ma200"]
+    if None in (a50, a150, a200):
+        if a50 is None:
+            return 0, "אין מספיק היסטוריה"
+        return (1, "חיובי") if p > a50 else (-1, "שלילי")
+    if p > a50 > a150 > a200 and m["ma200up"]:
+        return 2, "חיובי חזק"
+    if p > a50 and p > a200:
+        return 1, "חיובי"
+    if p < a50 < a150 < a200:
+        return -2, "שלילי חזק"
+    if p < a50 and p < a200:
+        return -1, "שלילי"
+    return 0, "מעורב"
+
+def risk(m, mcap):
+    if m["p"] < 5 or mcap < 300e6 or (m["dvol"] or 0) < 2e6:
+        return 3, "סיכון גבוה"
+    if mcap < 2e9 or (m["dvol"] or 0) < 20e6:
+        return 2, "סיכון בינוני"
+    return 1, "סיכון רגיל"
+
+def main():
+    uni = universe()
+    print("universe", len(uni), file=sys.stderr)
+    ern = earnings()
+    hist = history(sorted(uni))
+    rows = []
+    for s, df in hist.items():
+        try:
+            m = metrics(df)
+        except Exception:
+            continue
+        u = uni[s]
+        mk, ml = momentum(m)
+        rk, rl = risk(m, u["mcap"])
+        rows.append({"s": s, **u, **m, "mom": mk, "momL": ml, "risk": rk, "riskL": rl, "earn": ern.get(s) or ""})
+    df = pd.DataFrame(rows)
+    w = (0.4 * df["r3m"].fillna(0) + 0.2 * df["r6m"].fillna(0) + 0.4 * df["r12m"].fillna(df["r6m"]).fillna(0))
+    df["rs"] = (w.rank(pct=True) * 99).round().astype(int)
+
+    def reasons(x):
+        out = []
+        if x["mom"] == 2: out.append("מעל כל הממוצעים, והממוצעים בסדר עולה")
+        elif x["mom"] == 1: out.append("מעל ממוצע 50 וממוצע 200")
+        if x["offhi"] > -1: out.append("בשיא שנתי")
+        elif x["offhi"] > -15: out.append(f"{abs(x['offhi']):.0f}% מתחת לשיא השנתי")
+        out.append(f"חזקה מ-{x['rs']}% מהמניות בשנה האחרונה")
+        if x["vr"] and x["vr"] >= 1.5: out.append(f"נפח מסחר פי {x['vr']:.1f} מהרגיל")
+        if x["ud"] and x["ud"] >= 1.3: out.append("לחץ קנייה: יותר נפח בימי עלייה")
+        if x["rsi"] >= 75: out.append(f"RSI {x['rsi']:.0f}: מחוממת, עדיף לא לרדוף")
+        if x["earn"]: out.append(f"דוחות ב-{x['earn'][8:10]}.{x['earn'][5:7]}")
+        return out
+
+    def pick(q, sort, n):
+        sub = df.query(q, engine="python").sort_values(sort, ascending=False).head(n)
+        return [card(x) for _, x in sub.iterrows()]
+
+    def card(x):
+        return {"s": x["s"], "name": x["name"], "sector": x["sector"], "p": r2(x["p"]), "chg": r2(x["chg"], 1),
+                "mcap": r2(x["mcap"] / 1e9, 2), "ma50": r2(x["ma50"]), "ma100": r2(x["ma100"]), "ma150": r2(x["ma150"]),
+                "ma200": r2(x["ma200"]), "offhi": r2(x["offhi"], 1), "r3m": r2(x["r3m"], 0), "r12m": r2(x["r12m"], 0),
+                "vr": r2(x["vr"], 1), "rsi": r2(x["rsi"], 0), "ud": r2(x["ud"], 2), "hi": r2(x["hi"]), "lo": r2(x["lo"]), "rs": int(x["rs"]), "mom": int(x["mom"]), "momL": x["momL"], "risk": int(x["risk"]),
+                "riskL": x["riskL"], "earn": x["earn"] or None, "why": reasons(x)}
+
+    buckets = [
+        {"id": "quality", "title": "מומנטום חזק ואיכותי",
+         "desc": "חברות גדולות ונזילות במגמת עלייה ברורה: מעל כל הממוצעים, עד 15% מהשיא, וחזקות מ-80% מהשוק.",
+         "items": pick("mom == 2 and p >= 10 and mcap >= 2e9 and offhi >= -15 and rs >= 80", "rs", 20)},
+        {"id": "breakout", "title": "לפני פריצה",
+         "desc": "צמודות לשיא השנתי (עד 3%) עם נפח מסחר של פי 1.5 ומעלה מהרגיל. לעיתים זה הרגע שבו מניה יוצאת לדרך.",
+         "items": pick("mom >= 1 and offhi >= -3 and vr >= 1.5 and p >= 5 and mcap >= 300e6 and dvol >= 5e6", "vr", 15)},
+        {"id": "catalyst", "title": "זרז קרוב: דוחות בשבועיים הקרובים",
+         "desc": "מומנטום חיובי ודוח רבעוני בקרוב. דוח טוב יכול להאיץ, דוח רע יכול להפיל. סיכון אירוע.",
+         "items": pick("mom >= 1 and rs >= 70 and mcap >= 1e9 and earn != """, "rs", 15)},
+        {"id": "spec", "title": "ספקולטיבי: סיכון גבוה",
+         "desc": "מניות קטנות או זולות עם תנועה חזקה ונפח חריג. כאן נמצאות גם מניות 'פאמפ'. לבדוק דגלים אדומים לפני הכול, ולא לשים כסף שכואב להפסיד.",
+         "items": pick("risk == 3 and mom >= 1 and vr >= 2 and dvol >= 1e6", "vr", 10)},
+    ]
+    now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    breadth = {"n": int(len(df)), "pos": int((df["mom"] >= 1).sum()), "neg": int((df["mom"] <= -1).sum()),
+               "above200": int((df["p"] > df["ma200"]).sum()), "with200": int(df["ma200"].notna().sum())}
+    json.dump({"updated": now, "breadth": breadth, "buckets": buckets}, open("data/scan.json", "w"), ensure_ascii=False, separators=(",", ":"))
+    lookup = {x["s"]: [x["name"], r2(x["p"]), r2(x["ma50"]), r2(x["ma100"]), r2(x["ma150"]), r2(x["ma200"]), int(x["mom"]),
+                       int(x["rs"]), r2(x["offhi"], 1), int(x["risk"]), r2(x["mcap"] / 1e9, 2), x["earn"] or None, r2(x["rsi"], 0), r2(x["vr"], 1), r2(x["ud"], 2), r2(x["hi"]), r2(x["lo"]), r2(x["chg"], 1), x["sector"]] for _, x in df.iterrows()}
+    json.dump({"updated": now, "cols": ["name", "p", "ma50", "ma100", "ma150", "ma200", "mom", "rs", "offhi", "risk", "mcapB", "earn", "rsi", "vr", "ud", "hi", "lo", "chg", "sector"],
+               "d": lookup}, open("data/all.json", "w"), ensure_ascii=False, separators=(",", ":"))
+    print("done", breadth, [len(b["items"]) for b in buckets], file=sys.stderr)
+
+if __name__ == "__main__":
+    main()

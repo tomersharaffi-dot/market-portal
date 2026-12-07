@@ -1,0 +1,26 @@
+name: market-scan
+on:
+  schedule:
+    - cron: "15 15 * * 1-5"   # ~10:15 New York (winter), mid-session refresh
+    - cron: "40 21 * * 1-5"   # after the close
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: scan, cancel-in-progress: false }
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q yfinance pandas numpy requests
+      - run: python scanner/scan.py
+      - name: commit data
+        run: |
+          git config user.name "market-scan-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || git commit -m "scan $(date -u +%F_%H%M)"
+          git pull --rebase -q && git push
