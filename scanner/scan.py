@@ -144,11 +144,11 @@ def main():
         elif x["mom"] == 1: out.append("מעל ממוצע 50 וממוצע 200")
         if x["offhi"] > -1: out.append("בשיא שנתי")
         elif x["offhi"] > -15: out.append(f"{abs(x['offhi']):.0f}% מתחת לשיא השנתי")
-        out.append(f"חזקה מ-{x['rs']}% מהמניות בשנה האחרונה")
+        out.append(f"חזקה מ- {x['rs']}% מהמניות בשנה האחרונה")
         if x["vr"] and x["vr"] >= 1.5: out.append(f"נפח מסחר פי {x['vr']:.1f} מהרגיל")
         if x["ud"] and x["ud"] >= 1.3: out.append("לחץ קנייה: יותר נפח בימי עלייה")
         if x["rsi"] >= 75: out.append(f"RSI {x['rsi']:.0f}: מחוממת, עדיף לא לרדוף")
-        if x["earn"]: out.append(f"דוחות ב-{x['earn'][8:10]}.{x['earn'][5:7]}")
+        if x["earn"]: out.append(f"דוחות ב- {x['earn'][8:10]}/{x['earn'][5:7]}/{x['earn'][:4]}")
         return out
 
     def pick(q, sort, n):
@@ -164,7 +164,7 @@ def main():
 
     buckets = [
         {"id": "quality", "title": "מומנטום חזק ואיכותי",
-         "desc": "חברות גדולות ונזילות במגמת עלייה ברורה: מעל כל הממוצעים, עד 15% מהשיא, וחזקות מ-80% מהשוק.",
+         "desc": "חברות גדולות ונזילות במגמת עלייה ברורה: מעל כל הממוצעים, עד 15% מהשיא, וחזקות מ- 80% מהשוק.",
          "items": pick("mom == 2 and p >= 10 and mcap >= 2e9 and offhi >= -15 and rs >= 80", "rs", 20)},
         {"id": "breakout", "title": "לפני פריצה",
          "desc": "צמודות לשיא השנתי (עד 3%) עם נפח מסחר של פי 1.5 ומעלה מהרגיל. לעיתים זה הרגע שבו מניה יוצאת לדרך.",

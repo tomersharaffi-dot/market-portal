@@ -6,98 +6,114 @@
 <title>סורק שוק חי</title>
 <meta name="description" content="פורטל אישי לסריקת שוק המניות האמריקאי: סורק חי, מפת חום, מניות חמות, בדיקת מניה, לוח אירועים ופינת למידה בעברית.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Varela+Round&family=Heebo:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;500;700;900&display=swap" rel="stylesheet">
 <style>
-/* Tommy's golden hour, in daylight: cream page, a warm red-brown to golden-orange band on top
-   (same gradient as his app and site), white cards with soft warm edges, light gold for what matters.
-   Varela Round for words (his font), Heebo bold only for numbers. Always light. */
-:root{color-scheme:light;--top:#8E3A1E;--midc:#C2622F;--low:#EFA25C;--bg:#FFF8EF;--ink:#3A1B0F;--mute:#8B5E46;--line:#F1DFCB;--card:#FFFFFF;--soft:#FFF1DF;--mint:#FFE29A;--mintInk:#5A2410;--red:#C4442E;--amber:#A86A00;--green:#2E9E6B}
+/* Tommy's brand library: white page, black ink only, surface-2 blocks, thin lines.
+   Birzia (Light 300 / Medium 500 / Bold 700 / Black 900), dashboard first: the number big, a short caption under it.
+   Equal blocks, 32px apart, centred. Radius 12. Dates DD/MM/YYYY, times HH:MM. */
+@font-face{font-family:"Birzia";src:local("Birzia Light"),local("Birzia-Light");font-weight:300}
+@font-face{font-family:"Birzia";src:local("Birzia Medium"),local("Birzia-Medium"),local("Birzia");font-weight:500}
+@font-face{font-family:"Birzia";src:local("Birzia Bold"),local("Birzia-Bold");font-weight:700}
+@font-face{font-family:"Birzia";src:local("Birzia Black"),local("Birzia-Black");font-weight:900}
+:root{color-scheme:light;--surface:#ffffff;--ink:#000000;--s2:#efefef;--line:#d9d9d9;--g:#1f9d5b;--y:#e0a000;--r:#d93a2b;
+ --s1:8px;--s2p:16px;--s3:24px;--s4:32px;--s6:48px;--rs:6px;--rm:12px;--rl:24px;
+ --font:"Birzia",Heebo,"Arial Hebrew",Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 'Varela Round',Heebo,Arial,sans-serif;overflow-x:clip}
+html{background:var(--surface)}
+body{margin:0;background:var(--surface);color:var(--ink);font:500 16px/26px var(--font);overflow-x:clip}
 a{color:inherit}
-header{background:linear-gradient(160deg,var(--top) 0%,var(--midc) 55%,var(--low) 100%);color:#FFFAF4;padding:22px max(4vw,14px) 18px;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 20px}
-h1{font-size:clamp(26px,4vw,38px);line-height:1.1;margin:0;font-weight:400;color:#FFE29A}
-.sub{color:#FFE6D2;margin:4px 0 0;font-size:15px}
-.clock{font-size:14px;color:#FFE6D2;white-space:nowrap;background:rgba(255,255,255,.16);border-radius:999px;padding:6px 12px}
-.clock b{color:#FFFAF4;font-weight:400}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:6px;background:#999;vertical-align:middle}
-.dot.on{background:#3DBE84;box-shadow:0 0 0 4px #3DBE8455}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:6px max(4vw,14px);scrollbar-width:none}
-nav a{flex:none;text-decoration:none;padding:10px 16px;border-radius:999px;color:var(--mute);font-size:15px;min-height:44px;display:flex;align-items:center}
-nav a[aria-current=page]{background:var(--top);color:#FFFAF4}
-nav a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--low);outline-offset:2px}
-main{padding:14px max(4vw,14px) 40px;max-width:1400px;margin:0 auto}
+b,strong{font-weight:700}
+header{max-width:1240px;margin:0 auto;padding:var(--s6) var(--s4) var(--s3);display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--s1)}
+h1{font-size:40px;line-height:46px;font-weight:700;margin:0}
+.sub{font-size:20px;line-height:30px;font-weight:300;margin:0}
+.clock{font-size:13px;line-height:18px;white-space:nowrap;background:var(--s2);border-radius:var(--rs);padding:6px 12px}
+.clock b{font-weight:700}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:6px;background:var(--line);vertical-align:middle}
+.dot.on{background:var(--g)}
+#tape{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);display:flex;justify-content:center;gap:var(--s1);overflow-x:auto;padding:var(--s1) var(--s2p);scrollbar-width:none}
+nav a{flex:none;text-decoration:none;padding:10px 16px;border-radius:var(--rs);font-weight:500;font-size:16px;min-height:44px;display:flex;align-items:center}
+nav a[aria-current=page]{background:var(--ink);color:var(--surface);font-weight:700}
+nav a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+main{padding:var(--s4) var(--s4) var(--s6);max-width:1240px;margin:0 auto}
 section[hidden]{display:none}
-h2{font-size:26px;line-height:1.2;margin:8px 0 4px;font-weight:400;color:var(--top)}
-h3{font-size:18px;margin:18px 0 6px;font-weight:400;color:var(--top)}
-.lead{color:var(--mute);margin:0 0 12px;max-width:75ch}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
-.chips button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--mute);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--mint);color:var(--mintInk);border-color:#F7C76A}
-.tv{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card);box-shadow:0 4px 18px rgba(142,58,30,.06)}
+h2{font-size:28px;line-height:34px;font-weight:700;margin:0 0 var(--s1);text-align:center;text-wrap:balance}
+h3{font-size:20px;line-height:28px;font-weight:700;margin:0 0 var(--s1)}
+.lead{font-size:20px;line-height:30px;font-weight:300;margin:0 auto var(--s4);max-width:62ch;text-align:center;text-wrap:balance}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s1);margin:0 0 var(--s3)}
+.chips button{font:500 15px/20px var(--font);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--rs);padding:10px 16px;min-height:44px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink);font-weight:700}
+.tv{border-radius:var(--rm);overflow:hidden;background:var(--s2)}
 .tall{height:min(78vh,760px)}.mid{height:520px}.short{height:440px}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
-.warn{background:var(--mint);color:var(--mintInk);border-radius:20px;padding:14px 16px;margin:0 0 14px}
-.warn b{font-weight:800}
-.note{font-size:14px;color:var(--mute);margin-top:10px}
-form.look{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
-form.look input{font:inherit;font-size:18px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:180px;text-transform:uppercase;direction:ltr;text-align:left}
-.btn{font:inherit;border:0;border-radius:999px;padding:10px 24px;min-height:44px;background:var(--mint);color:var(--mintInk);cursor:pointer}
-.links{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
-.links a{border:1px solid var(--line);border-radius:10px;padding:8px 12px;text-decoration:none;font-size:15px;background:var(--card)}
-.check{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-.check li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.check li b{display:block}
-.badge{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px;margin-inline-end:6px;vertical-align:1px}
-.b-red{background:#FF8A7530;color:var(--red)}.b-amb{background:#FFE29A80;color:var(--amber)}.b-ok{background:#3DBE8424;color:var(--green)}
-dl.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin:0}
-dl.gl div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-dt{font-weight:800;font-size:17px}dd{margin:2px 0 0;color:var(--mute)}
+.grid{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.warn{background:var(--s2);border-radius:var(--rm);padding:var(--s3);margin:0 0 var(--s4);text-align:center}
+.warn b{font-weight:700}
+.note{font-size:13px;line-height:18px;margin:var(--s3) 0 0;text-align:center}
+form.look{display:flex;justify-content:center;gap:var(--s1);flex-wrap:wrap;margin:0 0 var(--s4)}
+form.look input{font:700 20px/26px var(--font);padding:10px 16px;border-radius:var(--rs);border:1px solid var(--line);background:var(--surface);color:var(--ink);width:200px;text-transform:uppercase;direction:ltr;text-align:center}
+.btn{font:700 16px/20px var(--font);border:0;border-radius:var(--rs);padding:10px 24px;min-height:44px;background:var(--ink);color:var(--surface);cursor:pointer}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s1);margin:0 0 var(--s4)}
+.links a{background:var(--s2);border-radius:var(--rs);padding:8px 14px;text-decoration:none;font-size:15px}
+.check{list-style:none;padding:0;margin:0 0 var(--s4);display:grid;gap:var(--s2p);grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.check li{background:var(--s2);border-radius:var(--rm);padding:var(--s3)}
+.check li b{display:block;font-weight:700;margin-bottom:4px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;line-height:18px;font-weight:700;border-radius:var(--rs);padding:3px 10px;background:var(--surface);color:var(--ink);margin-inline-end:6px}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--line)}
+.b-red::before{background:var(--r)}.b-amb::before{background:var(--y)}.b-ok::before{background:var(--g)}
+dl.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:var(--s2p);margin:0}
+dl.gl div{background:var(--s2);border-radius:var(--rm);padding:var(--s3)}
+dt{font-weight:700;font-size:18px;line-height:26px}dd{margin:4px 0 0}
 .ltr{direction:ltr;unicode-bidi:isolate}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin:0 0 14px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 4px 18px rgba(142,58,30,.06);padding:12px 14px}
-.stat b{display:block;font-size:26px;line-height:1.1;font-weight:800}.stat span{font-size:14px;color:var(--mute)}
-.stat.hl{background:var(--mint);color:var(--mintInk);border-color:var(--mint)}.stat.hl span{color:var(--mintInk)}
-.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 4px 18px rgba(142,58,30,.07);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
-.card .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.card .sym{font-size:22px;font-weight:800;direction:ltr}.card .nm{font-size:14px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.card .px{font-size:18px;font-weight:700;direction:ltr;white-space:nowrap}
-.up{color:var(--green)}.dn{color:var(--red)}
-.card ul{margin:0;padding-inline-start:18px;font-size:14.5px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:var(--s4);margin:0 0 var(--s4)}
+.stat{background:var(--s2);border-radius:var(--rm);padding:var(--s3);text-align:center}
+.stat b{display:block;font-size:48px;line-height:52px;font-weight:900;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;line-height:18px}
+.cards{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.card{background:var(--s2);border-radius:var(--rm);padding:var(--s3);display:flex;flex-direction:column;gap:var(--s2p)}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s1)}
+.card .sym{font-size:28px;line-height:32px;font-weight:900;direction:ltr;text-align:start}
+.card .nm{font-size:13px;line-height:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card .px{font-size:20px;line-height:26px;font-weight:900;direction:ltr;white-space:nowrap;text-align:end}
+.card .px span{display:block;font-size:13px;line-height:18px;font-weight:700}
+.up,.dn{color:var(--ink)}
+.card ul{margin:0;padding-inline-start:18px;font-size:15px;line-height:24px;flex:1}
 .card .row{display:flex;flex-wrap:wrap;gap:6px}
-.card button{align-self:flex-start;font:inherit;font-size:14px;background:var(--soft);border:1px solid var(--line);color:var(--top);border-radius:999px;padding:8px 12px;min-height:40px;cursor:pointer}
-table.ma{border-collapse:collapse;width:100%;font-size:15px}
-table.ma td,table.ma th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start}
-table.ma td.n{direction:ltr;text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
-.mbox{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin:0 0 16px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 4px 18px rgba(142,58,30,.06);padding:14px 16px}
-.panel h3{margin:0 0 8px}
-.big{font-size:22px;font-weight:800}
-.alerts li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.card button{align-self:stretch;font:700 15px/20px var(--font);background:var(--ink);border:0;color:var(--surface);border-radius:var(--rs);padding:10px 14px;min-height:44px;cursor:pointer}
+table.ma{border-collapse:collapse;width:100%;font-size:15px;line-height:22px}
+table.ma td,table.ma th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+table.ma tr:last-child td{border-bottom:0}
+table.ma td.n{direction:ltr;text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+.mbox{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));margin:0 0 var(--s4)}
+.panel{background:var(--s2);border-radius:var(--rm);padding:var(--s3)}
+.panel h3{margin:0 0 var(--s2p)}
+.big{font-size:24px;line-height:28px;font-weight:900}
 .alerts{list-style:none;margin:0;padding:0}
-.alerts code{direction:ltr;font-size:17px;font-weight:700}
-.copy{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 10px;min-height:36px;cursor:pointer}
-.hint{font-size:13.5px;color:var(--mute);margin:2px 0 0}
-.lt{display:inline-block;width:13px;height:13px;border-radius:50%;vertical-align:-1px;margin-inline-end:6px;background:#9aa4ae}
-.lt.g{background:#3DBE84}.lt.y{background:#F7B733}.lt.r{background:#E8604A}
-.sum{margin-bottom:16px}.sumhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
-.lights{display:flex;flex-wrap:wrap;gap:10px}.lights>div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-width:150px}
-.lights b{font-size:15px}.lights span{display:block;font-size:13.5px;color:var(--mute)}
-.verdict{font-size:19px;font-weight:700;margin:12px 0 4px}
-.big,.sym,.px,.stat b,td.n,.alerts code{font-family:Heebo,Arial,sans-serif}
-b,strong,dt{font-weight:400;color:var(--top)}
-.warn b,.stat.hl b{color:var(--mintInk)}
-footer{color:var(--mute);font-size:13px;padding:20px max(4vw,14px) 40px;border-top:1px solid var(--line);max-width:1400px;margin:0 auto}
-@media(max-width:600px){.tall{height:72vh}.mid{height:460px}h2{font-size:21px}}
-@media(prefers-reduced-motion:reduce){.dot.on{box-shadow:none}}
+.alerts li{display:flex;justify-content:space-between;align-items:center;gap:var(--s1);padding:10px 0;border-bottom:1px solid var(--line)}
+.alerts li:last-child{border-bottom:0}
+.alerts code{direction:ltr;font:900 20px/24px var(--font)}
+.copy{font:700 13px/18px var(--font);border:0;background:var(--ink);color:var(--surface);border-radius:var(--rs);padding:8px 12px;min-height:36px;cursor:pointer}
+.hint{font-size:13px;line-height:18px;margin:2px 0 0}
+.lt{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-inline-end:8px;background:var(--line)}
+.lt.g{background:var(--g)}.lt.y{background:var(--y)}.lt.r{background:var(--r)}
+.sum{margin-bottom:var(--s4)}
+.sumhead{display:flex;flex-direction:column;align-items:center;gap:var(--s2p);text-align:center}
+.lights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2p);width:100%;max-width:720px}
+.lights>div{background:var(--surface);border-radius:var(--rm);padding:var(--s2p);text-align:center}
+.lights b{font-size:16px;font-weight:700}.lights span{display:block;font-size:13px;line-height:18px}
+.verdict{font-size:20px;line-height:30px;font-weight:700;margin:var(--s3) 0 var(--s1);text-align:center}
+footer{font-size:13px;line-height:18px;padding:var(--s4);border-top:1px solid var(--line);max-width:1240px;margin:0 auto;text-align:center}
+@media(max-width:600px){header{padding:var(--s4) var(--s2p) var(--s2p)}main{padding:var(--s3) var(--s2p) var(--s6)}
+ h1{font-size:32px;line-height:38px}.lead,.sub{font-size:18px;line-height:27px}
+ .grid,.cards,.mbox,.stats{gap:var(--s2p)}.stat b{font-size:40px;line-height:44px}
+ .lights{grid-template-columns:1fr}.tall{height:72vh}.mid{height:460px}
+ nav{justify-content:flex-start}}
 </style>
 </head>
 <body>
 <header>
   <div>
     <h1>סורק השוק החי שלי</h1>
-    <p class="sub">כל שוק המניות האמריקאי במקום אחד. מידע ולמידה בלבד, לא המלצה.</p>
+    <p class="sub">כל שוק המניות האמריקאי במקום אחד.<br>מידע ולמידה בלבד, לא המלצה.</p>
   </div>
   <div class="clock" id="clock"><span class="dot" id="dot"></span><b id="mstate">…</b> · <span id="times"></span></div>
 </header>
@@ -114,7 +130,7 @@ footer{color:var(--mute);font-size:13px;padding:20px max(4vw,14px) 40px;border-t
 
 <section id="v-picks">
   <h2>המניות עם הפוטנציאל הגבוה ביותר כרגע</h2>
-  <p class="lead">המערכת סורקת פעמיים ביום את כל המניות בארה"ב, מחשבת לכל אחת ממוצעים נעים, מומנטום, נפח ולחץ קנייה, ומשאירה רק את מי שעברה את המסננים. זו רשימה לבדיקה, לא המלצה.</p>
+  <p class="lead">המערכת סורקת פעמיים ביום את כל המניות בארה"ב, מחשבת לכל אחת ממוצעים נעים, מומנטום, נפח ולחץ קנייה, ומשאירה רק את מי שעברה את המסננים.<br>זו רשימה לבדיקה, לא המלצה.</p>
   <div class="stats" id="breadth"></div>
   <div class="chips" id="bk"></div>
   <p class="lead" id="bkdesc"></p>
@@ -124,22 +140,22 @@ footer{color:var(--mute);font-size:13px;padding:20px max(4vw,14px) 40px;border-t
 
 <section id="v-scan" hidden>
   <h2>סורק מלא של TradingView</h2>
-  <p class="lead">כאן רואים את כל המניות בארה"ב, לא רק את אלה שמדברים עליהן. בחר סריקה מוכנה, ואפשר גם לסנן ולמיין בתוך הטבלה. לחיצה על שם מניה פותחת אותה ב-TradingView.</p>
+  <p class="lead">כאן רואים את כל המניות בארה"ב, לא רק את אלה שמדברים עליהן.<br>בחר סריקה מוכנה, ואפשר גם לסנן ולמיין בתוך הטבלה.<br>לחיצה על שם מניה פותחת אותה ב-TradingView.</p>
   <div class="chips" id="screens"></div>
   <div class="tv tall" id="screener"></div>
-  <p class="note">טיפ: מניה שמופיעה ב"נפח חריג" אבל לא בחדשות ובקבוצות היא בדיוק "מניה שלא מדברים עליה". העתק את הסימול ובדוק אותה במדור "בדיקת מניה" לפני כל דבר אחר.</p>
+  <p class="note">טיפ: מניה שמופיעה ב"נפח חריג" אבל לא בחדשות ובקבוצות היא בדיוק "מניה שלא מדברים עליה".<br>העתק את הסימול ובדוק אותה במדור "בדיקת מניה" לפני כל דבר אחר.</p>
 </section>
 
 <section id="v-heatmap" hidden>
   <h2>מפת חום: איפה הכסף זז היום</h2>
-  <p class="lead">כל ריבוע הוא חברה. גודל = שווי החברה, צבע = שינוי במחיר היום. ירוק עולה, אדום יורד. כך רואים במבט אחד איזה סקטור חזק ואיזה חלש.</p>
+  <p class="lead">כל ריבוע הוא חברה.<br>גודל = שווי החברה, צבע = שינוי במחיר היום.<br>ירוק עולה, אדום יורד.<br>כך רואים במבט אחד איזה סקטור חזק ואיזה חלש.</p>
   <div class="chips" id="maps"></div>
   <div class="tv tall" id="heat"></div>
 </section>
 
 <section id="v-stock" hidden>
   <h2>בדיקת מניה לפני החלטה</h2>
-  <p class="lead">הקלד סימול של מניה (למשל NVDA, AMZN, PLTR). תקבל תקציר פשוט עם רמזור, מי החברה, מצב העסק, המגמה ורמות להתראה, ולמטה גרפים חיים וצ'ק-ליסט דגלים אדומים.</p>
+  <p class="lead">הקלד סימול של מניה (למשל NVDA, AMZN, PLTR).<br>תקבל תקציר פשוט עם רמזור, מי החברה, מצב העסק, המגמה ורמות להתראה, ולמטה גרפים חיים וצ'ק-ליסט דגלים אדומים.</p>
   <form class="look" id="look">
     <input id="sym" aria-label="סימול מניה" value="NVDA" autocomplete="off" spellcheck="false" maxlength="12">
     <button class="btn">בדוק</button>
@@ -157,21 +173,21 @@ footer{color:var(--mute);font-size:13px;padding:20px max(4vw,14px) 40px;border-t
   </div>
   <h3>צ'ק-ליסט דגלים אדומים (עבור על כל שורה)</h3>
   <ul class="check">
-    <li><span class="badge b-red">סיכון גבוה</span><b>מחיר מתחת ל-5 דולר</b>מניות "פני" זזות בקלות מכסף קטן, וקבוצות משתמשות בזה כדי לנפח ולמכור לך.</li>
-    <li><span class="badge b-red">סיכון גבוה</span><b>איחוד מניות (Reverse Split) בשנה האחרונה</b>סימן שהחברה ירדה מאוד ונאבקת לא להימחק מהבורסה. בדוק בקישור SEC למעלה.</li>
-    <li><span class="badge b-red">סיכון גבוה</span><b>הנפקה / דילול (S-1, S-3, 424B, ATM)</b>החברה מוכרת מניות חדשות, ובדרך כלל המחיר צונח. זה בדיוק מה שקרה ל-RETO ו-JEM.</li>
+    <li><span class="badge b-red">סיכון גבוה</span><b>מחיר מתחת ל- 5 דולר</b>מניות "פני" זזות בקלות מכסף קטן, וקבוצות משתמשות בזה כדי לנפח ולמכור לך.</li>
+    <li><span class="badge b-red">סיכון גבוה</span><b>איחוד מניות (Reverse Split) בשנה האחרונה</b>סימן שהחברה ירדה מאוד ונאבקת לא להימחק מהבורסה.<br>בדוק בקישור SEC למעלה.</li>
+    <li><span class="badge b-red">סיכון גבוה</span><b>הנפקה / דילול (S-1, S-3, 424B, ATM)</b>החברה מוכרת מניות חדשות, ובדרך כלל המחיר צונח.<br>זה בדיוק מה שקרה ל-RETO ו-JEM.</li>
     <li><span class="badge b-red">סיכון גבוה</span><b>אזהרת "Going Concern" בדוח</b>רואה החשבון בספק אם החברה תשרוד את השנה הקרובה.</li>
-    <li><span class="badge b-amb">שים לב</span><b>שווי שוק מתחת ל-300 מיליון דולר</b>חברה קטנה מאוד. יכולה לעלות, אבל גם להיעלם.</li>
-    <li><span class="badge b-amb">שים לב</span><b>נפח מסחר יומי נמוך (פחות מ-500 אלף מניות)</b>קשה לצאת מהר כשרוצים למכור.</li>
+    <li><span class="badge b-amb">שים לב</span><b>שווי שוק מתחת ל- 300 מיליון דולר</b>חברה קטנה מאוד.<br>יכולה לעלות, אבל גם להיעלם.</li>
+    <li><span class="badge b-amb">שים לב</span><b>נפח מסחר יומי נמוך (פחות מ- 500 אלף מניות)</b>קשה לצאת מהר כשרוצים למכור.</li>
     <li><span class="badge b-amb">שים לב</span><b>החברה מפסידה כסף ומזומן נגמר</b>במדור "דוחות" למעלה: הכנסות קטנות, הפסד גדול, מעט מזומן = הנפקה בדרך.</li>
-    <li><span class="badge b-ok">סימן טוב</span><b>מנהלים קונים מכספם (Form 4, קוד P)</b>בקישור OpenInsider. מנהל שקונה בכסף שלו מאמין בחברה.</li>
+    <li><span class="badge b-ok">סימן טוב</span><b>מנהלים קונים מכספם (Form 4, קוד P)</b>בקישור OpenInsider.<br>מנהל שקונה בכסף שלו מאמין בחברה.</li>
     <li><span class="badge b-ok">סימן טוב</span><b>הכנסות שגדלות כמה רבעונים ברצף</b>עסק אמיתי שצומח, לא רק סיפור.</li>
   </ul>
 </section>
 
 <section id="v-calendar" hidden>
   <h2>אירועים וחדשות</h2>
-  <p class="lead">החלטות ריבית, אינפלציה ונתוני תעסוקה מזיזים את כל השוק. כדאי לדעת מתי הם יוצאים לפני שנכנסים לעסקה.</p>
+  <p class="lead">החלטות ריבית, אינפלציה ונתוני תעסוקה מזיזים את כל השוק.<br>כדאי לדעת מתי הם יוצאים לפני שנכנסים לעסקה.</p>
   <div class="grid">
     <div class="tv mid" id="cal"></div>
     <div class="tv mid" id="news2"></div>
@@ -180,21 +196,21 @@ footer{color:var(--mute);font-size:13px;padding:20px max(4vw,14px) 40px;border-t
 
 <section id="v-learn" hidden>
   <h2>פינת למידה</h2>
-  <div class="warn"><b>שלושה כללים לפני הכול.</b> 1. לא קונים מניה רק כי קבוצה אמרה. 2. לא שמים על מניה אחת כסף שכואב להפסיד. 3. קודם בודקים דגלים אדומים, אחר כך מתלהבים.</div>
+  <div class="warn"><b>שלושה כללים לפני הכול</b><br>1. לא קונים מניה רק כי קבוצה אמרה.<br>2. לא שמים על מניה אחת כסף שכואב להפסיד.<br>3. קודם בודקים דגלים אדומים, אחר כך מתלהבים.</div>
   <h3>אין לך הרבה כסף? אפשר לקנות חלק ממניה</h3>
-  <p class="lead">ב-Interactive Brokers אפשר לקנות "מניות חלקיות" (Fractional Shares). כלומר אפשר להשקיע 50 דולר במניה שעולה 500 דולר ולקבל עשירית מניה. אין צורך לפנות למניות זולות רק כי הן זולות. מניה זולה היא לא "מציאה", לפעמים היא זולה מסיבה טובה.</p>
+  <p class="lead">ב-Interactive Brokers אפשר לקנות "מניות חלקיות" (Fractional Shares).<br>כלומר אפשר להשקיע 50 דולר במניה שעולה 500 דולר ולקבל עשירית מניה.<br>אין צורך לפנות למניות זולות רק כי הן זולות.<br>מניה זולה היא לא "מציאה", לפעמים היא זולה מסיבה טובה.</p>
   <h3>איך מוצאים מניות שלא מדברים עליהן, בצורה בטוחה</h3>
   <ul class="check">
-    <li><b>1. סורק השוק → "נפח חריג" או "שיא 52 שבועות"</b>מניות שמשהו קורה בהן, לפני שכולם שמו לב.</li>
-    <li><b>2. סנן: מחיר מעל 5 דולר ושווי שוק מעל מיליארד</b>כך נשארות חברות אמיתיות ונזילות.</li>
-    <li><b>3. בדיקת מניה → צ'ק-ליסט דגלים</b>מספיק דגל אדום אחד כדי לוותר.</li>
-    <li><b>4. כתוב לעצמך למה אתה קונה ובאיזה מחיר תצא</b>אם אין תשובה ברורה, אין עסקה.</li>
+    <li><b>1.<br>סורק השוק → "נפח חריג" או "שיא 52 שבועות"</b>מניות שמשהו קורה בהן, לפני שכולם שמו לב.</li>
+    <li><b>2.<br>סנן: מחיר מעל 5 דולר ושווי שוק מעל מיליארד</b>כך נשארות חברות אמיתיות ונזילות.</li>
+    <li><b>3.<br>בדיקת מניה → צ'ק-ליסט דגלים</b>מספיק דגל אדום אחד כדי לוותר.</li>
+    <li><b>4.<br>כתוב לעצמך למה אתה קונה ובאיזה מחיר תצא</b>אם אין תשובה ברורה, אין עסקה.</li>
   </ul>
   <h3>מילון מושגים</h3>
   <dl class="gl" id="gloss"></dl>
 </section>
 </main>
-<footer>הנתונים מוצגים באמצעות ווידג'טים חינמיים של TradingView ועשויים להתעדכן בעיכוב. אין באמור המלצה לקנות או למכור ניירות ערך. כל החלטה על אחריותך.</footer>
+<footer>הנתונים מוצגים באמצעות ווידג'טים חינמיים של TradingView ועשויים להתעדכן בעיכוב.<br>אין באמור המלצה לקנות או למכור ניירות ערך.<br>כל החלטה על אחריותך.</footer>
 
 <script>
 {
@@ -262,26 +278,26 @@ function drawStock(){
 document.getElementById('look').addEventListener('submit',e=>{e.preventDefault();const v=symIn.value.trim().toUpperCase();if(!v)return;sym=v;store.set('sym',v);drawStock()});
 
 /* glossary */
-const G=[['10-Q / 10-K','דוח רבעוני / דוח שנתי שחברה חייבת להגיש לרשות ניירות הערך (SEC). שם רואים הכנסות, הפסדים ומזומן.'],
+const G=[['10-Q / 10-K','דוח רבעוני / דוח שנתי שחברה חייבת להגיש לרשות ניירות הערך (SEC).<br>שם רואים הכנסות, הפסדים ומזומן.'],
 ['8-K','דיווח מיידי על אירוע חשוב: עסקה, החלפת מנכ"ל, תוצאות, בעיה משפטית.'],
 ['Form 4','דיווח של מנהל או בעל מניות גדול שקנה או מכר מניות של החברה.'],
 ['Float (מניות צפות)','כמה מניות זמינות למסחר לציבור. Float קטן = המחיר קופץ בקלות לשני הכיוונים.'],
-['שווי שוק (Market Cap)','מחיר המניה כפול מספר המניות. מתחת ל-300 מיליון = חברה קטנה מאוד.'],
-['דילול (Dilution)','החברה מנפיקה מניות חדשות, ולכן כל מניה שלך שווה פחות. לרוב המחיר יורד.'],
-['איחוד מניות (Reverse Split)','למשל 10 מניות הופכות לאחת כדי שהמחיר ייראה גבוה. כמעט תמיד סימן לחברה במצוקה.'],
+['שווי שוק (Market Cap)','מחיר המניה כפול מספר המניות.<br>מתחת ל- 300 מיליון = חברה קטנה מאוד.'],
+['דילול (Dilution)','החברה מנפיקה מניות חדשות, ולכן כל מניה שלך שווה פחות.<br>לרוב המחיר יורד.'],
+['איחוד מניות (Reverse Split)','למשל 10 מניות הופכות לאחת כדי שהמחיר ייראה גבוה.<br>כמעט תמיד סימן לחברה במצוקה.'],
 ['הנפקה (Offering, S-1, S-3, 424B)','מסמכים שמראים שהחברה מגייסת כסף ממכירת מניות חדשות.'],
-['Going Concern','אזהרה בדוח שהחברה אולי לא תשרוד שנה. דגל אדום חזק.'],
-['עצירת מסחר (Halt)','הבורסה עוצרת את המסחר במניה, בגלל תנודה חדה או חדשות. אי אפשר למכור בזמן הזה.'],
-['נפח מסחר (Volume)','כמה מניות החליפו ידיים. נפח חריג = משהו קורה, טוב או רע.'],
-['Pump and Dump','מנפחים מניה קטנה בהמלצות ברשתות, ואז המנפחים מוכרים לקונים המאוחרים. בדיוק הדפוס של מניות הפני מהקבוצה.'],
-['מניה חלקית (Fractional)','קניית חלק ממניה בסכום קטן. זמין ב-IBKR.'],
-['ממוצע נע (MA 50/100/150/200)','המחיר הממוצע ב-X הימים האחרונים. מחיר מעל הממוצע = מגמה עולה. ממוצע 200 הוא הקו שכל המוסדיים מסתכלים עליו.'],
-['מומנטום','לאן ובאיזה כוח המניה נעה. חיובי = מגמה עולה, שלילי = יורדת. מניות במומנטום חיובי נוטות להמשיך, עד שהן מפסיקות.'],
-['RSI','מד בין 0 ל-100. מעל 70 = המניה "התחממה" אחרי עלייה מהירה. מתחת ל-30 = ירדה מהר מאוד.'],
-['נפח יחסי (RVOL)','כמה מניות נסחרו היום לעומת יום ממוצע. פי 2 ומעלה = משהו קורה.'],
-['לחץ קנייה (Up/Down Volume)','נפח בימי עלייה חלקי נפח בימי ירידה. מעל 1.3 = נראה שגופים גדולים אוספים את המניה.'],
-['חוזק יחסי (RS)','כמה המניה חזקה לעומת שאר השוק בשנה האחרונה. 90 = חזקה מ-90% מהמניות.'],
-['VIX','"מדד הפחד". מעל 25-30 = השוק לחוץ ותנודתי.']];
+['Going Concern','אזהרה בדוח שהחברה אולי לא תשרוד שנה.<br>דגל אדום חזק.'],
+['עצירת מסחר (Halt)','הבורסה עוצרת את המסחר במניה, בגלל תנודה חדה או חדשות.<br>אי אפשר למכור בזמן הזה.'],
+['נפח מסחר (Volume)','כמה מניות החליפו ידיים.<br>נפח חריג = משהו קורה, טוב או רע.'],
+['Pump and Dump','מנפחים מניה קטנה בהמלצות ברשתות, ואז המנפחים מוכרים לקונים המאוחרים.<br>בדיוק הדפוס של מניות הפני מהקבוצה.'],
+['מניה חלקית (Fractional)','קניית חלק ממניה בסכום קטן.<br>זמין ב-IBKR.'],
+['ממוצע נע (MA 50/100/150/200)','המחיר הממוצע ב-X הימים האחרונים.<br>מחיר מעל הממוצע = מגמה עולה.<br>ממוצע 200 הוא הקו שכל המוסדיים מסתכלים עליו.'],
+['מומנטום','לאן ובאיזה כוח המניה נעה.<br>חיובי = מגמה עולה, שלילי = יורדת.<br>מניות במומנטום חיובי נוטות להמשיך, עד שהן מפסיקות.'],
+['RSI','מד בין 0 ל- 100.<br>מעל 70 = המניה "התחממה" אחרי עלייה מהירה.<br>מתחת ל- 30 = ירדה מהר מאוד.'],
+['נפח יחסי (RVOL)','כמה מניות נסחרו היום לעומת יום ממוצע.<br>פי 2 ומעלה = משהו קורה.'],
+['לחץ קנייה (Up/Down Volume)','נפח בימי עלייה חלקי נפח בימי ירידה.<br>מעל 1.3 = נראה שגופים גדולים אוספים את המניה.'],
+['חוזק יחסי (RS)','כמה המניה חזקה לעומת שאר השוק בשנה האחרונה. 90 = חזקה מ- 90% מהמניות.'],
+['VIX','"מדד הפחד".<br>מעל 25-30 = השוק לחוץ ותנודתי.']];
 document.getElementById('gloss').innerHTML=G.map(([t,d])=>`<div><dt>${t}</dt><dd>${d}</dd></div>`).join('');
 
 
@@ -292,24 +308,29 @@ const momCls=m=>m>=1?'b-ok':m<=-1?'b-red':'b-amb';
 const riskCls=r=>r>=3?'b-red':r==2?'b-amb':'b-ok';
 let SCAN=null,ALL=null,bk=store.get('bk','quality');
 async function getJSON(u){const r=await fetch(u+'?t='+Date.now());if(!r.ok)throw new Error(r.status);return r.json()}
-function ago(iso){if(!iso)return'';const d=new Date(iso);return d.toLocaleString('he-IL',{timeZone:'Asia/Jerusalem',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
+const P2=n=>String(n).padStart(2,'0');
+function il(d){const x=new Date(d.toLocaleString('en-US',{timeZone:'Asia/Jerusalem'}));return x}
+function fmtD(d){const x=il(d);return `${P2(x.getDate())}/${P2(x.getMonth()+1)}/${x.getFullYear()}`}
+function fmtT(d){const x=il(d);return `${P2(x.getHours())}:${P2(x.getMinutes())}`}
+function ymd(v){return typeof v==='string'&&v.length>=10?`${v.slice(8,10)}/${v.slice(5,7)}/${v.slice(0,4)}`:''}
+function ago(iso){if(!iso)return'';const d=new Date(iso);return `${fmtD(d)}, ${fmtT(d)}`}
 async function loadPicks(){
   try{SCAN=await getJSON('data/scan.json')}catch(e){SCAN=null}
-  if(!SCAN||!SCAN.buckets||!SCAN.buckets.length){document.getElementById('cards').innerHTML='<p class="note">הסריקה הראשונה רצה עכשיו. נסה לרענן בעוד כמה דקות.</p>';return}
+  if(!SCAN||!SCAN.buckets||!SCAN.buckets.length){document.getElementById('cards').innerHTML='<p class="note">הסריקה הראשונה רצה עכשיו.<br>נסה לרענן בעוד כמה דקות.</p>';return}
   const b=SCAN.breadth;
   document.getElementById('breadth').innerHTML=`
     <div class="stat hl"><b>${Math.round(b.pos/b.n*100)}%</b><span>מהמניות במומנטום חיובי</span></div>
     <div class="stat"><b>${Math.round(b.above200/b.with200*100)}%</b><span>מעל ממוצע 200 (בריאות השוק)</span></div>
     <div class="stat"><b>${b.n.toLocaleString('en-US')}</b><span>מניות נסרקו</span></div>`;
-  document.getElementById('upd').textContent='עודכן לאחרונה: '+ago(SCAN.updated)+' (שעון ישראל). מתעדכן אוטומטית פעמיים ביום מסחר.';
+  document.getElementById('upd').innerHTML='עודכן לאחרונה: '+esc(ago(SCAN.updated))+' (שעון ישראל).<br>מתעדכן אוטומטית פעמיים ביום מסחר.';
   drawBucket();
 }
 function drawBucket(){
   const B=SCAN.buckets;if(!B.find(x=>x.id===bk))bk=B[0].id;
   document.getElementById('bk').innerHTML=B.map(x=>`<button type="button" data-k="${esc(x.id)}" aria-pressed="${x.id===bk}">${esc(x.title)} (${x.items.length})</button>`).join('');
   const cur=B.find(x=>x.id===bk);
-  document.getElementById('bkdesc').textContent=cur.desc;
-  document.getElementById('cards').innerHTML=cur.items.length?cur.items.map(card).join(''):'<p class="note">אף מניה לא עברה את המסננים של הסל הזה היום. זה תקין: עדיף ריק מאשר מניה גרועה.</p>';
+  document.getElementById('bkdesc').innerHTML=esc(cur.desc).replace(/\. /g,'.<br>');
+  document.getElementById('cards').innerHTML=cur.items.length?cur.items.map(card).join(''):'<p class="note">אף מניה לא עברה את המסננים של הסל הזה היום.<br>זה תקין: עדיף ריק מאשר מניה גרועה.</p>';
 }
 function card(x){
   return `<article class="card">
@@ -325,27 +346,27 @@ document.getElementById('cards').addEventListener('click',e=>{const b=e.target.c
 async function renderMine(s){
   const el=document.getElementById('mine');
   if(!ALL){el.innerHTML='<p class="note">טוען נתונים…</p>';try{ALL=await getJSON('data/all.json')}catch(e){ALL={d:{},cols:[],none:1}}}
-  if(ALL.none||!ALL.cols||!ALL.cols.length){el.innerHTML='<div class="warn"><b>הסריקה הראשונה עדיין רצה.</b> בעוד כמה דקות יופיעו כאן הממוצעים, המומנטום והרמזור. הגרפים למטה כבר עובדים.</div>';ALL=null;document.getElementById('sumbox').innerHTML='';document.getElementById('fundbox').innerHTML='';return}
+  if(ALL.none||!ALL.cols||!ALL.cols.length){el.innerHTML='<div class="warn"><b>הסריקה הראשונה עדיין רצה.</b> בעוד כמה דקות יופיעו כאן הממוצעים, המומנטום והרמזור.<br>הגרפים למטה כבר עובדים.</div>';ALL=null;document.getElementById('sumbox').innerHTML='';document.getElementById('fundbox').innerHTML='';return}
   const r=ALL.d&&ALL.d[s];
-  if(!r){el.innerHTML=`<div class="warn"><b>${esc(s)} לא נמצאת בסריקה שלנו.</b> הסריקה כוללת מניות אמריקאיות מעל דולר ושווי שוק מעל 100 מיליון. אם המניה קטנה מזה, היא בסיכון גבוה מאוד. הגרפים למטה עדיין עובדים.</div>`;renderFund(s,null);return}
+  if(!r){el.innerHTML=`<div class="warn"><b>${esc(s)} לא נמצאת בסריקה שלנו.</b> הסריקה כוללת מניות אמריקאיות מעל דולר ושווי שוק מעל 100 מיליון.<br>אם המניה קטנה מזה, היא בסיכון גבוה מאוד.<br>הגרפים למטה עדיין עובדים.</div>`;renderFund(s,null);return}
   const o={};ALL.cols.forEach((c,i)=>o[c]=r[i]);
   const momL={2:'חיובי חזק',1:'חיובי',0:'מעורב','-1':'שלילי','-2':'שלילי חזק'}[o.mom];
-  const momTxt={2:'המחיר מעל כל הממוצעים, והם מסודרים מהקצר לארוך. זו המגמה העולה הכי ברורה.',1:'המחיר מעל ממוצע 50 וממוצע 200. המגמה למעלה.',0:'תמונה לא ברורה: מעל חלק מהממוצעים ומתחת לאחרים.','-1':'המחיר מתחת לממוצע 50 ולממוצע 200. המגמה למטה.','-2':'מתחת לכל הממוצעים. מגמה יורדת ברורה, לא להיכנס "כי זול".'}[o.mom];
-  const rows=[['ממוצע 50','ma50','המגמה בחודשיים וחצי האחרונים'],['ממוצע 100','ma100','כחמישה חודשים'],['ממוצע 150','ma150','כשבעה חודשים'],['ממוצע 200','ma200','המגמה השנתית. הקו הכי חשוב']].map(([l,k,h])=>{
+  const momTxt={2:'המחיר מעל כל הממוצעים, והם מסודרים מהקצר לארוך.<br>זו המגמה העולה הכי ברורה.',1:'המחיר מעל ממוצע 50 וממוצע 200.<br>המגמה למעלה.',0:'תמונה לא ברורה: מעל חלק מהממוצעים ומתחת לאחרים.','-1':'המחיר מתחת לממוצע 50 ולממוצע 200.<br>המגמה למטה.','-2':'מתחת לכל הממוצעים.<br>מגמה יורדת ברורה, לא להיכנס "כי זול".'}[o.mom];
+  const rows=[['ממוצע 50','ma50','המגמה בחודשיים וחצי האחרונים'],['ממוצע 100','ma100','כחמישה חודשים'],['ממוצע 150','ma150','כשבעה חודשים'],['ממוצע 200','ma200','המגמה השנתית.<br>הקו הכי חשוב']].map(([l,k,h])=>{
     const v=o[k];if(v==null)return`<tr><td>${l}</td><td class="n">—</td><td>אין מספיק היסטוריה</td></tr>`;
-    const d=(o.p/v-1)*100;return`<tr><td>${l}<div class="hint">${h}</div></td><td class="n">$${fx(v)}</td><td class="${d>=0?'up':'dn'}">${d>=0?'מעל':'מתחת'} ב-${fx(Math.abs(d),1)}%</td></tr>`}).join('');
-  const rsiTxt=o.rsi==null?'—':o.rsi>=70?'מחוממת: עלתה מהר. עדיף לחכות לתיקון ולא לרדוף':o.rsi<=30?'"מכירת יתר": ירדה מהר. לא בהכרח הזדמנות, לבדוק למה':'אזור רגיל';
+    const d=(o.p/v-1)*100;return`<tr><td>${l}<div class="hint">${h}</div></td><td class="n">$${fx(v)}</td><td class="${d>=0?'up':'dn'}">${d>=0?'מעל':'מתחת'} ב- ${fx(Math.abs(d),1)}%</td></tr>`}).join('');
+  const rsiTxt=o.rsi==null?'—':o.rsi>=70?'מחוממת: עלתה מהר.<br>עדיף לחכות לתיקון ולא לרדוף':o.rsi<=30?'"מכירת יתר": ירדה מהר.<br>לא בהכרח הזדמנות, לבדוק למה':'אזור רגיל';
   const udTxt=o.ud==null?'—':o.ud>=1.3?'קונים שולטים: יותר נפח בימי עלייה':o.ud<=0.77?'מוכרים שולטים: יותר נפח בימי ירידה':'מאוזן';
-  const lv=[['שיא שנתי (פריצה)',o.hi,'אם עוברת אותו, ייתכן המשך עלייה'],['ממוצע 50',o.ma50,'תמיכה ראשונה. שבירה כלפי מטה = אזהרה'],['ממוצע 200',o.ma200,'תמיכה ארוכת טווח. שבירה = מגמה נחלשת']].filter(x=>x[1]!=null);
-  const earn=typeof o.earn==='string'?` · דוחות ב-${esc(o.earn.slice(8,10))}.${esc(o.earn.slice(5,7))}`:'';
+  const lv=[['שיא שנתי (פריצה)',o.hi,'אם עוברת אותו, ייתכן המשך עלייה'],['ממוצע 50',o.ma50,'תמיכה ראשונה.<br>שבירה כלפי מטה = אזהרה'],['ממוצע 200',o.ma200,'תמיכה ארוכת טווח.<br>שבירה = מגמה נחלשת']].filter(x=>x[1]!=null);
+  const earn=typeof o.earn==='string'?` · דוחות ב- ${esc(ymd(o.earn))}`:'';
   el.innerHTML=`<div class="mbox">
    <div class="panel"><h3>${esc(o.name)}: מומנטום <span class="badge ${momCls(o.mom)}" style="font-size:16px">${momL}</span></h3><p style="margin:0 0 8px">${momTxt}</p>
     <table class="ma"><tbody><tr><td>מחיר אחרון</td><td class="n big">$${fx(o.p)}</td><td class="${o.chg>=0?'up':'dn'}">${o.chg>=0?'+':''}${fx(o.chg,1)}% ביום האחרון</td></tr>${rows}</tbody></table>
-    <p class="hint">ממוצע נע = המחיר הממוצע של המניה ב-X ימי המסחר האחרונים. מחיר מעל הממוצע = הקונים חזקים יותר בתקופה הזו.</p></div>
+    <p class="hint">ממוצע נע = המחיר הממוצע של המניה ב-X ימי המסחר האחרונים.<br>מחיר מעל הממוצע = הקונים חזקים יותר בתקופה הזו.</p></div>
    <div class="panel"><h3>נפח, לחץ קנייה וחוזק</h3><table class="ma"><tbody>
     <tr><td>נפח יחסי<div class="hint">1.0 = יום רגיל. 2.0 = פי שניים מהרגיל</div></td><td class="n big">${fx(o.vr,1)}x</td><td>${o.vr>=1.5?'חריג: משהו קורה':'רגיל'}</td></tr>
     <tr><td>לחץ קנייה (50 יום)<div class="hint">נפח בימי עלייה חלקי נפח בימי ירידה</div></td><td class="n big">${fx(o.ud,2)}</td><td>${udTxt}</td></tr>
-    <tr><td>RSI 14<div class="hint">0 עד 100. מעל 70 מחומם, מתחת ל-30 ירד חזק</div></td><td class="n big">${fx(o.rsi,0)}</td><td>${rsiTxt}</td></tr>
+    <tr><td>RSI 14<div class="hint">0 עד 100.<br>מעל 70 מחומם, מתחת ל- 30 ירד חזק</div></td><td class="n big">${fx(o.rsi,0)}</td><td>${rsiTxt}</td></tr>
     <tr><td>חוזק יחסי<div class="hint">חזקה מכמה אחוז מהמניות בשנה האחרונה</div></td><td class="n big">${Number(o.rs)}</td><td>${o.rs>=80?'מובילה':o.rs>=50?'בינונית':'חלשה'}</td></tr>
     <tr><td>מהשיא השנתי</td><td class="n">${fx(o.offhi,1)}%</td><td>שיא $${fx(o.hi)} · שפל $${fx(o.lo)}</td></tr>
     <tr><td>שווי שוק</td><td class="n">$${fx(o.mcapB,1)}B</td><td><span class="badge ${riskCls(o.risk)}">${['','סיכון רגיל','סיכון בינוני','סיכון גבוה'][o.risk]||''}</span>${earn}</td></tr>
@@ -353,7 +374,7 @@ async function renderMine(s){
    <div class="panel"><h3>רמות להתראה ב-Interactive</h3><p class="hint" style="margin-bottom:8px">באפליקציה: פתח את המניה ← Alert ← Price, והדבק את המספר.</p>
     <ul class="alerts">${lv.map(([l,v,h])=>`<li><div>${l}<div class="hint">${h}</div></div><div><code>${fx(v)}</code> <button class="copy" type="button" data-c="${fx(v).replace(/,/g,'')}">העתק</button></div></li>`).join('')}</ul></div>
   </div>
-  <p class="note">נתוני הסריקה מ-${esc(ago(ALL.updated))} (שעון ישראל). הגרף למטה חי.</p>`;
+  <p class="note">נתוני הסריקה מ- ${esc(ago(ALL.updated))} (שעון ישראל).<br>הגרף למטה חי.</p>`;
   renderFund(s,o);
 }
 document.getElementById('mine').addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='הועתק ✓'}catch(_){b.textContent=b.dataset.c}});
@@ -377,10 +398,10 @@ function fundRows(f,price){
   const fcf=f.freeCashflow;let fc='n',fh='אין נתון';
   if(fcf!=null){if(fcf>0){fc='g';fh='החברה מייצרת מזומן בעצמה'}else{const run=cash?cash/Math.abs(fcf):0;fc=run>=2?'y':'r';fh=run>=2?`שורפת מזומן, יש לה בערך ${run.toFixed(1)} שנים`:'שורפת מזומן ונשאר מעט: סכנת הנפקה ודילול'}}
   add('תזרים מזומנים חופשי',bn(fcf),fc,fh);
-  const sh=f.shortPercentOfFloat;add('הימורים נגד המניה (שורט)',pc(sh),sh==null?'n':sh<.05?'g':sh<.15?'y':'r',sh==null?'אין נתון':sh<.05?'מעט משקיעים מהמרים נגדה':sh<.15?'כמות בינונית של הימורים נגד':'הרבה מהמרים שהיא תרד. תנודתי מאוד');
+  const sh=f.shortPercentOfFloat;add('הימורים נגד המניה (שורט)',pc(sh),sh==null?'n':sh<.05?'g':sh<.15?'y':'r',sh==null?'אין נתון':sh<.05?'מעט משקיעים מהמרים נגדה':sh<.15?'כמות בינונית של הימורים נגד':'הרבה מהמרים שהיא תרד.<br>תנודתי מאוד');
   const ins=f.heldPercentInstitutions;add('בידי גופים מוסדיים',pc(ins),ins==null?'n':ins>=.5?'g':ins>=.2?'y':'r',ins==null?'אין נתון':ins>=.5?'קרנות גדולות מחזיקות: אמון מקצועי':ins>=.2?'החזקה מוסדית בינונית':'כמעט אין מוסדיים: בעיקר משקיעים קטנים');
   if(f.recommendationKey&&f.numberOfAnalystOpinions){const up=f.targetMeanPrice&&price?(f.targetMeanPrice/price-1):null;
-    add('דעת האנליסטים',`${REC[f.recommendationKey]||f.recommendationKey} (${f.numberOfAnalystOpinions})`,'n',up==null?'':`מחיר יעד ממוצע $${fx(f.targetMeanPrice)}, ${up>=0?'עוד':'מתחת ב-'} ${Math.abs(up*100).toFixed(0)}%${up>=0?' מעל המחיר':''}. אנליסטים טועים הרבה`)}
+    add('דעת האנליסטים',`${REC[f.recommendationKey]||f.recommendationKey} (${f.numberOfAnalystOpinions})`,'n',up==null?'':`מחיר יעד ממוצע $${fx(f.targetMeanPrice)}, ${up>=0?'עוד':'מתחת ב-'} ${Math.abs(up*100).toFixed(0)}%${up>=0?' מעל המחיר':''}.<br>אנליסטים טועים הרבה`)}
   return R;
 }
 
@@ -397,10 +418,10 @@ function fhPanels(f){
   if(f.ins){const i=f.ins;
     h+=`<div class="panel"><h3>${lt(i.buyN>0?'g':i.sellN>0?'y':'n')}מנהלים קונים או מוכרים? (חצי שנה)</h3>
      <p style="margin:0">${i.buyN?`<b>${i.buyN} קניות</b> של מנהלים מכספם, בסך $${Number(i.buyUsd).toLocaleString('en-US')}.`:'אין קניות של מנהלים מכספם.'} ${i.sellN?`${i.sellN} מכירות ($${Number(i.sellUsd).toLocaleString('en-US')}).`:''}</p>
-     <p class="hint">קנייה של מנהל בכסף שלו היא סימן חזק לאמון. מכירות נפוצות הרבה יותר ולרוב לא אומרות הרבה (מס, מימוש אופציות).</p>
+     <p class="hint">קנייה של מנהל בכסף שלו היא סימן חזק לאמון.<br>מכירות נפוצות הרבה יותר ולרוב לא אומרות הרבה (מס, מימוש אופציות).</p>
      ${i.top&&i.top.length?`<table class="ma"><tbody>${i.top.map(t=>`<tr><td class="ltr" style="text-align:left">${esc(t.n)}</td><td class="n">${esc(t.d)}</td><td class="n">${Number(t.q||0).toLocaleString('en-US')} @ $${fx(t.p)}</td></tr>`).join('')}</tbody></table>`:''}</div>`}
   if(f.news&&f.news.length){
-    h+=`<div class="panel"><h3>חדשות אחרונות על החברה</h3><ul class="check">${f.news.map(n=>`<li><a href="${esc(n.url)}" target="_blank" rel="noopener"><b>${esc(n.he||n.t)}</b></a><span class="hint">${esc(n.src)} · ${n.ts?new Date(n.ts*1000).toLocaleDateString('he-IL'):''}</span></li>`).join('')}</ul></div>`}
+    h+=`<div class="panel"><h3>חדשות אחרונות על החברה</h3><ul class="check">${f.news.map(n=>`<li><a href="${esc(n.url)}" target="_blank" rel="noopener"><b>${esc(n.he||n.t)}</b></a><span class="hint">${esc(n.src)} · ${n.ts?fmtD(new Date(n.ts*1000)):''}</span></li>`).join('')}</ul></div>`}
   return h?`<div class="mbox" style="margin-top:14px">${h}</div>`:'';
 }
 async function renderFund(s,o){
@@ -412,7 +433,7 @@ async function renderFund(s,o){
   if(f){rows=fundRows(f,o&&o.p);const L=rows.filter(r=>r.c!=='n');const gN=L.filter(r=>r.c==='g').length,rN=L.filter(r=>r.c==='r').length;
     biz=rN>=3?['r',`${rN} נורות אדומות בעסק`]:gN>=L.length/2&&rN<=1?['g',`עסק בריא: ${gN} מתוך ${L.length} ירוקים`]:['y',`תמונה מעורבת: ${gN} ירוקים, ${rN} אדומים`]}
   const rk=o?(o.risk>=3?['r','סיכון גבוה']:o.risk==2?['y','סיכון בינוני']:['g','סיכון רגיל']):['r','מחוץ לסריקה: סיכון גבוה'];
-  const verdict=tech[0]==='g'&&biz[0]==='g'?'חברה בריאה במגמה עולה. שווה בדיקה מעמיקה.':tech[0]==='g'&&biz[0]==='r'?'המחיר עולה, אבל העסק חלש. ייתכן שזה הייפ, זהירות.':tech[0]==='r'&&biz[0]==='g'?'עסק טוב, אבל המחיר במגמה יורדת. עדיף לחכות שהמגמה תתהפך.':tech[0]==='r'?'מגמה יורדת. אין סיבה למהר.':'תמונה מעורבת. כדאי לעבור על הפרטים למטה.';
+  const verdict=tech[0]==='g'&&biz[0]==='g'?'חברה בריאה במגמה עולה.<br>שווה בדיקה מעמיקה.':tech[0]==='g'&&biz[0]==='r'?'המחיר עולה, אבל העסק חלש.<br>ייתכן שזה הייפ, זהירות.':tech[0]==='r'&&biz[0]==='g'?'עסק טוב, אבל המחיר במגמה יורדת.<br>עדיף לחכות שהמגמה תתהפך.':tech[0]==='r'?'מגמה יורדת.<br>אין סיבה למהר.':'תמונה מעורבת.<br>כדאי לעבור על הפרטים למטה.';
   const name=(f&&f.longName)||(o&&o.name)||s;
   sum.innerHTML=`<div class="panel sum"><div class="sumhead"><div><div class="big" style="direction:ltr;text-align:start">${esc(s)}</div><div>${esc(name)}</div></div>
     <div class="lights"><div>${lt(tech[0])}<b>מגמה</b><span>${esc(tech[1])}</span></div><div>${lt(biz[0])}<b>העסק</b><span>${esc(biz[1])}</span></div><div>${lt(rk[0])}<b>סיכון</b><span>${esc(rk[1])}</span></div></div></div>
@@ -420,8 +441,8 @@ async function renderFund(s,o){
     ${f&&f.he?`<h3>מי החברה ומה היא עושה</h3><p style="margin:0">${esc(f.he)}</p>`:f&&f.en?`<h3>מי החברה</h3><p class="ltr" style="margin:0;text-align:left">${esc(f.en)}</p>`:''}
     ${f?`<p class="hint">${[f.sector,f.industry,f.country].filter(Boolean).map(esc).join(' · ')}${f.fullTimeEmployees?` · ${Number(f.fullTimeEmployees).toLocaleString('en-US')} עובדים`:''}${f.website?` · <a href="${esc(f.website)}" target="_blank" rel="noopener">אתר החברה</a>`:''}</p>`:''}</div>`;
   box.innerHTML=f?`<div class="panel"><h3>בריאות העסק (פונדמנטלס)</h3><table class="ma"><tbody>${rows.map(r=>`<tr><td>${lt(r.c)} ${esc(r.l)}<div class="hint">${esc(r.h)}</div></td><td class="n">${esc(r.v)}</td></tr>`).join('')}</tbody></table>
-    <p class="hint">ירוק = טוב, צהוב = בינוני, אדום = אזהרה. נתונים מ-${esc(f.asof)}${f.mostRecentQuarter?`, הרבעון האחרון שדווח הסתיים ב-${new Date(f.mostRecentQuarter*1000).toLocaleDateString('he-IL')}`:''}.</p></div>`
-   :`<div class="panel"><h3>בריאות העסק (פונדמנטלס)</h3><p class="hint">עדיין אין לנו ניתוח מוכן למניה הזו (המערכת מכסה בהדרגה חברות מעל מיליארד דולר). בינתיים, טבלת הדוחות של TradingView למטה מציגה את המספרים.</p></div>`;
+    <p class="hint">ירוק = טוב, צהוב = בינוני, אדום = אזהרה.<br>נתונים מ- ${esc(ymd(f.asof))}${f.mostRecentQuarter?`, הרבעון האחרון שדווח הסתיים ב- ${fmtD(new Date(f.mostRecentQuarter*1000))}`:''}.</p></div>`
+   :`<div class="panel"><h3>בריאות העסק (פונדמנטלס)</h3><p class="hint">עדיין אין לנו ניתוח מוכן למניה הזו (המערכת מכסה בהדרגה חברות מעל מיליארד דולר).<br>בינתיים, טבלת הדוחות של TradingView למטה מציגה את המספרים.</p></div>`;
   box.insertAdjacentHTML('beforeend',fhPanels(f));
 }
 
@@ -446,7 +467,7 @@ function clock(){
   if(d>0&&d<6){if(m>=570&&m<960){st='השוק פתוח';on=true}else if(m>=240&&m<570)st='טרום מסחר';else if(m>=960&&m<1200)st='אחרי שעות המסחר'}
   document.getElementById('mstate').textContent=st;
   document.getElementById('dot').className='dot'+(on?' on':'');
-  const f=z=>now.toLocaleTimeString('he-IL',{timeZone:z,hour:'2-digit',minute:'2-digit'});
+  const f=z=>{const x=new Date(now.toLocaleString('en-US',{timeZone:z}));return `${P2(x.getHours())}:${P2(x.getMinutes())}`};
   document.getElementById('times').textContent=`ניו יורק ${f('America/New_York')} · ישראל ${f('Asia/Jerusalem')}`;
 }
 clock();setInterval(clock,30000);
