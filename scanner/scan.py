@@ -171,7 +171,7 @@ def main():
          "items": pick("mom >= 1 and offhi >= -3 and vr >= 1.5 and p >= 5 and mcap >= 300e6 and dvol >= 5e6", "vr", 15)},
         {"id": "catalyst", "title": "זרז קרוב: דוחות בשבועיים הקרובים",
          "desc": "מומנטום חיובי ודוח רבעוני בקרוב. דוח טוב יכול להאיץ, דוח רע יכול להפיל. סיכון אירוע.",
-         "items": pick("mom >= 1 and rs >= 70 and mcap >= 1e9 and earn != """, "rs", 15)},
+         "items": pick("mom >= 1 and rs >= 70 and mcap >= 1e9 and earn != ''", "rs", 15)},
         {"id": "spec", "title": "ספקולטיבי: סיכון גבוה",
          "desc": "מניות קטנות או זולות עם תנועה חזקה ונפח חריג. כאן נמצאות גם מניות 'פאמפ'. לבדוק דגלים אדומים לפני הכול, ולא לשים כסף שכואב להפסיד.",
          "items": pick("risk == 3 and mom >= 1 and vr >= 2 and dvol >= 1e6", "vr", 10)},
