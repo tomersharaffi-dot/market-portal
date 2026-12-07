@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סורק שוק חי</title>
+<meta name="description" content="פורטל אישי לסריקת שוק המניות האמריקאי: סורק חי, מפת חום, מניות חמות, בדיקת מניה, לוח אירועים ופינת למידה בעברית.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm trading desk, plain Hebrew, safety first
+   IDEA: a pilot's cockpit: live instruments up top, checklists before take-off
+   PICTURE: the live market itself (screener/heatmap) fills the first screen
+   COLOUR/TYPE: white or near-black, ink, one mint field; Heebo
+   LAYOUT: sticky tabs, one instrument per view, phone first */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0f12);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5b6570,#9aa4ae);--line:light-dark(#e4e8ec,#22272e);--card:light-dark(#f6f8f9,#151920);--mint:#b8f5d0;--mintInk:#0b3d24;--red:light-dark(#c62828,#ff8a80);--amber:light-dark(#9a6200,#ffcc66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Heebo,Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+header{padding:18px max(4vw,14px) 10px;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 20px}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.05;margin:0;font-weight:800}
+.sub{color:var(--mute);margin:4px 0 0;font-size:15px}
+.clock{font-size:14px;color:var(--mute);white-space:nowrap}
+.clock b{color:var(--ink)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:6px;background:#999;vertical-align:middle}
+.dot.on{background:#1fbf6a;box-shadow:0 0 0 4px #1fbf6a33}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:6px max(4vw,14px);scrollbar-width:none}
+nav a{flex:none;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:500;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+nav a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #1fbf6a;outline-offset:2px}
+main{padding:14px max(4vw,14px) 40px;max-width:1400px;margin:0 auto}
+section[hidden]{display:none}
+h2{font-size:24px;line-height:1.15;margin:6px 0 4px}
+h3{font-size:18px;margin:18px 0 6px}
+.lead{color:var(--mute);margin:0 0 12px;max-width:75ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.chips button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--mint);color:var(--mintInk);border-color:var(--mint);font-weight:700}
+.tv{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.tall{height:min(78vh,760px)}.mid{height:520px}.short{height:440px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.warn{background:var(--mint);color:var(--mintInk);border-radius:14px;padding:14px 16px;margin:0 0 14px}
+.warn b{font-weight:800}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+form.look{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+form.look input{font:inherit;font-size:18px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:180px;text-transform:uppercase;direction:ltr;text-align:left}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:10px 18px;min-height:44px;background:var(--ink);color:var(--bg);cursor:pointer}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.links a{border:1px solid var(--line);border-radius:10px;padding:8px 12px;text-decoration:none;font-size:15px;background:var(--card)}
+.check{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.check li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.check li b{display:block}
+.badge{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px;margin-inline-end:6px;vertical-align:1px}
+.b-red{background:#c6282822;color:var(--red)}.b-amb{background:#e0a00022;color:var(--amber)}.b-ok{background:#1fbf6a22;color:light-dark(#0f7a43,#7ee2a8)}
+dl.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin:0}
+dl.gl div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+dt{font-weight:800;font-size:17px}dd{margin:2px 0 0;color:var(--mute)}
+.ltr{direction:ltr;unicode-bidi:isolate}
+footer{color:var(--mute);font-size:13px;padding:20px max(4vw,14px) 40px;border-top:1px solid var(--line);max-width:1400px;margin:0 auto}
+@media(max-width:600px){.tall{height:72vh}.mid{height:460px}h2{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.dot.on{box-shadow:none}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>סורק השוק החי שלי</h1>
+    <p class="sub">כל שוק המניות האמריקאי במקום אחד. מידע ולמידה בלבד, לא המלצה.</p>
+  </div>
+  <div class="clock" id="clock"><span class="dot" id="dot"></span><b id="mstate">…</b> · <span id="times"></span></div>
+</header>
+<div class="tv" id="tape" style="border-radius:0;border-inline:0"></div>
+<nav id="nav" aria-label="מדורים">
+  <a href="#scan">סורק השוק</a>
+  <a href="#heatmap">מפת חום</a>
+  <a href="#movers">מניות חמות</a>
+  <a href="#stock">בדיקת מניה</a>
+  <a href="#calendar">אירועים וחדשות</a>
+  <a href="#learn">פינת למידה</a>
+</nav>
+<main>
+
+<section id="v-scan">
+  <h2>סורק כל השוק</h2>
+  <p class="lead">כאן רואים את כל המניות בארה"ב, לא רק את אלה שמדברים עליהן. בחר סריקה מוכנה, ואפשר גם לסנן ולמיין בתוך הטבלה. לחיצה על שם מניה פותחת אותה ב-TradingView.</p>
+  <div class="chips" id="screens"></div>
+  <div class="tv tall" id="screener"></div>
+  <p class="note">טיפ: מניה שמופיעה ב"נפח חריג" אבל לא בחדשות ובקבוצות היא בדיוק "מניה שלא מדברים עליה". העתק את הסימול ובדוק אותה במדור "בדיקת מניה" לפני כל דבר אחר.</p>
+</section>
+
+<section id="v-heatmap" hidden>
+  <h2>מפת חום: איפה הכסף זז היום</h2>
+  <p class="lead">כל ריבוע הוא חברה. גודל = שווי החברה, צבע = שינוי במחיר היום. ירוק עולה, אדום יורד. כך רואים במבט אחד איזה סקטור חזק ואיזה חלש.</p>
+  <div class="chips" id="maps"></div>
+  <div class="tv tall" id="heat"></div>
+</section>
+
+<section id="v-movers" hidden>
+  <h2>מניות חמות היום</h2>
+  <p class="lead">העולות, היורדות והפעילות ביותר בבורסות ארה"ב. זו רשימה לבדיקה, לא רשימת קניות: הרבה מהעליות החדות הן מניות קטנות ומסוכנות.</p>
+  <div class="grid">
+    <div class="tv mid" id="hot"></div>
+    <div class="tv mid" id="news1"></div>
+  </div>
+</section>
+
+<section id="v-stock" hidden>
+  <h2>בדיקת מניה לפני החלטה</h2>
+  <p class="lead">הקלד סימול (למשל NVDA, PLTR, ASTS). תקבל גרף, נתוני חברה, דוחות כספיים ותמונה טכנית, ולמטה צ'ק-ליסט דגלים אדומים.</p>
+  <form class="look" id="look">
+    <input id="sym" aria-label="סימול מניה" value="NVDA" autocomplete="off" spellcheck="false" maxlength="12">
+    <button class="btn">בדוק</button>
+  </form>
+  <div class="links" id="ext"></div>
+  <div class="tv" id="info" style="margin-bottom:14px"></div>
+  <div class="tv tall" id="chart" style="margin-bottom:14px"></div>
+  <div class="grid">
+    <div class="tv mid" id="fin"></div>
+    <div class="tv mid" id="ta"></div>
+    <div class="tv mid" id="prof"></div>
+  </div>
+  <h3>צ'ק-ליסט דגלים אדומים (עבור על כל שורה)</h3>
+  <ul class="check">
+    <li><span class="badge b-red">סיכון גבוה</span><b>מחיר מתחת ל-5 דולר</b>מניות "פני" זזות בקלות מכסף קטן, וקבוצות משתמשות בזה כדי לנפח ולמכור לך.</li>
+    <li><span class="badge b-red">סיכון גבוה</span><b>איחוד מניות (Reverse Split) בשנה האחרונה</b>סימן שהחברה ירדה מאוד ונאבקת לא להימחק מהבורסה. בדוק בקישור SEC למעלה.</li>
+    <li><span class="badge b-red">סיכון גבוה</span><b>הנפקה / דילול (S-1, S-3, 424B, ATM)</b>החברה מוכרת מניות חדשות, ובדרך כלל המחיר צונח. זה בדיוק מה שקרה ל-RETO ו-JEM.</li>
+    <li><span class="badge b-red">סיכון גבוה</span><b>אזהרת "Going Concern" בדוח</b>רואה החשבון בספק אם החברה תשרוד את השנה הקרובה.</li>
+    <li><span class="badge b-amb">שים לב</span><b>שווי שוק מתחת ל-300 מיליון דולר</b>חברה קטנה מאוד. יכולה לעלות, אבל גם להיעלם.</li>
+    <li><span class="badge b-amb">שים לב</span><b>נפח מסחר יומי נמוך (פחות מ-500 אלף מניות)</b>קשה לצאת מהר כשרוצים למכור.</li>
+    <li><span class="badge b-amb">שים לב</span><b>החברה מפסידה כסף ומזומן נגמר</b>במדור "דוחות" למעלה: הכנסות קטנות, הפסד גדול, מעט מזומן = הנפקה בדרך.</li>
+    <li><span class="badge b-ok">סימן טוב</span><b>מנהלים קונים מכספם (Form 4, קוד P)</b>בקישור OpenInsider. מנהל שקונה בכסף שלו מאמין בחברה.</li>
+    <li><span class="badge b-ok">סימן טוב</span><b>הכנסות שגדלות כמה רבעונים ברצף</b>עסק אמיתי שצומח, לא רק סיפור.</li>
+  </ul>
+</section>
+
+<section id="v-calendar" hidden>
+  <h2>אירועים וחדשות</h2>
+  <p class="lead">החלטות ריבית, אינפלציה ונתוני תעסוקה מזיזים את כל השוק. כדאי לדעת מתי הם יוצאים לפני שנכנסים לעסקה.</p>
+  <div class="grid">
+    <div class="tv mid" id="cal"></div>
+    <div class="tv mid" id="news2"></div>
+  </div>
+</section>
+
+<section id="v-learn" hidden>
+  <h2>פינת למידה</h2>
+  <div class="warn"><b>שלושה כללים לפני הכול.</b> 1. לא קונים מניה רק כי קבוצה אמרה. 2. לא שמים על מניה אחת כסף שכואב להפסיד. 3. קודם בודקים דגלים אדומים, אחר כך מתלהבים.</div>
+  <h3>אין לך הרבה כסף? אפשר לקנות חלק ממניה</h3>
+  <p class="lead">ב-Interactive Brokers אפשר לקנות "מניות חלקיות" (Fractional Shares). כלומר אפשר להשקיע 50 דולר במניה שעולה 500 דולר ולקבל עשירית מניה. אין צורך לפנות למניות זולות רק כי הן זולות. מניה זולה היא לא "מציאה", לפעמים היא זולה מסיבה טובה.</p>
+  <h3>איך מוצאים מניות שלא מדברים עליהן, בצורה בטוחה</h3>
+  <ul class="check">
+    <li><b>1. סורק השוק → "נפח חריג" או "שיא 52 שבועות"</b>מניות שמשהו קורה בהן, לפני שכולם שמו לב.</li>
+    <li><b>2. סנן: מחיר מעל 5 דולר ושווי שוק מעל מיליארד</b>כך נשארות חברות אמיתיות ונזילות.</li>
+    <li><b>3. בדיקת מניה → צ'ק-ליסט דגלים</b>מספיק דגל אדום אחד כדי לוותר.</li>
+    <li><b>4. כתוב לעצמך למה אתה קונה ובאיזה מחיר תצא</b>אם אין תשובה ברורה, אין עסקה.</li>
+  </ul>
+  <h3>מילון מושגים</h3>
+  <dl class="gl" id="gloss"></dl>
+</section>
+</main>
+<footer>הנתונים מוצגים באמצעות ווידג'טים חינמיים של TradingView ועשויים להתעדכן בעיכוב. אין באמור המלצה לקנות או למכור ניירות ערך. כל החלטה על אחריותך.</footer>
+
+<script>
+{
+const dark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+const T=()=>dark()?'dark':'light';
+const BASE='https://s3.tradingview.com/external-embedding/embed-widget-';
+function tv(id,name,cfg){
+  const host=document.getElementById(id);if(!host)return;
+  host.innerHTML='';
+  const w=document.createElement('div');w.className='tradingview-widget-container';w.style.height='100%';w.style.width='100%';
+  const inner=document.createElement('div');inner.className='tradingview-widget-container__widget';inner.style.height='100%';
+  w.appendChild(inner);
+  const s=document.createElement('script');s.src=BASE+name+'.js';s.async=true;
+  s.textContent=JSON.stringify(Object.assign({locale:'he_IL',colorTheme:T(),isTransparent:true},cfg));
+  w.appendChild(s);host.appendChild(w);
+}
+const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* ticker tape */
+function tape(){tv('tape','ticker-tape',{symbols:[
+  {proName:'FOREXCOM:SPXUSD',title:'S&P 500'},{proName:'FOREXCOM:NSXUSD',title:'נאסד"ק 100'},
+  {proName:'FOREXCOM:DJI',title:'דאו ג\'ונס'},{proName:'AMEX:IWM',title:'ראסל 2000'},
+  {proName:'CBOE:VIX',title:'מדד הפחד VIX'},{proName:'TVC:US10Y',title:'אג"ח 10 שנים'},
+  {proName:'FX_IDC:USDILS',title:'דולר/שקל'},{proName:'TVC:GOLD',title:'זהב'},
+  {proName:'TVC:USOIL',title:'נפט'},{proName:'BITSTAMP:BTCUSD',title:'ביטקוין'}],
+  showSymbolLogo:true,displayMode:'adaptive'})}
+
+/* screener presets */
+const SCREENS=[['general','כל השוק'],['unusual_volume','נפח חריג'],['top_gainers','העולות היום'],['top_losers','היורדות היום'],['above_52wk_high','שיא 52 שבועות'],['volume_leaders','הכי נסחרות'],['most_capitalized','הכי גדולות'],['oversold','מכירת יתר'],['most_volatile','הכי תנודתיות']];
+let screen=store.get('scr','general');
+function drawScreener(){
+  document.getElementById('screens').innerHTML=SCREENS.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===screen}">${l}</button>`).join('');
+  tv('screener','screener',{width:'100%',height:'100%',defaultColumn:'overview',defaultScreen:screen,market:'america',showToolbar:true});
+}
+document.getElementById('screens').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;screen=b.dataset.k;store.set('scr',screen);drawScreener()});
+
+/* heatmap */
+const MAPS=[['SPX500','500 הגדולות'],['NASDAQ100','נאסד"ק 100'],['AllUSA','כל ארה"ב']];
+let map=store.get('map','SPX500');
+function drawHeat(){
+  document.getElementById('maps').innerHTML=MAPS.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===map}">${l}</button>`).join('');
+  tv('heat','stock-heatmap',{exchanges:[],dataSource:map,grouping:'sector',blockSize:'market_cap_basic',blockColor:'change',hasTopBar:true,isDataSetEnabled:true,isZoomEnabled:true,hasSymbolTooltip:true,width:'100%',height:'100%'});
+}
+document.getElementById('maps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;map=b.dataset.k;store.set('map',map);drawHeat()});
+
+/* single stock */
+let sym=store.get('sym','NVDA');
+const symIn=document.getElementById('sym');symIn.value=sym;
+function drawStock(){
+  const s=sym.replace(/[^A-Z0-9.\-]/g,'');
+  const q=encodeURIComponent(s);
+  const L=[['SEC: כל הדיווחים',`https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&ticker=${q}&type=&dateb=&owner=include&count=40`],
+    ['OpenInsider: קניות מנהלים',`http://openinsider.com/search?q=${q}`],
+    ['Finviz: נתונים ודגלים',`https://finviz.com/quote.ashx?t=${q}`],
+    ['StockAnalysis: היסטוריה',`https://stockanalysis.com/stocks/${s.toLowerCase()}/`],
+    ['TradingView: עמוד מלא',`https://www.tradingview.com/symbols/${q}/`]];
+  document.getElementById('ext').innerHTML=L.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join('');
+  tv('info','symbol-info',{symbol:s,width:'100%'});
+  tv('chart','advanced-chart',{autosize:true,symbol:s,interval:'D',timezone:'Asia/Jerusalem',theme:T(),style:'1',allow_symbol_change:true,calendar:false,hide_volume:false,support_host:'https://www.tradingview.com'});
+  tv('fin','financials',{symbol:s,displayMode:'regular',width:'100%',height:'100%'});
+  tv('ta','technical-analysis',{symbol:s,interval:'1D',width:'100%',height:'100%',showIntervalTabs:true,displayMode:'single'});
+  tv('prof','symbol-profile',{symbol:s,width:'100%',height:'100%'});
+}
+document.getElementById('look').addEventListener('submit',e=>{e.preventDefault();const v=symIn.value.trim().toUpperCase();if(!v)return;sym=v;store.set('sym',v);drawStock()});
+
+/* glossary */
+const G=[['10-Q / 10-K','דוח רבעוני / דוח שנתי שחברה חייבת להגיש לרשות ניירות הערך (SEC). שם רואים הכנסות, הפסדים ומזומן.'],
+['8-K','דיווח מיידי על אירוע חשוב: עסקה, החלפת מנכ"ל, תוצאות, בעיה משפטית.'],
+['Form 4','דיווח של מנהל או בעל מניות גדול שקנה או מכר מניות של החברה.'],
+['Float (מניות צפות)','כמה מניות זמינות למסחר לציבור. Float קטן = המחיר קופץ בקלות לשני הכיוונים.'],
+['שווי שוק (Market Cap)','מחיר המניה כפול מספר המניות. מתחת ל-300 מיליון = חברה קטנה מאוד.'],
+['דילול (Dilution)','החברה מנפיקה מניות חדשות, ולכן כל מניה שלך שווה פחות. לרוב המחיר יורד.'],
+['איחוד מניות (Reverse Split)','למשל 10 מניות הופכות לאחת כדי שהמחיר ייראה גבוה. כמעט תמיד סימן לחברה במצוקה.'],
+['הנפקה (Offering, S-1, S-3, 424B)','מסמכים שמראים שהחברה מגייסת כסף ממכירת מניות חדשות.'],
+['Going Concern','אזהרה בדוח שהחברה אולי לא תשרוד שנה. דגל אדום חזק.'],
+['עצירת מסחר (Halt)','הבורסה עוצרת את המסחר במניה, בגלל תנודה חדה או חדשות. אי אפשר למכור בזמן הזה.'],
+['נפח מסחר (Volume)','כמה מניות החליפו ידיים. נפח חריג = משהו קורה, טוב או רע.'],
+['Pump and Dump','מנפחים מניה קטנה בהמלצות ברשתות, ואז המנפחים מוכרים לקונים המאוחרים. בדיוק הדפוס של מניות הפני מהקבוצה.'],
+['מניה חלקית (Fractional)','קניית חלק ממניה בסכום קטן. זמין ב-IBKR.'],
+['VIX','"מדד הפחד". מעל 25-30 = השוק לחוץ ותנודתי.']];
+document.getElementById('gloss').innerHTML=G.map(([t,d])=>`<div><dt>${t}</dt><dd>${d}</dd></div>`).join('');
+
+/* routing: draw each heavy widget only when its view opens */
+const drawn={};
+const views={scan:drawScreener,heatmap:drawHeat,movers:()=>{tv('hot','hotlists',{dateRange:'1D',exchange:'US',showChart:true,showSymbolLogo:true,showFloatingTooltip:false,width:'100%',height:'100%'});tv('news1','timeline',{feedMode:'market',market:'stock',displayMode:'regular',width:'100%',height:'100%'})},
+  stock:drawStock,calendar:()=>{tv('cal','events',{width:'100%',height:'100%',importanceFilter:'0,1',countryFilter:'us'});tv('news2','timeline',{feedMode:'all_symbols',displayMode:'regular',width:'100%',height:'100%'})},learn:()=>{}};
+function route(){
+  let v=location.hash.slice(1);if(!views[v])v='scan';
+  for(const k in views)document.getElementById('v-'+k).hidden=k!==v;
+  for(const a of document.querySelectorAll('nav a')){if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+  if(!drawn[v]){views[v]();drawn[v]=1}
+}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+
+/* market clock (NY time) */
+function clock(){
+  const now=new Date();
+  const ny=new Date(now.toLocaleString('en-US',{timeZone:'America/New_York'}));
+  const d=ny.getDay(),m=ny.getHours()*60+ny.getMinutes();
+  let st='השוק סגור',on=false;
+  if(d>0&&d<6){if(m>=570&&m<960){st='השוק פתוח';on=true}else if(m>=240&&m<570)st='טרום מסחר';else if(m>=960&&m<1200)st='אחרי שעות המסחר'}
+  document.getElementById('mstate').textContent=st;
+  document.getElementById('dot').className='dot'+(on?' on':'');
+  const f=z=>now.toLocaleTimeString('he-IL',{timeZone:z,hour:'2-digit',minute:'2-digit'});
+  document.getElementById('times').textContent=`ניו יורק ${f('America/New_York')} · ישראל ${f('Asia/Jerusalem')}`;
+}
+clock();setInterval(clock,30000);
+
+/* redraw everything if theme flips */
+function redrawAll(){tape();for(const k in drawn)delete drawn[k];route()}
+new MutationObserver(redrawAll).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redrawAll);
+tape();route();
+}
+</script>
+</body>
+</html>
