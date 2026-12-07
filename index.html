@@ -383,6 +383,26 @@ function fundRows(f,price){
     add('דעת האנליסטים',`${REC[f.recommendationKey]||f.recommendationKey} (${f.numberOfAnalystOpinions})`,'n',up==null?'':`מחיר יעד ממוצע $${fx(f.targetMeanPrice)}, ${up>=0?'עוד':'מתחת ב-'} ${Math.abs(up*100).toFixed(0)}%${up>=0?' מעל המחיר':''}. אנליסטים טועים הרבה`)}
   return R;
 }
+
+function fhPanels(f){
+  if(!f||(!f.rec&&!f.ins&&!f.news))return'';
+  let h='';
+  if(f.rec&&f.rec.length){const r=f.rec[0],tot=r.sb+r.b+r.h+r.s+r.ss;
+    if(tot){const pos=(r.sb+r.b)/tot,neg=(r.s+r.ss)/tot,prev=f.rec[f.rec.length-1],pt=prev.sb+prev.b+prev.h+prev.s+prev.ss,pp=pt?(prev.sb+prev.b)/pt:pos;
+      const bar=(v,c)=>`<span style="display:inline-block;height:12px;width:${(v/tot*100).toFixed(1)}%;background:${c}"></span>`;
+      h+=`<div class="panel"><h3>${lt(pos>=.6?'g':pos>=.4?'y':'r')}מה האנליסטים אומרים</h3>
+       <div style="display:flex;border-radius:6px;overflow:hidden;margin:4px 0 8px;direction:ltr">${bar(r.sb+r.b,'#1fbf6a')}${bar(r.h,'#f0b400')}${bar(r.s+r.ss,'#e5484d')}</div>
+       <p style="margin:0">${r.sb+r.b} ממליצים לקנות, ${r.h} להחזיק, ${r.s+r.ss} למכור (מתוך ${tot}).</p>
+       <p class="hint">${pos>pp+.03?'המגמה משתפרת: יותר אנליסטים עברו ל"קנייה" בחודשים האחרונים.':pos<pp-.03?'המגמה נחלשת: פחות אנליסטים ממליצים לקנות מבעבר.':'יציב בחודשים האחרונים.'} אנליסטים טועים לא מעט, אז זה רק נתון אחד מתוך הרבה.</p></div>`}}
+  if(f.ins){const i=f.ins;
+    h+=`<div class="panel"><h3>${lt(i.buyN>0?'g':i.sellN>0?'y':'n')}מנהלים קונים או מוכרים? (חצי שנה)</h3>
+     <p style="margin:0">${i.buyN?`<b>${i.buyN} קניות</b> של מנהלים מכספם, בסך $${Number(i.buyUsd).toLocaleString('en-US')}.`:'אין קניות של מנהלים מכספם.'} ${i.sellN?`${i.sellN} מכירות ($${Number(i.sellUsd).toLocaleString('en-US')}).`:''}</p>
+     <p class="hint">קנייה של מנהל בכסף שלו היא סימן חזק לאמון. מכירות נפוצות הרבה יותר ולרוב לא אומרות הרבה (מס, מימוש אופציות).</p>
+     ${i.top&&i.top.length?`<table class="ma"><tbody>${i.top.map(t=>`<tr><td class="ltr" style="text-align:left">${esc(t.n)}</td><td class="n">${esc(t.d)}</td><td class="n">${Number(t.q||0).toLocaleString('en-US')} @ $${fx(t.p)}</td></tr>`).join('')}</tbody></table>`:''}</div>`}
+  if(f.news&&f.news.length){
+    h+=`<div class="panel"><h3>חדשות אחרונות על החברה</h3><ul class="check">${f.news.map(n=>`<li><a href="${esc(n.url)}" target="_blank" rel="noopener"><b>${esc(n.he||n.t)}</b></a><span class="hint">${esc(n.src)} · ${n.ts?new Date(n.ts*1000).toLocaleDateString('he-IL'):''}</span></li>`).join('')}</ul></div>`}
+  return h?`<div class="mbox" style="margin-top:14px">${h}</div>`:'';
+}
 async function renderFund(s,o){
   const box=document.getElementById('fundbox'),sum=document.getElementById('sumbox');if(!box)return;
   let f=null;try{f=await getJSON('data/f/'+encodeURIComponent(s)+'.json')}catch(e){}
@@ -402,6 +422,7 @@ async function renderFund(s,o){
   box.innerHTML=f?`<div class="panel"><h3>בריאות העסק (פונדמנטלס)</h3><table class="ma"><tbody>${rows.map(r=>`<tr><td>${lt(r.c)} ${esc(r.l)}<div class="hint">${esc(r.h)}</div></td><td class="n">${esc(r.v)}</td></tr>`).join('')}</tbody></table>
     <p class="hint">ירוק = טוב, צהוב = בינוני, אדום = אזהרה. נתונים מ-${esc(f.asof)}${f.mostRecentQuarter?`, הרבעון האחרון שדווח הסתיים ב-${new Date(f.mostRecentQuarter*1000).toLocaleDateString('he-IL')}`:''}.</p></div>`
    :`<div class="panel"><h3>בריאות העסק (פונדמנטלס)</h3><p class="hint">עדיין אין לנו ניתוח מוכן למניה הזו (המערכת מכסה בהדרגה חברות מעל מיליארד דולר). בינתיים, טבלת הדוחות של TradingView למטה מציגה את המספרים.</p></div>`;
+  box.insertAdjacentHTML('beforeend',fhPanels(f));
 }
 
 /* routing: draw each heavy widget only when its view opens */

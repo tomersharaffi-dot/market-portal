@@ -17,12 +17,17 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -q yfinance pandas numpy requests
       - run: python scanner/scan.py
+        continue-on-error: true
       - run: python scanner/fund.py
         continue-on-error: true
+      - run: python scanner/finn.py
+        continue-on-error: true
+        env:
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
       - name: commit data
         run: |
           git config user.name "market-scan-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data/
           git diff --cached --quiet || git commit -m "scan $(date -u +%F_%H%M)"
-          git pull --rebase -q && git push
+          git pull --rebase -q && git push || echo 'push failed, next run will retry'
