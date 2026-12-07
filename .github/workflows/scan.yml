@@ -31,6 +31,9 @@ jobs:
         run: |
           git config user.name "market-scan-bot"
           git config user.email "actions@users.noreply.github.com"
+          git fetch -q origin main
+          git reset -q --soft origin/main
+          git reset -q
           git add data/
-          git diff --cached --quiet || git commit -m "scan $(date -u +%F_%H%M)"
-          git pull --rebase -q && git push || echo 'push failed, next run will retry'
+          git diff --cached --quiet || git commit -q -m "scan $(date -u +%F_%H%M)"
+          git push origin HEAD:main || echo 'push failed, next run will retry'
