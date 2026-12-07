@@ -82,6 +82,12 @@ table.ma td.n{direction:ltr;text-align:end;white-space:nowrap;font-variant-numer
 .alerts code{direction:ltr;font-size:17px;font-weight:700}
 .copy{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 10px;min-height:36px;cursor:pointer}
 .hint{font-size:13.5px;color:var(--mute);margin:2px 0 0}
+.lt{display:inline-block;width:13px;height:13px;border-radius:50%;vertical-align:-1px;margin-inline-end:6px;background:#9aa4ae}
+.lt.g{background:#1fbf6a}.lt.y{background:#f0b400}.lt.r{background:#e5484d}
+.sum{margin-bottom:16px}.sumhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
+.lights{display:flex;flex-wrap:wrap;gap:10px}.lights>div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-width:150px}
+.lights b{font-size:15px}.lights span{display:block;font-size:13.5px;color:var(--mute)}
+.verdict{font-size:19px;font-weight:700;margin:12px 0 4px}
 footer{color:var(--mute);font-size:13px;padding:20px max(4vw,14px) 40px;border-top:1px solid var(--line);max-width:1400px;margin:0 auto}
 @media(max-width:600px){.tall{height:72vh}.mid{height:460px}h2{font-size:21px}}
 @media(prefers-reduced-motion:reduce){.dot.on{box-shadow:none}}
@@ -133,12 +139,14 @@ footer{color:var(--mute);font-size:13px;padding:20px max(4vw,14px) 40px;border-t
 
 <section id="v-stock" hidden>
   <h2>בדיקת מניה לפני החלטה</h2>
-  <p class="lead">הקלד סימול (למשל NVDA, PLTR, ASTS). תקבל גרף, נתוני חברה, דוחות כספיים ותמונה טכנית, ולמטה צ'ק-ליסט דגלים אדומים.</p>
+  <p class="lead">הקלד סימול של מניה (למשל NVDA, AMZN, PLTR). תקבל תקציר פשוט עם רמזור, מי החברה, מצב העסק, המגמה ורמות להתראה, ולמטה גרפים חיים וצ'ק-ליסט דגלים אדומים.</p>
   <form class="look" id="look">
     <input id="sym" aria-label="סימול מניה" value="NVDA" autocomplete="off" spellcheck="false" maxlength="12">
     <button class="btn">בדוק</button>
   </form>
+  <div id="sumbox"></div>
   <div id="mine"></div>
+  <div id="fundbox" style="margin-bottom:16px"></div>
   <div class="links" id="ext"></div>
   <div class="tv" id="info" style="margin-bottom:14px"></div>
   <div class="tv tall" id="chart" style="margin-bottom:14px"></div>
@@ -318,7 +326,7 @@ async function renderMine(s){
   const el=document.getElementById('mine');
   if(!ALL){el.innerHTML='<p class="note">טוען נתונים…</p>';try{ALL=await getJSON('data/all.json')}catch(e){ALL={d:{},cols:[]}}}
   const r=ALL.d&&ALL.d[s];
-  if(!r){el.innerHTML=`<div class="warn"><b>${esc(s)} לא נמצאת בסריקה שלנו.</b> הסריקה כוללת מניות אמריקאיות מעל דולר ושווי שוק מעל 100 מיליון. אם המניה קטנה מזה, היא בסיכון גבוה מאוד. הגרפים למטה עדיין עובדים.</div>`;return}
+  if(!r){el.innerHTML=`<div class="warn"><b>${esc(s)} לא נמצאת בסריקה שלנו.</b> הסריקה כוללת מניות אמריקאיות מעל דולר ושווי שוק מעל 100 מיליון. אם המניה קטנה מזה, היא בסיכון גבוה מאוד. הגרפים למטה עדיין עובדים.</div>`;renderFund(s,null);return}
   const o={};ALL.cols.forEach((c,i)=>o[c]=r[i]);
   const momL={2:'חיובי חזק',1:'חיובי',0:'מעורב','-1':'שלילי','-2':'שלילי חזק'}[o.mom];
   const momTxt={2:'המחיר מעל כל הממוצעים, והם מסודרים מהקצר לארוך. זו המגמה העולה הכי ברורה.',1:'המחיר מעל ממוצע 50 וממוצע 200. המגמה למעלה.',0:'תמונה לא ברורה: מעל חלק מהממוצעים ומתחת לאחרים.','-1':'המחיר מתחת לממוצע 50 ולממוצע 200. המגמה למטה.','-2':'מתחת לכל הממוצעים. מגמה יורדת ברורה, לא להיכנס "כי זול".'}[o.mom];
@@ -345,8 +353,55 @@ async function renderMine(s){
     <ul class="alerts">${lv.map(([l,v,h])=>`<li><div>${l}<div class="hint">${h}</div></div><div><code>${fx(v)}</code> <button class="copy" type="button" data-c="${fx(v).replace(/,/g,'')}">העתק</button></div></li>`).join('')}</ul></div>
   </div>
   <p class="note">נתוני הסריקה מ-${esc(ago(ALL.updated))} (שעון ישראל). הגרף למטה חי.</p>`;
+  renderFund(s,o);
 }
 document.getElementById('mine').addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='הועתק ✓'}catch(_){b.textContent=b.dataset.c}});
+
+
+/* ---------- fundamentals for beginners ---------- */
+const lt=c=>`<span class="lt ${c}" aria-label="${{g:'ירוק',y:'צהוב',r:'אדום',n:'אפור'}[c]}"></span>`;
+const pc=v=>v==null?'—':(v*100).toFixed(1)+'%';
+const bn=v=>v==null?'—':Math.abs(v)>=1e9?'$'+(v/1e9).toFixed(1)+'B':'$'+(v/1e6).toFixed(0)+'M';
+const REC={strong_buy:'קנייה חזקה',buy:'קנייה',hold:'החזק',underperform:'תשואת חסר',sell:'מכירה',none:'—'};
+function fundRows(f,price){
+  const R=[];
+  const add=(l,v,c,h)=>R.push({l,v,c,h});
+  add('הכנסות בשנה',bn(f.totalRevenue),'n','כמה כסף החברה מכניסה ממכירות בשנה');
+  const g=f.revenueGrowth;add('צמיחת הכנסות',pc(g),g==null?'n':g>=.15?'g':g>=0?'y':'r',g==null?'אין נתון':g>=.15?'העסק גדל מהר':g>=0?'גדל לאט':'ההכנסות מתכווצות: סימן אזהרה');
+  const e=f.earningsGrowth;add('צמיחת רווח',pc(e),e==null?'n':e>=.15?'g':e>=0?'y':'r',e==null?'אין נתון':e>=.15?'הרווח גדל מהר':e>=0?'גדל לאט':'הרווח ירד');
+  const m=f.profitMargins;add('רווח נקי מכל דולר מכירות',pc(m),m==null?'n':m>=.1?'g':m>=0?'y':'r',m==null?'אין נתון':m>=.1?'עסק רווחי':m>=0?'רווח דק':'החברה מפסידה כסף');
+  const pe=f.forwardPE;add('מכפיל רווח (Forward P/E)',pe==null?'—':pe.toFixed(1),pe==null||pe<=0?(m!=null&&m<0?'r':'n'):pe<=25?'g':pe<=50?'y':'r',pe==null||pe<=0?'אין רווח צפוי, אז אין מכפיל':pe<=25?'מחיר סביר ביחס לרווח':pe<=50?'יקרה: המשקיעים מצפים לצמיחה גבוהה':'יקרה מאוד: כל אכזבה תעלה ביוקר');
+  const cash=f.totalCash,debt=f.totalDebt;
+  add('מזומן מול חוב',`${bn(cash)} / ${bn(debt)}`,cash==null||debt==null?'n':cash>=debt?'g':debt<=cash*3?'y':'r',cash==null||debt==null?'אין נתון':cash>=debt?'יש יותר מזומן מחוב: מאזן חזק':debt<=cash*3?'חוב בינוני':'חוב גבוה ביחס למזומן');
+  const fcf=f.freeCashflow;let fc='n',fh='אין נתון';
+  if(fcf!=null){if(fcf>0){fc='g';fh='החברה מייצרת מזומן בעצמה'}else{const run=cash?cash/Math.abs(fcf):0;fc=run>=2?'y':'r';fh=run>=2?`שורפת מזומן, יש לה בערך ${run.toFixed(1)} שנים`:'שורפת מזומן ונשאר מעט: סכנת הנפקה ודילול'}}
+  add('תזרים מזומנים חופשי',bn(fcf),fc,fh);
+  const sh=f.shortPercentOfFloat;add('הימורים נגד המניה (שורט)',pc(sh),sh==null?'n':sh<.05?'g':sh<.15?'y':'r',sh==null?'אין נתון':sh<.05?'מעט משקיעים מהמרים נגדה':sh<.15?'כמות בינונית של הימורים נגד':'הרבה מהמרים שהיא תרד. תנודתי מאוד');
+  const ins=f.heldPercentInstitutions;add('בידי גופים מוסדיים',pc(ins),ins==null?'n':ins>=.5?'g':ins>=.2?'y':'r',ins==null?'אין נתון':ins>=.5?'קרנות גדולות מחזיקות: אמון מקצועי':ins>=.2?'החזקה מוסדית בינונית':'כמעט אין מוסדיים: בעיקר משקיעים קטנים');
+  if(f.recommendationKey&&f.numberOfAnalystOpinions){const up=f.targetMeanPrice&&price?(f.targetMeanPrice/price-1):null;
+    add('דעת האנליסטים',`${REC[f.recommendationKey]||f.recommendationKey} (${f.numberOfAnalystOpinions})`,'n',up==null?'':`מחיר יעד ממוצע $${fx(f.targetMeanPrice)}, ${up>=0?'עוד':'מתחת ב-'} ${Math.abs(up*100).toFixed(0)}%${up>=0?' מעל המחיר':''}. אנליסטים טועים הרבה`)}
+  return R;
+}
+async function renderFund(s,o){
+  const box=document.getElementById('fundbox'),sum=document.getElementById('sumbox');if(!box)return;
+  let f=null;try{f=await getJSON('data/f/'+encodeURIComponent(s)+'.json')}catch(e){}
+  if(sym!==s)return;
+  const tech=o?(o.mom>=2?['g','מגמה עולה חזקה']:o.mom==1?['g','מגמה עולה']:o.mom==0?['y','מגמה לא ברורה']:['r','מגמה יורדת']):['n','אין נתון'];
+  let biz=['n','אין עדיין נתונים'],rows=[];
+  if(f){rows=fundRows(f,o&&o.p);const L=rows.filter(r=>r.c!=='n');const gN=L.filter(r=>r.c==='g').length,rN=L.filter(r=>r.c==='r').length;
+    biz=rN>=3?['r',`${rN} נורות אדומות בעסק`]:gN>=L.length/2&&rN<=1?['g',`עסק בריא: ${gN} מתוך ${L.length} ירוקים`]:['y',`תמונה מעורבת: ${gN} ירוקים, ${rN} אדומים`]}
+  const rk=o?(o.risk>=3?['r','סיכון גבוה']:o.risk==2?['y','סיכון בינוני']:['g','סיכון רגיל']):['r','מחוץ לסריקה: סיכון גבוה'];
+  const verdict=tech[0]==='g'&&biz[0]==='g'?'חברה בריאה במגמה עולה. שווה בדיקה מעמיקה.':tech[0]==='g'&&biz[0]==='r'?'המחיר עולה, אבל העסק חלש. ייתכן שזה הייפ, זהירות.':tech[0]==='r'&&biz[0]==='g'?'עסק טוב, אבל המחיר במגמה יורדת. עדיף לחכות שהמגמה תתהפך.':tech[0]==='r'?'מגמה יורדת. אין סיבה למהר.':'תמונה מעורבת. כדאי לעבור על הפרטים למטה.';
+  const name=(f&&f.longName)||(o&&o.name)||s;
+  sum.innerHTML=`<div class="panel sum"><div class="sumhead"><div><div class="big" style="direction:ltr;text-align:start">${esc(s)}</div><div>${esc(name)}</div></div>
+    <div class="lights"><div>${lt(tech[0])}<b>מגמה</b><span>${esc(tech[1])}</span></div><div>${lt(biz[0])}<b>העסק</b><span>${esc(biz[1])}</span></div><div>${lt(rk[0])}<b>סיכון</b><span>${esc(rk[1])}</span></div></div></div>
+    <p class="verdict">${esc(verdict)}</p>
+    ${f&&f.he?`<h3>מי החברה ומה היא עושה</h3><p style="margin:0">${esc(f.he)}</p>`:f&&f.en?`<h3>מי החברה</h3><p class="ltr" style="margin:0;text-align:left">${esc(f.en)}</p>`:''}
+    ${f?`<p class="hint">${[f.sector,f.industry,f.country].filter(Boolean).map(esc).join(' · ')}${f.fullTimeEmployees?` · ${Number(f.fullTimeEmployees).toLocaleString('en-US')} עובדים`:''}${f.website?` · <a href="${esc(f.website)}" target="_blank" rel="noopener">אתר החברה</a>`:''}</p>`:''}</div>`;
+  box.innerHTML=f?`<div class="panel"><h3>בריאות העסק (פונדמנטלס)</h3><table class="ma"><tbody>${rows.map(r=>`<tr><td>${lt(r.c)} ${esc(r.l)}<div class="hint">${esc(r.h)}</div></td><td class="n">${esc(r.v)}</td></tr>`).join('')}</tbody></table>
+    <p class="hint">ירוק = טוב, צהוב = בינוני, אדום = אזהרה. נתונים מ-${esc(f.asof)}${f.mostRecentQuarter?`, הרבעון האחרון שדווח הסתיים ב-${new Date(f.mostRecentQuarter*1000).toLocaleDateString('he-IL')}`:''}.</p></div>`
+   :`<div class="panel"><h3>בריאות העסק (פונדמנטלס)</h3><p class="hint">עדיין אין לנו ניתוח מוכן למניה הזו (המערכת מכסה בהדרגה חברות מעל מיליארד דולר). בינתיים, טבלת הדוחות של TradingView למטה מציגה את המספרים.</p></div>`;
+}
 
 /* routing: draw each heavy widget only when its view opens */
 const drawn={};
