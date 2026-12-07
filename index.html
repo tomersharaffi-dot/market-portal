@@ -322,7 +322,7 @@ async function loadPicks(){
     <div class="stat hl"><b>${Math.round(b.pos/b.n*100)}%</b><span>מהמניות במומנטום חיובי</span></div>
     <div class="stat"><b>${Math.round(b.above200/b.with200*100)}%</b><span>מעל ממוצע 200 (בריאות השוק)</span></div>
     <div class="stat"><b>${b.n.toLocaleString('en-US')}</b><span>מניות נסרקו</span></div>`;
-  document.getElementById('upd').innerHTML='עודכן לאחרונה: '+esc(ago(SCAN.updated))+' (שעון ישראל).<br>מתעדכן אוטומטית פעמיים ביום מסחר.';
+  document.getElementById('upd').innerHTML='עודכן לאחרונה: '+esc(ago(SCAN.updated))+' (שעון ישראל).<br>מתעדכן אוטומטית כל חצי שעה בזמן המסחר.';
   drawBucket();
 }
 function drawBucket(){

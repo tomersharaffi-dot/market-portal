@@ -1,8 +1,9 @@
 name: market-scan
 on:
   schedule:
-    - cron: "15 15 * * 1-5"   # ~10:15 New York (winter), mid-session refresh
-    - cron: "40 21 * * 1-5"   # after the close
+    - cron: "*/30 13-20 * * 1-5"  # every 30 min through the US session (UTC)
+    - cron: "0 12 * * 1-5"        # pre-market, full refresh (fundamentals + Finnhub)
+    - cron: "40 21 * * 1-5"       # after the close, full refresh
   workflow_dispatch:
 permissions:
   contents: write
@@ -10,7 +11,7 @@ concurrency: { group: scan, cancel-in-progress: false }
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,8 +20,10 @@ jobs:
       - run: python scanner/scan.py
         continue-on-error: true
       - run: python scanner/fund.py
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule != '*/30 13-20 * * 1-5'
         continue-on-error: true
       - run: python scanner/finn.py
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule != '*/30 13-20 * * 1-5'
         continue-on-error: true
         env:
           FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
