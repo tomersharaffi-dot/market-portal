@@ -72,6 +72,11 @@ def history(syms):
         time.sleep(2)
     return frames
 
+def history_idx():
+    start = (dt.date.today() - dt.timedelta(days=420)).isoformat()
+    df = yf.download(["SPY", "QQQ", "IWM"], start=start, auto_adjust=True, group_by="ticker", progress=False)
+    return {t: df[t].dropna(subset=["Close"]) for t in ("SPY", "QQQ", "IWM")}
+
 def r2(x, n=2):
     return None if x is None or (isinstance(x, float) and (math.isnan(x) or math.isinf(x))) else round(float(x), n)
 
@@ -176,10 +181,19 @@ def main():
          "desc": "מניות קטנות או זולות עם תנועה חזקה ונפח חריג. כאן נמצאות גם מניות 'פאמפ'. לבדוק דגלים אדומים לפני הכול, ולא לשים כסף שכואב להפסיד.",
          "items": pick("risk == 3 and mom >= 1 and vr >= 2 and dvol >= 1e6", "vr", 10)},
     ]
+    market = []
+    try:
+        ih = history_idx()
+        for t, label in (("SPY", "S&P 500"), ("QQQ", "נאסד\"ק 100"), ("IWM", "ראסל 2000 (חברות קטנות)")):
+            if t in ih:
+                m = metrics(ih[t]); mk, ml = momentum(m)
+                market.append({"s": t, "label": label, "p": r2(m["p"]), "chg": r2(m["chg"], 2), "mom": mk, "momL": "מומנטום " + ml})
+    except Exception as e:
+        print("market", e, file=sys.stderr)
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     breadth = {"n": int(len(df)), "pos": int((df["mom"] >= 1).sum()), "neg": int((df["mom"] <= -1).sum()),
                "above200": int((df["p"] > df["ma200"]).sum()), "with200": int(df["ma200"].notna().sum())}
-    json.dump({"updated": now, "breadth": breadth, "buckets": buckets}, open("data/scan.json", "w"), ensure_ascii=False, separators=(",", ":"))
+    json.dump({"updated": now, "breadth": breadth, "market": market, "buckets": buckets}, open("data/scan.json", "w"), ensure_ascii=False, separators=(",", ":"))
     lookup = {x["s"]: [x["name"], r2(x["p"]), r2(x["ma50"]), r2(x["ma100"]), r2(x["ma150"]), r2(x["ma200"]), int(x["mom"]),
                        int(x["rs"]), r2(x["offhi"], 1), int(x["risk"]), r2(x["mcap"] / 1e9, 2), x["earn"] or None, r2(x["rsi"], 0), r2(x["vr"], 1), r2(x["ud"], 2), r2(x["hi"]), r2(x["lo"]), r2(x["chg"], 1), x["sector"]] for _, x in df.iterrows()}
     json.dump({"updated": now, "cols": ["name", "p", "ma50", "ma100", "ma150", "ma200", "mom", "rs", "offhi", "risk", "mcapB", "earn", "rsi", "vr", "ud", "hi", "lo", "chg", "sector"],

@@ -30,7 +30,6 @@ h1{font-size:40px;line-height:46px;font-weight:700;margin:0}
 .clock b{font-weight:700}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:6px;background:var(--line);vertical-align:middle}
 .dot.on{background:var(--g)}
-#tape{max-width:1240px;margin:0 auto;background:var(--surface)}
 nav{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);display:flex;justify-content:center;gap:var(--s1);overflow-x:auto;padding:var(--s1) var(--s2p);scrollbar-width:none}
 nav a{flex:none;text-decoration:none;padding:10px 16px;border-radius:var(--rs);font-weight:500;font-size:16px;min-height:44px;display:flex;align-items:center}
 nav a[aria-current=page]{background:var(--ink);color:var(--surface);font-weight:700}
@@ -101,6 +100,13 @@ table.ma td.n{direction:ltr;text-align:end;white-space:nowrap;font-variant-numer
 .lights>div{background:var(--paper);border-radius:var(--rm);padding:var(--s2p);text-align:center}
 .lights b{font-size:16px;font-weight:700}.lights span{display:block;font-size:13px;line-height:18px}
 .verdict{font-size:20px;line-height:30px;font-weight:700;margin:var(--s3) 0 var(--s1);text-align:center}
+h2.gap{margin-top:var(--s6)}
+.tvbox{background:var(--s2);border-radius:var(--rm);padding:var(--s2p);margin:0 0 var(--s4)}
+.tvbox .tv{border-radius:var(--rs);background:var(--paper)}
+.tvhead{font-size:13px;line-height:18px;font-weight:700;margin:0 0 var(--s1);text-align:center}
+.grid .tvbox{margin:0}
+.stat small{display:block;font-size:13px;line-height:18px;font-weight:700;margin-top:4px}
+.mbox,#fundbox .panel,#sumbox .panel{margin-bottom:var(--s4)}
 footer{font-size:13px;line-height:18px;padding:var(--s4);border-top:1px solid var(--line);max-width:1240px;margin:0 auto;text-align:center}
 @media(max-width:600px){header{padding:var(--s4) var(--s2p) var(--s2p)}main{padding:var(--s3) var(--s2p) var(--s6)}
  h1{font-size:32px;line-height:38px}.lead,.sub{font-size:18px;line-height:27px}
@@ -117,61 +123,37 @@ footer{font-size:13px;line-height:18px;padding:var(--s4);border-top:1px solid va
   </div>
   <div class="clock" id="clock"><span class="dot" id="dot"></span><b id="mstate">…</b> · <span id="times"></span></div>
 </header>
-<div class="tv" id="tape" style="border-radius:0;border-inline:0;box-shadow:none"></div>
 <nav id="nav" aria-label="מדורים">
   <a href="#picks">הזדמנויות</a>
   <a href="#stock">בדיקת מניה</a>
-  <a href="#heatmap">מפת חום</a>
-  <a href="#scan">סורק מלא</a>
-  <a href="#calendar">אירועים וחדשות</a>
-  <a href="#learn">פינת למידה</a>
+  <a href="#live">גרפים חיים</a>
+  <a href="#learn">למידה</a>
 </nav>
 <main>
 
 <section id="v-picks">
-  <h2>המניות עם הפוטנציאל הגבוה ביותר כרגע</h2>
-  <p class="lead">המערכת סורקת כל חצי שעה את כל המניות בארה"ב.<br>היא מחשבת לכל מניה ממוצעים, מומנטום, נפח ולחץ קנייה.<br>נשארות רק המניות שעברו את המסננים.<br>זו רשימה לבדיקה, לא המלצה.</p>
-  <div class="stats" id="breadth"></div>
+  <h2>מצב השוק עכשיו</h2>
+  <div class="stats" id="market"></div>
+  <h2 class="gap">ההזדמנויות</h2>
+  <p class="lead">מניות שעברו את המסננים בסריקה של כל השוק.<br>זו רשימה לבדיקה, לא המלצה.</p>
   <div class="chips" id="bk"></div>
   <p class="lead" id="bkdesc"></p>
   <div class="cards" id="cards"><p class="note">טוען את תוצאות הסריקה…</p></div>
   <p class="note" id="upd"></p>
 </section>
 
-<section id="v-scan" hidden>
-  <h2>סורק מלא של TradingView</h2>
-  <p class="lead">כאן רואים את כל המניות בארה"ב, לא רק את אלה שמדברים עליהן.<br>בחר סריקה מוכנה, ואפשר גם לסנן ולמיין בתוך הטבלה.<br>לחיצה על שם מניה פותחת אותה ב-TradingView.</p>
-  <div class="chips" id="screens"></div>
-  <div class="tv tall" id="screener"></div>
-  <p class="note">טיפ: מניה שמופיעה ב"נפח חריג" אבל לא בחדשות ובקבוצות היא בדיוק "מניה שלא מדברים עליה".<br>העתק את הסימול ובדוק אותה במדור "בדיקת מניה" לפני כל דבר אחר.</p>
-</section>
-
-<section id="v-heatmap" hidden>
-  <h2>מפת חום: איפה הכסף זז היום</h2>
-  <p class="lead">כל ריבוע הוא חברה.<br>גודל = שווי החברה, צבע = שינוי במחיר היום.<br>ירוק עולה, אדום יורד.<br>כך רואים במבט אחד איזה סקטור חזק ואיזה חלש.</p>
-  <div class="chips" id="maps"></div>
-  <div class="tv tall" id="heat"></div>
-</section>
-
 <section id="v-stock" hidden>
-  <h2>בדיקת מניה לפני החלטה</h2>
-  <p class="lead">הקלד סימול של מניה (למשל NVDA, AMZN, PLTR).<br>תקבל תקציר פשוט עם רמזור, מי החברה, מצב העסק, המגמה ורמות להתראה, ולמטה גרפים חיים וצ'ק-ליסט דגלים אדומים.</p>
+  <h2>בדיקת מניה</h2>
+  <p class="lead">הקלד סימול, למשל NVDA.</p>
   <form class="look" id="look">
     <input id="sym" aria-label="סימול מניה" value="NVDA" autocomplete="off" spellcheck="false" maxlength="12">
     <button class="btn">בדוק</button>
   </form>
   <div id="sumbox"></div>
   <div id="mine"></div>
-  <div id="fundbox" style="margin-bottom:16px"></div>
-  <div class="links" id="ext"></div>
-  <div class="tv" id="info" style="margin-bottom:14px"></div>
-  <div class="tv tall" id="chart" style="margin-bottom:14px"></div>
-  <div class="grid">
-    <div class="tv mid" id="fin"></div>
-    <div class="tv mid" id="ta"></div>
-    <div class="tv mid" id="prof"></div>
-  </div>
-  <h3>צ'ק-ליסט דגלים אדומים (עבור על כל שורה)</h3>
+  <div id="fundbox"></div>
+  <h2 class="gap">דגלים אדומים</h2>
+  <p class="lead">לפני כל קנייה, עבור על כל כרטיס.</p>
   <ul class="check">
     <li><span class="badge b-red">סיכון גבוה</span><b>מחיר מתחת ל- 5 דולר</b>מניות "פני" זזות בקלות מכסף קטן, וקבוצות משתמשות בזה כדי לנפח ולמכור לך.</li>
     <li><span class="badge b-red">סיכון גבוה</span><b>איחוד מניות (Reverse Split) בשנה האחרונה</b>סימן שהחברה ירדה מאוד ונאבקת לא להימחק מהבורסה.<br>בדוק בקישור SEC למעלה.</li>
@@ -183,15 +165,24 @@ footer{font-size:13px;line-height:18px;padding:var(--s4);border-top:1px solid va
     <li><span class="badge b-ok">סימן טוב</span><b>מנהלים קונים מכספם (Form 4, קוד P)</b>בקישור OpenInsider.<br>מנהל שקונה בכסף שלו מאמין בחברה.</li>
     <li><span class="badge b-ok">סימן טוב</span><b>הכנסות שגדלות כמה רבעונים ברצף</b>עסק אמיתי שצומח, לא רק סיפור.</li>
   </ul>
+  <h2 class="gap">גרפים חיים</h2>
+  <p class="lead">הגרף והדוחות כפי שהם ב-TradingView.</p>
+  <div class="tvbox"><div class="tvhead">TradingView · גרף</div><div class="tv tall" id="chart"></div></div>
+  <div class="grid">
+    <div class="tvbox"><div class="tvhead">TradingView · דוחות</div><div class="tv mid" id="fin"></div></div>
+    <div class="tvbox"><div class="tvhead">TradingView · ניתוח טכני</div><div class="tv mid" id="ta"></div></div>
+  </div>
+  <h2 class="gap">מקורות נוספים</h2>
+  <div class="links" id="ext"></div>
 </section>
 
-<section id="v-calendar" hidden>
-  <h2>אירועים וחדשות</h2>
-  <p class="lead">החלטות ריבית, אינפלציה ונתוני תעסוקה מזיזים את כל השוק.<br>כדאי לדעת מתי הם יוצאים לפני שנכנסים לעסקה.</p>
-  <div class="grid">
-    <div class="tv mid" id="cal"></div>
-    <div class="tv mid" id="news2"></div>
-  </div>
+<section id="v-live" hidden>
+  <h2>גרפים חיים</h2>
+  <p class="lead">כלים חיים של TradingView, כל אחד בנפרד.<br>המחירים כאן מתעדכנים כל הזמן.</p>
+  <div class="chips" id="livetabs"></div>
+  <p class="lead" id="livedesc"></p>
+  <div class="chips" id="livesub"></div>
+  <div class="tvbox"><div class="tvhead">TradingView</div><div class="tv tall" id="livetv"></div></div>
 </section>
 
 <section id="v-learn" hidden>
@@ -229,32 +220,23 @@ function tv(id,name,cfg){
 }
 const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
-/* ticker tape */
-function tape(){tv('tape','ticker-tape',{symbols:[
-  {proName:'FOREXCOM:SPXUSD',title:'S&P 500'},{proName:'FOREXCOM:NSXUSD',title:'נאסד"ק 100'},
-  {proName:'FOREXCOM:DJI',title:'דאו ג\'ונס'},{proName:'AMEX:IWM',title:'ראסל 2000'},
-  {proName:'CBOE:VIX',title:'מדד הפחד VIX'},{proName:'TVC:US10Y',title:'אג"ח 10 שנים'},
-  {proName:'FX_IDC:USDILS',title:'דולר/שקל'},{proName:'TVC:GOLD',title:'זהב'},
-  {proName:'TVC:USOIL',title:'נפט'},{proName:'BITSTAMP:BTCUSD',title:'ביטקוין'}],
-  showSymbolLogo:true,displayMode:'adaptive'})}
-
 /* screener presets */
 const SCREENS=[['general','כל השוק'],['unusual_volume','נפח חריג'],['top_gainers','העולות היום'],['top_losers','היורדות היום'],['above_52wk_high','שיא 52 שבועות'],['volume_leaders','הכי נסחרות'],['most_capitalized','הכי גדולות'],['oversold','מכירת יתר'],['most_volatile','הכי תנודתיות']];
 let screen=store.get('scr','above_52wk_high');
 function drawScreener(){
-  document.getElementById('screens').innerHTML=SCREENS.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===screen}">${l}</button>`).join('');
-  tv('screener','screener',{width:'100%',height:'100%',defaultColumn:'overview',defaultScreen:screen,market:'america',showToolbar:true});
+  document.getElementById('livesub').innerHTML=SCREENS.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===screen}">${l}</button>`).join('');
+  tv('livetv','screener',{width:'100%',height:'100%',defaultColumn:'overview',defaultScreen:screen,market:'america',showToolbar:true});
 }
-document.getElementById('screens').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;screen=b.dataset.k;store.set('scr',screen);drawScreener()});
+document.getElementById('livesub').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(live==='heat'){map=b.dataset.k;store.set('map',map);drawHeat()}else if(live==='scan'){screen=b.dataset.k;store.set('scr',screen);drawScreener()}});
 
 /* heatmap */
 const MAPS=[['SPX500','500 הגדולות'],['NASDAQ100','נאסד"ק 100'],['AllUSA','כל ארה"ב']];
 let map=store.get('map','SPX500');
 function drawHeat(){
-  document.getElementById('maps').innerHTML=MAPS.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===map}">${l}</button>`).join('');
-  tv('heat','stock-heatmap',{exchanges:[],dataSource:map,grouping:'sector',blockSize:'market_cap_basic',blockColor:'change',hasTopBar:true,isDataSetEnabled:true,isZoomEnabled:true,hasSymbolTooltip:true,width:'100%',height:'100%'});
+  document.getElementById('livesub').innerHTML=MAPS.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===map}">${l}</button>`).join('');
+  tv('livetv','stock-heatmap',{exchanges:[],dataSource:map,grouping:'sector',blockSize:'market_cap_basic',blockColor:'change',hasTopBar:true,isDataSetEnabled:true,isZoomEnabled:true,hasSymbolTooltip:true,width:'100%',height:'100%'});
 }
-document.getElementById('maps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;map=b.dataset.k;store.set('map',map);drawHeat()});
+
 
 /* single stock */
 let sym=store.get('sym','NVDA');
@@ -269,11 +251,9 @@ function drawStock(){
     ['TradingView: עמוד מלא',`https://www.tradingview.com/symbols/${q}/`]];
   document.getElementById('ext').innerHTML=L.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join('');
   renderMine(s);
-  tv('info','symbol-info',{symbol:s,width:'100%'});
-  tv('chart','advanced-chart',{autosize:true,symbol:s,interval:'D',timezone:'Asia/Jerusalem',theme:T(),style:'1',allow_symbol_change:true,calendar:false,hide_volume:false,support_host:'https://www.tradingview.com'});
+    tv('chart','advanced-chart',{autosize:true,symbol:s,interval:'D',timezone:'Asia/Jerusalem',theme:T(),style:'1',allow_symbol_change:true,calendar:false,hide_volume:false,support_host:'https://www.tradingview.com'});
   tv('fin','financials',{symbol:s,displayMode:'regular',width:'100%',height:'100%'});
   tv('ta','technical-analysis',{symbol:s,interval:'1D',width:'100%',height:'100%',showIntervalTabs:true,displayMode:'single'});
-  tv('prof','symbol-profile',{symbol:s,width:'100%',height:'100%'});
 }
 document.getElementById('look').addEventListener('submit',e=>{e.preventDefault();const v=symIn.value.trim().toUpperCase();if(!v)return;sym=v;store.set('sym',v);drawStock()});
 
@@ -317,11 +297,9 @@ function ago(iso){if(!iso)return'';const d=new Date(iso);return `${fmtD(d)}, ${f
 async function loadPicks(){
   try{SCAN=await getJSON('data/scan.json')}catch(e){SCAN=null}
   if(!SCAN||!SCAN.buckets||!SCAN.buckets.length){document.getElementById('cards').innerHTML='<p class="note">הסריקה הראשונה רצה עכשיו.<br>נסה לרענן בעוד כמה דקות.</p>';return}
-  const b=SCAN.breadth;
-  document.getElementById('breadth').innerHTML=`
-    <div class="stat hl"><b>${Math.round(b.pos/b.n*100)}%</b><span>מהמניות במומנטום חיובי</span></div>
-    <div class="stat"><b>${Math.round(b.above200/b.with200*100)}%</b><span>מעל ממוצע 200 (בריאות השוק)</span></div>
-    <div class="stat"><b>${b.n.toLocaleString('en-US')}</b><span>מניות נסרקו</span></div>`;
+  const b=SCAN.breadth,M=SCAN.market||[];
+  const mk=M.map(x=>`<div class="stat"><b>${x.chg>=0?'+':''}${fx(x.chg,1)}%</b><span>${esc(x.label)}</span><small><span class="lt ${x.mom>=1?'g':x.mom<=-1?'r':'y'}"></span>${esc(x.momL)}</small></div>`).join('');
+  document.getElementById('market').innerHTML=mk+`<div class="stat"><b>${Math.round(b.pos/b.n*100)}%</b><span>מהמניות במומנטום חיובי</span><small>מתוך ${b.n.toLocaleString('en-US')} מניות</small></div>`;
   document.getElementById('upd').innerHTML='עודכן לאחרונה: '+esc(ago(SCAN.updated))+' (שעון ישראל).<br>מתעדכן אוטומטית כל חצי שעה בזמן המסחר.';
   drawBucket();
 }
@@ -446,12 +424,28 @@ async function renderFund(s,o){
   box.insertAdjacentHTML('beforeend',fhPanels(f));
 }
 
+
+/* live tab: one TradingView tool at a time */
+const LIVE=[['heat','מפת חום','כל ריבוע הוא חברה.<br>הגודל הוא שווי החברה, והצבע הוא השינוי היום.'],['scan','סורק מלא','כל המניות בארה"ב, עם סינון ומיון בתוך הטבלה.'],['cal','לוח אירועים','ריבית, אינפלציה ותעסוקה מזיזים את כל השוק.<br>כדאי לדעת מתי הם יוצאים.'],['news','חדשות','חדשות שוק ההון, מתעדכנות כל הזמן.']];
+let live=store.get('live','heat');
+function drawLive(){
+  if(!LIVE.find(x=>x[0]===live))live='heat';
+  document.getElementById('livetabs').innerHTML=LIVE.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===live}">${l}</button>`).join('');
+  document.getElementById('livedesc').innerHTML=LIVE.find(x=>x[0]===live)[2];
+  const box=document.getElementById('livetv');box.className='tv tall';
+  document.getElementById('livesub').innerHTML='';
+  if(live==='heat')drawHeat();else if(live==='scan')drawScreener();
+  else if(live==='cal')tv('livetv','events',{width:'100%',height:'100%',importanceFilter:'0,1',countryFilter:'us'});
+  else tv('livetv','timeline',{feedMode:'all_symbols',displayMode:'regular',width:'100%',height:'100%'});
+}
+document.getElementById('livetabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;live=b.dataset.k;store.set('live',live);drawLive()});
+
 /* routing: draw each heavy widget only when its view opens */
 const drawn={};
-const views={picks:loadPicks,scan:drawScreener,heatmap:drawHeat,
-  stock:drawStock,calendar:()=>{tv('cal','events',{width:'100%',height:'100%',importanceFilter:'0,1',countryFilter:'us'});tv('news2','timeline',{feedMode:'all_symbols',displayMode:'regular',width:'100%',height:'100%'})},learn:()=>{}};
+const views={picks:loadPicks,stock:drawStock,live:drawLive,learn:()=>{}};
+const OLD={scan:'live',heatmap:'live',calendar:'live',movers:'live'};
 function route(){
-  let v=location.hash.slice(1);if(!views[v])v='picks';
+  let v=location.hash.slice(1);if(OLD[v])v=OLD[v];if(!views[v])v='picks';
   for(const k in views)document.getElementById('v-'+k).hidden=k!==v;
   for(const a of document.querySelectorAll('nav a')){if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
   if(!drawn[v]){views[v]();drawn[v]=1}
@@ -473,8 +467,7 @@ function clock(){
 clock();setInterval(clock,30000);
 
 /* redraw everything if theme flips */
-function redrawAll(){tape();for(const k in drawn)delete drawn[k];route()}
-tape();route();
+route();
 }
 </script>
 </body>
