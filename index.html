@@ -130,7 +130,7 @@ footer{font-size:13px;line-height:18px;padding:var(--s4);border-top:1px solid va
 
 <section id="v-picks">
   <h2>המניות עם הפוטנציאל הגבוה ביותר כרגע</h2>
-  <p class="lead">המערכת סורקת כל רבע שעה את כל המניות בארה"ב.<br>היא מחשבת לכל מניה ממוצעים, מומנטום, נפח ולחץ קנייה.<br>נשארות רק המניות שעברו את המסננים.<br>זו רשימה לבדיקה, לא המלצה.</p>
+  <p class="lead">המערכת סורקת כל חצי שעה את כל המניות בארה"ב.<br>היא מחשבת לכל מניה ממוצעים, מומנטום, נפח ולחץ קנייה.<br>נשארות רק המניות שעברו את המסננים.<br>זו רשימה לבדיקה, לא המלצה.</p>
   <div class="stats" id="breadth"></div>
   <div class="chips" id="bk"></div>
   <p class="lead" id="bkdesc"></p>
@@ -322,7 +322,7 @@ async function loadPicks(){
     <div class="stat hl"><b>${Math.round(b.pos/b.n*100)}%</b><span>מהמניות במומנטום חיובי</span></div>
     <div class="stat"><b>${Math.round(b.above200/b.with200*100)}%</b><span>מעל ממוצע 200 (בריאות השוק)</span></div>
     <div class="stat"><b>${b.n.toLocaleString('en-US')}</b><span>מניות נסרקו</span></div>`;
-  document.getElementById('upd').innerHTML='עודכן לאחרונה: '+esc(ago(SCAN.updated))+' (שעון ישראל).<br>מתעדכן אוטומטית כל רבע שעה בזמן המסחר.';
+  document.getElementById('upd').innerHTML='עודכן לאחרונה: '+esc(ago(SCAN.updated))+' (שעון ישראל).<br>מתעדכן אוטומטית כל חצי שעה בזמן המסחר.';
   drawBucket();
 }
 function drawBucket(){
