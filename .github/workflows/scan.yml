@@ -1,7 +1,7 @@
 name: market-scan
 on:
   schedule:
-    - cron: "*/30 13-20 * * 1-5"  # every 30 min through the US session (UTC)
+    - cron: "*/15 13-20 * * 1-5"  # every 15 min through the US session (UTC)
     - cron: "0 12 * * 1-5"        # pre-market, full refresh (fundamentals + Finnhub)
     - cron: "40 21 * * 1-5"       # after the close, full refresh
   workflow_dispatch:
@@ -20,10 +20,10 @@ jobs:
       - run: python scanner/scan.py
         continue-on-error: true
       - run: python scanner/fund.py
-        if: github.event_name == 'workflow_dispatch' || github.event.schedule != '*/30 13-20 * * 1-5'
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule != '*/15 13-20 * * 1-5'
         continue-on-error: true
       - run: python scanner/finn.py
-        if: github.event_name == 'workflow_dispatch' || github.event.schedule != '*/30 13-20 * * 1-5'
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule != '*/15 13-20 * * 1-5'
         continue-on-error: true
         env:
           FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
