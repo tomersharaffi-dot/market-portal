@@ -8,14 +8,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;500;700;900&display=swap" rel="stylesheet">
 <style>
-/* Tommy's brand library: white page, black ink only, surface-2 blocks, thin lines.
+/* Tommy's brand library: cream page (Tommy, 07/12/2026), black ink only, surface-2 blocks, thin lines.
    Birzia (Light 300 / Medium 500 / Bold 700 / Black 900), dashboard first: the number big, a short caption under it.
    Equal blocks, 32px apart, centred. Radius 12. Dates DD/MM/YYYY, times HH:MM. */
 @font-face{font-family:"Birzia";src:local("Birzia Light"),local("Birzia-Light");font-weight:300}
 @font-face{font-family:"Birzia";src:local("Birzia Medium"),local("Birzia-Medium"),local("Birzia");font-weight:500}
 @font-face{font-family:"Birzia";src:local("Birzia Bold"),local("Birzia-Bold");font-weight:700}
 @font-face{font-family:"Birzia";src:local("Birzia Black"),local("Birzia-Black");font-weight:900}
-:root{color-scheme:light;--surface:#ffffff;--ink:#000000;--s2:#efefef;--line:#d9d9d9;--g:#1f9d5b;--y:#e0a000;--r:#d93a2b;
+:root{color-scheme:light;--surface:#FAF5EC;--ink:#000000;--s2:#EFE7DA;--line:#DDD2C1;--paper:#FFFCF6;--g:#1f9d5b;--y:#e0a000;--r:#d93a2b;
  --s1:8px;--s2p:16px;--s3:24px;--s4:32px;--s6:48px;--rs:6px;--rm:12px;--rl:24px;
  --font:"Birzia",Heebo,"Arial Hebrew",Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -57,7 +57,7 @@ form.look input{font:700 20px/26px var(--font);padding:10px 16px;border-radius:v
 .check{list-style:none;padding:0;margin:0 0 var(--s4);display:grid;gap:var(--s2p);grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
 .check li{background:var(--s2);border-radius:var(--rm);padding:var(--s3)}
 .check li b{display:block;font-weight:700;margin-bottom:4px}
-.badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;line-height:18px;font-weight:700;border-radius:var(--rs);padding:3px 10px;background:var(--surface);color:var(--ink);margin-inline-end:6px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;line-height:18px;font-weight:700;border-radius:var(--rs);padding:3px 10px;background:var(--paper);color:var(--ink);margin-inline-end:6px}
 .badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--line)}
 .b-red::before{background:var(--r)}.b-amb::before{background:var(--y)}.b-ok::before{background:var(--g)}
 dl.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:var(--s2p);margin:0}
@@ -98,7 +98,7 @@ table.ma td.n{direction:ltr;text-align:end;white-space:nowrap;font-variant-numer
 .sum{margin-bottom:var(--s4)}
 .sumhead{display:flex;flex-direction:column;align-items:center;gap:var(--s2p);text-align:center}
 .lights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2p);width:100%;max-width:720px}
-.lights>div{background:var(--surface);border-radius:var(--rm);padding:var(--s2p);text-align:center}
+.lights>div{background:var(--paper);border-radius:var(--rm);padding:var(--s2p);text-align:center}
 .lights b{font-size:16px;font-weight:700}.lights span{display:block;font-size:13px;line-height:18px}
 .verdict{font-size:20px;line-height:30px;font-weight:700;margin:var(--s3) 0 var(--s1);text-align:center}
 footer{font-size:13px;line-height:18px;padding:var(--s4);border-top:1px solid var(--line);max-width:1240px;margin:0 auto;text-align:center}
