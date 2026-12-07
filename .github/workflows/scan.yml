@@ -17,6 +17,8 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -q yfinance pandas numpy requests
       - run: python scanner/scan.py
+      - run: python scanner/fund.py
+        continue-on-error: true
       - name: commit data
         run: |
           git config user.name "market-scan-bot"
