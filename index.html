@@ -324,7 +324,8 @@ document.getElementById('cards').addEventListener('click',e=>{const b=e.target.c
 
 async function renderMine(s){
   const el=document.getElementById('mine');
-  if(!ALL){el.innerHTML='<p class="note">טוען נתונים…</p>';try{ALL=await getJSON('data/all.json')}catch(e){ALL={d:{},cols:[]}}}
+  if(!ALL){el.innerHTML='<p class="note">טוען נתונים…</p>';try{ALL=await getJSON('data/all.json')}catch(e){ALL={d:{},cols:[],none:1}}}
+  if(ALL.none||!ALL.cols||!ALL.cols.length){el.innerHTML='<div class="warn"><b>הסריקה הראשונה עדיין רצה.</b> בעוד כמה דקות יופיעו כאן הממוצעים, המומנטום והרמזור. הגרפים למטה כבר עובדים.</div>';ALL=null;document.getElementById('sumbox').innerHTML='';document.getElementById('fundbox').innerHTML='';return}
   const r=ALL.d&&ALL.d[s];
   if(!r){el.innerHTML=`<div class="warn"><b>${esc(s)} לא נמצאת בסריקה שלנו.</b> הסריקה כוללת מניות אמריקאיות מעל דולר ושווי שוק מעל 100 מיליון. אם המניה קטנה מזה, היא בסיכון גבוה מאוד. הגרפים למטה עדיין עובדים.</div>`;renderFund(s,null);return}
   const o={};ALL.cols.forEach((c,i)=>o[c]=r[i]);
