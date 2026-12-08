@@ -110,6 +110,19 @@ h2.gap{margin-top:var(--s6)}
 form.look{max-width:560px;margin-inline:auto}
 /* price chips: cheapest on the left (brand rule) */
 .chips.price{direction:ltr}
+.plain{font-size:17px;line-height:27px;margin:0 0 var(--s2p)}
+.hot{display:flex;gap:var(--s1);align-items:flex-start;background:var(--paper);border-radius:var(--rs);padding:var(--s2p);margin:0 0 var(--s2p);font-size:15px;line-height:23px}
+.hot .lt{margin-top:5px;flex:none}
+.maline{position:relative;height:92px;direction:ltr;margin:var(--s1) 0 0}
+.maline .track{position:absolute;left:0;right:0;top:46px;height:2px;background:var(--ink)}
+.maline .tick{position:absolute;top:40px;transform:translateX(-50%);text-align:center}
+.maline .tick i{display:block;width:2px;height:14px;background:var(--ink);margin:0 auto}
+.maline .tick span{display:block;font-size:12px;line-height:14px;white-space:nowrap;margin-top:4px;direction:rtl}
+.maline .tick.dn2 span{margin-top:20px}
+.maline .pmark{position:absolute;top:0;transform:translateX(-50%);text-align:center}
+.maline .pmark span{display:block;font-size:13px;line-height:16px;font-weight:900;white-space:nowrap;direction:rtl}
+.maline .pmark i{display:block;width:16px;height:16px;border-radius:50%;background:var(--ink);margin:15px auto 0}
+details.sub summary{cursor:pointer;font-weight:700;text-decoration:underline;margin-top:var(--s2p)}
 details.how{max-width:760px;margin:var(--s3) auto 0;text-align:center}
 details.how summary{cursor:pointer;font-weight:700;text-decoration:underline}
 details.how p{text-align:start;background:var(--s2);border-radius:var(--rm);padding:var(--s3);margin:var(--s2p) 0 0}
@@ -357,6 +370,8 @@ document.getElementById('gloss').innerHTML=G.map(([t,d])=>`<div><dt>${t}</dt><dd
 /* ---------- our own scan data ---------- */
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const escBr=v=>esc(v).replace(/&lt;br&gt;/g,'<br>');
+const shortName=n=>String(n||'').replace(/\b(Ordinary Shares?|Common Shares?|Common Stock|Class [A-C]|American Depositary Shares?|Inc\.?|Incorporated|Corporation|Corp\.?|Holdings?|Ltd\.?|Limited|plc|N\.V\.|S\.A\.|Co\.?)(?=[\s,]|$)/gi,'').replace(/\s[.,](?=\s|$)/g,'').replace(/[,.\s]+$/,'').replace(/\s{2,}/g,' ').trim();
+const pct=(v,d=1)=>`<bdi>${v>=0?'+':''}${fx(v,d)}%</bdi>`;
 const fx=(n,d=2)=>n==null?'—':Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const momCls=m=>m>=1?'b-ok':m<=-1?'b-red':'b-amb';
 const riskCls=r=>r>=3?'b-red':r==2?'b-amb':'b-ok';
@@ -387,7 +402,7 @@ async function loadHome(){
     const c=x.mom>=2&&x.risk<=1?'g':'y';
     const t=x.mom>=2?'עולה בעקביות כבר חודשים':'במגמה עולה';
     const h=x.offhi>-1?'ונמצאת בשיא של השנה':`ונמצאת ${fx(Math.abs(x.offhi),0)}% מתחת לשיא של השנה`;
-    return `<button type="button" class="pick" data-go="${esc(x.s)}">${lt(c)}<span class="ps">${esc(x.s)}</span><span class="pn">${esc(x.name)}</span><span class="pw">${t} ${h}.</span></button>`}).join('')
+    return `<button type="button" class="pick" data-go="${esc(x.s)}">${lt(c)}<span class="ps">${esc(x.s)}</span><span class="pn">${esc(shortName(x.name))}</span><span class="pw">${t} ${h}.</span></button>`}).join('')
     :'<p class="note">היום אף מניה לא עברה את המסננים.<br>זה תקין: עדיף ריק מאשר מניה גרועה.</p>';
   document.getElementById('upd2').innerHTML='עודכן: '+esc(ago(SCAN.updated))+'.<br>מתעדכן כל חצי שעה בזמן המסחר.';
 }
@@ -415,7 +430,7 @@ function drawBucket(){
 }
 function card(x){
   return `<article class="card">
-   <div class="top"><div><div class="sym">${esc(x.s)}</div><div class="nm">${esc(x.name)}</div></div>
+   <div class="top"><div><div class="sym">${esc(x.s)}</div><div class="nm">${esc(shortName(x.name))}</div></div>
    <div class="px">$${fx(x.p)} <span class="${x.chg>=0?'up':'dn'}">${x.chg>=0?'+':''}${fx(x.chg,1)}%</span></div></div>
    <div class="row"><span class="badge ${momCls(x.mom)}">מומנטום ${esc(x.momL)}</span><span class="badge ${riskCls(x.risk)}">${esc(x.riskL)}</span><span class="badge b-amb">חוזק ${Number(x.rs)}/99</span></div>
    <ul>${x.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>
@@ -425,6 +440,18 @@ document.getElementById('bk').addEventListener('click',e=>{const b=e.target.clos
 document.getElementById('cards').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)openStock(b.dataset.go)});
 document.getElementById('top5').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)openStock(b.dataset.go)});
 
+function maLine(o){
+  const pts=[['200',o.ma200],['150',o.ma150],['100',o.ma100],['50',o.ma50]].filter(x=>x[1]!=null);
+  if(!pts.length)return'';
+  const vals=pts.map(x=>x[1]).concat(o.p),lo=Math.min(...vals),hi=Math.max(...vals),span=(hi-lo)||1;
+  const X=v=>6+((v-lo)/span)*88;
+  const sorted=pts.slice().sort((a,b)=>a[1]-b[1]);
+  return `<div class="maline" aria-label="המחיר מול הממוצעים">
+    <div class="track"></div>
+    ${sorted.map((p,i)=>`<div class="tick ${i%2?'dn2':''}" style="left:${X(p[1]).toFixed(1)}%"><i></i><span>ממוצע ${p[0]}</span></div>`).join('')}
+    <div class="pmark" style="left:${X(o.p).toFixed(1)}%"><span>מחיר היום</span><i></i></div>
+  </div><p class="hint" style="text-align:center">משמאל זול יותר, מימין יקר יותר</p>`;
+}
 async function renderMine(s){
   const el=document.getElementById('mine');
   if(!ALL){el.innerHTML='<p class="note">טוען נתונים…</p>';try{ALL=await getJSON('data/all.json')}catch(e){ALL={d:{},cols:[],none:1}}}
@@ -436,15 +463,22 @@ async function renderMine(s){
   const momTxt={2:'המחיר מעל כל הממוצעים, והם מסודרים מהקצר לארוך.<br>זו המגמה העולה הכי ברורה.',1:'המחיר מעל ממוצע 50 וממוצע 200.<br>המגמה למעלה.',0:'תמונה לא ברורה: מעל חלק מהממוצעים ומתחת לאחרים.','-1':'המחיר מתחת לממוצע 50 ולממוצע 200.<br>המגמה למטה.','-2':'מתחת לכל הממוצעים.<br>מגמה יורדת ברורה, לא להיכנס "כי זול".'}[o.mom];
   const rows=[['ממוצע 50','ma50','המגמה בחודשיים וחצי האחרונים'],['ממוצע 100','ma100','כחמישה חודשים'],['ממוצע 150','ma150','כשבעה חודשים'],['ממוצע 200','ma200','המגמה השנתית.<br>הקו הכי חשוב']].map(([l,k,h])=>{
     const v=o[k];if(v==null)return`<tr><td>${l}</td><td class="n">—</td><td>אין מספיק היסטוריה</td></tr>`;
-    const d=(o.p/v-1)*100;return`<tr><td>${l}<div class="hint">${h}</div></td><td class="n">$${fx(v)}</td><td class="${d>=0?'up':'dn'}">${d>=0?'מעל':'מתחת'} ב- ${fx(Math.abs(d),1)}%</td></tr>`}).join('');
+    const d=(o.p/v-1)*100;return`<tr><td>${l}<div class="hint">${h}</div></td><td class="n">$${fx(v)}</td><td>${d>=0?'המחיר גבוה ב-':'המחיר נמוך ב-'} <bdi>${fx(Math.abs(d),0)}%</bdi></td></tr>`}).join('');
+  const d200=o.ma200?(o.p/o.ma200-1)*100:null;
+  const hot=(d200!=null&&d200>40)||(o.rsi||0)>70;
+  const trendPlain=d200==null?'למניה אין עדיין שנה של היסטוריה, אז קשה לדעת את המגמה.':(d200>=0?`המחיר היום גבוה ב- <bdi>${fx(d200,0)}%</bdi> מהמחיר הממוצע שלה בשנה האחרונה.`:`המחיר היום נמוך ב- <bdi>${fx(-d200,0)}%</bdi> מהמחיר הממוצע שלה בשנה האחרונה.`)+'<br>'+({2:'היא עולה בעקביות כבר חודשים.',1:'המגמה למעלה.',0:'אין לה כיוון ברור כרגע.','-1':'המגמה למטה.','-2':'היא יורדת בעקביות כבר חודשים, ולא כדאי להיכנס רק כי היא זולה.'}[o.mom]);
   const rsiTxt=o.rsi==null?'—':o.rsi>=70?'מחוממת: עלתה מהר.<br>עדיף לחכות לתיקון ולא לרדוף':o.rsi<=30?'"מכירת יתר": ירדה מהר.<br>לא בהכרח הזדמנות, לבדוק למה':'אזור רגיל';
   const udTxt=o.ud==null?'—':o.ud>=1.3?'קונים שולטים: יותר נפח בימי עלייה':o.ud<=0.77?'מוכרים שולטים: יותר נפח בימי ירידה':'מאוזן';
   const lv=[['שיא שנתי (פריצה)',o.hi,'אם עוברת אותו, ייתכן המשך עלייה'],['ממוצע 50',o.ma50,'תמיכה ראשונה.<br>שבירה כלפי מטה = אזהרה'],['ממוצע 200',o.ma200,'תמיכה ארוכת טווח.<br>שבירה = מגמה נחלשת']].filter(x=>x[1]!=null);
   const earn=typeof o.earn==='string'?` · דוחות ב- ${esc(ymd(o.earn))}`:'';
   el.innerHTML=`<div class="mbox">
-   <div class="panel"><h3>${esc(o.name)}: מומנטום <span class="badge ${momCls(o.mom)}" style="font-size:16px">${momL}</span></h3><p style="margin:0 0 8px">${momTxt}</p>
-    <table class="ma"><tbody><tr><td>מחיר אחרון</td><td class="n big">$${fx(o.p)}</td><td class="${o.chg>=0?'up':'dn'}">${o.chg>=0?'+':''}${fx(o.chg,1)}% ביום האחרון</td></tr>${rows}</tbody></table>
-    <p class="hint">ממוצע נע = המחיר הממוצע של המניה ב- X ימי המסחר האחרונים.<br>מחיר מעל הממוצע = הקונים חזקים יותר בתקופה הזו.</p></div>
+   <div class="panel"><h3>המגמה <span class="badge ${momCls(o.mom)}">${momL}</span></h3>
+    <p class="plain">${trendPlain}</p>
+    ${hot?`<div class="hot">${lt('y')}<span>המניה עלתה הרבה ומהר.<br>המגמה חזקה, אבל יש גם סיכון לירידת תיקון.<br>חזקה זה לא אומר שזה זמן טוב להיכנס.</span></div>`:''}
+    ${maLine(o)}
+    <details class="sub"><summary>הצג מספרים</summary>
+    <table class="ma"><tbody><tr><td>מחיר אחרון</td><td class="n big">$${fx(o.p)}</td><td>${pct(o.chg)} ביום האחרון</td></tr>${rows}</tbody></table>
+    <p class="hint">ממוצע נע = המחיר הממוצע של המניה בתקופה.<br>מחיר מעל הממוצע = הקונים חזקים יותר בתקופה הזו.</p></details></div>
    <div class="panel"><h3>נפח, לחץ קנייה וחוזק</h3><table class="ma"><tbody>
     <tr><td>נפח יחסי<div class="hint">1.0 = יום רגיל. 2.0 = פי שניים מהרגיל</div></td><td class="n big">${fx(o.vr,1)}x</td><td>${o.vr>=1.5?'חריג: משהו קורה':'רגיל'}</td></tr>
     <tr><td>לחץ קנייה (50 יום)<div class="hint">נפח בימי עלייה חלקי נפח בימי ירידה</div></td><td class="n big">${fx(o.ud,2)}</td><td>${udTxt}</td></tr>
@@ -527,7 +561,7 @@ async function renderFund(s,o){
   const overall=all.includes('r')?'r':(tr[0]==='g'&&bz[0]==='g')?'g':'y';
   const lab={g:'נראית טוב לבדיקה',y:'לבדוק בזהירות',r:'לא עכשיו'}[overall];
   const about=f&&f.he?f.he.split(/(?<=\.)\s/)[0]:'';
-  sum.innerHTML=`<div class="panel vbox"><div class="vs">${esc(s)}</div><div class="vn">${esc(name)}</div>
+  sum.innerHTML=`<div class="panel vbox"><div class="vs">${esc(s)}</div><div class="vn">${esc(shortName(name))}</div>
     <div class="vlabel">${lt(overall)}${lab}</div>
     <p class="verdict">${escBr(verdict)}</p>
     ${about?`<p class="about">${esc(about)}</p>`:''}</div>
