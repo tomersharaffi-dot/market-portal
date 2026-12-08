@@ -179,16 +179,16 @@ def main():
     buckets = [
         {"id": "quality", "title": "מומנטום חזק ואיכותי",
          "desc": "חברות גדולות ונזילות במגמת עלייה ברורה: מעל כל הממוצעים, עד 15% מהשיא, וחזקות מ- 80% מהשוק. העסק עצמו צומח ומרוויח.",
-         "items": pick("mom == 2 and p >= 10 and mcap >= 2e9 and offhi >= -15 and rs >= 80 and fq", "rs", 20)},
+         "items": pick("mom == 2 and p >= 10 and mcap >= 2e9 and offhi >= -15 and rs >= 80 and fq", "rs", 40)},
         {"id": "breakout", "title": "לפני פריצה",
          "desc": "צמודות לשיא השנתי (עד 3%) עם נפח מסחר של פי 1.5 ומעלה מהרגיל. לעיתים זה הרגע שבו מניה יוצאת לדרך.",
-         "items": pick("mom >= 1 and offhi >= -3 and vr >= 1.5 and p >= 5 and mcap >= 300e6 and dvol >= 5e6", "vr", 15)},
+         "items": pick("mom >= 1 and offhi >= -3 and vr >= 1.5 and p >= 5 and mcap >= 300e6 and dvol >= 5e6", "vr", 25)},
         {"id": "catalyst", "title": "זרז קרוב: דוחות בשבועיים הקרובים",
          "desc": "מומנטום חיובי ודוח רבעוני בקרוב. דוח טוב יכול להאיץ, דוח רע יכול להפיל. סיכון אירוע.",
-         "items": pick("mom >= 1 and rs >= 70 and mcap >= 1e9 and earn != ''", "rs", 15)},
+         "items": pick("mom >= 1 and rs >= 70 and mcap >= 1e9 and earn != ''", "rs", 25)},
         {"id": "spec", "title": "ספקולטיבי: סיכון גבוה",
          "desc": "מניות קטנות או זולות עם תנועה חזקה ונפח חריג. כאן נמצאות גם מניות 'פאמפ'. לבדוק דגלים אדומים לפני הכול, ולא לשים כסף שכואב להפסיד.",
-         "items": pick("risk == 3 and mom >= 1 and vr >= 2 and dvol >= 1e6", "vr", 10)},
+         "items": pick("risk == 3 and mom >= 1 and vr >= 2 and dvol >= 1e6", "vr", 15)},
     ]
     market = []
     try:

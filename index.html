@@ -108,6 +108,8 @@ h2.gap{margin-top:var(--s6)}
 .stat small{display:block;font-size:13px;line-height:18px;font-weight:700;margin-top:4px}
 .mbox,#fundbox .panel,#sumbox .panel{margin-bottom:var(--s4)}
 form.look{max-width:560px;margin-inline:auto}
+/* price chips: cheapest on the left (brand rule) */
+.chips.price{direction:ltr}
 details.how{max-width:760px;margin:var(--s3) auto 0;text-align:center}
 details.how summary{cursor:pointer;font-weight:700;text-decoration:underline}
 details.how p{text-align:start;background:var(--s2);border-radius:var(--rm);padding:var(--s3);margin:var(--s2p) 0 0}
@@ -198,6 +200,8 @@ footer{font-size:13px;line-height:18px;padding:var(--s4);border-top:1px solid va
   <div class="stats" id="market"></div>
   <p class="lead">מניות שעברו את המסננים בסריקה של כל השוק.<br>זו רשימה לבדיקה, לא המלצה.</p>
   <div class="chips" id="bk"></div>
+  <p class="lead" style="margin-bottom:var(--s1)">טווח מחיר למניה, בדולרים</p>
+  <div class="chips price" id="pr"></div>
   <p class="lead" id="bkdesc"></p>
   <div class="cards" id="cards"><p class="note">טוען את תוצאות הסריקה…</p></div>
   <p class="note" id="upd"></p>
@@ -396,12 +400,18 @@ async function loadPicks(){
   document.getElementById('upd').innerHTML='עודכן לאחרונה: '+esc(ago(SCAN.updated))+' (שעון ישראל).<br>מתעדכן אוטומטית כל חצי שעה בזמן המסחר.';
   drawBucket();
 }
+const PR=[[0,1e9,'הכול'],[0,50],[50,100],[100,150],[150,200],[200,250],[250,300],[300,350],[350,400],[400,450],[450,500],[500,1e9,'500+']];
+let pr=Number(store.get('pr','0'))||0;
+document.getElementById('pr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pr=Number(b.dataset.i);store.set('pr',String(pr));drawBucket()});
 function drawBucket(){
   const B=SCAN.buckets;if(!B.find(x=>x.id===bk))bk=B[0].id;
   document.getElementById('bk').innerHTML=B.map(x=>`<button type="button" data-k="${esc(x.id)}" aria-pressed="${x.id===bk}">${esc(x.title)} (${x.items.length})</button>`).join('');
   const cur=B.find(x=>x.id===bk);
   document.getElementById('bkdesc').innerHTML=esc(cur.desc).replace(/\. /g,'.<br>');
-  document.getElementById('cards').innerHTML=cur.items.length?cur.items.map(card).join(''):'<p class="note">אף מניה לא עברה את המסננים של הסל הזה היום.<br>זה תקין: עדיף ריק מאשר מניה גרועה.</p>';
+  const [lo,hi]=PR[pr]||PR[0];
+  document.getElementById('pr').innerHTML=PR.map((r,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===pr}">${r[2]||(r[0]+'-'+r[1])}</button>`).join('');
+  const items=cur.items.filter(x=>x.p>=lo&&x.p<hi);
+  document.getElementById('cards').innerHTML=items.length?items.map(card).join(''):(cur.items.length?'<p class="note">אין בקבוצה הזו מניות בטווח המחיר שבחרת.<br>נסה טווח אחר.</p>':'<p class="note">אף מניה לא עברה את המסננים של הסל הזה היום.<br>זה תקין: עדיף ריק מאשר מניה גרועה.</p>');
 }
 function card(x){
   return `<article class="card">
