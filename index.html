@@ -15,7 +15,7 @@
 @font-face{font-family:"Birzia";src:local("Birzia Medium"),local("Birzia-Medium"),local("Birzia");font-weight:500}
 @font-face{font-family:"Birzia";src:local("Birzia Bold"),local("Birzia-Bold");font-weight:700}
 @font-face{font-family:"Birzia";src:local("Birzia Black"),local("Birzia-Black");font-weight:900}
-:root{color-scheme:light;--surface:#FAF5EC;--ink:#000000;--s2:#EFE7DA;--line:#DDD2C1;--paper:#FFFCF6;--g:#1f9d5b;--y:#e0a000;--r:#d93a2b;
+:root{color-scheme:light;--surface:#F5EBDC;--ink:#000000;--s2:#EADDC8;--line:#D6C6AD;--paper:#FAF4EA;--g:#1f9d5b;--y:#e0a000;--r:#d93a2b;
  --s1:8px;--s2p:16px;--s3:24px;--s4:32px;--s6:48px;--rs:6px;--rm:12px;--rl:24px;
  --font:"Birzia",Heebo,"Arial Hebrew",Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -107,6 +107,35 @@ h2.gap{margin-top:var(--s6)}
 .grid .tvbox{margin:0}
 .stat small{display:block;font-size:13px;line-height:18px;font-weight:700;margin-top:4px}
 .mbox,#fundbox .panel,#sumbox .panel{margin-bottom:var(--s4)}
+header form.look{margin:var(--s2p) 0 0;width:100%;max-width:520px}
+header form.look input{flex:1;width:auto;font-size:18px;text-transform:none}
+header form.look input::placeholder{color:#555;font-weight:500}
+#mood .panel{text-align:center;padding:var(--s4) var(--s3)}
+.moodline{font-size:32px;line-height:38px;font-weight:900;margin:0 0 var(--s1)}
+.moodline .lt{width:18px;height:18px;vertical-align:1px}
+.top5{display:grid;gap:var(--s2p);max-width:760px;margin:0 auto}
+.pick{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"l s" "l n" "l w";column-gap:var(--s2p);align-items:center;text-align:start;width:100%;font:inherit;color:var(--ink);background:var(--s2);border:0;border-radius:var(--rm);padding:var(--s3);cursor:pointer}
+.pick .lt{grid-area:l;width:22px;height:22px;margin:0}
+.pick .ps{grid-area:s;font-size:28px;line-height:32px;font-weight:900;direction:ltr;text-align:right}
+.pick .pn{grid-area:n;font-size:13px;line-height:18px;direction:ltr;text-align:right}
+.pick .pw{grid-area:w;font-size:17px;line-height:26px;margin-top:var(--s1)}
+.morelist{display:grid;gap:var(--s2p);max-width:760px;margin:0 auto}
+.morelist a{display:block;background:var(--s2);border-radius:var(--rm);padding:var(--s3);text-decoration:none}
+.morelist b{display:block;font-size:20px;line-height:28px}.morelist span{font-size:15px}
+.vbox{text-align:center;padding:var(--s4) var(--s3)}
+.vbox .vs{font-size:40px;line-height:44px;font-weight:900;direction:ltr}
+.vbox .vn{font-size:13px;line-height:18px;direction:ltr}
+.vlabel{display:inline-flex;align-items:center;gap:10px;font-size:24px;line-height:30px;font-weight:900;margin:var(--s3) 0 var(--s1)}
+.vlabel .lt{width:20px;height:20px;margin:0}
+.vbox .about{font-size:15px;line-height:24px;margin:var(--s3) auto 0;max-width:62ch}
+.why{display:grid;gap:var(--s2p);max-width:760px;margin:0 auto var(--s4)}
+.wrow{display:grid;grid-template-columns:auto 1fr;column-gap:var(--s2p);align-items:center;background:var(--s2);border-radius:var(--rm);padding:var(--s3)}
+.wrow .lt{width:18px;height:18px;margin:0;grid-row:span 2}
+.wrow b{font-size:18px;line-height:24px}.wrow span{font-size:16px;line-height:24px}
+details#det{margin-top:var(--s4)}
+details#det>summary{list-style:none;cursor:pointer;max-width:760px;margin:0 auto var(--s4);text-align:center;font-weight:700;font-size:17px;background:var(--ink);color:var(--surface);border-radius:var(--rs);padding:14px 20px}
+details#det>summary::-webkit-details-marker{display:none}
+details#det[open]>summary{background:var(--s2);color:var(--ink)}
 footer{font-size:13px;line-height:18px;padding:var(--s4);border-top:1px solid var(--line);max-width:1240px;margin:0 auto;text-align:center}
 @media(max-width:600px){header{padding:var(--s4) var(--s2p) var(--s2p)}main{padding:var(--s3) var(--s2p) var(--s6)}
  h1{font-size:32px;line-height:38px}.lead,.sub{font-size:18px;line-height:27px}
@@ -117,24 +146,43 @@ footer{font-size:13px;line-height:18px;padding:var(--s4);border-top:1px solid va
 </head>
 <body>
 <header>
-  <div>
-    <h1>סורק השוק החי שלי</h1>
-    <p class="sub">כל שוק המניות האמריקאי במקום אחד.<br>מידע ולמידה בלבד, לא המלצה.</p>
-  </div>
-  <div class="clock" id="clock"><span class="dot" id="dot"></span><b id="mstate">…</b> · <span id="times"></span></div>
+  <h1>שוק ההון שלי</h1>
+  <p class="sub">מה שווה לבדוק היום, בעברית פשוטה</p>
+  <form class="look" id="look">
+    <input id="sym" aria-label="סימול מניה" placeholder="חיפוש מניה, למשל NVDA" autocomplete="off" spellcheck="false" maxlength="12">
+    <button class="btn">בדוק</button>
+  </form>
 </header>
 <nav id="nav" aria-label="מדורים">
-  <a href="#picks">הזדמנויות</a>
-  <a href="#stock">בדיקת מניה</a>
-  <a href="#live">גרפים חיים</a>
-  <a href="#learn">למידה</a>
+  <a href="#home">בית</a>
+  <a href="#more">עוד</a>
 </nav>
 <main>
 
-<section id="v-picks">
-  <h2>מצב השוק עכשיו</h2>
+<section id="v-home">
+  <div id="mood"><p class="note">טוען…</p></div>
+  <h2 class="gap">שווה לבדוק היום</h2>
+  <p class="lead">5 המניות שעברו את המסננים הכי חזקים.<br>זו רשימה לבדיקה, לא המלצה לקנות.</p>
+  <div class="top5" id="top5"></div>
+  <p class="note" id="upd2"></p>
+</section>
+
+<section id="v-more" hidden>
+  <h2>עוד</h2>
+  <p class="lead">כל הכלים, למי שרוצה להעמיק.</p>
+  <div class="morelist">
+    <a href="#picks"><b>כל ההזדמנויות</b><span>4 קבוצות של מניות שעברו את הסריקה</span></a>
+    <a href="#live" data-live="heat"><b>מפת חום</b><span>איזה תחום עולה ואיזה יורד היום</span></a>
+    <a href="#live" data-live="scan"><b>סורק מלא</b><span>כל המניות בארה"ב, עם סינון</span></a>
+    <a href="#live" data-live="cal"><b>לוח אירועים</b><span>מתי יוצאים נתוני ריבית ואינפלציה</span></a>
+    <a href="#live" data-live="news"><b>חדשות</b><span>חדשות שוק ההון</span></a>
+    <a href="#learn"><b>למידה</b><span>מילון מושגים וכללי זהירות</span></a>
+  </div>
+</section>
+
+<section id="v-picks" hidden>
+  <h2>כל ההזדמנויות</h2>
   <div class="stats" id="market"></div>
-  <h2 class="gap">ההזדמנויות</h2>
   <p class="lead">מניות שעברו את המסננים בסריקה של כל השוק.<br>זו רשימה לבדיקה, לא המלצה.</p>
   <div class="chips" id="bk"></div>
   <p class="lead" id="bkdesc"></p>
@@ -143,16 +191,12 @@ footer{font-size:13px;line-height:18px;padding:var(--s4);border-top:1px solid va
 </section>
 
 <section id="v-stock" hidden>
-  <h2>בדיקת מניה</h2>
-  <p class="lead">הקלד סימול, למשל NVDA.</p>
-  <form class="look" id="look">
-    <input id="sym" aria-label="סימול מניה" value="NVDA" autocomplete="off" spellcheck="false" maxlength="12">
-    <button class="btn">בדוק</button>
-  </form>
-  <div id="sumbox"></div>
-  <div id="mine"></div>
-  <div id="fundbox"></div>
-  <h2 class="gap">דגלים אדומים</h2>
+  <div id="sumbox"><p class="note">טוען…</p></div>
+  <details id="det">
+    <summary>הצג את כל הפרטים</summary>
+    <div id="mine"></div>
+    <div id="fundbox"></div>
+    <h2 class="gap">דגלים אדומים</h2>
   <p class="lead">לפני כל קנייה, עבור על כל כרטיס.</p>
   <ul class="check">
     <li><span class="badge b-red">סיכון גבוה</span><b>מחיר מתחת ל- 5 דולר</b>מניות "פני" זזות בקלות מכסף קטן, וקבוצות משתמשות בזה כדי לנפח ולמכור לך.</li>
@@ -174,6 +218,7 @@ footer{font-size:13px;line-height:18px;padding:var(--s4);border-top:1px solid va
   </div>
   <h2 class="gap">מקורות נוספים</h2>
   <div class="links" id="ext"></div>
+  </details>
 </section>
 
 <section id="v-live" hidden>
@@ -241,7 +286,7 @@ function drawHeat(){
 
 /* single stock */
 let sym=store.get('sym','NVDA');
-const symIn=document.getElementById('sym');symIn.value=sym;
+const symIn=document.getElementById('sym');
 function drawStock(){
   const s=sym.replace(/[^A-Z0-9.\-]/g,'');
   const q=encodeURIComponent(s);
@@ -252,11 +297,17 @@ function drawStock(){
     ['TradingView: עמוד מלא',`https://www.tradingview.com/symbols/${q}/`]];
   document.getElementById('ext').innerHTML=L.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join('');
   renderMine(s);
+  const det=document.getElementById('det');det.open=false;tvFor='';
+}
+let tvFor='';
+function loadTV(){const s=sym;if(tvFor===s)return;tvFor=s;
     tv('chart','advanced-chart',{autosize:true,symbol:s,interval:'D',timezone:'Asia/Jerusalem',theme:T(),style:'1',allow_symbol_change:true,calendar:false,hide_volume:false,support_host:'https://www.tradingview.com'});
   tv('fin','financials',{symbol:s,displayMode:'regular',width:'100%',height:'100%'});
   tv('ta','technical-analysis',{symbol:s,interval:'1D',width:'100%',height:'100%',showIntervalTabs:true,displayMode:'single'});
 }
-document.getElementById('look').addEventListener('submit',e=>{e.preventDefault();const v=symIn.value.trim().toUpperCase();if(!v)return;sym=v;store.set('sym',v);drawStock()});
+document.getElementById('det').addEventListener('toggle',e=>{if(e.target.open)loadTV()});
+function openStock(v){sym=v;store.set('sym',v);if(location.hash==='#stock'){drawStock();drawn.stock=1;scrollTo(0,0)}else{drawn.stock=0;location.hash='stock'}}
+document.getElementById('look').addEventListener('submit',e=>{e.preventDefault();const v=symIn.value.trim().toUpperCase();if(!v)return;symIn.value='';symIn.blur();openStock(v)});
 
 /* glossary */
 const G=[['10-Q / 10-K','דוח רבעוני / דוח שנתי שחברה חייבת להגיש לרשות ניירות הערך (SEC).<br>שם רואים הכנסות, הפסדים ומזומן.'],
@@ -296,8 +347,31 @@ function fmtD(d){const x=il(d);return `${P2(x.getDate())}/${P2(x.getMonth()+1)}/
 function fmtT(d){const x=il(d);return `${P2(x.getHours())}:${P2(x.getMinutes())}`}
 function ymd(v){return typeof v==='string'&&v.length>=10?`${v.slice(8,10)}/${v.slice(5,7)}/${v.slice(0,4)}`:''}
 function ago(iso){if(!iso)return'';const d=new Date(iso);return `${fmtD(d)}, ${fmtT(d)}`}
+
+async function loadHome(){
+  if(!SCAN){try{SCAN=await getJSON('data/scan.json')}catch(e){SCAN=null}}
+  const mood=document.getElementById('mood');
+  if(!SCAN||!SCAN.buckets){mood.innerHTML='<p class="note">הנתונים נטענים.<br>נסה לרענן בעוד כמה דקות.</p>';return}
+  const b=SCAN.breadth,spy=(SCAN.market||[]).find(x=>x.s==='SPY');
+  const pct=Math.round(b.pos/b.n*100);
+  let c='y',head='יום שקט בשוק';
+  if(spy){if(spy.chg>=0.5){c='g';head='יום חיובי בשוק'}else if(spy.chg<=-0.5){c='r';head='יום שלילי בשוק'}}
+  const l2=spy?`מדד S&P 500 ${spy.chg>=0?'עלה':'ירד'} ב- ${fx(Math.abs(spy.chg),1)}% ביום המסחר האחרון.`:'';
+  const l3=spy?(spy.mom>=1?'המגמה הכללית של השוק עולה.':spy.mom<=-1?'המגמה הכללית של השוק יורדת, אז כדאי להיזהר עם קניות חדשות.':'המגמה הכללית של השוק לא ברורה.'):'';
+  mood.innerHTML=`<div class="panel"><p class="moodline">${lt(c)}${head}</p><p style="margin:0">${l2}<br>${l3}<br>${pct}% מהמניות בארה"ב במגמה עולה.</p></div>`;
+  const order=['quality','breakout','catalyst'],seen=new Set(),top=[];
+  for(const id of order){const bk=SCAN.buckets.find(x=>x.id===id);if(!bk)continue;
+    for(const x of bk.items){if(top.length>=5)break;if(seen.has(x.s)||x.risk>=3||(x.rsi||0)>=80)continue;seen.add(x.s);top.push(x)}}
+  document.getElementById('top5').innerHTML=top.length?top.map(x=>{
+    const c=x.mom>=2&&x.risk<=1?'g':'y';
+    const t=x.mom>=2?'עולה בעקביות כבר חודשים':'במגמה עולה';
+    const h=x.offhi>-1?'ונמצאת בשיא של השנה':`ונמצאת ${fx(Math.abs(x.offhi),0)}% מתחת לשיא של השנה`;
+    return `<button type="button" class="pick" data-go="${esc(x.s)}">${lt(c)}<span class="ps">${esc(x.s)}</span><span class="pn">${esc(x.name)}</span><span class="pw">${t} ${h}.</span></button>`}).join('')
+    :'<p class="note">היום אף מניה לא עברה את המסננים.<br>זה תקין: עדיף ריק מאשר מניה גרועה.</p>';
+  document.getElementById('upd2').innerHTML='עודכן: '+esc(ago(SCAN.updated))+'.<br>מתעדכן כל חצי שעה בזמן המסחר.';
+}
 async function loadPicks(){
-  try{SCAN=await getJSON('data/scan.json')}catch(e){SCAN=null}
+  if(!SCAN){try{SCAN=await getJSON('data/scan.json')}catch(e){SCAN=null}}
   if(!SCAN||!SCAN.buckets||!SCAN.buckets.length){document.getElementById('cards').innerHTML='<p class="note">הסריקה הראשונה רצה עכשיו.<br>נסה לרענן בעוד כמה דקות.</p>';return}
   const b=SCAN.breadth,M=SCAN.market||[];
   const mk=M.map(x=>`<div class="stat"><b>${x.chg>=0?'+':''}${fx(x.chg,1)}%</b><span>${esc(x.label)}</span><small><span class="lt ${x.mom>=1?'g':x.mom<=-1?'r':'y'}"></span>${esc(x.momL)}</small></div>`).join('');
@@ -321,7 +395,8 @@ function card(x){
    <button type="button" data-go="${esc(x.s)}">בדיקה מלאה ←</button></article>`;
 }
 document.getElementById('bk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;bk=b.dataset.k;store.set('bk',bk);drawBucket()});
-document.getElementById('cards').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;sym=b.dataset.go;store.set('sym',sym);symIn.value=sym;drawn.stock=0;location.hash='stock'});
+document.getElementById('cards').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)openStock(b.dataset.go)});
+document.getElementById('top5').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)openStock(b.dataset.go)});
 
 async function renderMine(s){
   const el=document.getElementById('mine');
@@ -415,11 +490,22 @@ async function renderFund(s,o){
   const rk=o?(o.risk>=3?['r','סיכון גבוה']:o.risk==2?['y','סיכון בינוני']:['g','סיכון רגיל']):['r','מחוץ לסריקה: סיכון גבוה'];
   const verdict=tech[0]==='g'&&biz[0]==='g'?'חברה בריאה במגמה עולה.<br>שווה בדיקה מעמיקה.':tech[0]==='g'&&biz[0]==='r'?'המחיר עולה, אבל העסק חלש.<br>ייתכן שזה הייפ, זהירות.':tech[0]==='r'&&biz[0]==='g'?'עסק טוב, אבל המחיר במגמה יורדת.<br>עדיף לחכות שהמגמה תתהפך.':tech[0]==='r'?'מגמה יורדת.<br>אין סיבה למהר.':'תמונה מעורבת.<br>כדאי לעבור על הפרטים למטה.';
   const name=(f&&f.longName)||(o&&o.name)||s;
-  sum.innerHTML=`<div class="panel sum"><div class="sumhead"><div><div class="big" style="direction:ltr;text-align:start">${esc(s)}</div><div>${esc(name)}</div></div>
-    <div class="lights"><div>${lt(tech[0])}<b>מגמה</b><span>${esc(tech[1])}</span></div><div>${lt(biz[0])}<b>העסק</b><span>${esc(biz[1])}</span></div><div>${lt(rk[0])}<b>סיכון</b><span>${esc(rk[1])}</span></div></div></div>
+  let an=['n','אין עדיין נתוני אנליסטים.'];
+  if(f&&f.rec&&f.rec.length){const r=f.rec[0],tot=r.sb+r.b+r.h+r.s+r.ss,buy=r.sb+r.b;if(tot){const p=buy/tot;an=[p>=.6?'g':p>=.4?'y':'r',`${buy} מתוך ${tot} אנליסטים ממליצים לקנות.`]}}
+  const T1={2:'המחיר עולה בעקביות כבר חודשים.',1:'המחיר במגמה עולה.',0:'למחיר אין כיוון ברור כרגע.','-1':'המחיר במגמה יורדת.','-2':'המחיר יורד בעקביות כבר חודשים.'};
+  const tr=[tech[0],o?T1[o.mom]:'אין לנו נתוני מחיר למניה הזו.'];
+  const bz=[biz[0],{g:'רוב המדדים העסקיים טובים: החברה רווחית ובריאה.',y:'חלק מהמדדים העסקיים טובים וחלק חלשים.',r:'יש כמה סימני אזהרה בעסק עצמו.',n:'עדיין אין לנו נתונים על העסק.'}[biz[0]]];
+  const rs=[rk[0],!o?'מניה קטנה מאוד, מחוץ לסריקה שלנו.':o.risk>=3?'מניה קטנה או זולה, יכולה לזוז חזק לשני הכיוונים.':o.risk==2?'חברה בינונית, עם תנודות בינוניות.':'חברה גדולה ויציבה יחסית.'];
+  const all=[tr[0],bz[0],rs[0]];
+  const overall=all.includes('r')?'r':(tr[0]==='g'&&bz[0]==='g')?'g':'y';
+  const lab={g:'נראית טוב לבדיקה',y:'לבדוק בזהירות',r:'לא עכשיו'}[overall];
+  const about=f&&f.he?f.he.split(/(?<=\.)\s/)[0]:'';
+  sum.innerHTML=`<div class="panel vbox"><div class="vs">${esc(s)}</div><div class="vn">${esc(name)}</div>
+    <div class="vlabel">${lt(overall)}${lab}</div>
     <p class="verdict">${escBr(verdict)}</p>
-    ${f&&f.he?`<h3>מי החברה ומה היא עושה</h3><p style="margin:0">${esc(f.he)}</p>`:f&&f.en?`<h3>מי החברה</h3><p class="ltr" style="margin:0;text-align:left">${esc(f.en)}</p>`:''}
-    ${f?`<p class="hint">${[f.sector,f.industry,f.country].filter(Boolean).map(esc).join(' · ')}${f.fullTimeEmployees?` · ${Number(f.fullTimeEmployees).toLocaleString('en-US')} עובדים`:''}${f.website?` · <a href="${esc(f.website)}" target="_blank" rel="noopener">אתר החברה</a>`:''}</p>`:''}</div>`;
+    ${about?`<p class="about">${esc(about)}</p>`:''}</div>
+   <h2 class="gap">למה</h2>
+   <div class="why">${[['מגמה',tr],['בריאות העסק',bz],['אנליסטים',an],['סיכון',rs]].map(([t,[c,x]])=>`<div class="wrow">${lt(c)}<b>${t}</b><span>${esc(x)}</span></div>`).join('')}</div>`;
   box.innerHTML=f?`<div class="panel"><h3>בריאות העסק (פונדמנטלס)</h3><table class="ma"><tbody>${rows.map(r=>`<tr><td>${lt(r.c)} ${esc(r.l)}<div class="hint">${escBr(r.h)}</div></td><td class="n">${esc(r.v)}</td></tr>`).join('')}</tbody></table>
     <p class="hint">ירוק = טוב, צהוב = בינוני, אדום = אזהרה.<br>נתונים מ- ${esc(ymd(f.asof))}${f.mostRecentQuarter?`, הרבעון האחרון שדווח הסתיים ב- ${fmtD(new Date(f.mostRecentQuarter*1000))}`:''}.</p></div>`
    :`<div class="panel"><h3>בריאות העסק (פונדמנטלס)</h3><p class="hint">עדיין אין לנו ניתוח מוכן למניה הזו (המערכת מכסה בהדרגה חברות מעל מיליארד דולר).<br>בינתיים, טבלת הדוחות של TradingView למטה מציגה את המספרים.</p></div>`;
@@ -444,12 +530,13 @@ document.getElementById('livetabs').addEventListener('click',e=>{const b=e.targe
 
 /* routing: draw each heavy widget only when its view opens */
 const drawn={};
-const views={picks:loadPicks,stock:drawStock,live:drawLive,learn:()=>{}};
+const views={home:loadHome,more:()=>{},picks:loadPicks,stock:drawStock,live:drawLive,learn:()=>{}};
 const OLD={scan:'live',heatmap:'live',calendar:'live',movers:'live'};
+const NAVOF={home:'home',stock:'',more:'more',picks:'more',live:'more',learn:'more'};
 function route(){
-  let v=location.hash.slice(1);if(OLD[v])v=OLD[v];if(!views[v])v='picks';
+  let v=location.hash.slice(1);if(OLD[v])v=OLD[v];if(!views[v])v='home';
   for(const k in views)document.getElementById('v-'+k).hidden=k!==v;
-  for(const a of document.querySelectorAll('nav a')){if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+  for(const a of document.querySelectorAll('nav a')){if(a.getAttribute('href')==='#'+NAVOF[v])a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
   if(!drawn[v]){views[v]();drawn[v]=1}
 }
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
@@ -472,6 +559,7 @@ clock();setInterval(clock,30000);
 {const q=new URLSearchParams(location.search).get('tvwidgetsymbol');
  if(q){const t=q.split(':').pop().toUpperCase().replace(/[^A-Z0-9.\-]/g,'');if(t){sym=t;store.set('sym',t);symIn.value=t}
   history.replaceState(null,'',location.pathname+'#stock')}}
+document.querySelector('.morelist').addEventListener('click',e=>{const a=e.target.closest('[data-live]');if(a){live=a.dataset.live;store.set('live',live);drawn.live=0}});
 route();
 }
 </script>
