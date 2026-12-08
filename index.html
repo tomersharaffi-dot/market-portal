@@ -107,9 +107,15 @@ h2.gap{margin-top:var(--s6)}
 .grid .tvbox{margin:0}
 .stat small{display:block;font-size:13px;line-height:18px;font-weight:700;margin-top:4px}
 .mbox,#fundbox .panel,#sumbox .panel{margin-bottom:var(--s4)}
-header form.look{margin:var(--s2p) 0 0;width:100%;max-width:520px}
-header form.look input{flex:1;width:auto;font-size:18px;text-transform:none}
-header form.look input::placeholder{color:#555;font-weight:500}
+form.look{max-width:560px;margin-inline:auto}
+details.how{max-width:760px;margin:var(--s3) auto 0;text-align:center}
+details.how summary{cursor:pointer;font-weight:700;text-decoration:underline}
+details.how p{text-align:start;background:var(--s2);border-radius:var(--rm);padding:var(--s3);margin:var(--s2p) 0 0}
+form.look input{flex:1;width:auto;font-size:18px;direction:rtl;text-align:right;unicode-bidi:plaintext}
+form.look input::placeholder{color:#555;font-weight:500;text-transform:none}
+.searchbox{max-width:760px;margin:var(--s6) auto 0;background:var(--s2);border-radius:var(--rm);padding:var(--s4) var(--s3);text-align:center}
+.searchbox h3{font-size:22px;margin:0}.searchbox p{margin:0 0 var(--s3)}.searchbox form.look{margin-bottom:0}
+.pick.sk{height:120px;cursor:default;opacity:.6}
 #mood .panel{text-align:center;padding:var(--s4) var(--s3)}
 .moodline{font-size:32px;line-height:38px;font-weight:900;margin:0 0 var(--s1)}
 .moodline .lt{width:18px;height:18px;vertical-align:1px}
@@ -147,11 +153,7 @@ footer{font-size:13px;line-height:18px;padding:var(--s4);border-top:1px solid va
 <body>
 <header>
   <h1>שוק ההון שלי</h1>
-  <p class="sub">מה שווה לבדוק היום, בעברית פשוטה</p>
-  <form class="look" id="look">
-    <input id="sym" aria-label="סימול מניה" placeholder="חיפוש מניה, למשל NVDA" autocomplete="off" spellcheck="false" maxlength="12">
-    <button class="btn">בדוק</button>
-  </form>
+  <p class="sub">שוק המניות האמריקאי, בעברית פשוטה</p>
 </header>
 <nav id="nav" aria-label="מדורים">
   <a href="#home">בית</a>
@@ -161,10 +163,21 @@ footer{font-size:13px;line-height:18px;padding:var(--s4);border-top:1px solid va
 
 <section id="v-home">
   <div id="mood"><p class="note">טוען…</p></div>
-  <h2 class="gap">שווה לבדוק היום</h2>
-  <p class="lead">5 המניות שעברו את המסננים הכי חזקים.<br>זו רשימה לבדיקה, לא המלצה לקנות.</p>
-  <div class="top5" id="top5"></div>
+  <h2 class="gap">בחרנו לך 5 מניות לבדיקה היום</h2>
+  <p class="lead">אלה המניות שעברו את המסננים הכי חזקים בסריקה של כל השוק.<br>זו רשימה לבדיקה, לא המלצה לקנות.</p>
+  <div class="top5" id="top5"><div class="pick sk"></div><div class="pick sk"></div><div class="pick sk"></div><div class="pick sk"></div><div class="pick sk"></div></div>
+  <details class="how"><summary>איך בחרנו?</summary>
+    <p>כל חצי שעה המערכת עוברת על כ- 4,100 מניות בארה"ב.<br>נשארות רק חברות גדולות (שווי מעל 2 מיליארד דולר, מחיר מעל 10 דולר).<br>המחיר צריך להיות מעל הממוצעים של 50, 150 ו- 200 יום, וממוצע 200 צריך לעלות.<br>המניה צריכה להיות עד 15% מתחת לשיא של השנה, וחזקה יותר מ- 80% מהמניות בשנה האחרונה.<br>העסק צריך לצמוח ולהרוויח (או לייצר מזומן).<br>מניות מסוכנות ומניות שעלו מהר מדי (RSI מעל 80) יוצאות.<br>מה שנשאר מדורג לפי החוזק, ו- 5 הראשונות מוצגות כאן.</p>
+  </details>
   <p class="note" id="upd2"></p>
+  <div class="searchbox">
+    <h3>יש לך מניה בראש?</h3>
+    <p>חפש אותה כאן וקבל בדיקה מלאה.</p>
+    <form class="look" id="look">
+      <input id="sym" dir="rtl" aria-label="סימול מניה" placeholder="סימול המניה, למשל &#x2066;NVDA&#x2069;" autocomplete="off" spellcheck="false" maxlength="12">
+      <button class="btn">בדוק</button>
+    </form>
+  </div>
 </section>
 
 <section id="v-more" hidden>
@@ -191,6 +204,10 @@ footer{font-size:13px;line-height:18px;padding:var(--s4);border-top:1px solid va
 </section>
 
 <section id="v-stock" hidden>
+  <form class="look" id="look2">
+    <input id="sym2" dir="rtl" aria-label="סימול מניה" placeholder="בדיקת מניה אחרת, למשל &#x2066;AAPL&#x2069;" autocomplete="off" spellcheck="false" maxlength="12">
+    <button class="btn">בדוק</button>
+  </form>
   <div id="sumbox"><p class="note">טוען…</p></div>
   <details id="det">
     <summary>הצג את כל הפרטים</summary>
@@ -307,7 +324,7 @@ function loadTV(){const s=sym;if(tvFor===s)return;tvFor=s;
 }
 document.getElementById('det').addEventListener('toggle',e=>{if(e.target.open)loadTV()});
 function openStock(v){sym=v;store.set('sym',v);if(location.hash==='#stock'){drawStock();drawn.stock=1;scrollTo(0,0)}else{drawn.stock=0;location.hash='stock'}}
-document.getElementById('look').addEventListener('submit',e=>{e.preventDefault();const v=symIn.value.trim().toUpperCase();if(!v)return;symIn.value='';symIn.blur();openStock(v)});
+for(const [f,i] of [['look','sym'],['look2','sym2']])document.getElementById(f).addEventListener('submit',e=>{e.preventDefault();const el=document.getElementById(i);const v=el.value.trim().toUpperCase().replace(/[^A-Z0-9.\-]/g,'');if(!v)return;el.value='';el.blur();openStock(v)});
 
 /* glossary */
 const G=[['10-Q / 10-K','דוח רבעוני / דוח שנתי שחברה חייבת להגיש לרשות ניירות הערך (SEC).<br>שם רואים הכנסות, הפסדים ומזומן.'],
@@ -356,7 +373,7 @@ async function loadHome(){
   const pct=Math.round(b.pos/b.n*100);
   let c='y',head='יום שקט בשוק';
   if(spy){if(spy.chg>=0.5){c='g';head='יום חיובי בשוק'}else if(spy.chg<=-0.5){c='r';head='יום שלילי בשוק'}}
-  const l2=spy?`מדד S&P 500 ${spy.chg>=0?'עלה':'ירד'} ב- ${fx(Math.abs(spy.chg),1)}% ביום המסחר האחרון.`:'';
+  const l2=spy?`מדד <bdi>S&amp;P 500</bdi> ${spy.chg>=0?'עלה':'ירד'} ב- ${fx(Math.abs(spy.chg),1)}% ביום המסחר האחרון.`:'';
   const l3=spy?(spy.mom>=1?'המגמה הכללית של השוק עולה.':spy.mom<=-1?'המגמה הכללית של השוק יורדת, אז כדאי להיזהר עם קניות חדשות.':'המגמה הכללית של השוק לא ברורה.'):'';
   mood.innerHTML=`<div class="panel"><p class="moodline">${lt(c)}${head}</p><p style="margin:0">${l2}<br>${l3}<br>${pct}% מהמניות בארה"ב במגמה עולה.</p></div>`;
   const order=['quality','breakout','catalyst'],seen=new Set(),top=[];

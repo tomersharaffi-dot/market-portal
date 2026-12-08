@@ -140,6 +140,15 @@ def main():
         rk, rl = risk(m, u["mcap"])
         rows.append({"s": s, **u, **m, "mom": mk, "momL": ml, "risk": rk, "riskL": rl, "earn": ern.get(s) or ""})
     df = pd.DataFrame(rows)
+    # business quality from the fundamentals cache: growing, and profitable or cash-generating
+    def fq(sym):
+        try:
+            f = json.load(open(f"data/f/{sym}.json"))
+        except Exception:
+            return False
+        g, m, fcf = f.get("revenueGrowth"), f.get("profitMargins"), f.get("freeCashflow")
+        return bool(g is not None and g > 0 and ((m is not None and m > 0) or (fcf is not None and fcf > 0)))
+    df["fq"] = df["s"].map(fq)
     w = (0.4 * df["r3m"].fillna(0) + 0.2 * df["r6m"].fillna(0) + 0.4 * df["r12m"].fillna(df["r6m"]).fillna(0))
     df["rs"] = (w.rank(pct=True) * 99).round().astype(int)
 
@@ -169,8 +178,8 @@ def main():
 
     buckets = [
         {"id": "quality", "title": "מומנטום חזק ואיכותי",
-         "desc": "חברות גדולות ונזילות במגמת עלייה ברורה: מעל כל הממוצעים, עד 15% מהשיא, וחזקות מ- 80% מהשוק.",
-         "items": pick("mom == 2 and p >= 10 and mcap >= 2e9 and offhi >= -15 and rs >= 80", "rs", 20)},
+         "desc": "חברות גדולות ונזילות במגמת עלייה ברורה: מעל כל הממוצעים, עד 15% מהשיא, וחזקות מ- 80% מהשוק. העסק עצמו צומח ומרוויח.",
+         "items": pick("mom == 2 and p >= 10 and mcap >= 2e9 and offhi >= -15 and rs >= 80 and fq", "rs", 20)},
         {"id": "breakout", "title": "לפני פריצה",
          "desc": "צמודות לשיא השנתי (עד 3%) עם נפח מסחר של פי 1.5 ומעלה מהרגיל. לעיתים זה הרגע שבו מניה יוצאת לדרך.",
          "items": pick("mom >= 1 and offhi >= -3 and vr >= 1.5 and p >= 5 and mcap >= 300e6 and dvol >= 5e6", "vr", 15)},
