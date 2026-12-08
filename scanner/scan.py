@@ -97,7 +97,7 @@ def metrics(df):
     ud = upv / dnv if dnv else None
     return {"p": p, "chg": (p / c.iloc[-2] - 1) * 100, "ma50": ma[50], "ma100": ma[100], "ma150": ma[150], "ma200": ma[200],
             "ma200up": (ma[200] is not None and ma200_prev is not None and ma[200] > ma200_prev),
-            "hi": hi, "lo": lo, "offhi": (p / hi - 1) * 100, "uplo": (p / lo - 1) * 100,
+            "hi": hi, "lo": lo, "hid": str(c.iloc[-252:].idxmax().date()), "lod": str(c.iloc[-252:].idxmin().date()), "offhi": (p / hi - 1) * 100, "uplo": (p / lo - 1) * 100,
             "r1m": ret(21), "r3m": ret(63), "r6m": ret(126), "r12m": ret(250),
             "vr": (v.iloc[-1] / avgv) if avgv else None, "rsi": rsi, "ud": ud, "vol": v.iloc[-1], "avgv": avgv, "dvol": avgv * c.iloc[-50:].mean() if avgv else None}
 
@@ -204,8 +204,8 @@ def main():
                "above200": int((df["p"] > df["ma200"]).sum()), "with200": int(df["ma200"].notna().sum())}
     json.dump({"updated": now, "breadth": breadth, "market": market, "buckets": buckets}, open("data/scan.json", "w"), ensure_ascii=False, separators=(",", ":"))
     lookup = {x["s"]: [x["name"], r2(x["p"]), r2(x["ma50"]), r2(x["ma100"]), r2(x["ma150"]), r2(x["ma200"]), int(x["mom"]),
-                       int(x["rs"]), r2(x["offhi"], 1), int(x["risk"]), r2(x["mcap"] / 1e9, 2), x["earn"] or None, r2(x["rsi"], 0), r2(x["vr"], 1), r2(x["ud"], 2), r2(x["hi"]), r2(x["lo"]), r2(x["chg"], 1), x["sector"]] for _, x in df.iterrows()}
-    json.dump({"updated": now, "cols": ["name", "p", "ma50", "ma100", "ma150", "ma200", "mom", "rs", "offhi", "risk", "mcapB", "earn", "rsi", "vr", "ud", "hi", "lo", "chg", "sector"],
+                       int(x["rs"]), r2(x["offhi"], 1), int(x["risk"]), r2(x["mcap"] / 1e9, 2), x["earn"] or None, r2(x["rsi"], 0), r2(x["vr"], 1), r2(x["ud"], 2), r2(x["hi"]), r2(x["lo"]), r2(x["chg"], 1), x["sector"], x["hid"], x["lod"]] for _, x in df.iterrows()}
+    json.dump({"updated": now, "cols": ["name", "p", "ma50", "ma100", "ma150", "ma200", "mom", "rs", "offhi", "risk", "mcapB", "earn", "rsi", "vr", "ud", "hi", "lo", "chg", "sector", "hid", "lod"],
                "d": lookup}, open("data/all.json", "w"), ensure_ascii=False, separators=(",", ":"))
     print("done", breadth, [len(b["items"]) for b in buckets], file=sys.stderr)
 

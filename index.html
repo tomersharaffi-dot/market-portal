@@ -134,8 +134,16 @@ form.look input::placeholder{color:#555;font-weight:500;text-transform:none}
 #mood .panel{text-align:center;padding:var(--s4) var(--s3)}
 .moodline{font-size:32px;line-height:38px;font-weight:900;margin:0 0 var(--s1)}
 .moodline .lt{width:18px;height:18px;vertical-align:1px}
-.top5{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
-.pick{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"l s" "l n" "l w";column-gap:var(--s2p);align-items:center;text-align:start;width:100%;font:inherit;color:var(--ink);background:var(--s2);border:0;border-radius:var(--rm);padding:var(--s3);cursor:pointer}
+.top5{display:grid;gap:var(--s4);grid-template-columns:repeat(3,1fr)}
+@media(max-width:1000px){.top5{grid-template-columns:repeat(2,1fr)}}@media(max-width:640px){.top5{grid-template-columns:1fr}}
+.pick{align-content:start}.pick .pw{display:block}.pick .pw span{display:block}.pick .pgo{grid-area:g;font-size:15px;font-weight:700;margin-top:var(--s2p);text-decoration:underline}
+.exg{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));margin:0 0 var(--s4)}
+.ex{background:var(--paper);border:1px solid var(--line);border-radius:var(--rm);padding:var(--s3)}
+.exh{display:flex;align-items:center;gap:10px}.exh .lt{width:16px;height:16px;margin:0;flex:none}.exh b{font-size:19px;line-height:26px;flex:1}
+.exv{font-size:22px;line-height:26px;font-weight:900;direction:ltr;unicode-bidi:isolate}
+.ex dl{margin:var(--s1) 0 0}.ex dt{font-size:14px;line-height:20px;font-weight:900;margin-top:var(--s2p)}.ex dd{margin:0;font-size:16px;line-height:24px}
+h3.exs{font-size:22px;margin:var(--s4) 0 var(--s2p)}
+.pick{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"l s" "l n" "l w" "l g";column-gap:var(--s2p);align-items:center;text-align:start;width:100%;font:inherit;color:var(--ink);background:var(--s2);border:0;border-radius:var(--rm);padding:var(--s3);cursor:pointer}
 .pick .lt{grid-area:l;width:22px;height:22px;margin:0}
 .pick .ps{grid-area:s;font-size:28px;line-height:32px;font-weight:900;direction:ltr;text-align:right}
 .pick .pn{grid-area:n;font-size:13px;line-height:18px;direction:ltr;text-align:right}
@@ -178,11 +186,11 @@ footer{font-size:13px;line-height:18px;padding:var(--s4);border-top:1px solid va
 
 <section id="v-home">
   <div id="mood"><p class="note">טוען…</p></div>
-  <h2 class="gap">בחרנו לך 5 מניות לבדיקה היום</h2>
+  <h2 class="gap">בחרנו לך 6 מניות לבדיקה היום</h2>
   <p class="lead">אלה המניות שעברו את המסננים הכי חזקים בסריקה של כל השוק.<br>זו רשימה לבדיקה, לא המלצה לקנות.</p>
-  <div class="top5" id="top5"><div class="pick sk"></div><div class="pick sk"></div><div class="pick sk"></div><div class="pick sk"></div><div class="pick sk"></div></div>
+  <div class="top5" id="top5"><div class="pick sk"></div><div class="pick sk"></div><div class="pick sk"></div><div class="pick sk"></div><div class="pick sk"></div><div class="pick sk"></div></div>
   <details class="how"><summary>איך בחרנו?</summary>
-    <p>כל חצי שעה המערכת עוברת על כ- 4,100 מניות בארה"ב.<br>נשארות רק חברות גדולות (שווי מעל 2 מיליארד דולר, מחיר מעל 10 דולר).<br>המחיר צריך להיות מעל הממוצעים של 50, 150 ו- 200 יום, וממוצע 200 צריך לעלות.<br>המניה צריכה להיות עד 15% מתחת לשיא של השנה, וחזקה יותר מ- 80% מהמניות בשנה האחרונה.<br>העסק צריך לצמוח ולהרוויח (או לייצר מזומן).<br>מניות מסוכנות ומניות שעלו מהר מדי (RSI מעל 80) יוצאות.<br>מה שנשאר מדורג לפי החוזק, ו- 5 הראשונות מוצגות כאן.</p>
+    <p>כל חצי שעה המערכת עוברת על כ- 4,100 מניות בארה"ב.<br>נשארות רק חברות גדולות (שווי מעל 2 מיליארד דולר, מחיר מעל 10 דולר).<br>המחיר צריך להיות מעל הממוצעים של 50, 150 ו- 200 יום, וממוצע 200 צריך לעלות.<br>המניה צריכה להיות עד 15% מתחת לשיא של השנה, וחזקה יותר מ- 80% מהמניות בשנה האחרונה.<br>העסק צריך לצמוח ולהרוויח (או לייצר מזומן).<br>מניות מסוכנות ומניות שעלו מהר מדי (RSI מעל 80) יוצאות.<br>מה שנשאר מדורג לפי החוזק, ו- 6 הראשונות מוצגות כאן.</p>
   </details>
   <p class="note" id="upd2"></p>
   <div class="searchbox">
@@ -397,12 +405,11 @@ async function loadHome(){
   mood.innerHTML=`<div class="panel"><p class="moodline">${lt(c)}${head}</p><p style="margin:0">${l2}<br>${l3}<br>${pct}% מהמניות בארה"ב במגמה עולה.</p></div>`;
   const order=['quality','breakout','catalyst'],seen=new Set(),top=[];
   for(const id of order){const bk=SCAN.buckets.find(x=>x.id===id);if(!bk)continue;
-    for(const x of bk.items){if(top.length>=5)break;if(seen.has(x.s)||x.risk>=3||(x.rsi||0)>=80)continue;seen.add(x.s);top.push(x)}}
-  document.getElementById('top5').innerHTML=top.length?top.map(x=>{
+    for(const x of bk.items){if(top.length>=6)break;if(seen.has(x.s)||x.risk>=3||(x.rsi||0)>=80)continue;seen.add(x.s);top.push(x)}}
+  const FS=await Promise.all(top.map(x=>getJSON('data/f/'+encodeURIComponent(x.s)+'.json').catch(()=>null)));
+  document.getElementById('top5').innerHTML=top.length?top.map((x,k)=>{
     const c=x.mom>=2&&x.risk<=1?'g':'y';
-    const t=x.mom>=2?'עולה בעקביות כבר חודשים':'במגמה עולה';
-    const h=x.offhi>-1?'ונמצאת בשיא של השנה':`ונמצאת ${fx(Math.abs(x.offhi),0)}% מתחת לשיא של השנה`;
-    return `<button type="button" class="pick" data-go="${esc(x.s)}">${lt(c)}<span class="ps">${esc(x.s)}</span><span class="pn">${esc(shortName(x.name))}</span><span class="pw">${t} ${h}.</span></button>`}).join('')
+    return `<button type="button" class="pick" data-go="${esc(x.s)}">${lt(c)}<span class="ps">${esc(x.s)}</span><span class="pn">${esc(shortName(x.name))}</span><span class="pw">${pickWhy(x,FS[k]).map(t=>`<span>${t}</span>`).join('')}</span><span class="pgo">להסבר המלא ←</span></button>`}).join('')
     :'<p class="note">היום אף מניה לא עברה את המסננים.<br>זה תקין: עדיף ריק מאשר מניה גרועה.</p>';
   document.getElementById('upd2').innerHTML='עודכן: '+esc(ago(SCAN.updated))+'.<br>מתעדכן כל חצי שעה בזמן המסחר.';
 }
@@ -452,6 +459,84 @@ function maLine(o){
     <div class="pmark" style="left:${X(o.p).toFixed(1)}%"><span>מחיר היום</span><i></i></div>
   </div><p class="hint" style="text-align:center">משמאל זול יותר, מימין יקר יותר</p>`;
 }
+
+/* ---------- plain-Hebrew explainers ---------- */
+const B_=v=>`<bdi>${v}</bdi>`;
+const usd=v=>B_('$'+fx(v));
+const pcs=(v,d=0)=>B_(fx(Math.abs(v),d)+'%');
+const sent=t=>String(t).replace(/\. (?=\S)/g,'.<br>');
+function ex(t,v,c,what,here,good,watch){
+  return `<div class="ex"><div class="exh">${lt(c)}<b>${t}</b><span class="exv">${v}</span></div><dl>
+   <dt>מה זה</dt><dd>${sent(what)}</dd><dt>מה זה אומר כאן</dt><dd>${sent(here)}</dd>
+   <dt>${{g:'טוב',y:'בינוני',r:'לא טוב',n:'ניטרלי'}[c]}, ולמה</dt><dd>${sent(good)}</dd><dt>למה לשים לב</dt><dd>${sent(watch)}</dd></dl></div>`;
+}
+function pickWhy(x,f){
+  const L=[];
+  const tr=x.mom>=2?'עולה בעקביות כבר חודשים':'במגמה עולה';
+  L.push(x.offhi>-1?`${tr}, ונמצאת בשיא של השנה (${usd(x.hi)}).`:`${tr}, ${pcs(x.offhi)} מתחת לשיא של השנה (${usd(x.hi)}).`);
+  if(f&&f.revenueGrowth!=null){const g=f.revenueGrowth,prof=(f.profitMargins||0)>0,fcf=(f.freeCashflow||0)>0;
+    L.push((g>=0?`ההכנסות גדלו ב- ${pcs(g*100)} בשנה`:`ההכנסות ירדו ב- ${pcs(g*100)} בשנה`)+(prof?', והחברה רווחית.':fcf?', והחברה מייצרת מזומן.':', אבל החברה עדיין מפסידה.'));}
+  const today=new Date().toISOString().slice(0,10);
+  let an=null;if(f&&f.rec&&f.rec.length){const r=f.rec[0],t=r.sb+r.b+r.h+r.s+r.ss;if(t>=3)an=[r.sb+r.b,t]}
+  if(typeof x.earn==='string'&&x.earn>=today)L.push(`דוחות ב- ${ymd(x.earn)}: המחיר עלול לזוז חזק.`);
+  else if(x.vr>=1.5&&x.chg>0)L.push(`ביום האחרון נסחרה פי ${B_(fx(x.vr,1))} מהרגיל, בעלייה.`);
+  else if(an&&an[0]/an[1]>=.6)L.push(`${an[0]} מתוך ${an[1]} אנליסטים ממליצים לקנות.`);
+  else L.push(`חזקה יותר מ- ${B_(x.rs+'%')} מהמניות בשנה האחרונה.`);
+  return L;
+}
+function techEx(o){
+  const E=[],d200=o.ma200?(o.p/o.ma200-1)*100:null,d50=o.ma50?(o.p/o.ma50-1)*100:null;
+  if(o.hi!=null){const c=o.offhi>=-5?'g':o.offhi>=-20?'y':'r';
+    E.push(ex('השיא של השנה',usd(o.hi),c,
+      'המחיר הכי גבוה שהמניה הגיעה אליו ב- 12 החודשים האחרונים.',
+      `השיא היה ${usd(o.hi)}${o.hid?`, ב- ${ymd(o.hid)}`:''}. המניה עכשיו ${usd(o.p)}, `+(o.offhi>-1?'כלומר ממש בשיא.':`כלומר ירדה ${pcs(o.offhi)} מאז השיא.`),
+      {g:'קרוב לשיא = הקונים חזקים והמגמה חיובית. מניות חזקות נמצאות בדרך כלל ליד השיא שלהן.',y:'ירידה רגילה מהשיא. כל עוד המחיר מעל ממוצע 200, המגמה הגדולה עדיין בסדר.',r:'רחוקה מהשיא = המניה ירדה הרבה. צריך סיבה טובה מאוד להיכנס.'}[c],
+      `אם המחיר יעבור את ${usd(o.hi)}, זו "פריצה" לשיא חדש, ולעיתים קרובות ההתחלה של עוד עלייה. רמה טובה להתראה ב- Interactive.`))}
+  if(d200!=null){const c=d200>40?'y':d200>=0?'g':'r';
+    E.push(ex('ממוצע 200 יום',usd(o.ma200),c,
+      'המחיר הממוצע של המניה ב- 200 ימי המסחר האחרונים (בערך 10 חודשים). זה הקו הכי חשוב למגמה הארוכה.',
+      `המחיר עכשיו ${usd(o.p)}, ${d200>=0?'גבוה':'נמוך'} ב- ${pcs(d200)} מהממוצע.`+(o.mom>=1?' הממוצע עצמו עולה.':''),
+      {g:'מחיר מעל ממוצע 200 = המגמה השנתית עולה. רוב המשקיעים המקצועיים קונים רק מניות כאלה.',y:'המגמה עולה, אבל 40% מעל הממוצע זה מתוח. המניה עלולה לחזור קצת למטה לפני שתמשיך.',r:'מחיר מתחת לממוצע 200 = המגמה השנתית יורדת. לא קונים "כי זול".'}[c],
+      d200>=0?`אם המחיר יירד מתחת ל- ${usd(o.ma200)}, המגמה נשברת. כדאי להציב התראה.`:`אם המחיר יחזור מעל ${usd(o.ma200)}, זה סימן ראשון לשיפור.`))}
+  if(d50!=null){const c=d50>=0?'g':(d200!=null&&d200>=0?'y':'r');
+    E.push(ex('ממוצע 50 יום',usd(o.ma50),c,
+      'המחיר הממוצע ב- 50 ימי המסחר האחרונים (בערך 10 שבועות). מראה את המגמה הקצרה.',
+      `המחיר עכשיו ${d50>=0?'גבוה':'נמוך'} ב- ${pcs(d50)} מהממוצע.`,
+      {g:'מעל ממוצע 50 = הקונים שולטים בחודשיים האחרונים.',y:'ירידה זמנית בתוך מגמה ארוכה שעדיין עולה. זה קורה הרבה.',r:'מתחת לממוצע 50 ולממוצע 200: גם המגמה הקצרה וגם הארוכה למטה.'}[c],
+      d50>=0?`ירידה מתחת ל- ${usd(o.ma50)} היא אזהרה ראשונה. התראה טובה.`:`חזרה מעל ${usd(o.ma50)} = הקונים חוזרים.`))}
+  if(o.rsi!=null){const c=o.rsi>=70||o.rsi<=30?'y':'g';
+    E.push(ex('RSI (מד חום)',B_(fx(o.rsi,0)),c,
+      'מספר בין 0 ל- 100 שמראה כמה מהר המחיר זז ב- 14 הימים האחרונים.',
+      `ה- RSI עכשיו ${B_(fx(o.rsi,0))}.`,
+      o.rsi>=70?'מעל 70 = המניה "מחוממת". היא עלתה מהר מדי, ולעיתים קרובות באה אחר כך ירידה קטנה.':o.rsi<=30?'מתחת ל- 30 = המניה ירדה מהר מאוד. זה לא בהכרח הזדמנות, צריך לבדוק למה.':'בין 30 ל- 70 = קצב רגיל. לא מחוממת ולא קורסת.',
+      o.rsi>=70?'עדיף לחכות שה- RSI יירד מתחת ל- 70 לפני שנכנסים.':o.rsi<=30?'חזרה מעל 30 יכולה לסמן שהמכירות נרגעות.':'אם יעלה מעל 70, המניה מתחילה להתחמם.'))}
+  if(o.vr!=null){const c=o.vr>=1.5?(o.chg>0?'g':'r'):'n';
+    E.push(ex('נפח מסחר',B_(fx(o.vr,1)+'x'),c,
+      'כמה מניות נסחרו ביום האחרון, ביחס ליום רגיל. 1.0 = יום רגיל, 2.0 = פי שניים מהרגיל.',
+      `ביום האחרון נסחרו פי ${B_(fx(o.vr,1))} מהרגיל, והמחיר ${o.chg>=0?'עלה':'ירד'} ב- ${pcs(o.chg,1)}.`,
+      {g:'הרבה מסחר ביום של עלייה = קונים גדולים נכנסים. סימן חיובי.',r:'הרבה מסחר ביום של ירידה = מוכרים גדולים יוצאים. סימן אזהרה.',n:'יום רגיל. אין כאן אות מיוחד.'}[c],
+      'יום עם נפח פי 2 ומעלה אומר שקרה משהו: דוח, חדשות או קרן שנכנסת. כדאי לבדוק את החדשות למטה.'))}
+  if(o.ud!=null){const c=o.ud>=1.3?'g':o.ud<=0.77?'r':'y';
+    E.push(ex('לחץ קנייה',B_(fx(o.ud,2)),c,
+      'כמה מסחר היה בימים שהמניה עלתה, לעומת הימים שירדה, ב- 50 הימים האחרונים.',
+      o.ud>=1?`בימי עלייה נסחר פי ${B_(fx(o.ud,1))} יותר מאשר בימי ירידה.`:`בימי ירידה נסחר יותר מאשר בימי עלייה.`,
+      {g:'מעל 1.3 = הקונים חזקים, כנראה גם גופים גדולים.',y:'קרוב ל- 1 = מאוזן. אין צד ששולט.',r:'מתחת ל- 0.77 = המוכרים שולטים, גם אם המחיר עדיין מחזיק.'}[c],
+      'אם המספר יורד מתחת ל- 1 בזמן שהמחיר עולה, העלייה נשענת על מעט קונים.'))}
+  if(o.rs!=null){const c=o.rs>=80?'g':o.rs>=50?'y':'r';
+    E.push(ex('חוזק מול השוק',B_(o.rs+'/99'),c,
+      'משווה את הביצועים של המניה בשנה האחרונה לכל המניות בארה"ב.',
+      `המניה חזקה יותר מ- ${B_(o.rs+'%')} מהמניות בארה"ב.`,
+      {g:'מעל 80 = מובילת שוק. מניות מובילות נוטות להמשיך להוביל.',y:'באמצע: לא מובילה ולא נגררת.',r:'מתחת ל- 50 = חלשה יותר מרוב השוק.'}[c],
+      'אם המספר יורד מתחת ל- 70, המניה מאבדת את ההובלה.'))}
+  if(o.mcapB!=null){const c=o.mcapB>=10?'g':o.mcapB>=2?'y':'r';
+    const today=new Date().toISOString().slice(0,10),ue=typeof o.earn==='string'&&o.earn>=today;
+    E.push(ex('גודל החברה',B_('$'+fx(o.mcapB,1)+'B'),c,
+      'כמה שווה כל החברה בבורסה: המחיר כפול מספר המניות.',
+      `החברה שווה ${B_(fx(o.mcapB,1))} מיליארד דולר.`,
+      {g:'חברה גדולה: התנודות קטנות יחסית.',y:'חברה בינונית: יכולה לזוז חזק יותר מחברה גדולה.',r:'חברה קטנה: תנודות חדות לשני הכיוונים, וסיכון גבוה יותר.'}[c],
+      ue?`דוחות ב- ${ymd(o.earn)}. סביב דוחות המחיר יכול לקפוץ או לצנוח ב- 10% ויותר ביום אחד.`:'אין דוחות בשבועיים הקרובים.'))}
+  return E.join('');
+}
 async function renderMine(s){
   const el=document.getElementById('mine');
   if(!ALL){el.innerHTML='<p class="note">טוען נתונים…</p>';try{ALL=await getJSON('data/all.json')}catch(e){ALL={d:{},cols:[],none:1}}}
@@ -479,17 +564,11 @@ async function renderMine(s){
     <details class="sub"><summary>הצג מספרים</summary>
     <table class="ma"><tbody><tr><td>מחיר אחרון</td><td class="n big">$${fx(o.p)}</td><td>${pct(o.chg)} ביום האחרון</td></tr>${rows}</tbody></table>
     <p class="hint">ממוצע נע = המחיר הממוצע של המניה בתקופה.<br>מחיר מעל הממוצע = הקונים חזקים יותר בתקופה הזו.</p></details></div>
-   <div class="panel"><h3>נפח, לחץ קנייה וחוזק</h3><table class="ma"><tbody>
-    <tr><td>נפח יחסי<div class="hint">1.0 = יום רגיל. 2.0 = פי שניים מהרגיל</div></td><td class="n big">${fx(o.vr,1)}x</td><td>${o.vr>=1.5?'חריג: משהו קורה':'רגיל'}</td></tr>
-    <tr><td>לחץ קנייה (50 יום)<div class="hint">נפח בימי עלייה חלקי נפח בימי ירידה</div></td><td class="n big">${fx(o.ud,2)}</td><td>${udTxt}</td></tr>
-    <tr><td>RSI 14<div class="hint">0 עד 100.<br>מעל 70 מחומם, מתחת ל- 30 ירד חזק</div></td><td class="n big">${fx(o.rsi,0)}</td><td>${rsiTxt}</td></tr>
-    <tr><td>חוזק יחסי<div class="hint">חזקה מכמה אחוז מהמניות בשנה האחרונה</div></td><td class="n big">${Number(o.rs)}</td><td>${o.rs>=80?'מובילה':o.rs>=50?'בינונית':'חלשה'}</td></tr>
-    <tr><td>מהשיא השנתי</td><td class="n">${fx(o.offhi,1)}%</td><td>שיא $${fx(o.hi)} · שפל $${fx(o.lo)}</td></tr>
-    <tr><td>שווי שוק</td><td class="n">$${fx(o.mcapB,1)}B</td><td><span class="badge ${riskCls(o.risk)}">${['','סיכון רגיל','סיכון בינוני','סיכון גבוה'][o.risk]||''}</span>${earn}</td></tr>
-   </tbody></table></div>
    <div class="panel"><h3>רמות להתראה ב- Interactive</h3><p class="hint" style="margin-bottom:8px">באפליקציה: פתח את המניה ← Alert ← Price, והדבק את המספר.</p>
     <ul class="alerts">${lv.map(([l,v,h])=>`<li><div>${l}<div class="hint">${h}</div></div><div><code>${fx(v)}</code> <button class="copy" type="button" data-c="${fx(v).replace(/,/g,'')}">העתק</button></div></li>`).join('')}</ul></div>
   </div>
+  <h3 class="exs">כל נתון, בעברית פשוטה</h3>
+  <div class="exg">${techEx(o)}</div>
   <p class="note">נתוני הסריקה מ- ${esc(ago(ALL.updated))} (שעון ישראל).<br>הגרף למטה חי.</p>`;
   renderFund(s,o);
 }
@@ -503,21 +582,60 @@ const bn=v=>v==null?'—':Math.abs(v)>=1e9?'$'+(v/1e9).toFixed(1)+'B':'$'+(v/1e6
 const REC={strong_buy:'קנייה חזקה',buy:'קנייה',hold:'החזק',underperform:'תשואת חסר',sell:'מכירה',none:'—'};
 function fundRows(f,price){
   const R=[];
-  const add=(l,v,c,h)=>R.push({l,v,c,h});
-  add('הכנסות בשנה',bn(f.totalRevenue),'n','כמה כסף החברה מכניסה ממכירות בשנה');
-  const g=f.revenueGrowth;add('צמיחת הכנסות',pc(g),g==null?'n':g>=.15?'g':g>=0?'y':'r',g==null?'אין נתון':g>=.15?'העסק גדל מהר':g>=0?'גדל לאט':'ההכנסות מתכווצות: סימן אזהרה');
-  const e=f.earningsGrowth;add('צמיחת רווח',pc(e),e==null?'n':e>=.15?'g':e>=0?'y':'r',e==null?'אין נתון':e>=.15?'הרווח גדל מהר':e>=0?'גדל לאט':'הרווח ירד');
-  const m=f.profitMargins;add('רווח נקי מכל דולר מכירות',pc(m),m==null?'n':m>=.1?'g':m>=0?'y':'r',m==null?'אין נתון':m>=.1?'עסק רווחי':m>=0?'רווח דק':'החברה מפסידה כסף');
-  const pe=f.forwardPE;add('מכפיל רווח (Forward P/E)',pe==null?'—':pe.toFixed(1),pe==null||pe<=0?(m!=null&&m<0?'r':'n'):pe<=25?'g':pe<=50?'y':'r',pe==null||pe<=0?'אין רווח צפוי, אז אין מכפיל':pe<=25?'מחיר סביר ביחס לרווח':pe<=50?'יקרה: המשקיעים מצפים לצמיחה גבוהה':'יקרה מאוד: כל אכזבה תעלה ביוקר');
+  const add=(l,v,c,w,h,g,k)=>R.push({l,v,c,w,h,g,k});
+  const g=f.revenueGrowth,rv=f.totalRevenue;
+  if(rv!=null||g!=null){const c=g==null?'n':g>=.15?'g':g>=0?'y':'r';
+    add('הכנסות וצמיחה',B_(bn(rv)),c,'כמה כסף החברה מכניסה ממכירות בשנה, ובכמה זה השתנה לעומת השנה שעברה.',
+      `הכנסות של ${B_(bn(rv))} בשנה.`+(g==null?'':` ${g>=0?'עלייה':'ירידה'} של ${pcs(g*100)} לעומת השנה שעברה.`),
+      {g:'צמיחה מהירה: העסק מתרחב.',y:'צמיחה איטית: העסק יציב אבל לא דוהר.',r:'ההכנסות מתכווצות. זה סימן אזהרה.',n:'אין נתון על הצמיחה.'}[c],
+      'בדוח הבא: אם הצמיחה ממשיכה, המחיר נוטה לעלות. האטה מפתיעה מורידה את המחיר.')}
+  const m=f.profitMargins;
+  if(m!=null){const c=m>=.1?'g':m>=0?'y':'r';
+    add('רווחיות',B_(pc(m)),c,'כמה רווח נקי נשאר לחברה מכל דולר של מכירות.',
+      m>=0?`מכל דולר מכירות נשארים לחברה ${B_((m*100).toFixed(0))} סנט רווח.`:`על כל דולר מכירות החברה מפסידה ${B_(Math.abs(m*100).toFixed(0))} סנט.`,
+      {g:'עסק רווחי מאוד.',y:'רווח דק: החברה מרוויחה, אבל מעט.',r:'החברה מפסידה כסף.'}[c],
+      m<0?'חברה מפסידה צריכה להגיע לרווח. אחרת היא תצטרך לגייס כסף, וזה מוריד את מחיר המניה.':'שווה לבדוק בכל דוח שהרווחיות לא נשחקת.')}
+  const e=f.earningsGrowth;
+  if(e!=null){const c=e>=.15?'g':e>=0?'y':'r';
+    add('צמיחת הרווח',B_((e>=0?'+':'-')+pc(Math.abs(e))),c,'בכמה השתנה הרווח לעומת התקופה המקבילה בשנה שעברה.',
+      `הרווח ${e>=0?'עלה':'ירד'} ב- ${pcs(e*100)}.`,
+      {g:'הרווח גדל מהר. זה מה שמזיז מניות לאורך זמן.',y:'הרווח גדל לאט.',r:'הרווח ירד.'}[c],
+      'מניות עולות לאורך זמן בעיקר כשהרווח עולה.')}
+  const pe=f.forwardPE;
+  {const ok=pe!=null&&pe>0,c=!ok?(m!=null&&m<0?'r':'n'):pe<=25?'g':pe<=50?'y':'r';
+    add('מכפיל רווח',ok?B_(pe.toFixed(1)):'—',c,'כמה המשקיעים משלמים על כל דולר של רווח צפוי בשנה הקרובה. מספר גבוה = מניה יקרה.',
+      ok?`המשקיעים משלמים ${B_('$'+pe.toFixed(0))} על כל דולר רווח צפוי.`:'לחברה אין רווח צפוי, אז אין מכפיל.',
+      {g:'מחיר סביר ביחס לרווח.',y:'יקרה: המשקיעים מצפים לצמיחה גבוהה.',r:ok?'יקרה מאוד: כל אכזבה תעלה ביוקר.':'אין רווח, אז המחיר נשען רק על ציפיות.',n:'אין נתון.'}[c],
+      'מכפיל גבוה מחזיק רק כל עוד הצמיחה ממשיכה. אכזבה בדוח פוגעת חזק במניות יקרות.')}
   const cash=f.totalCash,debt=f.totalDebt;
-  add('מזומן מול חוב',`${bn(cash)} / ${bn(debt)}`,cash==null||debt==null?'n':cash>=debt?'g':debt<=cash*3?'y':'r',cash==null||debt==null?'אין נתון':cash>=debt?'יש יותר מזומן מחוב: מאזן חזק':debt<=cash*3?'חוב בינוני':'חוב גבוה ביחס למזומן');
-  const fcf=f.freeCashflow;let fc='n',fh='אין נתון';
-  if(fcf!=null){if(fcf>0){fc='g';fh='החברה מייצרת מזומן בעצמה'}else{const run=cash?cash/Math.abs(fcf):0;fc=run>=2?'y':'r';fh=run>=2?`שורפת מזומן, יש לה בערך ${run.toFixed(1)} שנים`:'שורפת מזומן ונשאר מעט: סכנת הנפקה ודילול'}}
-  add('תזרים מזומנים חופשי',bn(fcf),fc,fh);
-  const sh=f.shortPercentOfFloat;add('הימורים נגד המניה (שורט)',pc(sh),sh==null?'n':sh<.05?'g':sh<.15?'y':'r',sh==null?'אין נתון':sh<.05?'מעט משקיעים מהמרים נגדה':sh<.15?'כמות בינונית של הימורים נגד':'הרבה מהמרים שהיא תרד.<br>תנודתי מאוד');
-  const ins=f.heldPercentInstitutions;add('בידי גופים מוסדיים',pc(ins),ins==null?'n':ins>=.5?'g':ins>=.2?'y':'r',ins==null?'אין נתון':ins>=.5?'קרנות גדולות מחזיקות: אמון מקצועי':ins>=.2?'החזקה מוסדית בינונית':'כמעט אין מוסדיים: בעיקר משקיעים קטנים');
-  if(f.recommendationKey&&f.numberOfAnalystOpinions){const up=f.targetMeanPrice&&price?(f.targetMeanPrice/price-1):null;
-    add('דעת האנליסטים',`${REC[f.recommendationKey]||f.recommendationKey} (${f.numberOfAnalystOpinions})`,'n',up==null?'':`מחיר יעד ממוצע $${fx(f.targetMeanPrice)}, ${up>=0?'עוד':'מתחת ב-'} ${Math.abs(up*100).toFixed(0)}%${up>=0?' מעל המחיר':''}.<br>אנליסטים טועים הרבה`)}
+  if(cash!=null&&debt!=null){const c=cash>=debt?'g':debt<=cash*3?'y':'r';
+    add('מזומן מול חוב',B_(bn(cash)+' / '+bn(debt)),c,'כמה כסף יש לחברה בקופה, לעומת כמה היא חייבת.',
+      `בקופה ${B_(bn(cash))}, וחוב של ${B_(bn(debt))}.`,
+      {g:'יש יותר מזומן מחוב. המאזן חזק.',y:'חוב בינוני ביחס למזומן.',r:'חוב גבוה ביחס למזומן.'}[c],
+      'חוב גבוה מסוכן במיוחד כשהריבית גבוהה או כשהמכירות יורדות.')}
+  const fcf=f.freeCashflow;
+  if(fcf!=null){const run=cash&&fcf<0?cash/Math.abs(fcf):0,c=fcf>0?'g':run>=2?'y':'r';
+    add('תזרים מזומנים',B_(bn(fcf)),c,'כמה כסף נשאר לחברה בסוף השנה, אחרי כל ההוצאות וההשקעות.',
+      fcf>0?`החברה הכניסה ${B_(bn(fcf))} מזומן נטו בשנה האחרונה.`:`החברה שרפה ${B_(bn(Math.abs(fcf)))} בשנה האחרונה.`+(run?` עם הקופה הנוכחית יש לה בערך ${B_(run.toFixed(1))} שנים.`:''),
+      {g:'החברה מממנת את עצמה.',y:'שורפת מזומן, אבל יש לה מספיק לזמן מה.',r:'שורפת מזומן ונשאר מעט. יש סכנה שתנפיק מניות חדשות, וזה מוריד את המחיר.'}[c],
+      fcf>0?'כדאי שהמספר ימשיך לעלות משנה לשנה.':'לשים לב להודעות על הנפקה (Offering): זה הסימן לגיוס כסף.')}
+  const sh=f.shortPercentOfFloat;
+  if(sh!=null){const c=sh<.05?'g':sh<.15?'y':'r';
+    add('הימורים נגד המניה',B_(pc(sh)),c,'כמה מהמניות הסחירות מושאלות למשקיעים שמהמרים שהמחיר יירד (שורט).',
+      `${B_(pc(sh))} מהמניות מושקעות בהימור נגד.`,
+      {g:'מעט מהמרים נגדה.',y:'כמות בינונית של הימורים נגד.',r:'הרבה מהמרים שהיא תרד. המניה תהיה תנודתית מאוד.'}[c],
+      'כשמניה עם הרבה שורט עולה, המהמרים נאלצים לקנות, וזה מקפיץ את המחיר עוד יותר. זה עובד גם הפוך.')}
+  const ins=f.heldPercentInstitutions;
+  if(ins!=null){const c=ins>=.5?'g':ins>=.2?'y':'r';
+    add('גופים מוסדיים',B_(pc(ins)),c,'כמה מהמניות מוחזקות בידי קרנות, בנקים וקופות פנסיה.',
+      `${B_(pc(ins))} מהמניות בידי גופים מוסדיים.`,
+      {g:'הרבה קרנות מחזיקות: יש אמון מקצועי.',y:'החזקה מוסדית בינונית.',r:'כמעט אין מוסדיים: בעיקר משקיעים קטנים.'}[c],
+      'כשקרנות גדולות קונות, הן קונות לאורך זמן, וזה תומך במחיר.')}
+  if(f.recommendationKey&&f.numberOfAnalystOpinions&&f.targetMeanPrice&&price){const up=f.targetMeanPrice/price-1;
+    add('מחיר יעד של אנליסטים',usd(f.targetMeanPrice),'n','המחיר הממוצע שהאנליסטים חושבים שהמניה תגיע אליו בשנה הקרובה.',
+      `לפי ${f.numberOfAnalystOpinions} אנליסטים, היעד הממוצע ${up>=0?'גבוה':'נמוך'} ב- ${pcs(up*100)} מהמחיר הנוכחי.`,
+      'אנליסטים טועים הרבה, ולרוב מעדכנים את היעד אחרי שהמחיר כבר זז. זה נתון אחד מתוך הרבה.',
+      'שינוי חד ביעד (העלאה או הורדה) מזיז לפעמים את המניה באותו יום.')}
   return R;
 }
 
@@ -567,7 +685,7 @@ async function renderFund(s,o){
     ${about?`<p class="about">${esc(about)}</p>`:''}</div>
    <h2 class="gap">למה</h2>
    <div class="why">${[['מגמה',tr],['בריאות העסק',bz],['אנליסטים',an],['סיכון',rs]].map(([t,[c,x]])=>`<div class="wrow">${lt(c)}<b>${t}</b><span>${esc(x)}</span></div>`).join('')}</div>`;
-  box.innerHTML=f?`<div class="panel"><h3>בריאות העסק (פונדמנטלס)</h3><table class="ma"><tbody>${rows.map(r=>`<tr><td>${lt(r.c)} ${esc(r.l)}<div class="hint">${escBr(r.h)}</div></td><td class="n">${esc(r.v)}</td></tr>`).join('')}</tbody></table>
+  box.innerHTML=f?`<div class="panel"><h3>בריאות העסק (פונדמנטלס)</h3><div class="exg" style="margin-top:var(--s2p)">${rows.map(r=>ex(r.l,r.v,r.c,r.w,r.h,r.g,r.k)).join('')}</div>
     <p class="hint">ירוק = טוב, צהוב = בינוני, אדום = אזהרה.<br>נתונים מ- ${esc(ymd(f.asof))}${f.mostRecentQuarter?`, הרבעון האחרון שדווח הסתיים ב- ${fmtD(new Date(f.mostRecentQuarter*1000))}`:''}.</p></div>`
    :`<div class="panel"><h3>בריאות העסק (פונדמנטלס)</h3><p class="hint">עדיין אין לנו ניתוח מוכן למניה הזו (המערכת מכסה בהדרגה חברות מעל מיליארד דולר).<br>בינתיים, טבלת הדוחות של TradingView למטה מציגה את המספרים.</p></div>`;
   box.insertAdjacentHTML('beforeend',fhPanels(f));
