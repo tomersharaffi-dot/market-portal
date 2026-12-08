@@ -142,8 +142,10 @@ form.look input::placeholder{color:#555;font-weight:500;text-transform:none}
 .exh{display:flex;align-items:center;gap:10px}.exh .lt{width:16px;height:16px;margin:0;flex:none}.exh b{font-size:19px;line-height:26px;flex:1}
 .exv{font-size:22px;line-height:26px;font-weight:900;direction:ltr;unicode-bidi:isolate}
 .ex dl{margin:var(--s1) 0 0}.ex dt{font-size:14px;line-height:20px;font-weight:900;margin-top:var(--s2p)}.ex dd{margin:0;font-size:16px;line-height:24px}
+.vbox .vind{font-size:16px;line-height:24px;margin:var(--s2p) auto 0;max-width:62ch}
+.pick .pt{grid-area:t;font-size:14px;line-height:20px;margin-top:var(--s1)}
 h3.exs{font-size:22px;margin:var(--s4) 0 var(--s2p)}
-.pick{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"l s" "l n" "l w" "l g";column-gap:var(--s2p);align-items:center;text-align:start;width:100%;font:inherit;color:var(--ink);background:var(--s2);border:0;border-radius:var(--rm);padding:var(--s3);cursor:pointer}
+.pick{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"l s" "l n" "l t" "l w" "l g";column-gap:var(--s2p);align-items:center;text-align:start;width:100%;font:inherit;color:var(--ink);background:var(--s2);border:0;border-radius:var(--rm);padding:var(--s3);cursor:pointer}
 .pick .lt{grid-area:l;width:22px;height:22px;margin:0}
 .pick .ps{grid-area:s;font-size:28px;line-height:32px;font-weight:900;direction:ltr;text-align:right}
 .pick .pn{grid-area:n;font-size:13px;line-height:18px;direction:ltr;text-align:right}
@@ -168,7 +170,7 @@ details#det[open]>summary{background:var(--s2);color:var(--ink)}
 footer{font-size:13px;line-height:18px;padding:var(--s4);border-top:1px solid var(--line);max-width:1240px;margin:0 auto;text-align:center}
 @media(max-width:600px){.top5,.morelist,.why{gap:var(--s2p)}header{padding:var(--s4) var(--s2p) var(--s2p)}main{padding:var(--s3) var(--s2p) var(--s6)}
  h1{font-size:32px;line-height:38px}.lead,.sub{font-size:18px;line-height:27px}
- .grid,.cards,.mbox,.stats{gap:var(--s2p)}.stat b{font-size:40px;line-height:44px}
+ .grid,.cards,.mbox,.stats{gap:var(--s2p)}.stats{grid-template-columns:1fr 1fr}.stat b{font-size:32px;line-height:38px}
  .lights{grid-template-columns:1fr}.tall{height:72vh}.mid{height:460px}
  nav{justify-content:flex-start}}
 </style>
@@ -351,6 +353,162 @@ document.getElementById('det').addEventListener('toggle',e=>{if(e.target.open)lo
 function openStock(v){sym=v;store.set('sym',v);if(location.hash==='#stock'){drawStock();drawn.stock=1;scrollTo(0,0)}else{drawn.stock=0;location.hash='stock'}}
 for(const [f,i] of [['look','sym'],['look2','sym2']])document.getElementById(f).addEventListener('submit',e=>{e.preventDefault();const el=document.getElementById(i);const v=el.value.trim().toUpperCase().replace(/[^A-Z0-9.\-]/g,'');if(!v)return;el.value='';el.blur();openStock(v)});
 
+/* industry in plain Hebrew: [label, one short sentence] */
+const IND={
+'Agricultural Inputs':['חקלאות','דשנים, זרעים וחומרים לחקלאים.'],
+'Aluminum':['אלומיניום','כרייה וייצור של אלומיניום.'],
+'Building Materials':['חומרי בניין','מלט, בטון ואבן לבנייה.'],
+'Chemicals':['כימיקלים','חומרים כימיים בסיסיים לתעשייה.'],
+'Specialty Chemicals':['כימיקלים מיוחדים','חומרים כימיים מיוחדים לתעשייה, כמו צבעים ודבקים.'],
+'Coking Coal':['פחם','פחם לייצור פלדה.'],
+'Thermal Coal':['פחם','פחם לתחנות כוח.'],
+'Copper':['נחושת','כריית נחושת, מתכת שצריך לחשמל ולבנייה.'],
+'Gold':['זהב','כריית זהב.<br>המחיר זז בעיקר לפי מחיר הזהב בעולם.'],
+'Silver':['כסף (המתכת)','כריית כסף.<br>המחיר זז לפי מחיר המתכת בעולם.'],
+'Other Precious Metals & Mining':['מתכות יקרות','כריית מתכות יקרות כמו פלטינה.'],
+'Other Industrial Metals & Mining':['כרייה','כריית מתכות לתעשייה, כמו ליתיום וניקל.'],
+'Lumber & Wood Production':['עץ','ייצור עץ ומוצרי עץ.'],
+'Paper & Paper Products':['נייר','ייצור נייר וקרטון.'],
+'Steel':['פלדה','ייצור פלדה.'],
+'Advertising Agencies':['פרסום','משרדי פרסום ושיווק.'],
+'Broadcasting':['שידור','ערוצי טלוויזיה ורדיו.'],
+'Electronic Gaming & Multimedia':['משחקי מחשב','חברות שמפתחות משחקי מחשב ווידאו.'],
+'Entertainment':['בידור','סרטים, סדרות, מוזיקה ואירועים.'],
+'Internet Content & Information':['אינטרנט','אתרים, רשתות חברתיות ומנועי חיפוש.'],
+'Publishing':['הוצאה לאור','עיתונים, ספרים ותוכן.'],
+'Telecom Services':['תקשורת','חברות סלולר, אינטרנט וכבלים.'],
+'Apparel Manufacturing':['ביגוד','חברות שמייצרות בגדים.'],
+'Apparel Retail':['חנויות ביגוד','רשתות חנויות לבגדים.'],
+'Auto & Truck Dealerships':['סוכנויות רכב','חברות שמוכרות רכבים.'],
+'Auto Manufacturers':['יצרניות רכב','חברות שמייצרות מכוניות.'],
+'Auto Parts':['חלקי רכב','חברות שמייצרות חלקים למכוניות.'],
+'Department Stores':['כלבו','רשתות חנויות גדולות לכל דבר.'],
+'Footwear & Accessories':['נעליים ואקססוריז','נעליים, תיקים ואביזרים.'],
+'Furnishings, Fixtures & Appliances':['ריהוט ומוצרי בית','רהיטים ומכשירי חשמל לבית.'],
+'Gambling':['הימורים','בתי הימורים והימורים באינטרנט.'],
+'Resorts & Casinos':['קזינו ונופש','בתי מלון, קזינו ואתרי נופש.'],
+'Home Improvement Retail':['חנויות לבית','רשתות לשיפוץ ולבית, כמו חומרי בניין וכלים.'],
+'Internet Retail':['קניות ברשת','חנויות אונליין.'],
+'Leisure':['פנאי','מוצרים ושירותים לשעות הפנאי.'],
+'Lodging':['מלונות','רשתות בתי מלון.'],
+'Luxury Goods':['מותגי יוקרה','תכשיטים, שעונים ואופנה יקרה.'],
+'Packaging & Containers':['אריזות','קופסאות, בקבוקים וחומרי אריזה.'],
+'Personal Services':['שירותים אישיים','שירותים לאנשים, כמו טיפוח וחדרי כושר.'],
+'Recreational Vehicles':['כלי פנאי','קרוואנים, סירות ואופנועים.'],
+'Residential Construction':['בניית דירות','חברות שבונות בתים ודירות.'],
+'Restaurants':['מסעדות','רשתות מסעדות ומזון מהיר.'],
+'Specialty Retail':['קמעונאות','רשתות חנויות למוצרים מסוימים.'],
+'Travel Services':['תיירות','חברות טיולים, הזמנות וטיסות.'],
+'Beverages - Brewers':['בירה','מבשלות בירה.'],
+'Beverages - Non-Alcoholic':['משקאות','משקאות קלים, מים ומשקאות אנרגיה.'],
+'Beverages - Wineries & Distilleries':['יין ואלכוהול','יקבים ומזקקות.'],
+'Confectioners':['ממתקים','שוקולד וממתקים.'],
+'Discount Stores':['רשתות הנחות','רשתות גדולות עם מחירים נמוכים.'],
+'Education & Training Services':['חינוך','לימודים, קורסים והכשרות.'],
+'Farm Products':['מוצרי חקלאות','גידול ומכירה של מזון מהחווה.'],
+'Food Distribution':['הפצת מזון','חברות שמספקות מזון למסעדות ולחנויות.'],
+'Grocery Stores':['סופרמרקטים','רשתות מזון.'],
+'Household & Personal Products':['מוצרי צריכה','מוצרי ניקיון, טיפוח והיגיינה.'],
+'Packaged Foods':['מזון','חברות שמייצרות מוצרי מזון.'],
+'Tobacco':['טבק','סיגריות ומוצרי טבק.'],
+'Oil & Gas Drilling':['קידוחי נפט','חברות שקודחות לנפט וגז.'],
+'Oil & Gas E&P':['נפט וגז','חיפוש והפקה של נפט וגז.<br>המחיר זז לפי מחיר הנפט.'],
+'Oil & Gas Equipment & Services':['שירותי נפט','ציוד ושירותים לחברות הנפט.'],
+'Oil & Gas Integrated':['נפט וגז','ענקיות נפט: מהקידוח ועד תחנת הדלק.'],
+'Oil & Gas Midstream':['צנרת נפט וגז','צינורות ומכלים שמובילים נפט וגז.'],
+'Oil & Gas Refining & Marketing':['זיקוק נפט','בתי זיקוק ותחנות דלק.'],
+'Uranium':['אורניום','כריית אורניום, הדלק של תחנות כוח גרעיניות.'],
+'Asset Management':['ניהול השקעות','חברות שמנהלות כסף של משקיעים.'],
+'Banks - Diversified':['בנקים גדולים','בנקים ענקיים שפועלים בכל העולם.'],
+'Banks - Regional':['בנק אזורי','בנק שפועל באזור מסוים בארה"ב.'],
+'Capital Markets':['שוק ההון','בתי השקעות וברוקרים.'],
+'Credit Services':['אשראי','כרטיסי אשראי והלוואות.'],
+'Financial Conglomerates':['פיננסים','קבוצות פיננסיות גדולות.'],
+'Financial Data & Stock Exchanges':['בורסות ונתונים','בורסות וחברות שמוכרות נתוני שוק.'],
+'Insurance - Diversified':['ביטוח','חברות ביטוח.'],
+'Insurance - Life':['ביטוח חיים','ביטוח חיים וחיסכון לפנסיה.'],
+'Insurance - Property & Casualty':['ביטוח רכוש','ביטוח לרכב, לדירה ולעסקים.'],
+'Insurance - Reinsurance':['ביטוח משנה','חברות שמבטחות את חברות הביטוח.'],
+'Insurance - Specialty':['ביטוח מיוחד','ביטוחים לתחומים מיוחדים.'],
+'Insurance Brokers':['סוכני ביטוח','חברות שמוכרות ביטוחים של אחרים.'],
+'Mortgage Finance':['משכנתאות','חברות שנותנות משכנתאות.'],
+'Biotechnology':['ביוטק','חברות שמפתחות תרופות חדשות.<br>תנודתי מאוד: ניסוי אחד יכול להקפיץ או להפיל את המניה.'],
+'Diagnostics & Research':['בדיקות רפואיות','בדיקות מעבדה ומחקר רפואי.'],
+'Drug Manufacturers - General':['חברות תרופות','ענקיות תרופות עם הרבה תרופות שכבר נמכרות.'],
+'Drug Manufacturers - Specialty & Generic':['תרופות','תרופות גנריות (זולות) ותרופות מיוחדות.'],
+'Health Information Services':['טכנולוגיה רפואית','תוכנות ומידע לעולם הבריאות.'],
+'Healthcare Plans':['ביטוח בריאות','חברות ביטוח בריאות.'],
+'Medical Care Facilities':['בתי חולים ומרפאות','בתי חולים, מרפאות ומעבדות.'],
+'Medical Devices':['מכשור רפואי','מכשירים רפואיים, כמו קוצבי לב ומכשירי ניתוח.'],
+'Medical Distribution':['הפצה רפואית','חברות שמפיצות תרופות וציוד לבתי חולים.'],
+'Medical Instruments & Supplies':['ציוד רפואי','ציוד ומוצרים לבתי חולים ולרופאים.'],
+'Aerospace & Defense':['ביטחון ותעופה','מטוסים, טילים וציוד צבאי.'],
+'Airlines':['חברות תעופה','חברות שמטיסות נוסעים.'],
+'Airports & Air Services':['שירותי תעופה','שדות תעופה ושירותים למטוסים.'],
+'Building Products & Equipment':['מוצרי בנייה','חלונות, מיזוג ומוצרים לבניינים.'],
+'Business Equipment & Supplies':['ציוד משרדי','ציוד ומוצרים למשרדים.'],
+'Conglomerates':['קונגלומרט','קבוצה שמחזיקה הרבה עסקים שונים.'],
+'Consulting Services':['ייעוץ','חברות ייעוץ לעסקים.'],
+'Electrical Equipment & Parts':['ציוד חשמל','ציוד חשמלי, כבלים ומערכות כוח.'],
+'Engineering & Construction':['הנדסה ובנייה','חברות שבונות כבישים, גשרים ומבנים גדולים.'],
+'Farm & Heavy Construction Machinery':['מכונות כבדות','טרקטורים ומכונות לחקלאות ולבנייה.'],
+'Industrial Distribution':['הפצה לתעשייה','חברות שמספקות ציוד למפעלים.'],
+'Integrated Freight & Logistics':['לוגיסטיקה','משלוחים והובלה, כמו חברות שליחויות.'],
+'Marine Shipping':['ספנות','אוניות משא.'],
+'Metal Fabrication':['עיבוד מתכת','חלקי מתכת לתעשייה.'],
+'Pollution & Treatment Controls':['איכות סביבה','מערכות נגד זיהום.'],
+'Railroads':['רכבות','רכבות משא.'],
+'Rental & Leasing Services':['השכרה','השכרת ציוד, רכבים ומכונות.'],
+'Security & Protection Services':['אבטחה','שירותי אבטחה ומערכות מיגון.'],
+'Specialty Business Services':['שירותים לעסקים','שירותים שעסקים קונים מבחוץ.'],
+'Specialty Industrial Machinery':['מכונות לתעשייה','מכונות וציוד למפעלים.'],
+'Staffing & Employment Services':['השמה','חברות כוח אדם וגיוס עובדים.'],
+'Tools & Accessories':['כלי עבודה','כלי עבודה וציוד.'],
+'Trucking':['משאיות','חברות הובלה במשאיות.'],
+'Waste Management':['פסולת ומחזור','איסוף פסולת ומחזור.'],
+'REIT - Diversified':['נדל"ן מניב','קרן שמחזיקה נכסים ומחלקת את שכר הדירה כדיבידנד.'],
+'REIT - Healthcare Facilities':['נדל"ן רפואי','קרן שמחזיקה בתי אבות ומרפאות ומשכירה אותם.'],
+'REIT - Hotel & Motel':['נדל"ן מלונות','קרן שמחזיקה בתי מלון.'],
+'REIT - Industrial':['נדל"ן תעשייה','קרן שמחזיקה מחסנים ומרכזים לוגיסטיים.'],
+'REIT - Mortgage':['קרן משכנתאות','קרן שמרוויחה מהלוואות משכנתא.<br>רגישה מאוד לריבית.'],
+'REIT - Office':['נדל"ן משרדים','קרן שמחזיקה בנייני משרדים ומשכירה אותם.'],
+'REIT - Residential':['נדל"ן מגורים','קרן שמחזיקה דירות להשכרה.'],
+'REIT - Retail':['נדל"ן מסחרי','קרן שמחזיקה קניונים ומרכזים מסחריים.'],
+'REIT - Specialty':['נדל"ן מיוחד','קרן שמחזיקה נכסים מיוחדים, כמו אנטנות וחוות שרתים.'],
+'Real Estate - Development':['יזמות נדל"ן','חברות שבונות פרויקטים ומוכרות אותם.'],
+'Real Estate - Diversified':['נדל"ן','חברות שמחזיקות ומפתחות נכסים.'],
+'Real Estate Services':['שירותי נדל"ן','תיווך וניהול נכסים.'],
+'Communication Equipment':['ציוד תקשורת','ציוד לרשתות, אנטנות ונתבים.'],
+'Computer Hardware':['מחשבים','מחשבים, שרתים ואחסון.'],
+'Consumer Electronics':['מוצרי אלקטרוניקה','טלפונים, אוזניות ומוצרים לבית.'],
+'Electronic Components':['רכיבים אלקטרוניים','חלקים קטנים שנכנסים למכשירים.'],
+'Electronics & Computer Distribution':['הפצת אלקטרוניקה','חברות שמפיצות מחשבים ורכיבים.'],
+'Information Technology Services':['שירותי מחשוב','חברות שמקימות ומנהלות מערכות מחשב לעסקים.'],
+'Scientific & Technical Instruments':['מכשירי מדידה','מכשירים מדויקים למעבדות ולתעשייה.'],
+'Semiconductor Equipment & Materials':['ציוד לשבבים','המכונות והחומרים שמייצרים בהם שבבים.'],
+'Semiconductors':['שבבים','חברות שמתכננות או מייצרות שבבים, המוח של כל מכשיר.'],
+'Software - Application':['תוכנה','תוכנות ואפליקציות לעסקים ולאנשים.'],
+'Software - Infrastructure':['תוכנת תשתית','תוכנות שמחזיקות מערכות, כמו ענן ואבטחת מידע.'],
+'Solar':['סולארי','פאנלים ומערכות לאנרגיה סולארית.'],
+'Utilities - Diversified':['תשתיות','חשמל, גז ומים.<br>עסק יציב שמחלק דיבידנד.'],
+'Utilities - Independent Power Producers':['ייצור חשמל','חברות שמייצרות חשמל ומוכרות אותו.'],
+'Utilities - Regulated Electric':['חברת חשמל','חברת חשמל בפיקוח המדינה.<br>יציבה ומחלקת דיבידנד.'],
+'Utilities - Regulated Gas':['חברת גז','חברה שמספקת גז לבתים בפיקוח המדינה.'],
+'Utilities - Regulated Water':['חברת מים','חברה שמספקת מים בפיקוח המדינה.'],
+'Utilities - Renewable':['אנרגיה ירוקה','חשמל משמש, רוח ומים.'],
+};
+const SECT={
+'Basic Materials':['חומרי גלם','מתכות, כימיקלים וחומרים לתעשייה.'],'Communication Services':['תקשורת ומדיה','אינטרנט, טלוויזיה וסלולר.'],'Telecommunications':['תקשורת','סלולר, אינטרנט וכבלים.'],
+'Consumer Cyclical':['צריכה','מוצרים שאנשים קונים כשיש להם כסף, כמו רכב ובגדים.'],'Consumer Discretionary':['צריכה','מוצרים שאנשים קונים כשיש להם כסף, כמו רכב ובגדים.'],
+'Consumer Defensive':['צריכה בסיסית','מזון ומוצרים שקונים תמיד, גם במשבר.'],'Consumer Staples':['צריכה בסיסית','מזון ומוצרים שקונים תמיד, גם במשבר.'],
+'Energy':['אנרגיה','נפט, גז ואנרגיה.'],'Financial Services':['פיננסים','בנקים, ביטוח והשקעות.'],'Finance':['פיננסים','בנקים, ביטוח והשקעות.'],
+'Healthcare':['בריאות','תרופות, ציוד רפואי ובתי חולים.'],'Health Care':['בריאות','תרופות, ציוד רפואי ובתי חולים.'],
+'Industrials':['תעשייה','מפעלים, מכונות, תחבורה ובנייה.'],'Real Estate':['נדל"ן','חברות שמחזיקות או בונות נכסים.'],
+'Technology':['טכנולוגיה','תוכנה, שבבים ומחשבים.'],'Utilities':['תשתיות','חשמל, גז ומים.'],
+};
+function indOf(ind,sec){const r=IND[ind]||SECT[sec];return r||null}
+function indHtml(ind,sec){const r=indOf(ind,sec);return r?`<b>תחום: ${r[0]}</b><br>${r[1]}`:''}
+
 /* glossary */
 const G=[['10-Q / 10-K','דוח רבעוני / דוח שנתי שחברה חייבת להגיש לרשות ניירות הערך (SEC).<br>שם רואים הכנסות, הפסדים ומזומן.'],
 ['8-K','דיווח מיידי על אירוע חשוב: עסקה, החלפת מנכ"ל, תוצאות, בעיה משפטית.'],
@@ -371,7 +529,15 @@ const G=[['10-Q / 10-K','דוח רבעוני / דוח שנתי שחברה חיי
 ['נפח יחסי (RVOL)','כמה מניות נסחרו היום לעומת יום ממוצע.<br>פי 2 ומעלה = משהו קורה.'],
 ['לחץ קנייה (Up/Down Volume)','נפח בימי עלייה חלקי נפח בימי ירידה.<br>מעל 1.3 = נראה שגופים גדולים אוספים את המניה.'],
 ['חוזק יחסי (RS)','כמה המניה חזקה לעומת שאר השוק בשנה האחרונה. 90 = חזקה מ- 90% מהמניות.'],
-['VIX','"מדד הפחד".<br>מעל 25-30 = השוק לחוץ ותנודתי.']];
+['VIX','"מדד הפחד".<br>מעל 25-30 = השוק לחוץ ותנודתי.'],
+['ביוטק (Biotech)','חברות שמפתחות תרופות חדשות.<br>רובן עדיין מפסידות, וכל ניסוי יכול להקפיץ או להפיל את המניה.'],
+['פינטק (Fintech)','טכנולוגיה לכסף: תשלומים, אפליקציות בנק והלוואות ברשת.'],
+['שבבים (Semiconductors)','המוח של כל מחשב, טלפון ומכונית.<br>למשל NVIDIA.'],
+['תוכנה בענן (SaaS)','תוכנה שעסקים משלמים עליה מנוי חודשי.<br>הכנסה קבועה שחוזרת כל חודש.'],
+['קרן נדל"ן (REIT)','חברה שמחזיקה נכסים ומחלקת את רוב שכר הדירה למשקיעים כדיבידנד.'],
+['צריכה בסיסית','מזון ומוצרים שקונים תמיד, גם במשבר.<br>יציבה יותר בזמנים קשים.'],
+['צריכה מחזורית','מוצרים שקונים כשיש כסף, כמו רכב, בגדים וטיסות.<br>נפגעת ראשונה במשבר.'],
+['תשתיות (Utilities)','חשמל, גז ומים.<br>עסק יציב שמחלק דיבידנד, ועולה לאט.']];
 document.getElementById('gloss').innerHTML=G.map(([t,d])=>`<div><dt>${t}</dt><dd>${d}</dd></div>`).join('');
 
 
@@ -409,7 +575,7 @@ async function loadHome(){
   const FS=await Promise.all(top.map(x=>getJSON('data/f/'+encodeURIComponent(x.s)+'.json').catch(()=>null)));
   document.getElementById('top5').innerHTML=top.length?top.map((x,k)=>{
     const c=x.mom>=2&&x.risk<=1?'g':'y';
-    return `<button type="button" class="pick" data-go="${esc(x.s)}">${lt(c)}<span class="ps">${esc(x.s)}</span><span class="pn">${esc(shortName(x.name))}</span><span class="pw">${pickWhy(x,FS[k]).map(t=>`<span>${t}</span>`).join('')}</span><span class="pgo">להסבר המלא ←</span></button>`}).join('')
+    return `<button type="button" class="pick" data-go="${esc(x.s)}">${lt(c)}<span class="ps">${esc(x.s)}</span><span class="pn">${esc(shortName(x.name))}</span>${(()=>{const r=indOf(FS[k]&&FS[k].industry,(FS[k]&&FS[k].sector)||x.sector);return r?`<span class="pt"><b>${r[0]}:</b> ${r[1].split('<br>')[0]}</span>`:''})()}<span class="pw">${pickWhy(x,FS[k]).map(t=>`<span>${t}</span>`).join('')}</span><span class="pgo">להסבר המלא ←</span></button>`}).join('')
     :'<p class="note">היום אף מניה לא עברה את המסננים.<br>זה תקין: עדיף ריק מאשר מניה גרועה.</p>';
   document.getElementById('upd2').innerHTML='עודכן: '+esc(ago(SCAN.updated))+'.<br>מתעדכן כל חצי שעה בזמן המסחר.';
 }
@@ -417,8 +583,8 @@ async function loadPicks(){
   if(!SCAN){try{SCAN=await getJSON('data/scan.json')}catch(e){SCAN=null}}
   if(!SCAN||!SCAN.buckets||!SCAN.buckets.length){document.getElementById('cards').innerHTML='<p class="note">הסריקה הראשונה רצה עכשיו.<br>נסה לרענן בעוד כמה דקות.</p>';return}
   const b=SCAN.breadth,M=SCAN.market||[];
-  const mk=M.map(x=>`<div class="stat"><b>${x.chg>=0?'+':''}${fx(x.chg,1)}%</b><span>${esc(x.label)}</span><small><span class="lt ${x.mom>=1?'g':x.mom<=-1?'r':'y'}"></span>${esc(x.momL)}</small></div>`).join('');
-  document.getElementById('market').innerHTML=mk+`<div class="stat"><b>${Math.round(b.pos/b.n*100)}%</b><span>מהמניות במומנטום חיובי</span><small>מתוך ${b.n.toLocaleString('en-US')} מניות</small></div>`;
+  const mk=M.map(x=>`<div class="stat"><b><bdi>${x.chg>=0?'+':''}${fx(x.chg,1)}%</bdi></b><span>${esc(x.label)}</span><small><span class="lt ${x.mom>=1?'g':x.mom<=-1?'r':'y'}"></span>${x.mom>=1?'מגמה עולה':x.mom<=-1?'מגמה יורדת':'מגמה לא ברורה'}</small></div>`).join('');
+  document.getElementById('market').innerHTML=mk+`<div class="stat"><b>${Math.round(b.pos/b.n*100)}%</b><span>מהמניות במגמה עולה</span><small>מתוך ${b.n.toLocaleString('en-US')} מניות</small></div>`;
   document.getElementById('upd').innerHTML='עודכן לאחרונה: '+esc(ago(SCAN.updated))+' (שעון ישראל).<br>מתעדכן אוטומטית כל חצי שעה בזמן המסחר.';
   drawBucket();
 }
@@ -427,20 +593,39 @@ let pr=Number(store.get('pr','0'))||0;
 document.getElementById('pr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pr=Number(b.dataset.i);store.set('pr',String(pr));drawBucket()});
 function drawBucket(){
   const B=SCAN.buckets;if(!B.find(x=>x.id===bk))bk=B[0].id;
-  document.getElementById('bk').innerHTML=B.map(x=>`<button type="button" data-k="${esc(x.id)}" aria-pressed="${x.id===bk}">${esc(x.title)} (${x.items.length})</button>`).join('');
+  document.getElementById('bk').innerHTML=B.map(x=>`<button type="button" data-k="${esc(x.id)}" aria-pressed="${x.id===bk}">${esc((BKT[x.id]||[x.title])[0])} (${x.items.length})</button>`).join('');
   const cur=B.find(x=>x.id===bk);
-  document.getElementById('bkdesc').innerHTML=esc(cur.desc).replace(/\. /g,'.<br>');
+  document.getElementById('bkdesc').innerHTML=BKT[cur.id]?BKT[cur.id][1]:esc(cur.desc).replace(/\. /g,'.<br>');
   const [lo,hi]=PR[pr]||PR[0];
   document.getElementById('pr').innerHTML=PR.map((r,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===pr}">${r[2]||(r[0]+'-'+r[1])}</button>`).join('');
   const items=cur.items.filter(x=>x.p>=lo&&x.p<hi);
   document.getElementById('cards').innerHTML=items.length?items.map(card).join(''):(cur.items.length?'<p class="note">אין בקבוצה הזו מניות בטווח המחיר שבחרת.<br>נסה טווח אחר.</p>':'<p class="note">אף מניה לא עברה את המסננים של הסל הזה היום.<br>זה תקין: עדיף ריק מאשר מניה גרועה.</p>');
 }
+const MOMP={2:'מגמה: עולה חזק',1:'מגמה: עולה',0:'מגמה: לא ברורה','-1':'מגמה: יורדת','-2':'מגמה: יורדת חזק'};
+const BKT={quality:['חזקות ובריאות','חברות גדולות שהמחיר שלהן עולה בעקביות כבר חודשים.<br>הן קרובות לשיא של השנה וחזקות יותר מרוב השוק.<br>העסק עצמו גדל ומרוויח.'],
+ breakout:['קרובות לשיא חדש','מניות שנמצאות ממש מתחת לשיא של השנה, והיום נסחרו הרבה יותר מהרגיל.<br>לפעמים זה הרגע שבו מניה מתחילה עלייה חדשה.'],
+ catalyst:['דוחות בשבועיים הקרובים','מניות במגמה עולה שמפרסמות דוח בקרוב.<br>דוח טוב יכול להקפיץ, ודוח רע יכול להפיל.'],
+ spec:['קטנות ומסוכנות','מניות קטנות או זולות שזזות חזק.<br>כאן נמצאות גם מניות "פאמפ" שמנפחים ברשתות.<br>רק כסף שלא כואב להפסיד.']};
+function plainWhy(w){
+  w=String(w);
+  if(w.startsWith('מעל כל הממוצעים'))return 'עולה בעקביות כבר חודשים.';
+  if(w.startsWith('מעל ממוצע'))return 'במגמה עולה.';
+  if(w.startsWith('לחץ קנייה'))return 'בחודשיים האחרונים היו יותר קונים ממוכרים.';
+  if(w==='בשיא שנתי')return 'נמצאת בשיא של השנה.';
+  let m;
+  if(m=w.match(/^([\d.]+)% מתחת לשיא השנתי/))return `${B_(m[1]+'%')} מתחת לשיא של השנה.`;
+  if(m=w.match(/^חזקה מ- (\d+)%/))return `חזקה יותר מ- ${B_(m[1]+'%')} מהמניות בשנה האחרונה.`;
+  if(m=w.match(/^נפח מסחר פי ([\d.]+)/))return `ביום האחרון נסחרה פי ${B_(m[1])} מהרגיל.`;
+  if(m=w.match(/^RSI (\d+)/))return `עלתה מהר מאוד לאחרונה (RSI ${B_(m[1])}), עדיף לא לרדוף.`;
+  if(w.startsWith('דוחות'))return esc(w)+': המחיר עלול לזוז חזק.';
+  return esc(w);
+}
 function card(x){
   return `<article class="card">
-   <div class="top"><div><div class="sym">${esc(x.s)}</div><div class="nm">${esc(shortName(x.name))}</div></div>
+   <div class="top"><div><div class="sym">${esc(x.s)}</div><div class="nm">${esc(shortName(x.name))}</div>${(()=>{const r=indOf(null,x.sector);return r?`<div class="nm" style="direction:rtl;text-align:right">תחום: ${r[0]}</div>`:''})()}</div>
    <div class="px">$${fx(x.p)} <span class="${x.chg>=0?'up':'dn'}">${x.chg>=0?'+':''}${fx(x.chg,1)}%</span></div></div>
-   <div class="row"><span class="badge ${momCls(x.mom)}">מומנטום ${esc(x.momL)}</span><span class="badge ${riskCls(x.risk)}">${esc(x.riskL)}</span><span class="badge b-amb">חוזק ${Number(x.rs)}/99</span></div>
-   <ul>${x.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>
+   <div class="row"><span class="badge ${momCls(x.mom)}">${MOMP[x.mom]||esc(x.momL)}</span><span class="badge ${riskCls(x.risk)}">${esc(x.riskL)}</span><span class="badge b-amb">חזקה מ- <bdi>${Number(x.rs)}%</bdi> מהשוק</span></div>
+   <ul>${x.why.map(w=>`<li>${plainWhy(w)}</li>`).join('')}</ul>
    <button type="button" data-go="${esc(x.s)}">בדיקה מלאה ←</button></article>`;
 }
 document.getElementById('bk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;bk=b.dataset.k;store.set('bk',bk);drawBucket()});
@@ -678,11 +863,11 @@ async function renderFund(s,o){
   const all=[tr[0],bz[0],rs[0]];
   const overall=all.includes('r')?'r':(tr[0]==='g'&&bz[0]==='g')?'g':'y';
   const lab={g:'נראית טוב לבדיקה',y:'לבדוק בזהירות',r:'לא עכשיו'}[overall];
-  const about=f&&f.he?f.he.split(/(?<=\.)\s/)[0]:'';
-  sum.innerHTML=`<div class="panel vbox"><div class="vs">${esc(s)}</div><div class="vn">${esc(shortName(name))}</div>
+  const about=f&&f.he?f.he.split(/(?<=[\u0590-\u05FF0-9)"]\.)\s/)[0]:'';
+  sum.innerHTML=`<div class="panel vbox"><div class="vs">${esc(s)}</div><div class="vn">${esc(shortName(name))}</div>${(()=>{const h=indHtml(f&&f.industry,(f&&f.sector)||(o&&o.sector));return h?`<p class="vind">${h}</p>`:''})()}
     <div class="vlabel">${lt(overall)}${lab}</div>
     <p class="verdict">${escBr(verdict)}</p>
-    ${about?`<p class="about">${esc(about)}</p>`:''}</div>
+    ${about?`<p class="about">${esc(about).replace(/^([A-Za-z0-9][A-Za-z0-9 ,.&'()-]*?)(?=[,\s]*[\u0590-\u05FF])/,'<bdi>$1</bdi>')}</p>`:''}</div>
    <h2 class="gap">למה</h2>
    <div class="why">${[['מגמה',tr],['בריאות העסק',bz],['אנליסטים',an],['סיכון',rs]].map(([t,[c,x]])=>`<div class="wrow">${lt(c)}<b>${t}</b><span>${esc(x)}</span></div>`).join('')}</div>`;
   box.innerHTML=f?`<div class="panel"><h3>בריאות העסק (פונדמנטלס)</h3><div class="exg" style="margin-top:var(--s2p)">${rows.map(r=>ex(r.l,r.v,r.c,r.w,r.h,r.g,r.k)).join('')}</div>
