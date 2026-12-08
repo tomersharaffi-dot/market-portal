@@ -222,7 +222,7 @@ footer{font-size:13px;line-height:18px;padding:var(--s4);border-top:1px solid va
   <ul class="check">
     <li><span class="badge b-red">סיכון גבוה</span><b>מחיר מתחת ל- 5 דולר</b>מניות "פני" זזות בקלות מכסף קטן, וקבוצות משתמשות בזה כדי לנפח ולמכור לך.</li>
     <li><span class="badge b-red">סיכון גבוה</span><b>איחוד מניות (Reverse Split) בשנה האחרונה</b>סימן שהחברה ירדה מאוד ונאבקת לא להימחק מהבורסה.<br>בדוק בקישור SEC למעלה.</li>
-    <li><span class="badge b-red">סיכון גבוה</span><b>הנפקה / דילול (S-1, S-3, 424B, ATM)</b>החברה מוכרת מניות חדשות, ובדרך כלל המחיר צונח.<br>זה בדיוק מה שקרה ל-RETO ו-JEM.</li>
+    <li><span class="badge b-red">סיכון גבוה</span><b>הנפקה / דילול (S-1, S-3, 424B, ATM)</b>החברה מוכרת מניות חדשות, ובדרך כלל המחיר צונח.<br>זה בדיוק מה שקרה ל- RETO ו- JEM.</li>
     <li><span class="badge b-red">סיכון גבוה</span><b>אזהרת "Going Concern" בדוח</b>רואה החשבון בספק אם החברה תשרוד את השנה הקרובה.</li>
     <li><span class="badge b-amb">שים לב</span><b>שווי שוק מתחת ל- 300 מיליון דולר</b>חברה קטנה מאוד.<br>יכולה לעלות, אבל גם להיעלם.</li>
     <li><span class="badge b-amb">שים לב</span><b>נפח מסחר יומי נמוך (פחות מ- 500 אלף מניות)</b>קשה לצאת מהר כשרוצים למכור.</li>
@@ -231,7 +231,7 @@ footer{font-size:13px;line-height:18px;padding:var(--s4);border-top:1px solid va
     <li><span class="badge b-ok">סימן טוב</span><b>הכנסות שגדלות כמה רבעונים ברצף</b>עסק אמיתי שצומח, לא רק סיפור.</li>
   </ul>
   <h2 class="gap">גרפים חיים</h2>
-  <p class="lead">הגרף והדוחות כפי שהם ב-TradingView.</p>
+  <p class="lead">הגרף והדוחות כפי שהם ב- TradingView.</p>
   <div class="tvbox"><div class="tvhead">TradingView · גרף</div><div class="tv tall" id="chart"></div></div>
   <div class="grid">
     <div class="tvbox"><div class="tvhead">TradingView · דוחות</div><div class="tv mid" id="fin"></div></div>
@@ -255,7 +255,7 @@ footer{font-size:13px;line-height:18px;padding:var(--s4);border-top:1px solid va
   <h2>פינת למידה</h2>
   <div class="warn"><b>שלושה כללים לפני הכול</b><br>1. לא קונים מניה רק כי קבוצה אמרה.<br>2. לא שמים על מניה אחת כסף שכואב להפסיד.<br>3. קודם בודקים דגלים אדומים, אחר כך מתלהבים.</div>
   <h3>אין לך הרבה כסף? אפשר לקנות חלק ממניה</h3>
-  <p class="lead">ב-Interactive Brokers אפשר לקנות "מניות חלקיות" (Fractional Shares).<br>כלומר אפשר להשקיע 50 דולר במניה שעולה 500 דולר ולקבל עשירית מניה.<br>אין צורך לפנות למניות זולות רק כי הן זולות.<br>מניה זולה היא לא "מציאה", לפעמים היא זולה מסיבה טובה.</p>
+  <p class="lead">ב- Interactive Brokers אפשר לקנות "מניות חלקיות" (Fractional Shares).<br>כלומר אפשר להשקיע 50 דולר במניה שעולה 500 דולר ולקבל עשירית מניה.<br>אין צורך לפנות למניות זולות רק כי הן זולות.<br>מניה זולה היא לא "מציאה", לפעמים היא זולה מסיבה טובה.</p>
   <h3>איך מוצאים מניות שלא מדברים עליהן, בצורה בטוחה</h3>
   <ul class="check">
     <li><b>1.<br>סורק השוק → "נפח חריג" או "שיא 52 שבועות"</b>מניות שמשהו קורה בהן, לפני שכולם שמו לב.</li>
@@ -343,8 +343,8 @@ const G=[['10-Q / 10-K','דוח רבעוני / דוח שנתי שחברה חיי
 ['עצירת מסחר (Halt)','הבורסה עוצרת את המסחר במניה, בגלל תנודה חדה או חדשות.<br>אי אפשר למכור בזמן הזה.'],
 ['נפח מסחר (Volume)','כמה מניות החליפו ידיים.<br>נפח חריג = משהו קורה, טוב או רע.'],
 ['Pump and Dump','מנפחים מניה קטנה בהמלצות ברשתות, ואז המנפחים מוכרים לקונים המאוחרים.<br>בדיוק הדפוס של מניות הפני מהקבוצה.'],
-['מניה חלקית (Fractional)','קניית חלק ממניה בסכום קטן.<br>זמין ב-IBKR.'],
-['ממוצע נע (MA 50/100/150/200)','המחיר הממוצע ב-X הימים האחרונים.<br>מחיר מעל הממוצע = מגמה עולה.<br>ממוצע 200 הוא הקו שכל המוסדיים מסתכלים עליו.'],
+['מניה חלקית (Fractional)','קניית חלק ממניה בסכום קטן.<br>זמין ב- IBKR.'],
+['ממוצע נע (MA 50/100/150/200)','המחיר הממוצע ב- X הימים האחרונים.<br>מחיר מעל הממוצע = מגמה עולה.<br>ממוצע 200 הוא הקו שכל המוסדיים מסתכלים עליו.'],
 ['מומנטום','לאן ובאיזה כוח המניה נעה.<br>חיובי = מגמה עולה, שלילי = יורדת.<br>מניות במומנטום חיובי נוטות להמשיך, עד שהן מפסיקות.'],
 ['RSI','מד בין 0 ל- 100.<br>מעל 70 = המניה "התחממה" אחרי עלייה מהירה.<br>מתחת ל- 30 = ירדה מהר מאוד.'],
 ['נפח יחסי (RVOL)','כמה מניות נסחרו היום לעומת יום ממוצע.<br>פי 2 ומעלה = משהו קורה.'],
@@ -444,7 +444,7 @@ async function renderMine(s){
   el.innerHTML=`<div class="mbox">
    <div class="panel"><h3>${esc(o.name)}: מומנטום <span class="badge ${momCls(o.mom)}" style="font-size:16px">${momL}</span></h3><p style="margin:0 0 8px">${momTxt}</p>
     <table class="ma"><tbody><tr><td>מחיר אחרון</td><td class="n big">$${fx(o.p)}</td><td class="${o.chg>=0?'up':'dn'}">${o.chg>=0?'+':''}${fx(o.chg,1)}% ביום האחרון</td></tr>${rows}</tbody></table>
-    <p class="hint">ממוצע נע = המחיר הממוצע של המניה ב-X ימי המסחר האחרונים.<br>מחיר מעל הממוצע = הקונים חזקים יותר בתקופה הזו.</p></div>
+    <p class="hint">ממוצע נע = המחיר הממוצע של המניה ב- X ימי המסחר האחרונים.<br>מחיר מעל הממוצע = הקונים חזקים יותר בתקופה הזו.</p></div>
    <div class="panel"><h3>נפח, לחץ קנייה וחוזק</h3><table class="ma"><tbody>
     <tr><td>נפח יחסי<div class="hint">1.0 = יום רגיל. 2.0 = פי שניים מהרגיל</div></td><td class="n big">${fx(o.vr,1)}x</td><td>${o.vr>=1.5?'חריג: משהו קורה':'רגיל'}</td></tr>
     <tr><td>לחץ קנייה (50 יום)<div class="hint">נפח בימי עלייה חלקי נפח בימי ירידה</div></td><td class="n big">${fx(o.ud,2)}</td><td>${udTxt}</td></tr>
@@ -453,7 +453,7 @@ async function renderMine(s){
     <tr><td>מהשיא השנתי</td><td class="n">${fx(o.offhi,1)}%</td><td>שיא $${fx(o.hi)} · שפל $${fx(o.lo)}</td></tr>
     <tr><td>שווי שוק</td><td class="n">$${fx(o.mcapB,1)}B</td><td><span class="badge ${riskCls(o.risk)}">${['','סיכון רגיל','סיכון בינוני','סיכון גבוה'][o.risk]||''}</span>${earn}</td></tr>
    </tbody></table></div>
-   <div class="panel"><h3>רמות להתראה ב-Interactive</h3><p class="hint" style="margin-bottom:8px">באפליקציה: פתח את המניה ← Alert ← Price, והדבק את המספר.</p>
+   <div class="panel"><h3>רמות להתראה ב- Interactive</h3><p class="hint" style="margin-bottom:8px">באפליקציה: פתח את המניה ← Alert ← Price, והדבק את המספר.</p>
     <ul class="alerts">${lv.map(([l,v,h])=>`<li><div>${l}<div class="hint">${h}</div></div><div><code>${fx(v)}</code> <button class="copy" type="button" data-c="${fx(v).replace(/,/g,'')}">העתק</button></div></li>`).join('')}</ul></div>
   </div>
   <p class="note">נתוני הסריקה מ- ${esc(ago(ALL.updated))} (שעון ישראל).<br>הגרף למטה חי.</p>`;
