@@ -208,6 +208,7 @@ footer{font-size:13px;line-height:18px;padding:var(--s4);border-top:1px solid va
 const dark=()=>false;
 const T=()=>dark()?'dark':'light';
 const BASE='https://s3.tradingview.com/external-embedding/embed-widget-';
+const HOME=location.origin+location.pathname;
 function tv(id,name,cfg){
   const host=document.getElementById(id);if(!host)return;
   host.innerHTML='';
@@ -225,7 +226,7 @@ const SCREENS=[['general','כל השוק'],['unusual_volume','נפח חריג'],
 let screen=store.get('scr','above_52wk_high');
 function drawScreener(){
   document.getElementById('livesub').innerHTML=SCREENS.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===screen}">${l}</button>`).join('');
-  tv('livetv','screener',{width:'100%',height:'100%',defaultColumn:'overview',defaultScreen:screen,market:'america',showToolbar:true});
+  tv('livetv','screener',{width:'100%',height:'100%',defaultColumn:'overview',defaultScreen:screen,market:'america',showToolbar:true,largeChartUrl:HOME});
 }
 document.getElementById('livesub').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(live==='heat'){map=b.dataset.k;store.set('map',map);drawHeat()}else if(live==='scan'){screen=b.dataset.k;store.set('scr',screen);drawScreener()}});
 
@@ -234,7 +235,7 @@ const MAPS=[['SPX500','500 הגדולות'],['NASDAQ100','נאסד"ק 100'],['Al
 let map=store.get('map','SPX500');
 function drawHeat(){
   document.getElementById('livesub').innerHTML=MAPS.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===map}">${l}</button>`).join('');
-  tv('livetv','stock-heatmap',{exchanges:[],dataSource:map,grouping:'sector',blockSize:'market_cap_basic',blockColor:'change',hasTopBar:true,isDataSetEnabled:true,isZoomEnabled:true,hasSymbolTooltip:true,width:'100%',height:'100%'});
+  tv('livetv','stock-heatmap',{exchanges:[],dataSource:map,grouping:'sector',blockSize:'market_cap_basic',blockColor:'change',hasTopBar:true,isDataSetEnabled:true,isZoomEnabled:true,hasSymbolTooltip:true,symbolUrl:HOME,width:'100%',height:'100%'});
 }
 
 
@@ -468,6 +469,9 @@ function clock(){
 clock();setInterval(clock,30000);
 
 /* redraw everything if theme flips */
+{const q=new URLSearchParams(location.search).get('tvwidgetsymbol');
+ if(q){const t=q.split(':').pop().toUpperCase().replace(/[^A-Z0-9.\-]/g,'');if(t){sym=t;store.set('sym',t);symIn.value=t}
+  history.replaceState(null,'',location.pathname+'#stock')}}
 route();
 }
 </script>
