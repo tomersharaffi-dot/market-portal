@@ -541,19 +541,7 @@ function route(){
 }
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 
-/* market clock (NY time) */
-function clock(){
-  const now=new Date();
-  const ny=new Date(now.toLocaleString('en-US',{timeZone:'America/New_York'}));
-  const d=ny.getDay(),m=ny.getHours()*60+ny.getMinutes();
-  let st='השוק סגור',on=false;
-  if(d>0&&d<6){if(m>=570&&m<960){st='השוק פתוח';on=true}else if(m>=240&&m<570)st='טרום מסחר';else if(m>=960&&m<1200)st='אחרי שעות המסחר'}
-  document.getElementById('mstate').textContent=st;
-  document.getElementById('dot').className='dot'+(on?' on':'');
-  const f=z=>{const x=new Date(now.toLocaleString('en-US',{timeZone:z}));return `${P2(x.getHours())}:${P2(x.getMinutes())}`};
-  document.getElementById('times').textContent=`ניו יורק ${f('America/New_York')} · ישראל ${f('Asia/Jerusalem')}`;
-}
-clock();setInterval(clock,30000);
+
 
 /* redraw everything if theme flips */
 {const q=new URLSearchParams(location.search).get('tvwidgetsymbol');
