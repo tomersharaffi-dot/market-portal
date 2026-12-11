@@ -817,6 +817,13 @@ const lt=c=>`<span class="lt ${c}" aria-label="${{g:'ירוק',y:'צהוב',r:'�
 const pc=v=>v==null?'—':(v*100).toFixed(1)+'%';
 const bn=v=>v==null?'—':Math.abs(v)>=1e9?'$'+(v/1e9).toFixed(1)+'B':'$'+(v/1e6).toFixed(0)+'M';
 const REC={strong_buy:'קנייה חזקה',buy:'קנייה',hold:'החזק',underperform:'תשואת חסר',sell:'מכירה',none:'—'};
+function peNow(f,p){
+  // P/E recomputed with today's price. Uses EPS when stored, else scales Yahoo's ratio by the price change.
+  const r={t:null,f:null,stale:false};
+  if(f.trailingEps>0&&p)r.t=p/f.trailingEps;else if(f.trailingPE>0&&f.currentPrice&&p)r.t=f.trailingPE*p/f.currentPrice;else if(f.trailingPE>0){r.t=f.trailingPE;r.stale=true}
+  if(f.forwardEps>0&&p)r.f=p/f.forwardEps;else if(f.forwardPE>0&&f.currentPrice&&p)r.f=f.forwardPE*p/f.currentPrice;else if(f.forwardPE>0){r.f=f.forwardPE;r.stale=true}
+  return r;
+}
 function fundRows(f,price){
   const R=[];
   const add=(l,v,c,w,h,g,k)=>R.push({l,v,c,w,h,g,k});
@@ -838,10 +845,12 @@ function fundRows(f,price){
       `הרווח ${e>=0?'עלה':'ירד'} ב- ${pcs(e*100)}.`,
       {g:'הרווח גדל מהר. זה מה שמזיז מניות לאורך זמן.',y:'הרווח גדל לאט.',r:'הרווח ירד.'}[c],
       'מניות עולות לאורך זמן בעיקר כשהרווח עולה.')}
-  const pe=f.forwardPE;
-  {const ok=pe!=null&&pe>0,c=!ok?(m!=null&&m<0?'r':'n'):pe<=25?'g':pe<=50?'y':'r';
-    add('מכפיל רווח',ok?B_(pe.toFixed(1)):'—',c,'כמה המשקיעים משלמים על כל דולר של רווח צפוי בשנה הקרובה. מספר גבוה = מניה יקרה.',
-      ok?`המשקיעים משלמים ${B_('$'+pe.toFixed(0))} על כל דולר רווח צפוי.`:'לחברה אין רווח צפוי, אז אין מכפיל.',
+  {const q=peNow(f,price),tp=q.t,fp=q.f,ok=tp!=null&&tp>0;
+    const c=!ok?((m!=null&&m<0)||(f.netIncomeToCommon!=null&&f.netIncomeToCommon<0)?'r':'n'):tp<=25?'g':tp<=50?'y':'r';
+    const odd=ok&&fp!=null&&fp>0&&fp<tp/2.5;
+    const fwd=fp!=null&&fp>0?` לפי תחזית האנליסטים לשנה הקרובה: ${B_(fp.toFixed(1))}.`+(odd?' התחזית צופה קפיצה גדולה ברווח, או שהיא לפי רווח "מתוקנן" בלי הוצאות חד פעמיות. לא לסמוך עליה לבד.':''):'';
+    add('מכפיל רווח',ok?B_(tp.toFixed(1)):'—',c,'מחיר המניה חלקי הרווח של החברה ב- 12 החודשים האחרונים. כלומר כמה דולר משלמים על כל דולר רווח. מספר גבוה = מניה יקרה.',
+      (ok?`המשקיעים משלמים ${B_('$'+tp.toFixed(1))} על כל דולר רווח שהחברה הרוויחה בשנה האחרונה.`:'לחברה לא היה רווח בשנה האחרונה, אז אין מכפיל.')+fwd+(q.stale?` המספר לפי המחיר ב- ${ymd(f.asof)}.`:'')+(f.financialCurrency&&f.financialCurrency!=='USD'?' הדוחות במטבע אחר, אז המספר פחות מדויק.':''),
       {g:'מחיר סביר ביחס לרווח.',y:'יקרה: המשקיעים מצפים לצמיחה גבוהה.',r:ok?'יקרה מאוד: כל אכזבה תעלה ביוקר.':'אין רווח, אז המחיר נשען רק על ציפיות.',n:'אין נתון.'}[c],
       'מכפיל גבוה מחזיק רק כל עוד הצמיחה ממשיכה. אכזבה בדוח פוגעת חזק במניות יקרות.')}
   const cash=f.totalCash,debt=f.totalDebt;
@@ -913,7 +922,7 @@ function askText(s,o,f){
   if(f){const a=[];
     if(f.revenueGrowth!=null)a.push(`צמיחת הכנסות ${(f.revenueGrowth*100).toFixed(0)}%`);
     if(f.profitMargins!=null)a.push(`רווחיות ${(f.profitMargins*100).toFixed(0)}%`);
-    if(f.forwardPE)a.push(`מכפיל ${f.forwardPE.toFixed(1)}`);
+    {const q=peNow(f,o&&o.p);if(q.t)a.push(`מכפיל רווח (12 חודשים) ${q.t.toFixed(1)}`);if(q.f)a.push(`מכפיל צפוי ${q.f.toFixed(1)}`);}
     if(f.rec&&f.rec.length){const r=f.rec[0],t=r.sb+r.b+r.h+r.s+r.ss;if(t)a.push(`${r.sb+r.b} מתוך ${t} אנליסטים ממליצים לקנות`)}
     if(f.targetMeanPrice)a.push(`מחיר יעד ממוצע ${n(f.targetMeanPrice)}`);
     if(a.length)L.push('עסק: '+a.join(', '));

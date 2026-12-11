@@ -13,7 +13,8 @@ KEYS = ["longName", "sector", "industry", "country", "website", "fullTimeEmploye
         "earningsGrowth", "grossMargins", "operatingMargins", "profitMargins", "trailingPE", "forwardPE",
         "priceToSalesTrailing12Months", "totalCash", "totalDebt", "freeCashflow", "sharesOutstanding",
         "heldPercentInsiders", "heldPercentInstitutions", "shortPercentOfFloat", "recommendationKey",
-        "targetMeanPrice", "numberOfAnalystOpinions", "netIncomeToCommon", "mostRecentQuarter", "dividendYield"]
+        "targetMeanPrice", "numberOfAnalystOpinions", "netIncomeToCommon", "mostRecentQuarter", "dividendYield",
+        "trailingEps", "forwardEps", "currentPrice", "financialCurrency"]
 
 def he(text):
     if not text:
@@ -57,7 +58,13 @@ def main():
     today = dt.date.today()
     def stale(s):
         c = cache.get(s)
-        return not c or (today - dt.date.fromisoformat(c["asof"])).days >= MAX_AGE_DAYS
+        if not c or (today - dt.date.fromisoformat(c["asof"])).days >= MAX_AGE_DAYS:
+            return True
+        # files written before the price/EPS fields existed get refreshed early, so P/E can follow today's price
+        try:
+            return "currentPrice" not in json.load(open(os.path.join(DIR, s + ".json")))
+        except Exception:
+            return True
     todo = [s for s in picks if stale(s)] + [s for s in rest if s not in picks and stale(s)]
     todo = list(dict.fromkeys(todo))[:PER_RUN]
     print("fund todo", len(todo), "cached", len(cache), file=sys.stderr)
