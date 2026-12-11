@@ -843,6 +843,15 @@ function fhPanels(f){
     h+=`<div class="panel"><h3>חדשות אחרונות על החברה</h3><ul class="check">${f.news.map(n=>`<li><a href="${esc(n.url)}" target="_blank" rel="noopener"><b>${esc(n.he||n.t)}</b></a><span class="hint">${esc(n.src)} · ${n.ts?fmtD(new Date(n.ts*1000)):''}</span></li>`).join('')}</ul></div>`}
   return h?`<div class="mbox" style="margin-top:14px">${h}</div>`:'';
 }
+function dipBox(o){
+  if(!o||o.offhi==null||o.offhi>-20||o.mom>=1)return'';
+  const lo=o.lo!=null?`<br>השפל של השנה היה ${usd(o.lo)}${o.lod?`, ב- ${ymd(o.lod)}`:''}.`:'';
+  return `<div class="hot" style="text-align:start;max-width:62ch;margin:var(--s3) auto 0">${lt('y')}<span><b>ירדה ${pcs(o.offhi)} מהשיא. אז למה לא לקנות "בזול"?</b><br>
+  מניה שירדה הרבה יכולה להמשיך לרדת עוד הרבה.${lo}<br>
+  המערכת לא מנסה לנחש את התחתית: היא מחכה לסימן שהירידה נגמרה.<br>
+  ${o.ma50!=null?`הסימן הראשון: המחיר חוזר מעל ממוצע 50 (כרגע ${usd(o.ma50)}).<br>`:''}
+  ${o.ud!=null&&o.ud<1?'כרגע המוכרים עדיין חזקים מהקונים.':'כרגע הקונים מתחילים לחזור, וזה סימן טוב.'}</span></div>`;
+}
 async function renderFund(s,o){
   const box=document.getElementById('fundbox'),sum=document.getElementById('sumbox');if(!box)return;
   let f=null;try{f=await getJSON('data/f/'+encodeURIComponent(s)+'.json')}catch(e){}
@@ -852,7 +861,7 @@ async function renderFund(s,o){
   if(f){rows=fundRows(f,o&&o.p);const L=rows.filter(r=>r.c!=='n');const gN=L.filter(r=>r.c==='g').length,rN=L.filter(r=>r.c==='r').length;
     biz=rN>=3?['r',`${rN} נורות אדומות בעסק`]:gN>=L.length/2&&rN<=1?['g',`עסק בריא: ${gN} מתוך ${L.length} ירוקים`]:['y',`תמונה מעורבת: ${gN} ירוקים, ${rN} אדומים`]}
   const rk=o?(o.risk>=3?['r','סיכון גבוה']:o.risk==2?['y','סיכון בינוני']:['g','סיכון רגיל']):['r','מחוץ לסריקה: סיכון גבוה'];
-  const verdict=tech[0]==='g'&&biz[0]==='g'?'חברה בריאה במגמה עולה.<br>שווה בדיקה מעמיקה.':tech[0]==='g'&&biz[0]==='r'?'המחיר עולה, אבל העסק חלש.<br>ייתכן שזה הייפ, זהירות.':tech[0]==='r'&&biz[0]==='g'?'עסק טוב, אבל המחיר במגמה יורדת.<br>עדיף לחכות שהמגמה תתהפך.':tech[0]==='r'?'מגמה יורדת.<br>אין סיבה למהר.':'תמונה מעורבת.<br>כדאי לעבור על הפרטים למטה.';
+  const verdict=tech[0]==='g'&&biz[0]==='g'?'חברה בריאה במגמה עולה.<br>שווה בדיקה מעמיקה.':tech[0]==='g'&&biz[0]==='r'?'המחיר עולה, אבל העסק חלש.<br>ייתכן שזה הייפ, זהירות.':tech[0]==='r'&&biz[0]==='g'?'העסק עצמו טוב.<br>אבל המחיר עדיין בירידה, ואף אחד לא יודע איפה התחתית.':tech[0]==='r'?'מגמה יורדת.<br>אין סיבה למהר.':'תמונה מעורבת.<br>כדאי לעבור על הפרטים למטה.';
   const name=(f&&f.longName)||(o&&o.name)||s;
   let an=['n','אין עדיין נתוני אנליסטים.'];
   if(f&&f.rec&&f.rec.length){const r=f.rec[0],tot=r.sb+r.b+r.h+r.s+r.ss,buy=r.sb+r.b;if(tot){const p=buy/tot;an=[p>=.6?'g':p>=.4?'y':'r',`${buy} מתוך ${tot} אנליסטים ממליצים לקנות.`]}}
@@ -861,13 +870,14 @@ async function renderFund(s,o){
   const bz=[biz[0],{g:'רוב המדדים העסקיים טובים: החברה רווחית ובריאה.',y:'חלק מהמדדים העסקיים טובים וחלק חלשים.',r:'יש כמה סימני אזהרה בעסק עצמו.',n:'עדיין אין לנו נתונים על העסק.'}[biz[0]]];
   const rs=[rk[0],!o?'מניה קטנה מאוד, מחוץ לסריקה שלנו.':o.risk>=3?'מניה קטנה או זולה, יכולה לזוז חזק לשני הכיוונים.':o.risk==2?'חברה בינונית, עם תנודות בינוניות.':'חברה גדולה ויציבה יחסית.'];
   const all=[tr[0],bz[0],rs[0]];
-  const overall=all.includes('r')?'r':(tr[0]==='g'&&bz[0]==='g')?'g':'y';
-  const lab={g:'נראית טוב לבדיקה',y:'לבדוק בזהירות',r:'לא עכשיו'}[overall];
+  const goodBizDown=tr[0]==='r'&&bz[0]==='g';
+  const overall=goodBizDown?'y':all.includes('r')?'r':(tr[0]==='g'&&bz[0]==='g')?'g':'y';
+  const lab=goodBizDown?'עסק חזק, אבל המחיר עדיין יורד':{g:'נראית טוב לבדיקה',y:'לבדוק בזהירות',r:'לא עכשיו'}[overall];
   const about=f&&f.he?f.he.split(/(?<=[\u0590-\u05FF0-9)"]\.)\s/)[0]:'';
   sum.innerHTML=`<div class="panel vbox"><div class="vs">${esc(s)}</div><div class="vn">${esc(shortName(name))}</div>${(()=>{const h=indHtml(f&&f.industry,(f&&f.sector)||(o&&o.sector));return h?`<p class="vind">${h}</p>`:''})()}
     <div class="vlabel">${lt(overall)}${lab}</div>
     <p class="verdict">${escBr(verdict)}</p>
-    ${about?`<p class="about">${esc(about).replace(/^([A-Za-z0-9][A-Za-z0-9 ,.&'()-]*?)(?=[,\s]*[\u0590-\u05FF])/,'<bdi>$1</bdi>')}</p>`:''}</div>
+    ${dipBox(o)}${about?`<p class="about">${esc(about).replace(/^([A-Za-z0-9][A-Za-z0-9 ,.&'()-]*?)(?=[,\s]*[\u0590-\u05FF])/,'<bdi>$1</bdi>')}</p>`:''}</div>
    <h2 class="gap">למה</h2>
    <div class="why">${[['מגמה',tr],['בריאות העסק',bz],['אנליסטים',an],['סיכון',rs]].map(([t,[c,x]])=>`<div class="wrow">${lt(c)}<b>${t}</b><span>${esc(x)}</span></div>`).join('')}</div>`;
   box.innerHTML=f?`<div class="panel"><h3>בריאות העסק (פונדמנטלס)</h3><div class="exg" style="margin-top:var(--s2p)">${rows.map(r=>ex(r.l,r.v,r.c,r.w,r.h,r.g,r.k)).join('')}</div>
