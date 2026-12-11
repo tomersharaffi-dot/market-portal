@@ -150,6 +150,9 @@ form.look input::placeholder{color:#555;font-weight:500;text-transform:none}
 .blv{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}.blv .lt{width:22px;height:22px;margin:0}.blv b{font-size:48px;line-height:52px;font-weight:900}.blv span{font-size:20px;font-weight:700}
 .blg{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}.blw{margin:var(--s3) 0 0;font-weight:700}
 .exd{display:flex;gap:10px;align-items:flex-start;margin-top:var(--s3);padding:var(--s2p);border-radius:var(--rs);background:var(--s2);font-size:16px;line-height:24px}.exd .lt{width:14px;height:14px;margin:5px 0 0;flex:none}
+.ask{background:var(--s2);border-radius:var(--rm);padding:var(--s3);margin:0 0 var(--s4);text-align:center}.ask h3{margin:0}
+.ask textarea{display:block;width:100%;max-width:640px;margin:var(--s2p) auto;font:inherit;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:var(--rs);background:var(--paper);color:var(--ink);direction:rtl;resize:vertical;box-sizing:border-box}
+.ask button{font:inherit;font-weight:700;font-size:17px;background:var(--ink);color:var(--surface);border:0;border-radius:var(--rs);padding:14px 28px;cursor:pointer}
 h3.exs{font-size:22px;margin:var(--s4) 0 var(--s2p)}
 .pick{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"l s" "l n" "l t" "l w" "l g";column-gap:var(--s2p);align-items:center;text-align:start;width:100%;font:inherit;color:var(--ink);background:var(--s2);border:0;border-radius:var(--rm);padding:var(--s3);cursor:pointer}
 .pick .lt{grid-area:l;width:22px;height:22px;margin:0}
@@ -892,6 +895,52 @@ function fhPanels(f){
     h+=`<div class="panel"><h3>חדשות אחרונות על החברה</h3><ul class="check">${f.news.map(n=>`<li><a href="${esc(n.url)}" target="_blank" rel="noopener"><b>${esc(n.he||n.t)}</b></a><span class="hint">${esc(n.src)} · ${n.ts?fmtD(new Date(n.ts*1000)):''}</span></li>`).join('')}</ul></div>`}
   return h?`<div class="mbox" style="margin-top:14px">${h}</div>`:'';
 }
+let BLS=null,ASK='';
+const CHAT='https://claude.ai/code/project/chan_01LQaWw6SYp4MFT5ko4AtGvd';
+function askText(s,o,f){
+  const n=v=>v==null?'—':'$'+fx(v);
+  const L=[`נתוני ${s} מהפורטל (עודכן ${ALL&&ALL.updated?fmtD(new Date(ALL.updated))+' '+fmtT(new Date(ALL.updated)):'—'}, שעון ישראל):`];
+  if(o){
+    L.push(`מחיר ${n(o.p)} (שינוי יומי ${o.chg>=0?'+':''}${fx(o.chg,1)}%)`);
+    L.push(`ממוצע 50 ${n(o.ma50)}, ממוצע 150 ${n(o.ma150)}, ממוצע 200 ${n(o.ma200)}`);
+    L.push(`RSI ${fx(o.rsi,0)}, נפח פי ${fx(o.vr,1)} מהרגיל, לחץ קנייה ${fx(o.ud,2)}, חוזק מול השוק ${o.rs}/99`);
+    L.push(`שיא שנתי ${n(o.hi)}${o.hid?' ('+ymd(o.hid)+')':''}, שפל שנתי ${n(o.lo)}${o.lod?' ('+ymd(o.lod)+')':''}`);
+    L.push(`תמיכות: ${(o.sup||[]).map(x=>n(x[0])+' ('+(x[1]>1?x[1]+' נגיעות':'נגיעה אחת')+')').join(', ')||'אין'}`);
+    L.push(`התנגדויות: ${(o.res||[]).map(x=>n(x[0])+' ('+(x[1]>1?x[1]+' נגיעות':'נגיעה אחת')+')').join(', ')||'אין'}`);
+    L.push(`שווי שוק $${fx(o.mcapB,1)}B${typeof o.earn==='string'?', דוחות ב- '+ymd(o.earn):''}`);
+    if(BLS)L.push(`שורה תחתונה בפורטל: ${BLS.yes?'כן':'לא'} (בעד ${BLS.p}, נגד ${BLS.n})`);
+  }
+  if(f){const a=[];
+    if(f.revenueGrowth!=null)a.push(`צמיחת הכנסות ${(f.revenueGrowth*100).toFixed(0)}%`);
+    if(f.profitMargins!=null)a.push(`רווחיות ${(f.profitMargins*100).toFixed(0)}%`);
+    if(f.forwardPE)a.push(`מכפיל ${f.forwardPE.toFixed(1)}`);
+    if(f.rec&&f.rec.length){const r=f.rec[0],t=r.sb+r.b+r.h+r.s+r.ss;if(t)a.push(`${r.sb+r.b} מתוך ${t} אנליסטים ממליצים לקנות`)}
+    if(f.targetMeanPrice)a.push(`מחיר יעד ממוצע ${n(f.targetMeanPrice)}`);
+    if(a.length)L.push('עסק: '+a.join(', '));
+  }
+  return L.join('\n');
+}
+function askBox(){
+  return `<div class="ask"><h3>יש לך שאלה על המניה?</h3>
+   <p class="hint">כתוב את השאלה ולחץ על הכפתור.<br>השאלה תועתק יחד עם כל הנתונים של המניה, והצ'אט ייפתח.<br>שם רק מדביקים ושולחים.</p>
+   <textarea id="askq" rows="3" placeholder="למשל: האם כדאי לחכות לתמיכה?"></textarea>
+   <button type="button" id="askgo">שאל את Claude</button><p class="hint" id="askok" aria-live="polite"></p></div>`;
+}
+function copyText(t){
+  let ok=false;
+  try{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';
+    document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,t.length);ok=document.execCommand('copy');ta.remove()}catch(e){}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).catch(()=>{});
+  return ok||!!navigator.clipboard;
+}
+document.addEventListener('click',e=>{
+  if(!e.target.closest('#askgo'))return;
+  const q=(document.getElementById('askq').value||'').trim();
+  const t=(q?'שאלה: '+q:'שאלה: מה דעתך על המניה לפי הנתונים?')+'\n\n'+ASK;
+  copyText(t);
+  document.getElementById('askok').innerHTML='הועתק ✓<br>בצ\'אט: לחץ לחיצה ארוכה בתיבת ההודעה, בחר "הדבק" ושלח.';
+  window.open(CHAT,'_blank');
+});
 function bottomLine(o,f,bizC){
   if(!o)return'';
   const P=[],N=[],W=[];
@@ -923,6 +972,7 @@ function bottomLine(o,f,bizC){
     if(trendOK&&!flip.length)flip.push('צריך עוד סימנים חיוביים: למשל יותר קונים ממוכרים, או חוזק גבוה יותר מול השוק.');
     if(R[0]&&o.p>(o.ma200||Infinity))flip.push(`פריצה מעל ההתנגדות ב- ${usd(R[0][0])} תהיה סימן חוזק.`);
   }
+  BLS={yes,p:P.length,n:N.length};
   const li=a=>a.map(x=>`<li>${x}</li>`).join('');
   return `<div class="bl ${yes?'yes':'no'}">
    <h2>השורה התחתונה לפי הנתונים</h2>
@@ -968,7 +1018,8 @@ async function renderFund(s,o){
     <p class="verdict">${escBr(verdict)}</p>
     ${dipBox(o)}${about?`<p class="about">${esc(about).replace(/^([A-Za-z0-9][A-Za-z0-9 ,.&'()-]*?)(?=[,\s]*[\u0590-\u05FF])/,'<bdi>$1</bdi>')}</p>`:''}</div>
    <h2 class="gap">למה</h2>
-   <div class="why">${[['מגמה',tr],['בריאות העסק',bz],['אנליסטים',an],['סיכון',rs]].map(([t,[c,x]])=>`<div class="wrow">${lt(c)}<b>${t}</b><span>${esc(x)}</span></div>`).join('')}</div>${bottomLine(o,f,biz[0])}`;
+   <div class="why">${[['מגמה',tr],['בריאות העסק',bz],['אנליסטים',an],['סיכון',rs]].map(([t,[c,x]])=>`<div class="wrow">${lt(c)}<b>${t}</b><span>${esc(x)}</span></div>`).join('')}</div>${bottomLine(o,f,biz[0])}${askBox()}`;
+  ASK=askText(s,o,f);
   box.innerHTML=f?`<div class="panel"><h3>בריאות העסק (פונדמנטלס)</h3><div class="exg" style="margin-top:var(--s2p)">${rows.map(r=>ex(r.l,r.v,r.c,r.w,r.h,r.g,r.k)).join('')}</div>
     <p class="hint">ירוק = טוב, צהוב = בינוני, אדום = אזהרה.<br>נתונים מ- ${esc(ymd(f.asof))}${f.mostRecentQuarter?`, הרבעון האחרון שדווח הסתיים ב- ${fmtD(new Date(f.mostRecentQuarter*1000))}`:''}.</p></div>`
    :`<div class="panel"><h3>בריאות העסק (פונדמנטלס)</h3><p class="hint">עדיין אין לנו ניתוח מוכן למניה הזו (המערכת מכסה בהדרגה חברות מעל מיליארד דולר).<br>בינתיים, טבלת הדוחות של TradingView למטה מציגה את המספרים.</p></div>`;
