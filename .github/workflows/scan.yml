@@ -1,39 +1,39 @@
 name: market-scan
 on:
   schedule:
-    - cron: "*/30 13-20 * * 1-5"  # every 30 min through the US session (UTC)
-    - cron: "0 12 * * 1-5"        # pre-market, full refresh (fundamentals + Finnhub)
-    - cron: "40 21 * * 1-5"       # after the close, full refresh
+    - cron: "3,33 * * * 1-5"   # wake-ups only; GitHub drops many of these, any one in market hours starts the live loop
   workflow_dispatch:
+    inputs:
+      full:
+        description: "also refresh fundamentals and Finnhub"
+        type: boolean
+        default: true
 permissions:
   contents: write
+  actions: write
 concurrency: { group: scan, cancel-in-progress: false }
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 355
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
-      - run: pip install -q yfinance pandas numpy requests
-      - run: python scanner/scan.py
-        continue-on-error: true
-      - run: python scanner/fund.py
-        if: github.event_name == 'workflow_dispatch' || github.event.schedule != '*/30 13-20 * * 1-5'
-        continue-on-error: true
-      - run: python scanner/finn.py
-        if: github.event_name == 'workflow_dispatch' || github.event.schedule != '*/30 13-20 * * 1-5'
-        continue-on-error: true
-        env:
-          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
-      - name: commit data
+      - name: market hours?
+        id: gate
         run: |
-          git config user.name "market-scan-bot"
-          git config user.email "actions@users.noreply.github.com"
-          git fetch -q origin main
-          git reset -q --soft origin/main
-          git reset -q
-          git add data/
-          git diff --cached --quiet || git commit -q -m "scan $(date -u +%F_%H%M)"
-          git push origin HEAD:main || echo 'push failed, next run will retry'
+          t=$(date -u +%H%M | sed 's/^0*//;s/^$/0/'); d=$(date -u +%u)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || { [ "$d" -le 5 ] && [ "$t" -ge 1300 ] && [ "$t" -lt 2115 ]; }; then echo go=1 >> "$GITHUB_OUTPUT"; else echo "outside market hours"; fi
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.go == '1'
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.go == '1'
+        with: { python-version: "3.12" }
+      - if: steps.gate.outputs.go == '1'
+        run: pip install -q yfinance pandas numpy requests
+      - name: live loop
+        if: steps.gate.outputs.go == '1'
+        run: bash scanner/live.sh
+        env:
+          EVENT: ${{ github.event_name }}
+          FULL: ${{ github.event_name == 'workflow_dispatch' && format('{0}', inputs.full) || 'true' }}
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
