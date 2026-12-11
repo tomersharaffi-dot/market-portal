@@ -144,6 +144,11 @@ form.look input::placeholder{color:#555;font-weight:500;text-transform:none}
 .ex dl{margin:var(--s1) 0 0}.ex dt{font-size:14px;line-height:20px;font-weight:900;margin-top:var(--s2p)}.ex dd{margin:0;font-size:16px;line-height:24px}
 .vbox .vind{font-size:16px;line-height:24px;margin:var(--s2p) auto 0;max-width:62ch}
 .pick .pt{grid-area:t;font-size:14px;line-height:20px;margin-top:var(--s1)}
+.ex.sr{grid-column:1/-1}.srt td{padding:6px 8px}.srt tr.now td{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.bl{background:var(--paper);border:2px solid var(--ink);border-radius:var(--rm);padding:var(--s4) var(--s3);margin:0 0 var(--s4)}
+.bl h2{margin:0 0 var(--s2p);text-align:center}.bl h3{font-size:18px;margin:var(--s3) 0 var(--s1)}.bl ul{margin:0;padding-inline-start:20px}.bl li{font-size:16px;line-height:26px}
+.blv{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}.blv .lt{width:22px;height:22px;margin:0}.blv b{font-size:48px;line-height:52px;font-weight:900}.blv span{font-size:20px;font-weight:700}
+.blg{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}.blw{margin:var(--s3) 0 0;font-weight:700}
 h3.exs{font-size:22px;margin:var(--s4) 0 var(--s2p)}
 .pick{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"l s" "l n" "l t" "l w" "l g";column-gap:var(--s2p);align-items:center;text-align:start;width:100%;font:inherit;color:var(--ink);background:var(--s2);border:0;border-radius:var(--rm);padding:var(--s3);cursor:pointer}
 .pick .lt{grid-area:l;width:22px;height:22px;margin:0}
@@ -669,8 +674,21 @@ function pickWhy(x,f){
   else L.push(`חזקה יותר מ- ${B_(x.rs+'%')} מהמניות בשנה האחרונה.`);
   return L;
 }
+function srEx(o){
+  const S=o.sup||[],R=o.res||[];if(!S.length&&!R.length)return'';
+  const t=n=>n>=3?`, נבדקה ${n} פעמים`:n==2?', נבדקה פעמיים':'';
+  const dist=v=>pcs((v/o.p-1)*100);
+  const rows=[...R.slice().reverse().map(([v,n])=>`<tr><td>התנגדות</td><td class="n">${usd(v)}</td><td>${dist(v)} מעל${t(n)}</td></tr>`),
+    `<tr class="now"><td><b>המחיר עכשיו</b></td><td class="n"><b>${usd(o.p)}</b></td><td></td></tr>`,
+    ...S.map(([v,n])=>`<tr><td>תמיכה</td><td class="n">${usd(v)}</td><td>${dist(v)} מתחת${t(n)}</td></tr>`)].join('');
+  const s1=S[0],s2=S[1],r1=R[0];
+  return `<div class="ex sr"><div class="exh">${lt('n')}<b>תמיכה והתנגדות</b></div><dl>
+   <dt>מה זה</dt><dd>תמיכה = מחיר שבו המניה הפסיקה לרדת בעבר, כי קונים נכנסו.<br>התנגדות = מחיר שבו היא הפסיקה לעלות, כי מוכרים יצאו.<br>ככל שמחיר נבדק יותר פעמים, הוא חשוב יותר.</dd>
+   <dt>מה זה אומר כאן (השנה האחרונה)</dt><dd><table class="ma srt"><tbody>${rows}</tbody></table></dd>
+   <dt>למה לשים לב</dt><dd>${s1?`אם המחיר יירד מתחת ל- ${usd(s1[0])}, זה סימן חולשה${s2?`, והתמיכה הבאה ב- ${usd(s2[0])}`:''}.<br>`:'אין תמיכה ברורה מתחת: המחיר באזור הנמוך של השנה.<br>'}${r1?`אם המחיר יעבור את ${usd(r1[0])}, זה סימן חוזק.<br>`:'אין התנגדות מעל: המחיר בשיא של השנה.<br>'}אלה רמות טובות להתראה ב- Interactive.</dd></dl></div>`;
+}
 function techEx(o){
-  const E=[],d200=o.ma200?(o.p/o.ma200-1)*100:null,d50=o.ma50?(o.p/o.ma50-1)*100:null;
+  const E=[srEx(o)],d200=o.ma200?(o.p/o.ma200-1)*100:null,d50=o.ma50?(o.p/o.ma50-1)*100:null;
   if(o.hi!=null){const c=o.offhi>=-5?'g':o.offhi>=-20?'y':'r';
     E.push(ex('השיא של השנה',usd(o.hi),c,
       'המחיר הכי גבוה שהמניה הגיעה אליו ב- 12 החודשים האחרונים.',
@@ -739,7 +757,12 @@ async function renderMine(s){
   const trendPlain=d200==null?'למניה אין עדיין שנה של היסטוריה, אז קשה לדעת את המגמה.':(d200>=0?`המחיר היום גבוה ב- <bdi>${fx(d200,0)}%</bdi> מהמחיר הממוצע שלה בשנה האחרונה.`:`המחיר היום נמוך ב- <bdi>${fx(-d200,0)}%</bdi> מהמחיר הממוצע שלה בשנה האחרונה.`)+'<br>'+({2:'היא עולה בעקביות כבר חודשים.',1:'המגמה למעלה.',0:'אין לה כיוון ברור כרגע.','-1':'המגמה למטה.','-2':'היא יורדת בעקביות כבר חודשים, ולא כדאי להיכנס רק כי היא זולה.'}[o.mom]);
   const rsiTxt=o.rsi==null?'—':o.rsi>=70?'מחוממת: עלתה מהר.<br>עדיף לחכות לתיקון ולא לרדוף':o.rsi<=30?'"מכירת יתר": ירדה מהר.<br>לא בהכרח הזדמנות, לבדוק למה':'אזור רגיל';
   const udTxt=o.ud==null?'—':o.ud>=1.3?'קונים שולטים: יותר נפח בימי עלייה':o.ud<=0.77?'מוכרים שולטים: יותר נפח בימי ירידה':'מאוזן';
-  const lv=[['שיא שנתי (פריצה)',o.hi,'אם עוברת אותו, ייתכן המשך עלייה'],['ממוצע 50',o.ma50,'תמיכה ראשונה.<br>שבירה כלפי מטה = אזהרה'],['ממוצע 200',o.ma200,'תמיכה ארוכת טווח.<br>שבירה = מגמה נחלשת']].filter(x=>x[1]!=null);
+  const lv=[];const addL=(l,v,h)=>{if(v!=null&&!lv.some(x=>Math.abs(x[1]/v-1)<.01))lv.push([l,v,h])};
+  (o.res||[]).slice(0,1).forEach(([v])=>addL('התנגדות קרובה',v,'מעבר שלה = סימן חוזק'));
+  addL('שיא שנתי (פריצה)',o.hi,'אם עוברת אותו, ייתכן המשך עלייה');
+  (o.sup||[]).slice(0,2).forEach(([v],i)=>addL(i?'תמיכה שנייה':'תמיכה קרובה',v,'שבירה כלפי מטה = סימן חולשה'));
+  addL('ממוצע 50',o.ma50,o.ma50>o.p?'המחיר מתחתיו.<br>חזרה מעליו = סימן ראשון לשיפור':'תמיכה ראשונה.<br>שבירה כלפי מטה = אזהרה');addL('ממוצע 200',o.ma200,o.ma200>o.p?'המחיר מתחתיו.<br>חזרה מעליו = המגמה השנתית מתהפכת':'תמיכה ארוכת טווח.<br>שבירה = מגמה נחלשת');
+  lv.sort((a,b)=>b[1]-a[1]);
   const earn=typeof o.earn==='string'?` · דוחות ב- ${esc(ymd(o.earn))}`:'';
   el.innerHTML=`<div class="mbox">
    <div class="panel"><h3>המגמה <span class="badge ${momCls(o.mom)}">${momL}</span></h3>
@@ -843,6 +866,46 @@ function fhPanels(f){
     h+=`<div class="panel"><h3>חדשות אחרונות על החברה</h3><ul class="check">${f.news.map(n=>`<li><a href="${esc(n.url)}" target="_blank" rel="noopener"><b>${esc(n.he||n.t)}</b></a><span class="hint">${esc(n.src)} · ${n.ts?fmtD(new Date(n.ts*1000)):''}</span></li>`).join('')}</ul></div>`}
   return h?`<div class="mbox" style="margin-top:14px">${h}</div>`:'';
 }
+function bottomLine(o,f,bizC){
+  if(!o)return'';
+  const P=[],N=[],W=[];
+  const add=(ok,yes,no)=>{if(ok===true)P.push(yes);else if(ok===false)N.push(no)};
+  if(o.ma200!=null)add(o.p>o.ma200,`המגמה השנתית עולה: המחיר מעל ממוצע 200 (${usd(o.ma200)}).`,`המגמה השנתית יורדת: המחיר מתחת לממוצע 200 (${usd(o.ma200)}).`);
+  if(o.ma50!=null)add(o.p>o.ma50,`המגמה הקצרה עולה: המחיר מעל ממוצע 50 (${usd(o.ma50)}).`,`המגמה הקצרה יורדת: המחיר מתחת לממוצע 50 (${usd(o.ma50)}).`);
+  if(o.rs!=null)add(o.rs>=70?true:o.rs<40?false:null,`חזקה יותר מ- ${B_(o.rs+'%')} מהמניות בשנה האחרונה.`,`חלשה יותר מרוב השוק (חזקה רק מ- ${B_(o.rs+'%')}).`);
+  if(o.ud!=null)add(o.ud>=1.1?true:o.ud<=0.9?false:null,'בחודשיים האחרונים היו יותר קונים ממוכרים.','בחודשיים האחרונים היו יותר מוכרים מקונים.');
+  const d200=o.ma200?(o.p/o.ma200-1)*100:0;
+  const hot=(o.rsi||0)>=75||d200>50;
+  if(hot||d200>40)N.push('המניה עלתה מהר מדי לאחרונה, ויש סיכון לירידת תיקון.');
+  const S=o.sup||[],R=o.res||[];
+  if(R[0]&&(R[0][0]/o.p-1)<.03)N.push(`המחיר ממש מתחת להתנגדות (${usd(R[0][0])}), שם המניה נעצרה בעבר.`);
+  else if(S[0]&&(1-S[0][0]/o.p)<.06&&o.p>(o.ma200||0))P.push(`המחיר קרוב לתמיכה (${usd(S[0][0])}), שם קונים נכנסו בעבר.`);
+  if(bizC==='g')P.push('העסק עצמו בריא: גדל ומרוויח.');else if(bizC==='r')N.push('יש סימני אזהרה בעסק עצמו.');
+  if(f&&f.rec&&f.rec.length){const r=f.rec[0],t=r.sb+r.b+r.h+r.s+r.ss;if(t>=3){const q=(r.sb+r.b)/t;add(q>=.6?true:q<.4?false:null,`${r.sb+r.b} מתוך ${t} אנליסטים ממליצים לקנות.`,`רק ${r.sb+r.b} מתוך ${t} אנליסטים ממליצים לקנות.`)}}
+  if(o.risk>=3)N.push('מניה קטנה או זולה: תנודות חדות לשני הכיוונים.');
+  const today=new Date().toISOString().slice(0,10);
+  if(typeof o.earn==='string'&&o.earn>=today)W.push(`דוחות ב- ${ymd(o.earn)}: ביום הזה המחיר יכול לקפוץ או לצנוח חזק.`);
+  const trendOK=o.ma50!=null&&o.ma200!=null&&o.p>o.ma50&&o.p>o.ma200;
+  const yes=trendOK&&P.length-N.length>=3&&!hot&&o.risk<3;
+  const flip=[];
+  if(yes){const lv=[S[0]&&S[0][0],o.ma50].filter(v=>v!=null&&v<o.p).sort((a,b)=>b-a)[0];
+    if(lv)flip.push(`אם המחיר יירד מתחת ל- ${usd(lv)}, התשובה תהפוך ל"לא".`);}
+  else{
+    if(o.ma200!=null&&o.p<o.ma200)flip.push(`המחיר צריך לחזור מעל ממוצע 200 (${usd(o.ma200)}).`);
+    if(o.ma50!=null&&o.p<o.ma50)flip.push(`המחיר צריך לחזור מעל ממוצע 50 (${usd(o.ma50)}).`);
+    if(hot)flip.push(`המניה רחוקה מדי מהממוצעים. צריך לחכות שתירגע${o.ma50!=null&&o.ma50<o.p?`, למשל ירידה לכיוון ממוצע 50 (${usd(o.ma50)})`:''}.`);
+    if(trendOK&&!flip.length)flip.push('צריך עוד סימנים חיוביים: למשל יותר קונים ממוכרים, או חוזק גבוה יותר מול השוק.');
+    if(R[0]&&o.p>(o.ma200||Infinity))flip.push(`פריצה מעל ההתנגדות ב- ${usd(R[0][0])} תהיה סימן חוזק.`);
+  }
+  const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+  return `<div class="bl ${yes?'yes':'no'}">
+   <h2>השורה התחתונה לפי הנתונים</h2>
+   <div class="blv">${lt(yes?'g':'r')}<b>${yes?'כן':'לא'}</b><span>${yes?'הנתונים תומכים בכניסה עכשיו.':'הנתונים לא תומכים בכניסה עכשיו.'}</span></div>
+   <div class="blg"><div><h3>בעד (${P.length})</h3><ul>${li(P)||'<li>אין</li>'}</ul></div><div><h3>נגד (${N.length})</h3><ul>${li(N)||'<li>אין</li>'}</ul></div></div>
+   ${W.length?`<p class="blw">${lt('y')}${W.join('<br>')}</p>`:''}
+   <h3>${yes?'מה יהפוך את התשובה ל"לא"':'מה יהפוך את התשובה ל"כן"'}</h3><ul>${li(flip)}</ul>
+   <p class="hint">התשובה נקבעת לפי כללים קבועים: "כן" רק כשהמחיר מעל ממוצע 50 וממוצע 200, יש לפחות 3 סימנים בעד יותר מנגד, והמניה לא עלתה מהר מדי.<br>זה סיכום של הנתונים, לא המלצה.<br>ההחלטה שלך.</p></div>`;
+}
 function dipBox(o){
   if(!o||o.offhi==null||o.offhi>-20||o.mom>=1)return'';
   const lo=o.lo!=null?`<br>השפל של השנה היה ${usd(o.lo)}${o.lod?`, ב- ${ymd(o.lod)}`:''}.`:'';
@@ -879,7 +942,7 @@ async function renderFund(s,o){
     <p class="verdict">${escBr(verdict)}</p>
     ${dipBox(o)}${about?`<p class="about">${esc(about).replace(/^([A-Za-z0-9][A-Za-z0-9 ,.&'()-]*?)(?=[,\s]*[\u0590-\u05FF])/,'<bdi>$1</bdi>')}</p>`:''}</div>
    <h2 class="gap">למה</h2>
-   <div class="why">${[['מגמה',tr],['בריאות העסק',bz],['אנליסטים',an],['סיכון',rs]].map(([t,[c,x]])=>`<div class="wrow">${lt(c)}<b>${t}</b><span>${esc(x)}</span></div>`).join('')}</div>`;
+   <div class="why">${[['מגמה',tr],['בריאות העסק',bz],['אנליסטים',an],['סיכון',rs]].map(([t,[c,x]])=>`<div class="wrow">${lt(c)}<b>${t}</b><span>${esc(x)}</span></div>`).join('')}</div>${bottomLine(o,f,biz[0])}`;
   box.innerHTML=f?`<div class="panel"><h3>בריאות העסק (פונדמנטלס)</h3><div class="exg" style="margin-top:var(--s2p)">${rows.map(r=>ex(r.l,r.v,r.c,r.w,r.h,r.g,r.k)).join('')}</div>
     <p class="hint">ירוק = טוב, צהוב = בינוני, אדום = אזהרה.<br>נתונים מ- ${esc(ymd(f.asof))}${f.mostRecentQuarter?`, הרבעון האחרון שדווח הסתיים ב- ${fmtD(new Date(f.mostRecentQuarter*1000))}`:''}.</p></div>`
    :`<div class="panel"><h3>בריאות העסק (פונדמנטלס)</h3><p class="hint">עדיין אין לנו ניתוח מוכן למניה הזו (המערכת מכסה בהדרגה חברות מעל מיליארד דולר).<br>בינתיים, טבלת הדוחות של TradingView למטה מציגה את המספרים.</p></div>`;

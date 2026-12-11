@@ -80,6 +80,26 @@ def history_idx():
 def r2(x, n=2):
     return None if x is None or (isinstance(x, float) and (math.isnan(x) or math.isinf(x))) else round(float(x), n)
 
+def levels(df, p):
+    """Support/resistance from swing lows/highs of the last year, grouped when within 2.5%."""
+    d = df.iloc[-252:]
+    L = d["Low"] if "Low" in d and d["Low"].notna().all() else d["Close"]
+    H = d["High"] if "High" in d and d["High"].notna().all() else d["Close"]
+    w, n, piv = 5, len(d), []
+    for i in range(w, n - w):
+        if L.iloc[i] == L.iloc[i - w:i + w + 1].min(): piv.append(float(L.iloc[i]))
+        if H.iloc[i] == H.iloc[i - w:i + w + 1].max(): piv.append(float(H.iloc[i]))
+    piv.append(float(L.min())); piv.append(float(H.max()))
+    piv.sort(); cl = []
+    for x in piv:
+        if cl and x <= cl[-1][0] * 1.025: cl[-1][1].append(x); cl[-1][0] = sum(cl[-1][1]) / len(cl[-1][1])
+        else: cl.append([x, [x]])
+    lv = [(c[0], len(c[1])) for c in cl]
+    sup = sorted([x for x in lv if x[0] < p * 0.995], key=lambda x: -x[0])[:3]
+    res = sorted([x for x in lv if x[0] > p * 1.005], key=lambda x: x[0])[:3]
+    f = lambda a: [[round(x, 2), t] for x, t in a]
+    return f(sup), f(res)
+
 def metrics(df):
     c, v = df["Close"], df["Volume"]
     p = c.iloc[-1]
@@ -95,7 +115,8 @@ def metrics(df):
     last = d.iloc[-50:]; vv = v.iloc[-50:]
     upv, dnv = vv[last > 0].sum(), vv[last < 0].sum()
     ud = upv / dnv if dnv else None
-    return {"p": p, "chg": (p / c.iloc[-2] - 1) * 100, "ma50": ma[50], "ma100": ma[100], "ma150": ma[150], "ma200": ma[200],
+    sup, res = levels(df, float(p))
+    return {"sup": sup, "res": res, "p": p, "chg": (p / c.iloc[-2] - 1) * 100, "ma50": ma[50], "ma100": ma[100], "ma150": ma[150], "ma200": ma[200],
             "ma200up": (ma[200] is not None and ma200_prev is not None and ma[200] > ma200_prev),
             "hi": hi, "lo": lo, "hid": str(c.iloc[-252:].idxmax().date()), "lod": str(c.iloc[-252:].idxmin().date()), "offhi": (p / hi - 1) * 100, "uplo": (p / lo - 1) * 100,
             "r1m": ret(21), "r3m": ret(63), "r6m": ret(126), "r12m": ret(250),
@@ -204,8 +225,8 @@ def main():
                "above200": int((df["p"] > df["ma200"]).sum()), "with200": int(df["ma200"].notna().sum())}
     json.dump({"updated": now, "breadth": breadth, "market": market, "buckets": buckets}, open("data/scan.json", "w"), ensure_ascii=False, separators=(",", ":"))
     lookup = {x["s"]: [x["name"], r2(x["p"]), r2(x["ma50"]), r2(x["ma100"]), r2(x["ma150"]), r2(x["ma200"]), int(x["mom"]),
-                       int(x["rs"]), r2(x["offhi"], 1), int(x["risk"]), r2(x["mcap"] / 1e9, 2), x["earn"] or None, r2(x["rsi"], 0), r2(x["vr"], 1), r2(x["ud"], 2), r2(x["hi"]), r2(x["lo"]), r2(x["chg"], 1), x["sector"], x["hid"], x["lod"]] for _, x in df.iterrows()}
-    json.dump({"updated": now, "cols": ["name", "p", "ma50", "ma100", "ma150", "ma200", "mom", "rs", "offhi", "risk", "mcapB", "earn", "rsi", "vr", "ud", "hi", "lo", "chg", "sector", "hid", "lod"],
+                       int(x["rs"]), r2(x["offhi"], 1), int(x["risk"]), r2(x["mcap"] / 1e9, 2), x["earn"] or None, r2(x["rsi"], 0), r2(x["vr"], 1), r2(x["ud"], 2), r2(x["hi"]), r2(x["lo"]), r2(x["chg"], 1), x["sector"], x["hid"], x["lod"], x["sup"], x["res"]] for _, x in df.iterrows()}
+    json.dump({"updated": now, "cols": ["name", "p", "ma50", "ma100", "ma150", "ma200", "mom", "rs", "offhi", "risk", "mcapB", "earn", "rsi", "vr", "ud", "hi", "lo", "chg", "sector", "hid", "lod", "sup", "res"],
                "d": lookup}, open("data/all.json", "w"), ensure_ascii=False, separators=(",", ":"))
     print("done", breadth, [len(b["items"]) for b in buckets], file=sys.stderr)
 
