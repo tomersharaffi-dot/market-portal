@@ -8,8 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;500;700;900&family=Heebo:wght@300;500;700;900&display=swap" rel="stylesheet">
 <style>
-/* Tommy's brand library: cream page (Tommy, 07/12/2026), black ink only, surface-2 blocks, thin lines.
-   Equal blocks, 32px apart, centred. Radius 12. Dates DD/MM/YYYY, times HH:MM. */
+/* Base layout. Brand tokens and components follow the brand library block at the end of this style. */
 :root{color-scheme:light;--surface:#F5EBDC;--ink:#000000;--s2:#EADDC8;--line:#D6C6AD;--paper:#FAF4EA;--g:#1f9d5b;--y:#e0a000;--r:#d93a2b;
  --s1:8px;--s2p:16px;--s3:24px;--s4:32px;--s6:48px;--rs:6px;--rm:12px;--rl:24px;
  --font:"Rubik",Heebo,"Arial Hebrew",Arial,sans-serif}
@@ -177,10 +176,48 @@ footer{font-size:13px;line-height:18px;padding:var(--s4);border-top:1px solid va
  .grid,.cards,.mbox,.stats{gap:var(--s2p)}.stats{grid-template-columns:1fr 1fr}.stat b{font-size:32px;line-height:38px}
  .lights{grid-template-columns:1fr}.tall{height:72vh}.mid{height:460px}
  nav{justify-content:flex-start}}
+/* Brand library (Tommy, 12/12/2026): https://claude.ai/artifact/VQdB56Lu7rik1nvBkkQykY. Accent: night blue. */
+:root{--surface:#F5F0E7;--s2:#FFFCF6;--paper:#F5F0E7;--line:#DED6C8;--ink:#1C1A17;--muted:#6F675C;--tot:#EBE4D8;
+ --g:#087D38;--y:#A45B00;--r:#C52238;--acc:#1D2742;--acc-l:#EDEEF0;--acc-h:#171F35;--sh:0 2px 10px rgba(60,40,20,.14);--pill:999px}
+body{font:500 18px/1.6 var(--font)}
+h1{font-size:48px;line-height:1.1;font-weight:900}
+h2{font-size:30px;line-height:1.2;font-weight:900}
+h3{font-size:24px;line-height:1.3;font-weight:700}
+.sub,.lead{font-size:20px;font-weight:300}
+.hint,.note,.card .nm,.pick .pn,.vbox .vn,.stat span,.stat small,.tvhead,footer{font-size:16px;line-height:1.4}
+.panel,.card,.pick,.stat,.morelist a,.wrow,.warn,.searchbox,.check li,dl.gl div,.ask,.tvbox,details.how p,.ex,.bl{background:var(--s2);border:0;box-shadow:var(--sh)}
+.ex{border:0}.bl{border:0}
+.hot,.exd,.lights>div{background:var(--paper)}
+.stat b{font-size:36px;line-height:1.2;color:var(--acc)}
+.pick .ps,.card .sym,.vbox .vs{color:var(--acc)}
+nav{background:var(--surface)}
+nav a{border-radius:var(--pill);min-height:48px;padding:10px 24px}
+nav a[aria-current=page]{background:var(--acc);color:#fff}
+.chips button{border-radius:var(--pill);min-height:48px;background:transparent;border:2px solid var(--line);font-size:16px}
+.chips button[aria-pressed=true]{background:var(--acc-l);color:var(--acc);border-color:var(--acc)}
+.btn,.ask button{border-radius:var(--pill);min-height:48px;background:var(--acc);color:#fff}
+.card button,.copy,details#det>summary{border-radius:var(--pill);min-height:48px;background:transparent;color:var(--acc);border:2px solid var(--acc)}
+details#det[open]>summary{background:var(--acc-l)}
+form.look input,.ask textarea{min-height:48px;font-size:18px;border-radius:var(--rs);border:1px solid var(--line);background:#FFFCF6}
+.badge{border-radius:var(--rs);font-size:15px;background:var(--acc-l)}
+.badge::before{display:none}
+.b-ok{background:#E4F4E8;color:var(--g)}.b-amb{background:#FFF0D6;color:var(--y)}.b-red{background:#FCE8EB;color:var(--r)}
+table.ma{font-size:16px;border:1px solid var(--line)}
+table.ma td,table.ma th{border:1px solid var(--line);text-align:center;vertical-align:middle}
+table.ma td.n{text-align:center}
+table.ma tr:last-child td{border-bottom:1px solid var(--line)}
+table.ma th{font-weight:700}
+.brandmark{width:56px;height:56px;border-radius:14px;background:var(--ink);color:#FFFCF6;display:grid;place-items:center;font:900 24px var(--font);position:relative;margin-bottom:8px}
+.brandmark i{position:absolute;width:22%;height:22%;border-radius:50%;bottom:8%;left:8%;background:#8E93A0}
+.ask button{background:transparent;color:var(--acc);border:2px solid var(--acc)}
+form.look input::placeholder{color:var(--muted)}
+.srt tr.now td{background:var(--tot);font-weight:700}
+.chips.price{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));max-width:900px;margin-inline:auto}
+@media(max-width:640px){.chips.price{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
-<header>
+<header><div class="brandmark" aria-hidden="true">TS<i></i></div>
   <h1>שוק ההון שלי</h1>
   <p class="sub">שוק המניות האמריקאי, בעברית פשוטה</p>
 </header>
@@ -628,7 +665,7 @@ function card(x){
   return `<article class="card">
    <div class="top"><div><div class="sym">${esc(x.s)}</div><div class="nm">${esc(shortName(x.name))}</div>${(()=>{const r=indOf(null,x.sector);return r?`<div class="nm" style="direction:rtl;text-align:right">תחום: ${r[0]}</div>`:''})()}</div>
    <div class="px">$${fx(x.p)} <span class="${x.chg>=0?'up':'dn'}">${x.chg>=0?'+':''}${fx(x.chg,1)}%</span></div></div>
-   <div class="row"><span class="badge ${momCls(x.mom)}">${MOMP[x.mom]||esc(x.momL)}</span><span class="badge ${riskCls(x.risk)}">${esc(x.riskL)}</span><span class="badge b-amb">חזקה מ- <bdi>${Number(x.rs)}%</bdi> מהשוק</span></div>
+   <div class="row"><span class="badge ${momCls(x.mom)}">${MOMP[x.mom]||esc(x.momL)}</span><span class="badge ${riskCls(x.risk)}">${esc(x.riskL)}</span><span class="badge">חזקה מ- <bdi>${Number(x.rs)}%</bdi> מהשוק</span></div>
    <ul>${x.why.map(w=>`<li>${plainWhy(w)}</li>`).join('')}</ul>
    <button type="button" data-go="${esc(x.s)}">בדיקה מלאה ←</button></article>`;
 }
@@ -887,7 +924,7 @@ function fhPanels(f){
     if(tot){const pos=(r.sb+r.b)/tot,neg=(r.s+r.ss)/tot,prev=f.rec[f.rec.length-1],pt=prev.sb+prev.b+prev.h+prev.s+prev.ss,pp=pt?(prev.sb+prev.b)/pt:pos;
       const bar=(v,c)=>`<span style="display:inline-block;height:12px;width:${(v/tot*100).toFixed(1)}%;background:${c}"></span>`;
       h+=`<div class="panel"><h3>${lt(pos>=.6?'g':pos>=.4?'y':'r')}מה האנליסטים אומרים</h3>
-       <div style="display:flex;border-radius:6px;overflow:hidden;margin:4px 0 8px;direction:ltr">${bar(r.sb+r.b,'#1fbf6a')}${bar(r.h,'#f0b400')}${bar(r.s+r.ss,'#e5484d')}</div>
+       <div style="display:flex;border-radius:6px;overflow:hidden;margin:4px 0 8px;direction:ltr">${bar(r.sb+r.b,'#087D38')}${bar(r.h,'#A45B00')}${bar(r.s+r.ss,'#C52238')}</div>
        <p style="margin:0">${r.sb+r.b} ממליצים לקנות, ${r.h} להחזיק, ${r.s+r.ss} למכור (מתוך ${tot}).</p>
        <p class="hint">${pos>pp+.03?'המגמה משתפרת: יותר אנליסטים עברו ל"קנייה" בחודשים האחרונים.':pos<pp-.03?'המגמה נחלשת: פחות אנליסטים ממליצים לקנות מבעבר.':'יציב בחודשים האחרונים.'} אנליסטים טועים לא מעט, אז זה רק נתון אחד מתוך הרבה.</p></div>`}}
   if(f.ins){const i=f.ins;
