@@ -41,6 +41,40 @@ def clean(v):
         return round(v, 4)
     return v
 
+def firms(t):
+    """Latest rating per brokerage in the last 12 months: firm name, grade, action, date, price target."""
+    try:
+        df = t.upgrades_downgrades
+    except Exception as e:
+        print("ud", e, file=sys.stderr)
+        return None
+    if df is None or len(df) == 0:
+        return []
+    out, seen = [], set()
+    cut = dt.datetime.now() - dt.timedelta(days=365)
+    try:
+        df = df.sort_index(ascending=False)
+    except Exception:
+        pass
+    for idx, row in df.iterrows():
+        try:
+            d = idx.to_pydatetime().replace(tzinfo=None)
+        except Exception:
+            continue
+        if d < cut:
+            break
+        firm = str(row.get("Firm") or "").strip()
+        if not firm or firm in seen:
+            continue
+        seen.add(firm)
+        pt = clean(row.get("currentPriceTarget")) if "currentPriceTarget" in row else None
+        out.append({"f": firm, "g": str(row.get("ToGrade") or ""), "fr": str(row.get("FromGrade") or ""),
+                    "a": str(row.get("Action") or ""), "d": d.date().isoformat(),
+                    "pt": pt if isinstance(pt, (int, float)) and pt > 0 else None})
+        if len(out) >= 15:
+            break
+    return out
+
 def main():
     cache = {}
     if os.path.exists(PATH):
@@ -62,7 +96,8 @@ def main():
             return True
         # files written before the price/EPS fields existed get refreshed early, so P/E can follow today's price
         try:
-            return "currentPrice" not in json.load(open(os.path.join(DIR, s + ".json")))
+            j = json.load(open(os.path.join(DIR, s + ".json")))
+            return "currentPrice" not in j or "ud" not in j
         except Exception:
             return True
     todo = [s for s in picks if stale(s)] + [s for s in rest if s not in picks and stale(s)]
@@ -70,7 +105,8 @@ def main():
     print("fund todo", len(todo), "cached", len(cache), file=sys.stderr)
     for i, s in enumerate(todo):
         try:
-            info = yf.Ticker(s.replace(".", "-")).info or {}
+            tk = yf.Ticker(s.replace(".", "-"))
+            info = tk.info or {}
         except Exception as e:
             print("info", s, e, file=sys.stderr)
             time.sleep(5)
@@ -86,6 +122,11 @@ def main():
             except Exception: old = {}
         rec["he"] = old.get("he") or he(info.get("longBusinessSummary"))
         rec["en"] = (info.get("longBusinessSummary") or "")[:600]
+        u = firms(tk)
+        rec["ud"] = u if u is not None else old.get("ud", [])
+        for k in ("rec", "ins", "news", "fh_asof"):
+            if k in old:
+                rec[k] = old[k]
         rec["asof"] = today.isoformat()
         os.makedirs(DIR, exist_ok=True)
         json.dump(rec, open(fp, "w"), ensure_ascii=False, separators=(",", ":"))
