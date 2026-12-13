@@ -13,11 +13,16 @@ push(){
   for i in 1 2 3; do
     git fetch -q origin main && git reset -q --soft origin/main && git reset -q
     git add data/
-    git diff --cached --quiet && return 0
-    git commit -q -m "scan $(date -u +%F_%H%M)" && git push -q origin HEAD:main && return 0
+    git diff --cached --quiet && { push_hist; return 0; }
+    git commit -q -m "scan $(date -u +%F_%H%M)" && git push -q origin HEAD:main && { push_hist; return 0; }
     sleep 10
   done
   echo "push failed, next round will retry"
+}
+push_hist(){  # price history for the charts: one orphan commit, force-pushed, so the repo never grows
+  [ -d hist/h ] || return 0
+  ( cd hist && rm -rf .git && git init -q -b hist && git add -A && git -c user.name=market-scan-bot -c user.email=actions@users.noreply.github.com commit -q -m "hist $(date -u +%F_%H%M)" \
+    && git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" hist ) || echo "hist push failed"
 }
 full(){ python scanner/fund.py || true; python scanner/finn.py || true; }
 scan(){ python scanner/scan.py || echo "scan failed"; }

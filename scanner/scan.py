@@ -1,7 +1,7 @@
 """Nightly US market scan: moving averages, momentum, opportunity buckets.
 Free data only: Nasdaq public screener/earnings endpoints + Yahoo Finance via yfinance.
 Writes data/scan.json (top picks) and data/all.json (lookup for every scanned stock)."""
-import json, math, time, datetime as dt, sys
+import json, math, os, time, datetime as dt, sys
 import requests, pandas as pd, numpy as np, yfinance as yf
 
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36",
@@ -46,7 +46,7 @@ def earnings(days=14):
     return res
 
 def history(syms):
-    start = (dt.date.today() - dt.timedelta(days=420)).isoformat()
+    start = (dt.date.today() - dt.timedelta(days=640)).isoformat()  # ~440 trading days, enough to draw MA 200 for 9 months
     frames = {}
     for i in range(0, len(syms), 200):
         chunk = syms[i:i + 200]
@@ -150,6 +150,16 @@ def main():
     print("universe", len(uni), file=sys.stderr)
     ern = earnings()
     hist = history(sorted(uni))
+    # price history for the stock-page chart (price + 4 moving averages, drawn in the browser).
+    # Written to hist/, which live.sh force-pushes to the orphan branch "hist" so main never grows.
+    os.makedirs("hist/h", exist_ok=True)
+    for s_, df_ in hist.items():
+        try:
+            c_ = df_["Close"].dropna().tail(400)
+            json.dump({"t": str(c_.index[-1].date()), "f": str(c_.index[0].date()), "c": [round(float(x), 2) for x in c_]},
+                      open(f"hist/h/{s_}.json", "w"), separators=(",", ":"))
+        except Exception:
+            pass
     rows = []
     for s, df in hist.items():
         try:
