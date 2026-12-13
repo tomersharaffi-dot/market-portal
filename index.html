@@ -176,8 +176,8 @@ footer{font-size:13px;line-height:18px;padding:var(--s4);border-top:1px solid va
  .grid,.cards,.mbox,.stats{gap:var(--s2p)}.stats{grid-template-columns:1fr 1fr}.stat b{font-size:32px;line-height:38px}
  .lights{grid-template-columns:1fr}.tall{height:72vh}.mid{height:460px}
  nav{justify-content:flex-start}}
-/* Brand library (Tommy, 12/12/2026): https://claude.ai/artifact/VQdB56Lu7rik1nvBkkQykY. Accent: night blue. */
-:root{--surface:#F5F0E7;--s2:#FFFCF6;--paper:#F5F0E7;--line:#DED6C8;--ink:#1C1A17;--muted:#6F675C;--tot:#EBE4D8;
+/* Brand library (Tommy, 12/12/2026, warm cream base 13/12/2026): https://claude.ai/artifact/VQdB56Lu7rik1nvBkkQykY. Accent: night blue. No white or near-white surface; color only for state. */
+:root{--surface:#EFE5D3;--s2:#F7EEDF;--paper:#EFE5D3;--line:#D9CBB3;--ink:#1C1A17;--muted:#5E574D;--tot:#E3D5BC;--cat:#EADFCB;
  --g:#087D38;--y:#A45B00;--r:#C52238;--acc:#1D2742;--acc-l:#EDEEF0;--acc-h:#171F35;--sh:0 2px 10px rgba(60,40,20,.14);--pill:999px}
 body{font:500 18px/1.6 var(--font)}
 h1{font-size:48px;line-height:1.1;font-weight:900}
@@ -198,8 +198,8 @@ nav a[aria-current=page]{background:var(--acc);color:#fff}
 .btn,.ask button{border-radius:var(--pill);min-height:48px;background:var(--acc);color:#fff}
 .card button,.copy,details#det>summary{border-radius:var(--pill);min-height:48px;background:transparent;color:var(--acc);border:2px solid var(--acc)}
 details#det[open]>summary{background:var(--acc-l)}
-form.look input,.ask textarea{min-height:48px;font-size:18px;border-radius:var(--rs);border:1px solid var(--line);background:#FFFCF6}
-.badge{border-radius:var(--rs);font-size:15px;background:var(--acc-l)}
+form.look input,.ask textarea{min-height:48px;font-size:18px;border-radius:var(--rs);border:1px solid var(--line);background:var(--s2)}
+.badge{border-radius:var(--rs);font-size:15px;background:var(--surface);color:var(--ink)}
 .badge::before{display:none}
 .b-ok{background:#E4F4E8;color:var(--g)}.b-amb{background:#FFF0D6;color:var(--y)}.b-red{background:#FCE8EB;color:var(--r)}
 table.ma{font-size:16px;border:1px solid var(--line)}
@@ -207,7 +207,7 @@ table.ma td,table.ma th{border:1px solid var(--line);text-align:center;vertical-
 table.ma td.n{text-align:center}
 table.ma tr:last-child td{border-bottom:1px solid var(--line)}
 table.ma th{font-weight:700}
-.brandmark{width:56px;height:56px;border-radius:14px;background:var(--ink);color:#FFFCF6;display:grid;place-items:center;font:900 24px var(--font);position:relative;margin-bottom:8px}
+.brandmark{width:56px;height:56px;border-radius:14px;background:var(--ink);color:var(--s2);display:grid;place-items:center;font:900 24px var(--font);position:relative;margin-bottom:8px}
 .brandmark i{position:absolute;width:22%;height:22%;border-radius:50%;bottom:8%;left:8%;background:#8E93A0}
 .ask button{background:transparent;color:var(--acc);border:2px solid var(--acc)}
 form.look input::placeholder{color:var(--muted)}
@@ -1006,15 +1006,17 @@ function bottomLine(o,f,bizC){
   const today=new Date().toISOString().slice(0,10);
   if(typeof o.earn==='string'&&o.earn>=today)W.push(`דוחות ב- ${ymd(o.earn)}: ביום הזה המחיר יכול לקפוץ או לצנוח חזק.`);
   const trendOK=o.ma50!=null&&o.ma200!=null&&o.p>o.ma50&&o.p>o.ma200;
-  const yes=trendOK&&P.length-N.length>=3&&!hot&&o.risk<3;
+  const weakBiz=bizC==='r';
+  const yes=trendOK&&P.length-N.length>=3&&!hot&&o.risk<3&&!weakBiz;
   const flip=[];
   if(yes){const lv=[S[0]&&S[0][0],o.ma50].filter(v=>v!=null&&v<o.p).sort((a,b)=>b-a)[0];
     if(lv)flip.push(`אם המחיר יירד מתחת ל- ${usd(lv)}, התשובה תהפוך ל"לא".`);}
   else{
     if(o.ma200!=null&&o.p<o.ma200)flip.push(`המחיר צריך לחזור מעל ממוצע 200 (${usd(o.ma200)}).`);
     if(o.ma50!=null&&o.p<o.ma50)flip.push(`המחיר צריך לחזור מעל ממוצע 50 (${usd(o.ma50)}).`);
+    if(weakBiz)flip.push('העסק עצמו צריך להשתפר: פחות נורות אדומות בדוחות של החברה.');
     if(hot)flip.push(`המניה רחוקה מדי מהממוצעים. צריך לחכות שתירגע${o.ma50!=null&&o.ma50<o.p?`, למשל ירידה לכיוון ממוצע 50 (${usd(o.ma50)})`:''}.`);
-    if(trendOK&&!flip.length)flip.push('צריך עוד סימנים חיוביים: למשל יותר קונים ממוכרים, או חוזק גבוה יותר מול השוק.');
+    if(trendOK&&!flip.length&&!weakBiz)flip.push('צריך עוד סימנים חיוביים: למשל יותר קונים ממוכרים, או חוזק גבוה יותר מול השוק.');
     if(R[0]&&o.p>(o.ma200||Infinity))flip.push(`פריצה מעל ההתנגדות ב- ${usd(R[0][0])} תהיה סימן חוזק.`);
   }
   BLS={yes,p:P.length,n:N.length};
@@ -1025,7 +1027,7 @@ function bottomLine(o,f,bizC){
    <div class="blg"><div><h3>בעד (${P.length})</h3><ul>${li(P)||'<li>אין</li>'}</ul></div><div><h3>נגד (${N.length})</h3><ul>${li(N)||'<li>אין</li>'}</ul></div></div>
    ${W.length?`<p class="blw">${lt('y')}${W.join('<br>')}</p>`:''}
    <h3>${yes?'מה יהפוך את התשובה ל"לא"':'מה יהפוך את התשובה ל"כן"'}</h3><ul>${li(flip)}</ul>
-   <p class="hint">התשובה נקבעת לפי כללים קבועים: "כן" רק כשהמחיר מעל ממוצע 50 וממוצע 200, יש לפחות 3 סימנים בעד יותר מנגד, והמניה לא עלתה מהר מדי.<br>זה סיכום של הנתונים, לא המלצה.<br>ההחלטה שלך.</p></div>`;
+   <p class="hint">התשובה נקבעת לפי כללים קבועים: "כן" רק כשהמחיר מעל ממוצע 50 וממוצע 200, יש לפחות 3 סימנים בעד יותר מנגד, והמניה לא עלתה מהר מדי ואין סימני אזהרה בעסק.<br>זה סיכום של הנתונים, לא המלצה.<br>ההחלטה שלך.</p></div>`;
 }
 function dipBox(o){
   if(!o||o.offhi==null||o.offhi>-20||o.mom>=1)return'';
@@ -1060,8 +1062,9 @@ async function renderFund(s,o){
   const blHtml=bottomLine(o,f,biz[0]);let ov=overall,vd=verdict;
   if(o&&BLS){
     const d200=o.ma200?(o.p/o.ma200-1)*100:0,hot=(o.rsi||0)>=75||d200>50;
-    if(BLS.yes){ov='g';lab='נראית טוב לבדיקה'}
+    if(BLS.yes){ov='g';lab='נראית טוב לבדיקה';vd=biz[0]==='g'?vd:'המחיר עולה והנתונים תומכים.<br>שווה בדיקה מעמיקה.'}
     else if(goodBizDown){ov='y'}
+    else if(tr[0]==='g'&&biz[0]==='r'){ov='y';lab='המחיר עולה, אבל העסק חלש'}
     else if(tr[0]==='g'&&hot){ov='y';lab='חזקה, אבל עלתה מהר מדי';vd='המגמה חזקה, אבל המניה עלתה מהר מדי.<br>לפי הנתונים עדיף לחכות שתירגע.'}
     else if(tr[0]==='g'){ov='y';lab='במגמה עולה, אבל חסרים סימנים';vd='המחיר עולה, אבל אין מספיק סימנים חיוביים.<br>הפירוט ב"שורה התחתונה" למטה.'}
     else{ov='r';lab='לא עכשיו'}
