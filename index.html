@@ -31,6 +31,26 @@ nav a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid v
 main{padding:var(--s4) var(--s4) var(--s6);max-width:1240px;margin:0 auto}
 section[hidden]{display:none}
 [hidden]{display:none!important}
+.searchbox.slim{background:none;box-shadow:none;padding:0;margin:0 auto 32px}
+.dash{margin-bottom:8px}
+@media(max-width:760px){.dash{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.dash .stat{min-height:96px;padding:12px 6px}.dash .stat b{font-size:22px!important;gap:6px}.dash .stat span{font-size:13px;line-height:1.3}}
+.crumb{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;font-size:16px;margin:0 0 8px}
+.crumb a{color:var(--acc);font-weight:700;text-underline-offset:3px;padding:6px 0}
+.crumb span{color:var(--muted)}.crumb b{font-weight:700}
+.homegrid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1000px){.homegrid.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tabs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;margin:0 0 24px;position:sticky;top:0;z-index:4;background:var(--surface)}
+.tabs button{flex:none;scroll-snap-align:start;border-radius:999px;min-height:48px;padding:10px 20px;border:2px solid var(--line);background:transparent;color:var(--ink);font:700 16px var(--font);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--acc-l);border-color:var(--acc);color:var(--acc)}
+@media(min-width:900px){.tabs{justify-content:center}}
+table.opp,table.gtab{background:var(--s2)}
+table.opp tbody tr{cursor:pointer}table.opp tbody tr:hover td{background:var(--cat)}
+table.opp td,table.opp th,table.gtab td,table.gtab th{padding:12px 8px}
+table.opp thead th,table.gtab thead th{background:var(--cat)}
+table.gtab td:nth-child(2){text-align:start;font-size:16px}
+.osym{font-size:18px;color:var(--acc);direction:ltr;display:inline-block}
+#oppform,#glform{margin:0 auto 16px;max-width:560px}#oppform input,#glform input{width:100%}
+@media(max-width:600px){table.gtab td:nth-child(3),table.gtab th:nth-child(3){display:none}table.opp td,table.opp th{padding:10px 4px;font-size:15px}}
 .sec .bl>h2{display:none}
 h2{font-size:28px;line-height:34px;font-weight:700;margin:0 0 var(--s1);text-align:center;text-wrap:balance}
 h3{font-size:20px;line-height:28px;font-weight:700;margin:0 0 var(--s1)}
@@ -232,7 +252,7 @@ button.tl,.card button.tl{background:none;border:0;border-radius:0;min-height:0;
 .dash .stat{min-height:132px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px}
 .dash .stat b{display:flex;align-items:center;gap:10px;justify-content:center}
 .dash .stat:first-child b{font-size:30px;color:var(--ink)}
-@media(max-width:760px){.dash{grid-template-columns:minmax(0,1fr);gap:16px}}
+@media(max-width:760px){.dash{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
 .homegrid{display:grid;gap:32px;grid-template-columns:repeat(3,minmax(0,1fr))}
 .homegrid a{min-height:132px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:8px;border-radius:12px}
 .homegrid a b{font-size:24px}.homegrid a span{font-size:16px}
@@ -254,79 +274,64 @@ button.tl,.card button.tl{background:none;border:0;border-radius:0;min-height:0;
 <main>
 
 <section id="v-home">
+  <div class="searchbox slim">
+    <form class="look" id="look">
+      <input id="sym" dir="rtl" aria-label="סימול מניה" placeholder="בדיקת מניה, למשל &#x2066;NVDA&#x2069;" autocomplete="off" spellcheck="false" maxlength="12">
+      <button class="btn">בדוק</button>
+    </form>
+  </div>
   <div id="mood"><p class="note">טוען…</p></div>
-  <h2 class="gap">בחרנו לך 6 מניות לבדיקה היום</h2>
+  <div class="morelist homegrid four">
+    <a href="#top"><b>6 מניות לבדיקה היום</b><span id="topcount">המניות הכי חזקות בסריקה</span></a>
+    <a href="#picks"><b>כל ההזדמנויות</b><span id="oppcount">כל המניות שעברו את המסננים</span></a>
+    <a href="#live"><b>כלים חיים</b><span>מפת חום, סורק וחדשות</span></a>
+    <a href="#learn"><b>למידה</b><span>מילון, כללים ודגלים</span></a>
+  </div>
+</section>
+
+<section id="v-top" hidden>
+  <div class="crumb" role="navigation" aria-label="איפה אני"></div>
+  <div class="sectop"><a class="back" href="#home">חזרה</a><h2>6 מניות לבדיקה היום</h2><span class="sp"></span></div>
   <p class="lead">אלה המניות שעברו את המסננים הכי חזקים בסריקה של כל השוק.<br>זו רשימה לבדיקה, לא המלצה לקנות.</p>
   <div class="top5" id="top5"><div class="pick sk"></div><div class="pick sk"></div><div class="pick sk"></div><div class="pick sk"></div><div class="pick sk"></div><div class="pick sk"></div></div>
   <details class="how"><summary>איך בחרנו?</summary>
     <p>כל חצי שעה המערכת עוברת על כ- 4,100 מניות בארה"ב.<br>נשארות רק חברות גדולות (שווי מעל 2 מיליארד דולר, מחיר מעל 10 דולר).<br>המחיר צריך להיות מעל הממוצעים של 50, 150 ו- 200 יום, וממוצע 200 צריך לעלות.<br>המניה צריכה להיות עד 15% מתחת לשיא של השנה, וחזקה יותר מ- 80% מהמניות בשנה האחרונה.<br>העסק צריך לצמוח ולהרוויח (או לייצר מזומן).<br>מניות מסוכנות ומניות שעלו מהר מדי (RSI מעל 80) יוצאות.<br>מה שנשאר מדורג לפי החוזק, ו- 6 הראשונות מוצגות כאן.</p>
   </details>
-  <div class="searchbox">
-    <h3>יש לך מניה בראש?</h3>
-    <p>חפש אותה כאן וקבל בדיקה מלאה.</p>
-    <form class="look" id="look">
-      <input id="sym" dir="rtl" aria-label="סימול מניה" placeholder="סימול המניה, למשל &#x2066;NVDA&#x2069;" autocomplete="off" spellcheck="false" maxlength="12">
-      <button class="btn">בדוק</button>
-    </form>
-  </div>
-  <h2 class="gap">עוד בפורטל</h2>
-  <div class="morelist homegrid">
-    <a href="#picks"><b>כל ההזדמנויות</b><span>4 קבוצות של מניות שעברו את הסריקה</span></a>
-    <a href="#live" data-live="heat"><b>מפת חום</b><span>איזה תחום עולה ואיזה יורד היום</span></a>
-    <a href="#live" data-live="scan"><b>סורק מלא</b><span>כל המניות בארה"ב, עם סינון</span></a>
-    <a href="#live" data-live="cal"><b>לוח אירועים</b><span>מתי יוצאים נתוני ריבית ואינפלציה</span></a>
-    <a href="#live" data-live="news"><b>חדשות</b><span>חדשות שוק ההון</span></a>
-    <a href="#learn"><b>למידה</b><span>מילון מושגים וכללי זהירות</span></a>
-  </div>
 </section>
 
 <section id="v-more" hidden></section>
 
 <section id="v-picks" hidden>
-  <div class="sectop"><a class="back" href="#home">חזרה לבית</a><h2>כל ההזדמנויות</h2><span class="sp"></span></div>
+<div class="crumb" role="navigation" aria-label="איפה אני"></div>
+  <div class="sectop"><a class="back" href="#home">חזרה</a><h2>כל ההזדמנויות</h2><span class="sp"></span></div>
   <div class="stats" id="market"></div>
   <p class="lead">מניות שעברו את המסננים בסריקה של כל השוק.<br>זו רשימה לבדיקה, לא המלצה.</p>
   <div class="chips" id="bk"></div>
   <p class="lead" style="margin-bottom:var(--s1)">טווח מחיר למניה, בדולרים</p>
   <div class="chips price" id="pr"></div>
   <p class="lead" id="bkdesc"></p>
-  <div class="cards" id="cards"><p class="note">טוען את תוצאות הסריקה…</p></div>
+  <form class="look" id="oppform" role="search"><input id="oppq" dir="rtl" aria-label="חיפוש מניה ברשימה" placeholder="חיפוש לפי סימול או שם, למשל &#x2066;PANW&#x2069;" autocomplete="off" spellcheck="false"></form>
+  <div id="cards"><p class="note">טוען את תוצאות הסריקה…</p></div>
   <p class="note" id="upd"></p>
 </section>
 
 <section id="v-stock" hidden>
-  <div class="sectop"><a class="back" href="#home">חזרה לבית</a><h2>בדיקת מניה</h2><span class="sp"></span></div>
+  <div class="crumb" role="navigation" aria-label="איפה אני"></div>
+  <div class="sectop"><a class="back" href="#home">חזרה</a><h2><span id="stocktitle">בדיקת מניה</span></h2><span class="sp"></span></div>
   <form class="look" id="look2">
-    <input id="sym2" dir="rtl" aria-label="סימול מניה" placeholder="בדיקת מניה אחרת, למשל &#x2066;AAPL&#x2069;" autocomplete="off" spellcheck="false" maxlength="12">
+    <input id="sym2" dir="rtl" aria-label="סימול מניה" placeholder="מניה אחרת, למשל &#x2066;AAPL&#x2069;" autocomplete="off" spellcheck="false" maxlength="12">
     <button class="btn">בדוק</button>
   </form>
   <div id="mine"></div>
   <div id="sumbox"><p class="note">טוען…</p></div>
-  <div id="secview" hidden>
-    <div class="sectop"><button type="button" class="back" id="secback">חזרה למניה</button><h2 id="sectitle"></h2><span class="sp"></span></div>
-    <div class="sec" data-sec="bl"></div>
-    <div class="sec" data-sec="co"></div>
-    <div class="sec" data-sec="tr"></div>
-    <div class="sec" data-sec="heat"></div>
-    <div class="sec" data-sec="vol"></div>
-    <div class="sec" data-sec="lv"></div>
-    <div class="sec" data-sec="fin"><div id="fundbox"></div></div>
-    <div class="sec" data-sec="an"></div>
-    <div class="sec" data-sec="flags">
-  <p class="lead" style="text-align:center">לפני כל קנייה, עבור על כל כרטיס.</p>
-  <ul class="check">
-    <li><span class="badge b-red">סיכון גבוה</span><b>מחיר מתחת ל- 5 דולר</b>מניות "פני" זזות בקלות מכסף קטן, וקבוצות משתמשות בזה כדי לנפח ולמכור לך.</li>
-    <li><span class="badge b-red">סיכון גבוה</span><b>איחוד מניות (Reverse Split) בשנה האחרונה</b>סימן שהחברה ירדה מאוד ונאבקת לא להימחק מהבורסה.<br>בדוק בקישור SEC למעלה.</li>
-    <li><span class="badge b-red">סיכון גבוה</span><b>הנפקה / דילול (S-1, S-3, 424B, ATM)</b>החברה מוכרת מניות חדשות, ובדרך כלל המחיר צונח.<br>זה בדיוק מה שקרה ל- RETO ו- JEM.</li>
-    <li><span class="badge b-red">סיכון גבוה</span><b>אזהרת "Going Concern" בדוח</b>רואה החשבון בספק אם החברה תשרוד את השנה הקרובה.</li>
-    <li><span class="badge b-amb">שים לב</span><b>שווי שוק מתחת ל- 300 מיליון דולר</b>חברה קטנה מאוד.<br>יכולה לעלות, אבל גם להיעלם.</li>
-    <li><span class="badge b-amb">שים לב</span><b>נפח מסחר יומי נמוך (פחות מ- 500 אלף מניות)</b>קשה לצאת מהר כשרוצים למכור.</li>
-    <li><span class="badge b-amb">שים לב</span><b>החברה מפסידה כסף ומזומן נגמר</b>במדור "דוחות" למעלה: הכנסות קטנות, הפסד גדול, מעט מזומן = הנפקה בדרך.</li>
-    <li><span class="badge b-ok">סימן טוב</span><b>מנהלים קונים מכספם (Form 4, קוד P)</b>בקישור OpenInsider.<br>מנהל שקונה בכסף שלו מאמין בחברה.</li>
-    <li><span class="badge b-ok">סימן טוב</span><b>הכנסות שגדלות כמה רבעונים ברצף</b>עסק אמיתי שצומח, לא רק סיפור.</li>
-  </ul>
-    </div>
-    <div class="sec" data-sec="ch">
+  <div class="tabs" id="stabs" role="tablist" aria-label="נושאים"></div>
+  <div id="secview">
+    <div class="sec" data-sec="sum"></div>
+    <div class="sec" data-sec="co" hidden><div id="cobox"></div><div id="fundbox"></div></div>
+    <div class="sec" data-sec="tr" hidden></div>
+    <div class="sec" data-sec="lv" hidden></div>
+    <div class="sec" data-sec="an" hidden></div>
+    <div class="sec" data-sec="ch" hidden>
   <p class="lead" style="text-align:center">הגרף והדוחות כפי שהם ב- TradingView.</p>
   <div class="tvbox"><div class="tvhead">TradingView · גרף</div><div class="tv tall" id="chart"></div></div>
   <div class="grid">
@@ -340,28 +345,73 @@ button.tl,.card button.tl{background:none;border:0;border-radius:0;min-height:0;
 </section>
 
 <section id="v-live" hidden>
-  <div class="sectop"><a class="back" href="#home">חזרה לבית</a><h2>גרפים חיים</h2><span class="sp"></span></div>
+  <div class="crumb" role="navigation" aria-label="איפה אני"></div>
+  <div class="sectop"><a class="back" href="#home">חזרה</a><h2>כלים חיים</h2><span class="sp"></span></div>
   <p class="lead">כלים חיים של TradingView, כל אחד בנפרד.<br>המחירים כאן מתעדכנים כל הזמן.</p>
-  <div class="chips" id="livetabs"></div>
+  <div class="morelist homegrid four">
+    <a href="#tool-heat"><b>מפת חום</b><span>איזה תחום עולה ואיזה יורד היום</span></a>
+    <a href="#tool-scan"><b>סורק מלא</b><span>כל המניות בארה"ב, עם סינון</span></a>
+    <a href="#tool-cal"><b>לוח אירועים</b><span>מתי יוצאים נתוני ריבית ואינפלציה</span></a>
+    <a href="#tool-news"><b>חדשות</b><span>חדשות שוק ההון</span></a>
+  </div>
+</section>
+
+<section id="v-tool" hidden>
+  <div class="crumb" role="navigation" aria-label="איפה אני"></div>
+  <div class="sectop"><a class="back" href="#live">חזרה</a><h2><span id="tooltitle"></span></h2><span class="sp"></span></div>
   <p class="lead" id="livedesc"></p>
   <div class="chips" id="livesub"></div>
   <div class="tvbox"><div class="tvhead">TradingView</div><div class="tv tall" id="livetv"></div></div>
 </section>
 
 <section id="v-learn" hidden>
-  <div class="sectop"><a class="back" href="#home">חזרה לבית</a><h2>פינת למידה</h2><span class="sp"></span></div>
+  <div class="crumb" role="navigation" aria-label="איפה אני"></div>
+  <div class="sectop"><a class="back" href="#home">חזרה</a><h2>למידה</h2><span class="sp"></span></div>
+  <div class="morelist homegrid">
+    <a href="#learn-rules"><b>שלושה כללים</b><span>לפני כל קנייה</span></a>
+    <a href="#learn-gloss"><b>מילון מושגים</b><span id="glcount">כל המושגים, עם חיפוש</span></a>
+    <a href="#learn-flags"><b>דגלים אדומים</b><span>לבדוק לפני כל קנייה</span></a>
+    <a href="#learn-frac"><b>מניות חלקיות</b><span>להשקיע גם בסכום קטן</span></a>
+    <a href="#learn-find"><b>איך מוצאים מניות</b><span>שלא מדברים עליהן, בצורה בטוחה</span></a>
+  </div>
+</section>
+
+<section id="v-lpart" hidden>
+  <div class="crumb" role="navigation" aria-label="איפה אני"></div>
+  <div class="sectop"><a class="back" href="#learn">חזרה</a><h2><span id="lptitle"></span></h2><span class="sp"></span></div>
+  <div class="lpart" data-l="rules">
   <div class="warn"><b>שלושה כללים לפני הכול</b><br>1. לא קונים מניה רק כי קבוצה אמרה.<br>2. לא שמים על מניה אחת כסף שכואב להפסיד.<br>3. קודם בודקים דגלים אדומים, אחר כך מתלהבים.</div>
-  <h3>אין לך הרבה כסף? אפשר לקנות חלק ממניה</h3>
+  </div>
+  <div class="lpart" data-l="gloss">
+  <form class="look" id="glform" role="search"><input id="glq" dir="rtl" aria-label="חיפוש מושג" placeholder="חיפוש מושג, למשל &#x2066;RSI&#x2069;" autocomplete="off" spellcheck="false"></form>
+  <div class="chips" id="glcats"></div>
+  <div id="gloss"></div>
+  </div>
+  <div class="lpart" data-l="flags">
+  <p class="lead">לפני כל קנייה, עבור על כל כרטיס.</p>
+  <ul class="check">
+    <li><span class="badge b-red">סיכון גבוה</span><b>מחיר מתחת ל- 5 דולר</b>מניות "פני" זזות בקלות מכסף קטן, וקבוצות משתמשות בזה כדי לנפח ולמכור לך.</li>
+    <li><span class="badge b-red">סיכון גבוה</span><b>איחוד מניות (Reverse Split) בשנה האחרונה</b>סימן שהחברה ירדה מאוד ונאבקת לא להימחק מהבורסה.<br>בדוק בקישור SEC למעלה.</li>
+    <li><span class="badge b-red">סיכון גבוה</span><b>הנפקה / דילול (S-1, S-3, 424B, ATM)</b>החברה מוכרת מניות חדשות, ובדרך כלל המחיר צונח.<br>זה בדיוק מה שקרה ל- RETO ו- JEM.</li>
+    <li><span class="badge b-red">סיכון גבוה</span><b>אזהרת "Going Concern" בדוח</b>רואה החשבון בספק אם החברה תשרוד את השנה הקרובה.</li>
+    <li><span class="badge b-amb">שים לב</span><b>שווי שוק מתחת ל- 300 מיליון דולר</b>חברה קטנה מאוד.<br>יכולה לעלות, אבל גם להיעלם.</li>
+    <li><span class="badge b-amb">שים לב</span><b>נפח מסחר יומי נמוך (פחות מ- 500 אלף מניות)</b>קשה לצאת מהר כשרוצים למכור.</li>
+    <li><span class="badge b-amb">שים לב</span><b>החברה מפסידה כסף ומזומן נגמר</b>במדור "דוחות" למעלה: הכנסות קטנות, הפסד גדול, מעט מזומן = הנפקה בדרך.</li>
+    <li><span class="badge b-ok">סימן טוב</span><b>מנהלים קונים מכספם (Form 4, קוד P)</b>בקישור OpenInsider.<br>מנהל שקונה בכסף שלו מאמין בחברה.</li>
+    <li><span class="badge b-ok">סימן טוב</span><b>הכנסות שגדלות כמה רבעונים ברצף</b>עסק אמיתי שצומח, לא רק סיפור.</li>
+  </ul>
+  </div>
+  <div class="lpart" data-l="frac">
   <p class="lead">ב- Interactive Brokers אפשר לקנות "מניות חלקיות" (Fractional Shares).<br>כלומר אפשר להשקיע 50 דולר במניה שעולה 500 דולר ולקבל עשירית מניה.<br>אין צורך לפנות למניות זולות רק כי הן זולות.<br>מניה זולה היא לא "מציאה", לפעמים היא זולה מסיבה טובה.</p>
-  <h3>איך מוצאים מניות שלא מדברים עליהן, בצורה בטוחה</h3>
+  </div>
+  <div class="lpart" data-l="find">
   <ul class="check">
     <li><b>1.<br>סורק השוק → "נפח חריג" או "שיא 52 שבועות"</b>מניות שמשהו קורה בהן, לפני שכולם שמו לב.</li>
     <li><b>2.<br>סנן: מחיר מעל 5 דולר ושווי שוק מעל מיליארד</b>כך נשארות חברות אמיתיות ונזילות.</li>
     <li><b>3.<br>בדיקת מניה → צ'ק-ליסט דגלים</b>מספיק דגל אדום אחד כדי לוותר.</li>
     <li><b>4.<br>כתוב לעצמך למה אתה קונה ובאיזה מחיר תצא</b>אם אין תשובה ברורה, אין עסקה.</li>
   </ul>
-  <h3>מילון מושגים</h3>
-  <dl class="gl" id="gloss"></dl>
+  </div>
 </section>
 </main>
 <footer>הנתונים מוצגים באמצעות ווידג'טים חינמיים של TradingView ועשויים להתעדכן בעיכוב.<br>אין באמור המלצה לקנות או למכור ניירות ערך.<br>כל החלטה על אחריותך.</footer>
@@ -414,8 +464,9 @@ function drawStock(){
     ['StockAnalysis: היסטוריה',`https://stockanalysis.com/stocks/${s.toLowerCase()}/`],
     ['TradingView: עמוד מלא',`https://www.tradingview.com/symbols/${q}/`]];
   document.getElementById('ext').innerHTML=L.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join('');
-  SECS.forEach(([k])=>{if(k!=='flags'&&k!=='ch'&&k!=='fin')fillSec(k,'')});document.getElementById('fundbox').innerHTML='';
-  showSecUI(null);tvFor='';
+  SECS.forEach(([k])=>{if(k!=='ch'&&k!=='co')fillSec(k,'')});document.getElementById('fundbox').innerHTML='';document.getElementById('cobox').innerHTML='';
+  document.getElementById('stocktitle').textContent='בדיקת מניה';setCrumbs('stock');
+  showSecUI('sum');tvFor='';
   renderMine(s);
 }
 let tvFor='';
@@ -425,25 +476,23 @@ function loadTV(){const s=sym;if(tvFor===s)return;tvFor=s;
   tv('ta','technical-analysis',{symbol:s,interval:'1D',width:'100%',height:'100%',showIntervalTabs:true,displayMode:'single'});
 }
 /* stock page sections: each block opens its own view */
-const SECS=[['bl','השורה התחתונה'],['co','החברה והתחום'],['tr','מגמה וממוצעים'],['heat','מד חום ומומנטום'],['vol','נפח מסחר'],['lv','תמיכה והתנגדות'],['fin','דוחות ובריאות העסק'],['an','אנליסטים וחדשות'],['flags','דגלים אדומים'],['ch','גרפים ומקורות']];
+const SECS=[['sum','סיכום'],['co','החברה ודוחות'],['tr','מגמה ומד חום'],['lv','תמיכה והתנגדות'],['an','אנליסטים וחדשות'],['ch','גרפים']];
+let curTab='sum';
+document.getElementById('stabs').innerHTML=SECS.map(([k,t])=>`<button type="button" role="tab" data-tab="${k}">${t}</button>`).join('');
 const secEl=k=>document.querySelector(`#secview .sec[data-sec="${k}"]`);
 function fillSec(k,h){const el=secEl(k);if(el)el.innerHTML=h}
-function stockTop(on){const st=document.querySelector('#v-stock>.sectop'),f=document.getElementById('look2');if(st)st.hidden=!on;if(f)f.hidden=!on}
 function showSecUI(k){
-  const v=document.getElementById('secview'),sb=document.getElementById('sumbox'),mi=document.getElementById('mine');
-  if(!k){v.hidden=true;sb.hidden=false;mi.hidden=false;stockTop(true);return}
-  document.getElementById('sectitle').textContent=(SECS.find(x=>x[0]===k)||['',''])[1];
+  k=SECS.some(x=>x[0]===k)?k:'sum';curTab=k;
   document.querySelectorAll('#secview .sec').forEach(el=>el.hidden=el.dataset.sec!==k);
-  v.hidden=false;sb.hidden=true;mi.hidden=true;stockTop(false);scrollTo(0,0);
+  document.querySelectorAll('#stabs button').forEach(b=>{const on=b.dataset.tab===k;b.setAttribute('aria-pressed',on);b.setAttribute('aria-selected',on);if(on){const p=b.parentNode,br=b.getBoundingClientRect(),pr=p.getBoundingClientRect();if(br.left<pr.left||br.right>pr.right)p.scrollLeft+=br.left-pr.left-16}});
   if(k==='ch')loadTV();
 }
-function openSec(k){history.pushState({sec:k},'');showSecUI(k)}
-function closeSec(){if(history.state&&history.state.sec)history.back();else showSecUI(null)}
-addEventListener('popstate',e=>{const k=e.state&&e.state.sec;showSecUI(location.hash==='#stock'&&k?k:null)});
-document.getElementById('secback').addEventListener('click',closeSec);
-document.getElementById('sumbox').addEventListener('click',e=>{const b=e.target.closest('[data-sec]');if(b)openSec(b.dataset.sec)});
+function openSec(k){if(k===curTab)return;history.pushState({sec:k},'');showSecUI(k);const t=document.getElementById('stabs');if(t.getBoundingClientRect().top<0)t.scrollIntoView({block:'start'})}
+addEventListener('popstate',e=>{if(location.hash==='#stock')showSecUI(e.state&&e.state.sec||'sum')});
+document.getElementById('stabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)openSec(b.dataset.tab)});
 document.getElementById('secview').addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='הועתק ✓'}catch(_){b.textContent=b.dataset.c}});
-function openStock(v){sym=v;store.set('sym',v);if(location.hash==='#stock'){drawStock();drawn.stock=1;scrollTo(0,0)}else{drawn.stock=0;location.hash='stock'}}
+let stFrom='';
+function openStock(v,from){stFrom=from||'';sym=v;store.set('sym',v);if(location.hash==='#stock'){drawStock();drawn.stock=1;scrollTo(0,0)}else{drawn.stock=0;location.hash='stock'}}
 for(const [f,i] of [['look','sym'],['look2','sym2']])document.getElementById(f).addEventListener('submit',e=>{e.preventDefault();const el=document.getElementById(i);const v=el.value.trim().toUpperCase().replace(/[^A-Z0-9.\-]/g,'');if(!v)return;el.value='';el.blur();openStock(v)});
 
 /* industry in plain Hebrew: [label, one short sentence] */
@@ -634,7 +683,18 @@ const G=[['10-Q / 10-K','דוח רבעוני / דוח שנתי שחברה חיי
 ['צריכה בסיסית','מזון ומוצרים שקונים תמיד, גם במשבר.<br>יציבה יותר בזמנים קשים.'],
 ['צריכה מחזורית','מוצרים שקונים כשיש כסף, כמו רכב, בגדים וטיסות.<br>נפגעת ראשונה במשבר.'],
 ['תשתיות (Utilities)','חשמל, גז ומים.<br>עסק יציב שמחלק דיבידנד, ועולה לאט.']];
-document.getElementById('gloss').innerHTML=G.map(([t,d])=>`<div><dt>${t}</dt><dd>${d}</dd></div>`).join('');
+const GCAT=t=>/ממוצע|מומנטום|RSI|RS\)/.test(t)?'מגמה ומומנטום':/נפח|Volume|Float|לחץ/.test(t)?'נפח מסחר':/10-Q|8-K|Form 4|P\/E|EPS|Going|הנפקה|דילול/.test(t)?'דוחות':/ביוטק|פינטק|שבבים|ענן|REIT|נדל"ן|צריכה|תשתיות/.test(t)?'תחומים':'סיכון';
+const GC=['הכל','מגמה ומומנטום','נפח מסחר','דוחות','סיכון','תחומים'];let glc='הכל',glq='';
+function drawGloss(){
+  document.getElementById('glcats').innerHTML=GC.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===glc}">${c}</button>`).join('');
+  const q=glq.trim().toLowerCase(),L=G.filter(([t,d])=>(glc==='הכל'||GCAT(t)===glc)&&(!q||(t+' '+d).toLowerCase().includes(q)));
+  document.getElementById('gloss').innerHTML=L.length?`<table class="ma gtab"><thead><tr><th>מושג</th><th>מה זה</th><th>נושא</th></tr></thead><tbody>${L.map(([t,d])=>`<tr><td><b>${t}</b></td><td>${d}</td><td>${GCAT(t)}</td></tr>`).join('')}</tbody></table>`:'<p class="note">לא מצאתי מושג כזה.<br>נסה מילה אחרת.</p>';
+}
+document.getElementById('glcount').textContent=G.length+' מושגים, עם חיפוש וסינון';
+document.getElementById('glcats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;glc=b.dataset.c;drawGloss()});
+document.getElementById('glq').addEventListener('input',e=>{glq=e.target.value;drawGloss()});
+document.getElementById('glform').addEventListener('submit',e=>e.preventDefault());
+drawGloss();
 
 
 /* ---------- our own scan data ---------- */
@@ -645,7 +705,7 @@ const pct=(v,d=1)=>`<bdi dir="ltr">${v>=0?'+':''}${fx(v,d)}%</bdi>`;
 const fx=(n,d=2)=>n==null?'—':Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const momCls=m=>m>=1?'b-ok':m<=-1?'b-red':'b-amb';
 const riskCls=r=>r>=3?'b-red':r==2?'b-amb':'b-ok';
-let SCAN=null,ALL=null,bk=store.get('bk','quality');
+let SCAN=null,ALL=null,bk=store.get('bk','all'),oppq='';const STAT={};
 async function getJSON(u){const r=await fetch(u+'?t='+Date.now());if(!r.ok)throw new Error(r.status);return r.json()}
 const P2=n=>String(n).padStart(2,'0');
 function il(d){const x=new Date(d.toLocaleString('en-US',{timeZone:'Asia/Jerusalem'}));return x}
@@ -677,6 +737,8 @@ async function loadHome(){
   // The dot follows the same bottom line as the stock page: green only when it says yes.
   let YES=top.map((x,k)=>{let o=x;const r=ALL&&ALL.d&&ALL.d[x.s];if(r&&ALL.cols){o={};ALL.cols.forEach((c,i)=>o[c]=r[i])}bottomLine(o,FS[k],bizCol(FS[k],o.p));return !!(BLS&&BLS.yes)});
   {const ix0=0,ix=top.map((_,k)=>k).sort((a,b)=>(YES[b]-YES[a])||(a-b)).slice(0,6);const t2=ix.map(k=>top[k]),f2=ix.map(k=>FS[k]),y2=ix.map(k=>YES[k]);top.length=0;top.push(...t2);FS.length=0;FS.push(...f2);YES=y2}
+  {const n=YES.filter(Boolean).length;document.getElementById('topcount').textContent=top.length?(n?`${n} מתוך ${top.length} קיבלו "כן"`:'אף אחת לא קיבלה "כן" היום'):'היום אף מניה לא עברה';}
+  {const AL=new Set();SCAN.buckets.forEach(b=>b.items.forEach(x=>AL.add(x.s)));document.getElementById('oppcount').textContent=`${AL.size} מניות, בטבלה עם חיפוש`;}
   document.getElementById('top5').innerHTML=top.length?top.map((x,k)=>{
     const c=YES[k]?'g':'y';
     return `<button type="button" class="pick" data-go="${esc(x.s)}">${lt(c)}<span class="ps">${esc(x.s)}</span><span class="pn">${esc(shortName(x.name))}</span><span class="pp">מחיר היום: <bdi>${usd(x.p)}</bdi></span>${(()=>{const r=indOf(FS[k]&&FS[k].industry,(FS[k]&&FS[k].sector)||x.sector);return r?`<span class="pt"><b>${r[0]}:</b> ${r[1].split('<br>')[0]}</span>`:''})()}<span class="pw">${pickWhy(x,FS[k]).map(t=>`<span>${t}</span>`).join('')}</span><span class="pgo">להסבר המלא ←</span></button>`}).join('')
@@ -695,16 +757,35 @@ async function loadPicks(){
 const PR=[[0,1e9,'הכול'],[0,50],[50,100],[100,150],[150,200],[200,250],[250,300],[300,350],[350,400],[400,450],[450,500],[500,1e9,'500+']];
 let pr=Number(store.get('pr','0'))||0;
 document.getElementById('pr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pr=Number(b.dataset.i);store.set('pr',String(pr));drawBucket()});
+function statusOf(o,f){if(!o)return'n';const bz=bizCol(f,o.p);bottomLine(o,f,bz);const t=o.mom>=1?'g':o.mom==0?'y':'r';
+  if(BLS&&BLS.yes)return'g';if(t==='g'||(t==='r'&&bz==='g'))return'y';return'r'}
+const STL={g:['b-ok','כן'],y:['b-amb','לבדוק'],r:['b-red','לא'],n:['','…']};
+const stCell=k=>{const [c,l]=STL[k||'n'];return `<span class="badge ${c}">${l}</span>`};
+function oppAll(){const seen=new Set(),L=[];for(const b of SCAN.buckets)for(const x of b.items){if(seen.has(x.s))continue;seen.add(x.s);L.push({...x,bk:b.id})}return L}
+async function fillStat(list){
+  if(!ALL){try{ALL=await getJSON('data/all.json')}catch(e){return}}
+  const todo=list.filter(x=>!STAT[x.s]);
+  await Promise.all(todo.map(async x=>{const f=await getJSON('data/f/'+encodeURIComponent(x.s)+'.json').catch(()=>null);
+    let o=x;const r=ALL.d&&ALL.d[x.s];if(r&&ALL.cols){o={};ALL.cols.forEach((c,i)=>o[c]=r[i])}STAT[x.s]=statusOf(o,f);
+    const td=document.querySelector(`#cards tr[data-go="${CSS.escape(x.s)}"] td.st`);if(td)td.innerHTML=stCell(STAT[x.s])}));
+}
 function drawBucket(){
-  const B=SCAN.buckets;if(!B.find(x=>x.id===bk))bk=B[0].id;
-  document.getElementById('bk').innerHTML=B.map(x=>`<button type="button" data-k="${esc(x.id)}" aria-pressed="${x.id===bk}">${esc((BKT[x.id]||[x.title])[0])} (${x.items.length})</button>`).join('');
+  const B=SCAN.buckets;if(bk!=='all'&&!B.find(x=>x.id===bk))bk='all';
+  const AL=oppAll();
+  document.getElementById('bk').innerHTML=`<button type="button" data-k="all" aria-pressed="${bk==='all'}">הכל (${AL.length})</button>`+B.map(x=>`<button type="button" data-k="${esc(x.id)}" aria-pressed="${x.id===bk}">${esc((BKT[x.id]||[x.title])[0])} (${x.items.length})</button>`).join('');
   const cur=B.find(x=>x.id===bk);
-  document.getElementById('bkdesc').innerHTML=BKT[cur.id]?BKT[cur.id][1]:esc(cur.desc).replace(/\. /g,'.<br>');
+  document.getElementById('bkdesc').innerHTML=cur?(BKT[cur.id]?BKT[cur.id][1]:esc(cur.desc).replace(/\. /g,'.<br>')):'כל המניות שעברו את המסננים היום, מכל 4 הקבוצות.<br>"שורה תחתונה" כמו בעמוד של כל מניה: כן, לבדוק או לא.';
   const [lo,hi]=PR[pr]||PR[0];
   document.getElementById('pr').innerHTML=PR.map((r,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===pr}">${r[2]||(r[0]+'-'+r[1])}</button>`).join('');
-  const items=cur.items.filter(x=>x.p>=lo&&x.p<hi);
-  document.getElementById('cards').innerHTML=items.length?items.map(card).join(''):(cur.items.length?'<p class="note">אין בקבוצה הזו מניות בטווח המחיר שבחרת.<br>נסה טווח אחר.</p>':'<p class="note">אף מניה לא עברה את המסננים של הסל הזה היום.<br>זה תקין: עדיף ריק מאשר מניה גרועה.</p>');
+  const q=oppq.trim().toUpperCase();
+  const base=cur?cur.items:AL;
+  const items=base.filter(x=>x.p>=lo&&x.p<hi&&(!q||x.s.includes(q)||String(x.name||'').toUpperCase().includes(q)));
+  const rank={g:0,y:1,r:2,n:3};items.sort((a,b)=>(rank[STAT[a.s]||'n']-rank[STAT[b.s]||'n']));
+  document.getElementById('cards').innerHTML=items.length?`<table class="ma opp"><thead><tr><th>מניה</th><th>מחיר היום</th><th>תחום</th><th>שורה תחתונה</th></tr></thead><tbody>${items.map(x=>{const r=indOf(null,x.sector);return `<tr data-go="${esc(x.s)}" tabindex="0"><td><b class="osym">${esc(x.s)}</b><div class="hint">${esc(shortName(x.name))}</div></td><td class="n">${usd(x.p)}</td><td>${r?r[0]:'—'}</td><td class="st">${stCell(STAT[x.s])}</td></tr>`}).join('')}</tbody></table><p class="note">לחיצה על שורה פותחת את המניה.</p>`
+    :(q?'<p class="note">לא מצאתי מניה כזו ברשימה.<br>אפשר לחפש אותה בבית, בבדיקת מניה.</p>':'<p class="note">אין כאן מניות בטווח המחיר שבחרת.<br>נסה טווח אחר.</p>');
+  fillStat(items).then(()=>{if(items.some(x=>STAT[x.s]))reorderOpp()});
 }
+function reorderOpp(){const tb=document.querySelector('#cards tbody');if(!tb)return;const rank={g:0,y:1,r:2,n:3};[...tb.rows].sort((a,b)=>rank[STAT[a.dataset.go]||'n']-rank[STAT[b.dataset.go]||'n']).forEach(r=>tb.appendChild(r))}
 const MOMP={2:'מגמה: עולה חזק',1:'מגמה: עולה',0:'מגמה: לא ברורה','-1':'מגמה: יורדת','-2':'מגמה: יורדת חזק'};
 const BKT={quality:['חזקות ובריאות','חברות גדולות שהמחיר שלהן עולה בעקביות כבר חודשים.<br>הן קרובות לשיא של השנה וחזקות יותר מרוב השוק.<br>העסק עצמו גדל ומרוויח.'],
  breakout:['קרובות לשיא חדש','מניות שנמצאות ממש מתחת לשיא של השנה, והיום נסחרו הרבה יותר מהרגיל.<br>לפעמים זה הרגע שבו מניה מתחילה עלייה חדשה.'],
@@ -734,8 +815,11 @@ function card(x){
    <button type="button" data-go="${esc(x.s)}">בדיקה מלאה ←</button></article>`;
 }
 document.getElementById('bk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;bk=b.dataset.k;store.set('bk',bk);drawBucket()});
-document.getElementById('cards').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)openStock(b.dataset.go)});
-document.getElementById('top5').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)openStock(b.dataset.go)});
+document.getElementById('cards').addEventListener('click',e=>{if(e.target.closest('button.tl'))return;const b=e.target.closest('[data-go]');if(b)openStock(b.dataset.go,'picks')});
+document.getElementById('cards').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const b=e.target.closest('[data-go]');if(b)openStock(b.dataset.go,'picks')});
+document.getElementById('oppq').addEventListener('input',e=>{oppq=e.target.value;drawBucket()});
+document.getElementById('oppform').addEventListener('submit',e=>e.preventDefault());
+document.getElementById('top5').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)openStock(b.dataset.go,'top')});
 
 function maLine(o){
   const pts=[['200',o.ma200],['150',o.ma150],['100',o.ma100],['50',o.ma50]].filter(x=>x[1]!=null);
@@ -907,9 +991,7 @@ async function renderMine(s){CO_MCAP='';SCAN_NOTE='';
     ${hot?`<div class="hot">${lt('y')}<span>המניה עלתה הרבה ומהר.<br>המגמה חזקה, אבל יש גם סיכון לירידת תיקון.<br>חזקה זה לא אומר שזה זמן טוב להיכנס.<br>${tl('hot')}</span></div>`:''}
     ${maLine(o)}
     <table class="ma"><tbody><tr><td>מחיר אחרון</td><td class="n big">$${fx(o.p)}</td><td>${pct(o.chg)} ביום האחרון</td></tr>${rows}</tbody></table>
-    <p class="hint">ממוצע נע = המחיר הממוצע של המניה בתקופה.<br>מחיר מעל הממוצע = הקונים חזקים יותר בתקופה הזו.</p>${tl('ma')}</div>${J('ma200','ma50','ma4')}`);
-  fillSec('heat',J('rsi','rs','range','hi'));
-  fillSec('vol',J('vr','ud'));
+    <p class="hint">ממוצע נע = המחיר הממוצע של המניה בתקופה.<br>מחיר מעל הממוצע = הקונים חזקים יותר בתקופה הזו.</p>${tl('ma')}</div><h3 class="gap">הממוצעים</h3>${J('ma200','ma50','ma4')}<h3 class="gap">מד חום ומומנטום</h3>${J('rsi','rs','range','hi')}<h3 class="gap">נפח מסחר</h3>${J('vr','ud')}`);
   fillSec('lv',`${J('sr')}<div class="panel"><h3>רמות להתראה ב- Interactive</h3><p class="hint" style="margin-bottom:8px">באפליקציה: פתח את המניה ← Alert ← Price, והדבק את המספר.</p>
     <ul class="alerts">${lv.map(([l,v,h])=>`<li><div>${l}<div class="hint">${h}</div></div><div><code>${fx(v)}</code> <button class="copy" type="button" data-c="${fx(v).replace(/,/g,'')}">העתק</button></div></li>`).join('')}</ul></div>`);
   CO_MCAP=K.mcap||'';
@@ -1159,7 +1241,7 @@ async function renderFund(s,o){
     else if(goodBizDown){ov='y'}
     else if(tr[0]==='g'&&biz[0]==='r'){ov='y';lab='המחיר עולה, אבל העסק חלש';vd='בדוחות של החברה יש כמה סימני אזהרה.<br>ייתכן שהעלייה היא הייפ, אז זהירות.'}
     else if(tr[0]==='g'&&hot){ov='y';lab='חזקה, אבל עלתה מהר מדי';vd='המגמה חזקה, אבל המניה עלתה מהר מדי.<br>לפי הנתונים עדיף לחכות שתירגע.'}
-    else if(tr[0]==='g'){ov='y';lab='במגמה עולה, אבל חסרים סימנים';vd='המחיר עולה, אבל אין מספיק סימנים חיוביים.<br>הפירוט בבלוק "השורה התחתונה".'}
+    else if(tr[0]==='g'){ov='y';lab='במגמה עולה, אבל חסרים סימנים';vd='המחיר עולה, אבל אין מספיק סימנים חיוביים.<br>הפירוט ב"שורה התחתונה" למטה.'}
     else{ov='r';lab='לא עכשיו'}
   }
   const ind0=indOf(f&&f.industry,(f&&f.sector)||(o&&o.sector));
@@ -1179,20 +1261,16 @@ async function renderFund(s,o){
   const about=f&&f.he?f.he.split(/(?<=[\u0590-\u05FF0-9)"]\.)\s/)[0]:'';
   const pNow=o?o.p:(f&&f.currentPrice);
   sum.innerHTML=`<div class="panel vbox"><div class="vs">${esc(s)}</div><div class="vn">${esc(shortName(name))}</div>${pNow?`<div class="vprice"><b><bdi>${usd(pNow)}</bdi></b><span>מחיר היום${o&&o.chg!=null?`, ${pct(o.chg)} ביום האחרון`:''}</span></div>`:''}${(()=>{const h=indHtml(f&&f.industry,(f&&f.sector)||(o&&o.sector));return h?`<p class="vind">${h}</p>`:''})()}
-    <div class="vlabel">${lt(ov)}${lab}</div>
-    <p class="verdict">${escBr(vd)}</p>
-    ${dipBox(o)}${about?`<p class="about">${esc(about).replace(/^([A-Za-z0-9][A-Za-z0-9 ,.&'()-]*?)(?=[,\s]*[\u0590-\u05FF])/,'<bdi>$1</bdi>')}</p>`:''}</div>
-   <h2 class="gap">למה</h2>
+    <div class="vlabel">${lt(ov)}${lab}</div></div>`;
+  fillSec('sum',`<div class="panel"><p class="verdict">${escBr(vd)}</p>${dipBox(o)}</div>
+   <h3 class="gap">למה</h3>
    <div class="why">${[['מגמה',tr,'mom'],['בריאות העסק',bz,'fund'],['אנליסטים',an,'an'],['סיכון',rs,'risk']].map(([t,[c,x],k])=>`<div class="wrow">${lt(c)}<b>${t}</b><span>${esc(x)}<br>${tl(k)}</span></div>`).join('')}</div>
-   <h2 class="gap">כל הפרטים, לפי נושא</h2>
-   <div class="secgrid">${SECS.map(([k,t])=>`<button type="button" class="blk" data-sec="${k}">${t}<small>${secLine(k)}</small></button>`).join('')}</div>
-   ${askBox()}`;
-  fillSec('bl',blHtml||'<p class="note">אין לנו נתוני מחיר למניה הזו, אז אין שורה תחתונה.</p>');
+   ${blHtml||''}${askBox()}`);
   const ih=indHtml(f&&f.industry,(f&&f.sector)||(o&&o.sector));
-  fillSec('co',`<div class="panel"><h3>${esc(shortName(name))}</h3>${ih?`<p class="vind">${ih}</p>`:''}${f&&f.he?`<p>${sent(esc(f.he)).replace(/^([A-Za-z0-9][A-Za-z0-9 ,.&'()-]*?)(?=[,\s]*[\u0590-\u05FF])/,'<bdi>$1</bdi>')}</p>`:'<p class="hint">עדיין אין לנו תיאור של החברה.</p>'}</div>${CO_MCAP?`<div class="exg">${CO_MCAP}</div>`:''}`);
+  document.getElementById('cobox').innerHTML=`<div class="panel"><h3>${esc(shortName(name))}</h3>${ih?`<p class="vind">${ih}</p>`:''}${f&&f.he?`<p>${sent(esc(f.he)).replace(/^([A-Za-z0-9][A-Za-z0-9 ,.&'()-]*?)(?=[,\s]*[\u0590-\u05FF])/,'<bdi>$1</bdi>')}</p>`:'<p class="hint">עדיין אין לנו תיאור של החברה.</p>'}</div>${CO_MCAP?`<div class="exg">${CO_MCAP}</div>`:''}`;
   const fh=fhPanels(f);
   fillSec('an',fh||'<p class="note">עדיין אין לנו נתוני אנליסטים, מנהלים וחדשות למניה הזו.</p>');
-  if(SCAN_NOTE)document.querySelectorAll('#secview .sec[data-sec="tr"],#secview .sec[data-sec="heat"],#secview .sec[data-sec="vol"],#secview .sec[data-sec="lv"]').forEach(el=>el.insertAdjacentHTML('beforeend',`<p class="note">${SCAN_NOTE}</p>`));
+  if(SCAN_NOTE)document.querySelectorAll('#secview .sec[data-sec="tr"],#secview .sec[data-sec="lv"]').forEach(el=>el.insertAdjacentHTML('beforeend',`<p class="note">${SCAN_NOTE}</p>`));
   ASK=askText(s,o,f);
   box.innerHTML=f?`<div class="panel"><h3>בריאות העסק (פונדמנטלס)</h3><div class="exg" style="margin-top:var(--s2p)">${rows.map(r=>ex(r.l,r.v,r.c,r.w,r.h,r.g,r.k)).join('')}</div>
     <p class="hint">ירוק = טוב, צהוב = בינוני, אדום = אזהרה.<br>נתונים מ- ${esc(ymd(f.asof))}${f.mostRecentQuarter?`, הרבעון האחרון שדווח הסתיים ב- ${fmtD(new Date(f.mostRecentQuarter*1000))}`:''}.</p></div>`
@@ -1206,7 +1284,7 @@ const LIVE=[['heat','מפת חום','כל ריבוע הוא חברה.<br>הגו�
 let live=store.get('live','heat');
 function drawLive(){
   if(!LIVE.find(x=>x[0]===live))live='heat';
-  document.getElementById('livetabs').innerHTML=LIVE.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===live}">${l}</button>`).join('');
+  document.getElementById('tooltitle').textContent=LIVE.find(x=>x[0]===live)[1];
   document.getElementById('livedesc').innerHTML=LIVE.find(x=>x[0]===live)[2];
   const box=document.getElementById('livetv');box.className='tv tall';
   document.getElementById('livesub').innerHTML='';
@@ -1214,18 +1292,33 @@ function drawLive(){
   else if(live==='cal')tv('livetv','events',{width:'100%',height:'100%',importanceFilter:'0,1',countryFilter:'us'});
   else tv('livetv','timeline',{feedMode:'all_symbols',displayMode:'regular',width:'100%',height:'100%'});
 }
-document.getElementById('livetabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;live=b.dataset.k;store.set('live',live);drawLive()});
 
+/* breadcrumbs: where am I, every word clickable */
+const LPN={rules:'שלושה כללים',gloss:'מילון מושגים',flags:'דגלים אדומים',frac:'מניות חלקיות',find:'איך מוצאים מניות'};
+function setCrumbs(v){
+  const H=['בית','#home'],C={top:[H,['6 מניות לבדיקה היום']],picks:[H,['כל ההזדמנויות']],live:[H,['כלים חיים']],learn:[H,['למידה']],
+    tool:[H,['כלים חיים','#live'],[(LIVE.find(x=>x[0]===live)||['',''])[1]]],lpart:[H,['למידה','#learn'],[LPN[lpart]||'']],
+    stock:[H,...(stFrom==='top'?[['6 מניות לבדיקה היום','#top']]:stFrom==='picks'?[['כל ההזדמנויות','#picks']]:[]),[sym]]}[v];
+  const el=document.querySelector(`#v-${v} .crumb`);if(!el||!C)return;
+  el.innerHTML=C.map(([t,h],i)=>h?`<a href="${h}">${esc(t)}</a><span aria-hidden="true">›</span>`:`<b aria-current="page">${esc(t)}</b>`).join('');
+  const bk=document.querySelector(`#v-${v} .sectop .back`);if(bk&&C.length>1){const par=C[C.length-2];bk.setAttribute('href',par[1]);bk.textContent='חזרה'}
+}
+let lpart='rules';
 /* routing: draw each heavy widget only when its view opens */
 const drawn={};
-const views={home:loadHome,more:()=>{},picks:loadPicks,stock:drawStock,live:drawLive,learn:()=>{}};
-const OLD={scan:'live',heatmap:'live',calendar:'live',movers:'live'};
+const views={home:loadHome,top:loadHome,more:()=>{},picks:loadPicks,stock:drawStock,live:()=>{},tool:drawLive,learn:()=>{},lpart:()=>{}};
+const OLD={scan:'tool-scan',heatmap:'tool-heat',calendar:'tool-cal',movers:'tool-heat'};
 const NAVOF={};
 function route(){
-  let v=location.hash.slice(1);if(OLD[v])v=OLD[v];if(v==='more'||!views[v])v='home';
-  for(const k in views)document.getElementById('v-'+k).hidden=k!==v;
+  let v=location.hash.slice(1);if(OLD[v])v=OLD[v];
+  if(v.startsWith('tool-')){const t=v.slice(5);if(LIVE.find(x=>x[0]===t)){if(live!==t){live=t;store.set('live',live);drawn.tool=0}}v='tool'}
+  else if(v.startsWith('learn-')){lpart=LPN[v.slice(6)]?v.slice(6):'rules';v='lpart';document.querySelectorAll('.lpart').forEach(d=>d.hidden=d.dataset.l!==lpart);document.getElementById('lptitle').textContent=LPN[lpart]}
+  if(v==='more'||!views[v])v='home';
+  for(const k in views){const el=document.getElementById('v-'+k);if(el)el.hidden=k!==v}
+  setCrumbs(v);
   for(const a of document.querySelectorAll('nav a')){if(a.getAttribute('href')==='#'+NAVOF[v])a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
   if(!drawn[v]){views[v]();drawn[v]=1}
+  if(v==='top'||v==='home')drawn.top=drawn.home=1;
 }
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 
@@ -1235,7 +1328,7 @@ addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 {const q=new URLSearchParams(location.search).get('tvwidgetsymbol');
  if(q){const t=q.split(':').pop().toUpperCase().replace(/[^A-Z0-9.\-]/g,'');if(t){sym=t;store.set('sym',t);symIn.value=t}
   history.replaceState(null,'',location.pathname+'#stock')}}
-document.querySelector('.morelist').addEventListener('click',e=>{const a=e.target.closest('[data-live]');if(a){live=a.dataset.live;store.set('live',live);drawn.live=0}});
+
 route();
 }
 </script>
