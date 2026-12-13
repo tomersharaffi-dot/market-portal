@@ -490,7 +490,7 @@ function drawStock(){
 let tvFor='';
 function loadTV(){const s=sym;if(tvFor===s)return;tvFor=s;
     tv('chart','advanced-chart',{autosize:true,symbol:s,interval:'D',timezone:'Asia/Jerusalem',theme:T(),style:'1',allow_symbol_change:false,hide_side_toolbar:true,calendar:false,hide_volume:false,support_host:'https://www.tradingview.com'});
-  tv('fin','financials',{symbol:s,displayMode:'regular',width:'100%',height:'100%'});
+  {const ph=innerWidth<700;document.getElementById('fin').style.height=ph?'760px':'1000px';tv('fin','financials',{symbol:s,displayMode:ph?'compact':'regular',width:'100%',height:'100%'});}
 }
 /* stock page sections: each block opens its own view */
 const SECS=[['sum','סיכום'],['co','החברה ודוחות'],['tr','מגמה ומד חום'],['lv','תמיכה והתנגדות'],['an','אנליסטים וחדשות'],['ch','גרפים']];
