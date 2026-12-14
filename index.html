@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>סורק שוק חי</title>
+<title>שוק ההון שלי</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#EFE5D3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="שוק ההון">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
 <meta name="description" content="פורטל אישי לסריקת שוק המניות האמריקאי: סורק חי, מפת חום, מניות חמות, בדיקת מניה, לוח אירועים ופינת למידה בעברית.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;500;700;900&family=Heebo:wght@300;500;700;900&display=swap" rel="stylesheet">
@@ -30,6 +38,10 @@ nav a[aria-current=page]{background:var(--ink);color:var(--surface);font-weight:
 nav a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 main{padding:var(--s4) var(--s4) var(--s6);max-width:1240px;margin:0 auto}
 section[hidden]{display:none}
+section:not([hidden]){animation:vin .22s ease-out}
+@keyframes vin{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.blk:active,.pick:active,.morelist a:active,.chips button:active,.tabs button:active,.btn:active,.back:active,.copy:active,.ibk:active,table.opp tbody tr:active{transform:scale(.97);transition:transform .08s}
+@media(prefers-reduced-motion:reduce){section:not([hidden]){animation:none}*{transition:none!important}}
 [hidden]{display:none!important}
 button.tw{background:none;border:0;padding:0;margin:0;font:inherit;font-weight:700;color:var(--acc);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px;cursor:pointer;display:inline}
 button.tw[aria-expanded=true]{text-decoration-style:solid}
@@ -184,7 +196,7 @@ form.look input::placeholder{color:#555;font-weight:500;text-transform:none}
 .bl{background:var(--paper);border:2px solid var(--ink);border-radius:var(--rm);padding:var(--s4) var(--s3);margin:0 0 var(--s4)}
 .bl h2{margin:0 0 var(--s2p);text-align:center}.bl h3{font-size:18px;margin:var(--s3) 0 var(--s1)}.bl ul{margin:0;padding-inline-start:20px}.bl li{font-size:16px;line-height:26px}
 .blv{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}.blv .lt{width:22px;height:22px;margin:0}.blv b{font-size:48px;line-height:52px;font-weight:900}.blv span{font-size:20px;font-weight:700}
-.blg{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}.blw{margin:var(--s3) 0 0;font-weight:700}
+.blg{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}.blw{margin:var(--s3) 0 0;font-weight:700}.blwhy{text-align:center;margin:var(--s2p) 0 0;font-size:18px}
 .exd{display:flex;gap:10px;align-items:flex-start;margin-top:var(--s3);padding:var(--s2p);border-radius:var(--rs);background:var(--s2);font-size:16px;line-height:24px}.exd .lt{width:14px;height:14px;margin:5px 0 0;flex:none}
 .ask{background:var(--s2);border-radius:var(--rm);padding:var(--s3);margin:0 0 var(--s4);text-align:center}.ask h3{margin:0}
 .ask textarea{display:block;width:100%;max-width:640px;margin:var(--s2p) auto;font:inherit;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:var(--rs);background:var(--paper);color:var(--ink);direction:rtl;resize:vertical;box-sizing:border-box}
@@ -326,7 +338,6 @@ button.tl,.card button.tl{background:none;border:0;border-radius:0;min-height:0;
 <section id="v-picks" hidden>
 <div class="crumb" role="navigation" aria-label="איפה אני"></div>
   <div class="sectop"><a class="back" href="#home">חזרה</a><h2>כל ההזדמנויות</h2><span class="sp"></span></div>
-  <div class="stats" id="market"></div>
   <p class="lead">מניות שעברו את המסננים בסריקה של כל השוק.<br>זו רשימה לבדיקה, לא המלצה.</p>
   <div class="chips" id="bk"></div>
   <p class="lead" style="margin-bottom:var(--s1)">טווח מחיר למניה, בדולרים</p>
@@ -797,7 +808,7 @@ async function loadPicks(){
   if(!SCAN||!SCAN.buckets||!SCAN.buckets.length){document.getElementById('cards').innerHTML='<p class="note">הסריקה הראשונה רצה עכשיו.<br>נסה לרענן בעוד כמה דקות.</p>';return}
   const b=SCAN.breadth,M=SCAN.market||[];
   const mk=M.map(x=>`<div class="stat"><b><bdi>${x.chg>=0?'+':''}${fx(x.chg,1)}%</bdi></b><span>${esc(x.label)}</span><small><span class="lt ${x.mom>=1?'g':x.mom<=-1?'r':'y'}"></span>${x.mom>=1?'מגמה עולה':x.mom<=-1?'מגמה יורדת':'מגמה לא ברורה'}</small></div>`).join('');
-  document.getElementById('market').innerHTML=mk+`<div class="stat"><b>${Math.round(b.pos/b.n*100)}%</b><span>מהמניות במגמה עולה</span><small>מתוך ${b.n.toLocaleString('en-US')} מניות</small></div>`;
+  document.getElementById('updpill').textContent='עודכן '+ago(SCAN.updated);
   document.getElementById('upd').innerHTML='עודכן לאחרונה: '+esc(ago(SCAN.updated))+' (שעון ישראל).<br>מתעדכן אוטומטית כל חצי שעה בזמן המסחר.';
   drawBucket();
 }
@@ -1430,7 +1441,6 @@ function bottomLine(o,f,bizC){
   const flip=[];
   if(yes){const top=mi.L.slice().sort((a,b)=>b[1]-a[1])[0];flip.push(`אם המחיר (${usd(o.p)}) יירד מתחת לממוצע ${top[0]} (${usd(top[1])}), התשובה תהפוך ל"לא".`)}
   else{
-    if(mi.below.length)flip.push(`המחיר (${usd(o.p)}) צריך לחזור מעל: ${maList(mi.below)}.`);
     if(weakBiz)flip.push('העסק עצמו צריך להשתפר: פחות נורות אדומות בדוחות של החברה.');
     if(hot)flip.push(`המניה רחוקה מדי מהממוצעים. צריך לחכות שתירגע${o.ma50!=null&&o.ma50<o.p?`, למשל ירידה לכיוון ממוצע 50 (${usd(o.ma50)})`:''}.`);
     if(mi.all&&!flip.length)flip.push('צריך עוד סימנים חיוביים: למשל יותר קונים ממוכרים, או חוזק גבוה יותר מול השוק.');
@@ -1441,9 +1451,10 @@ function bottomLine(o,f,bizC){
   return `<div class="bl ${yes?'yes':'no'}">
    <h2>השורה התחתונה לפי הנתונים</h2>
    <div class="blv">${lt(yes?'g':'r')}<b>${yes?'כן':'לא'}</b><span>${yes?'הנתונים תומכים בכניסה עכשיו.':'הנתונים לא תומכים בכניסה עכשיו.'}</span></div>
-   <div class="blg"><div><h3>${lt('g')}בעד (${P.length})</h3><ul>${li(P)||'<li>אין</li>'}</ul></div><div><h3>${lt('r')}נגד (${N.length})</h3><ul>${li(N)||'<li>אין</li>'}</ul></div>${M.length?`<div><h3>${lt('y')}באמצע (${M.length})</h3><ul>${li(M)}</ul></div>`:''}</div>
+   ${yes?'':`<p class="blwhy"><b>הסיבה:</b> ${[!mi.all&&mi.below.length?`המחיר (${usd(o.p)}) מתחת ל${maList(mi.below)}`:'',mi.L.length<4?'אין מספיק היסטוריה לכל ארבעת הממוצעים':'',hot?'המניה עלתה מהר מדי':'',o.risk>=3?'סיכון גבוה':'',weakBiz?'סימני אזהרה בעסק':'',mi.all&&!hot&&o.risk<3&&!weakBiz?`אין מספיק סימנים בעד (${P.length} בעד, ${N.length} נגד)`:''].filter(Boolean).join('.<br>')}.</p>`}
+   <div class="blg">${P.length?`<div><h3>${lt('g')}בעד (${P.length})</h3><ul>${li(P)}</ul></div>`:''}${N.length?`<div><h3>${lt('r')}נגד (${N.length})</h3><ul>${li(N)}</ul></div>`:''}${M.length?`<div><h3>${lt('y')}באמצע (${M.length})</h3><ul>${li(M)}</ul></div>`:''}</div>
    ${W.length?`<p class="blw">${lt('y')}${W.join('<br>')}</p>`:''}
-   <h3>${yes?'מה יהפוך את התשובה ל"לא"':'מה יהפוך את התשובה ל"כן"'}</h3><ul>${li(flip)}</ul>
+   ${flip.length?`<h3>${yes?'מה יהפוך את התשובה ל"לא"':'עוד דברים שישפרו את התמונה'}</h3><ul>${li(flip)}</ul>`:''}
    <p class="hint">התשובה נקבעת לפי כללים קבועים: "כן" רק כשהמחיר מעל כל ארבעת הממוצעים, יש לפחות 2 סימנים בעד יותר מנגד, המניה לא עלתה מהר מדי ואין סימני אזהרה בעסק.<br>"באמצע" לא נספר לשום צד.<br>זה סיכום של הנתונים, לא המלצה.<br>ההחלטה שלך.</p></div>`;
 }
 function dipBox(o){
@@ -1504,7 +1515,7 @@ async function renderFund(s,o){
   const pNow=o?o.p:(f&&f.currentPrice);
   sum.innerHTML=`<div class="panel vbox"><div class="vs">${esc(s)}</div><div class="vn">${esc(shortName(name))}</div>${pNow?`<div class="vprice"><b><bdi>${usd(pNow)}</bdi></b><span>מחיר היום${o&&o.chg!=null?`, ${pct(o.chg)} ביום האחרון`:''}</span></div>`:''}${(()=>{const h=indHtml(f&&f.industry,(f&&f.sector)||(o&&o.sector));return h?`<p class="vind">${h}</p>`:''})()}
     <div class="vlabel">${lt(ov)}${lab}</div></div>`;
-  fillSec('sum',`<div class="panel"><p class="verdict">${escBr(vd)}</p>${dipBox(o)}</div>
+  fillSec('sum',`${dipBox(o)?`<div class="panel">${dipBox(o)}</div>`:''}
    <div class="panel" id="patline" hidden></div>${blHtml||''}${askBox()}`);fillPatLine();
   const ih=indHtml(f&&f.industry,(f&&f.sector)||(o&&o.sector));
   document.getElementById('cobox').innerHTML=`<div class="panel"><h3>${esc(shortName(name))}</h3>${ih?`<p class="vind">${ih}</p>`:''}${f&&f.he?`<p>${sent(esc(f.he)).replace(/^([A-Za-z0-9][A-Za-z0-9 ,.&'()-]*?)(?=[,\s]*[\u0590-\u05FF])/,'<bdi>$1</bdi>')}</p>`:'<p class="hint">עדיין אין לנו תיאור של החברה.</p>'}</div>${CO_MCAP?`<div class="exg">${CO_MCAP}</div>`:''}`;
