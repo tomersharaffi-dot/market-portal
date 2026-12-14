@@ -517,7 +517,7 @@ function loadTV(){const s=sym;if(tvFor===s)return;tvFor=s;
   {const ph=innerWidth<700;document.getElementById('fin').style.height=ph?'760px':'1000px';tv('fin','financials',{symbol:s,displayMode:ph?'compact':'regular',width:'100%',height:'100%'});}
 }
 /* stock page sections: each block opens its own view */
-const SECS=[['sum','סיכום'],['co','החברה ודוחות'],['tr','מגמה ומד חום'],['lv','תמיכה והתנגדות'],['an','אנליסטים וחדשות'],['ch','גרפים']];
+const SECS=[['sum','סיכום'],['co','החברה ודוחות'],['tr','מגמה ומד חום'],['lv','תבנית ורמות'],['an','אנליסטים וחדשות'],['ch','גרפים']];
 let curTab='sum';
 document.getElementById('stabs').innerHTML=SECS.map(([k,t])=>`<button type="button" role="tab" data-tab="${k}">${t}</button>`).join('');
 const secEl=k=>document.querySelector(`#secview .sec[data-sec="${k}"]`);
@@ -937,6 +937,88 @@ function srEx(o){
    if(S0&&(1-S0[0]/o.p)<.06&&o.p>(o.ma200||Infinity))return dirRow('+','המחיר קרוב לתמיכה, במגמה עולה.');
    return dirRow('0','המחיר לא צמוד לאף רמה חשובה.')})()}</div>`;
 }
+// Chart-pattern detector on daily closes. Returns {k,name,state,entry,stop,target,warn,lines,from} or {k:'none'}.
+function detectPattern(c,o){
+  const n=c.length,p=c[n-1];if(n<130)return{k:'none'};
+  const mx=(a,b)=>{let m=-Infinity,i0=a;for(let i=a;i<b;i++)if(c[i]>m){m=c[i];i0=i}return[m,i0]};
+  const mn=(a,b)=>{let m=Infinity,i0=a;for(let i=a;i<b;i++)if(c[i]<m){m=c[i];i0=i}return[m,i0]};
+  const ma=k=>{let s=0;for(let i=n-k;i<n;i++)s+=c[i];return s/k};
+  const m50=ma(50),m200=n>=200?ma(200):null;
+  const up=m200!=null&&p>m200&&m50>m200;
+  const R2=(e,s)=>e+2*(e-s);
+  const out=[];
+  // 1. breakout: closed above the prior 55-day high within the last 5 days, base not too wide
+  {const [res]=mx(n-60,n-5),[blo]=mn(n-60,n-5),[r5]=mx(n-5,n);
+   if(r5>res&&p>=res*.99&&p<=res*1.08&&res/blo-1<=.35){const e=res,s=Math.max(blo,res*.93);out.push({k:'breakout',state:p>=res?'done':'near',entry:e,stop:s,target:R2(e,s),pivot:res,from:n-60})}}
+  // 2. cup and handle
+  {const [L,iL]=mx(n-160,n-35);const [lo,ilo]=mn(iL,n);const [R,iR]=mx(Math.max(ilo,n-40),n);
+   const depth=1-lo/L;
+   if(iL<ilo&&ilo<iR&&depth>=.15&&depth<=.4&&R>=L*.95&&R<=L*1.05&&n-1-iR>=5&&n-1-iR<=25){
+     const [hl]=mn(iR,n);if(hl>=R*.88&&p<=R*1.01&&p>=hl){const e=Math.max(L,R),s=hl*.98;out.push({k:'cup-handle',state:'near',entry:e,stop:s,target:e+(L-lo),from:iL-10})}}}
+  // 3. tight base after a rise (flag / triangle)
+  {const [bh]=mx(n-25,n),[bl]=mn(n-25,n),[pl]=mn(n-70,n-25);
+   if(bh/bl-1<=.12&&bh/pl-1>=.25&&p>m50){const e=bh,s=bl;out.push({k:'flag',state:p>=bh*.995?'done':'near',entry:e,stop:s,target:R2(e,s),from:n-75})}}
+  // local extremes for double top / bottom
+  const W=5,ext=(cmp)=>{const L=[];for(let i=n-130;i<n-3;i++){let ok=true;for(let j=Math.max(0,i-W);j<=Math.min(n-1,i+W);j++)if(j!==i&&!cmp(c[i],c[j])){ok=false;break}if(ok)L.push(i)}return L};
+  // 4. double bottom
+  {const lows=ext((a,b)=>a<=b);let best=null;
+   for(let a=0;a<lows.length;a++)for(let b=a+1;b<lows.length;b++){const i=lows[a],j=lows[b];if(j-i<15||j-i>90)continue;const l1=c[i],l2=c[j];if(Math.abs(l1/l2-1)>.04)continue;if(mx(Math.max(0,i-40),i)[0]<l1*1.15)continue;const [neck]=mx(i,j);if(neck/Math.max(l1,l2)-1<.1)continue;if(n-1-j>40)continue;best={i,j,lo:Math.min(l1,l2),neck}}
+   const crossUp=(lv)=>{for(let k=n-15;k<n;k++)if(c[k-1]<lv&&c[k]>=lv)return true;return false};
+   if(best&&p>best.lo&&(p<best.neck||(crossUp(best.neck)&&p<=best.neck*1.08))){const e=best.neck,s=best.lo*.98;out.push({k:'double-bottom',state:p>=e?'done':'near',entry:e,stop:s,target:e+(e-best.lo),neck:e,from:best.i-15})}}
+  // 5. pullback to the 50-day average in an uptrend
+  {const [h20]=mx(n-20,n);if(up&&p<=h20*.95&&p>=m50*.98&&p<=m50*1.04){const s=m50*.96;out.push({k:'pullback',state:'near',entry:p,stop:s,target:Math.max(h20,R2(p,s)),from:n-90})}}
+  // 6. double top (warning)
+  {const highs=ext((a,b)=>a>=b);let best=null;
+   for(let a=0;a<highs.length;a++)for(let b=a+1;b<highs.length;b++){const i=highs[a],j=highs[b];if(j-i<15||j-i>90)continue;const h1=c[i],h2=c[j];if(Math.abs(h1/h2-1)>.03)continue;if(mn(Math.max(0,i-40),i)[0]>h1/1.15)continue;const [neck]=mn(i,j);if(1-neck/Math.min(h1,h2)<.08)continue;if(n-1-j>40)continue;best={i,j,hi:Math.max(h1,h2),neck}}
+   const crossDn=(lv)=>{for(let k=n-15;k<n;k++)if(c[k-1]>lv&&c[k]<=lv)return true;return false};
+   if(best&&p<best.hi&&(p>=best.neck||crossDn(best.neck))){out.push({k:'double-top',state:p<best.neck?'done':'near',warn:1,neck:best.neck,top:best.hi,from:best.i-15})}}
+  const main=out.find(x=>!x.warn)||null,warn=out.find(x=>x.warn)||null;
+  return{main,warn,all:out.map(x=>x.k)};
+}
+const PATN={'breakout':['פריצה','Breakout'],'cup-handle':['ספל וידית','Cup and Handle'],'flag':['דגל: מנוחה אחרי עלייה','Flag'],'double-bottom':['תחתית כפולה','Double Bottom'],'pullback':['חזרה לבדיקה','Pullback'],'double-top':['פסגה כפולה','Double Top']};
+async function drawPattern(s,o){
+  const box=document.getElementById('patbox');if(!box)return;
+  const h=await getHist(s);if(sym.replace(/[^A-Z0-9.\-]/g,'')!==s)return;
+  if(!h||!h.c||h.c.length<130){box.innerHTML='<p class="note">אין מספיק היסטוריה כדי לחפש תבנית.</p>';return}
+  const c=h.c,p=c[c.length-1],r=detectPattern(c,o),m=r.main,w=r.warn;
+  const nm=k=>`<a href="#term-${k}" class="go">${PATN[k][0]}</a> <bdi class="hint">(${PATN[k][1]})</bdi>`;
+  const dp=v=>`${v>=p?'גבוה':'נמוך'} ב- ${pcs((v/p-1)*100)}`;
+  let h1='',txt='',tbl='',L=[];
+  if(m){
+    const k=m.k;
+    txt={breakout:`המחיר (${usd(p)}) עבר את ${usd(m.pivot)}, המחיר הכי גבוה של כ- 3 החודשים שלפני.<br>זו פריצה.`,
+      'cup-handle':`המחיר ירד ועלה בחזרה בצורה של ספל, ועכשיו נח קצת ("ידית").<br>פריצה מעל ${usd(m.entry)} משלימה את התבנית.`,
+      flag:`אחרי עלייה חדה, המחיר נח ב- 25 הימים האחרונים בטווח צר, עד ${usd(m.entry)}.<br>${m.state==='done'?'המחיר כבר בראש הטווח.':'יציאה למעלה מהטווח היא הסימן.'}`,
+      'double-bottom':`המחיר ירד פעמיים לאזור ${usd(m.stop/0.98)}, ועלה משם בשתי הפעמים.<br>${m.state==='done'?`הוא כבר עבר את קו הפריצה ב- ${usd(m.entry)}.`:`קו הפריצה: ${usd(m.entry)}.`}`,
+      pullback:`המניה במגמה עולה, ירדה קצת מהשיא של החודש, ונמצאת ליד ממוצע 50.<br>כאן משקיעים רבים מחפשים כניסה.`}[k];
+    h1=`${lt(m.state==='done'?'g':'y')}${nm(k)}`;
+    L=[['entry','כניסה',m.entry,'#1D2742'],['stop','סטופ',m.stop,'#C52238'],['target','יעד',m.target,'#087D38']];
+    tbl=`<table class="ma mat"><tbody><tr class="now"><td class="l">המחיר היום</td><td class="n">${usd(p)}</td><td></td></tr>
+      <tr><td class="l"><span class="sw" style="background:#1D2742"></span>כניסה<div class="hint">${k==='pullback'?'בערך המחיר של היום, כשהמחיר מתחיל לעלות מהממוצע':m.state==='done'?'הפריצה כבר קרתה.<br>כניסה רחוקה ממנה מסוכנת יותר':'רק אם המחיר עובר את הקו'}</div></td><td class="n">${usd(m.entry)}</td><td>${dp(m.entry)}</td></tr>
+      <tr><td class="l"><span class="sw" style="background:#C52238"></span>סטופ<div class="hint">אם המחיר יורד לכאן, התבנית נכשלה ויוצאים</div></td><td class="n">${usd(m.stop)}</td><td>${dp(m.stop)}</td></tr>
+      <tr><td class="l"><span class="sw" style="background:#087D38"></span>יעד<div class="hint">${k==='cup-handle'||k==='double-bottom'?'לפי הגובה של התבנית':'פי 2 מהמרחק לסטופ'}</div></td><td class="n">${usd(m.target)}</td><td>${dp(m.target)}</td></tr></tbody></table>
+      ${m.state==='done'&&p>m.entry*1.05?`<p class="hint">${lt('y')}המחיר כבר ${pcs((p/m.entry-1)*100)} מעל נקודת הכניסה.<br>כניסה עכשיו פירושה סטופ רחוק יותר וסיכון גדול יותר.</p>`:''}`;
+  }
+  const wl=w?`<div class="hot" style="margin-top:12px">${lt('r')}<span><b>שים לב: ${nm('double-top')}</b><br>המחיר נעצר פעמיים ליד ${usd(w.top)}.<br>${w.state==='done'?`הוא כבר ירד מתחת ל- ${usd(w.neck)}, וזה סימן חולשה.`:`ירידה מתחת ל- ${usd(w.neck)} תהיה סימן חולשה.`}</span></div>`:'';
+  if(w)L.push(['neck','קו אזהרה',w.neck,'#A45B00']);
+  box.innerHTML=(m?`<h3 style="margin:0 0 8px">${h1}</h3><p style="margin:0 0 12px">${txt}</p><div class="magrid"><div><div class="chartwrap"><svg id="patsvg" role="img" aria-label="גרף התבנית"></svg></div></div><div>${tbl}</div></div>`
+    :`<h3 style="margin:0 0 8px">${lt('n')}אין תבנית ברורה עכשיו</h3><p style="margin:0">זה מצב רגיל: רוב הזמן אין תבנית.<br>עדיף לחכות מאשר לנחש.</p>${w?`<div class="chartwrap" style="margin-top:12px"><svg id="patsvg" role="img" aria-label="גרף"></svg></div>`:''}`)+wl+
+    `<p class="hint" style="margin-top:12px">הזיהוי אוטומטי, מתוך מחירי הסגירה של המניה.<br>תבניות נכשלות הרבה פעמים, ולכן תמיד קובעים סטופ.<br>זה לא אומר לקנות.<br>ההחלטה שלך.<br><a href="#learn-patterns">כל התבניות, עם ציור</a></p>`;
+  const svg=document.getElementById('patsvg');if(!svg)return;
+  const st=Math.max(0,Math.min((m||w).from,c.length-60)),N=c.length-st;
+  const draw=()=>{const W=svg.clientWidth||500,H=Math.max(220,Math.min(320,W*.6)),pl=6,pr=Math.min(150,W*.4),pt=12,pb=12;
+    let lo=Infinity,hi=-Infinity;for(let i=st;i<c.length;i++){lo=Math.min(lo,c[i]);hi=Math.max(hi,c[i])}L.forEach(x=>{lo=Math.min(lo,x[2]);hi=Math.max(hi,x[2])});const pad=(hi-lo)*.05;lo-=pad;hi+=pad;
+    const X=i=>pl+(i-st)/(N-1)*(W-pl-pr),Y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb);
+    let d='';for(let i=st;i<c.length;i++)d+=(d?'L':'M')+X(i).toFixed(1)+' '+Y(c[i]).toFixed(1);
+    const lab=[...L.map(x=>({y:Y(x[2]),t:`${x[1]} $${fx(x[2])}`,col:x[3]})),{y:Y(p),t:`היום $${fx(p)}`,col:'#1C1A17',b:1}].sort((a,b)=>a.y-b.y);
+    for(let i=1;i<lab.length;i++)if(lab[i].y-lab[i-1].y<16)lab[i].y=lab[i-1].y+16;const ov=lab[lab.length-1].y-(H-4);if(ov>0)lab.forEach(l=>l.y-=ov);
+    let g=L.map(x=>`<line x1="${pl}" x2="${W-pr}" y1="${Y(x[2])}" y2="${Y(x[2])}" stroke="${x[3]}" stroke-width="2" stroke-dasharray="6 5"/>`).join('');
+    g+=`<path d="${d}" fill="none" stroke="#1C1A17" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${X(c.length-1)}" cy="${Y(p)}" r="5" fill="#1C1A17"/>`;
+    g+=lab.map(l=>`<text x="${W-4}" y="${l.y+5}" font-size="13" font-weight="${l.b?900:700}" fill="${l.col}" direction="rtl" text-anchor="start">${l.t}</text>`).join('');
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);svg.innerHTML=g};
+  draw();if(window.ResizeObserver)new ResizeObserver(draw).observe(svg);
+}
+
 function srWatch(o){
   const S=o.sup||[],R=o.res||[];if(!S.length&&!R.length)return'<p class="hint">אין רמות ברורות בשנה האחרונה.</p>';
   const s1=S[0],s2=S[1],r1=R[0];
@@ -1119,13 +1201,13 @@ async function renderMine(s){CO_MCAP='';SCAN_NOTE='';
     <p class="plain">${trendPlain}</p>
     ${hot?`<div class="hot">${lt('y')}<span>המניה עלתה הרבה ומהר.<br>המגמה חזקה, אבל יש גם סיכון לירידת תיקון.<br>חזקה זה לא אומר שזה זמן טוב להיכנס.</span></div>`:''}</div>
     <h3 class="gap">המחיר וארבעת הממוצעים</h3><div class="panel"><div class="magrid"><div id="machart"><p class="note">טוען את הגרף…</p></div><div>${maTable(o)}</div></div></div><h3 class="gap">מד חום ומומנטום</h3>${J('rsi','rs','range','hi')}<h3 class="gap">נפח מסחר</h3>${J('vr','ud')}`);
-  fillSec('lv',`<div class="panel"><h3>${tw('sr','תמיכה והתנגדות')} על הגרף</h3><div id="srchart"><p class="note">טוען את הגרף…</p></div>${srWatch(o)}</div>
+  fillSec('lv',`<h3 class="gap" style="margin-top:0">התבנית בגרף עכשיו</h3><div class="panel" id="patbox"><p class="note">מחפש תבנית…</p></div><h3 class="gap">תמיכה והתנגדות</h3><div class="panel"><h3>${tw('sr','תמיכה והתנגדות')} על הגרף</h3><div id="srchart"><p class="note">טוען את הגרף…</p></div>${srWatch(o)}</div>
     <h3 class="gap">התראה בטלפון כשהמחיר מגיע לרמה</h3>
     <div class="panel"><ol class="steps"><li><span>לחץ על המספר שבחרת למטה.<br>הוא מועתק.</span></li><li><span>לחץ "פתח את IBKR".<br>באפליקציה: תפריט ☰ ← Alerts ← Create Alert.</span></li><li><span>לחץ + ← Price ← חפש <bdi>${esc(s)}</bdi> ← הדבק את המספר ← Done ← Done.</span></li></ol>
     <a class="ibk" href="https://www.interactivebrokers.com/sso/ibkr-mobile-launch" target="_blank" rel="noopener">פתח את IBKR</a>
     <ul class="alerts">${lv.map(([l,v,h])=>`<li><div><b>${l}</b><div class="hint">${h}</div></div><button class="copy" type="button" data-c="${fx(v).replace(/,/g,'')}">${fx(v).replace(/,/g,'')}</button></li>`).join('')}</ul>
     <p class="hint">המחיר היום: ${usd(o.p)}.<br>הפורטל רק מציג את הרמות.<br>את ההתראה אתה מגדיר בעצמך באפליקציה.</p></div>`);
-  drawSRChart(s,o);
+  drawSRChart(s,o);drawPattern(s,o);
   CO_MCAP=K.mcap||'';
   drawMAChart(s,o);
   SCAN_NOTE=`נתוני הסריקה מ- ${esc(ago(ALL.updated))} (שעון ישראל).`;document.getElementById('updpill').textContent='עודכן '+ago(ALL.updated);
