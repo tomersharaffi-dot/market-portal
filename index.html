@@ -65,6 +65,17 @@ table.ft tr.fdet td{background:var(--paper);font-size:15px;line-height:24px}
 .chartlead{text-align:center;margin:0}
 .searchbox.slim{background:none;box-shadow:none;padding:0;margin:0 auto 32px}
 .dash{margin-bottom:8px}
+.seqnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 16px}
+.seqnav button{min-height:48px;border-radius:999px;border:2px solid var(--acc);background:transparent;color:var(--acc);font:700 16px var(--font);padding:0 16px;cursor:pointer;max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seqnav button[disabled]{opacity:.35;cursor:default}.seqnav span{font-size:15px;color:var(--muted);white-space:nowrap}
+.now{background:var(--s2);border-radius:12px;box-shadow:var(--sh);padding:20px 16px;text-align:center;margin:0 0 16px}
+.nowtop{display:flex;align-items:center;justify-content:center;gap:10px}.nowtop b{font:900 30px/1.2 var(--font)}.nowtop .lt{width:16px;height:16px;margin:0}
+.nowclock{margin:4px 0 12px;font-size:18px}
+.nownum{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0}
+.nownum b{display:block;font:900 30px/1.2 var(--font)}.nownum span{display:block;font-size:15px;line-height:1.3}.nownum span.tr{margin-top:4px;font-weight:700;display:flex;gap:6px;align-items:center;justify-content:center}.nownum .lt{margin:0}.nowupd{margin:6px 0 0;font-size:15px;color:var(--muted)}
+.nowl3{margin:10px 0 0;font-size:16px}.nownext{margin:6px 0 0;font-size:16px}.nownext a{color:var(--acc);font-weight:700}
+@media(max-width:600px){header .sub{display:none}body.onhome .updpill{display:none}body.onhome header{padding-top:16px;padding-bottom:0}body.onhome .brandmark{width:44px;height:44px;font-size:19px;border-radius:11px;margin-bottom:2px}body.onhome h1{font-size:34px}
+ body.onhome #v-home .homegrid a{min-height:92px;gap:4px;padding:12px 8px}body.onhome #v-home .homegrid a b{font-size:19px}body.onhome #v-home .homegrid a span{font-size:15px}body.onhome #v-home .look{margin-bottom:12px}body:not(.onhome) header{flex-direction:row;justify-content:center;gap:10px;padding:12px 16px 0}body:not(.onhome) .brandmark{width:36px;height:36px;font-size:15px;border-radius:9px;margin:0}body:not(.onhome) h1{font-size:24px}body:not(.onhome) .updpill{display:none}#v-stock .sectop h2{display:none}.now{padding:12px;margin-bottom:12px}.nowclock{margin:2px 0 8px}.nownum{padding:8px 0}.nowtop b{font-size:26px}.nownum b{font-size:26px}}
 @media(max-width:760px){.dash{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.dash .stat{min-height:96px;padding:12px 6px}.dash .stat b{font-size:22px!important;gap:6px}.dash .stat span{font-size:13px;line-height:1.3}}
 .crumb{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;font-size:16px;margin:0 0 8px}
 .crumb a{color:var(--acc);font-weight:700;text-underline-offset:3px;padding:6px 0}
@@ -359,6 +370,7 @@ button.tl,.card button.tl{background:none;border:0;border-radius:0;min-height:0;
   </form>
   <div id="mine"></div>
   <div id="sumbox"><p class="note">טוען…</p></div>
+  <div class="seqnav" id="seqnav" hidden></div>
   <div class="tabs" id="stabs" role="tablist" aria-label="נושאים"></div>
   <div id="secview">
     <div class="sec" data-sec="sum"></div>
@@ -415,6 +427,7 @@ button.tl,.card button.tl{background:none;border:0;border-radius:0;min-height:0;
 <section id="v-lpart" hidden>
   <div class="crumb" role="navigation" aria-label="איפה אני"></div>
   <div class="sectop"><a class="back" href="#learn">חזרה</a><h2><span id="lptitle"></span></h2><span class="sp"></span></div>
+  <div class="seqnav" id="lseq"></div>
   <div class="lpart" data-l="rules">
   <div class="warn"><b>שלושה כללים לפני הכול</b><br>1. לא קונים מניה רק כי קבוצה אמרה.<br>2. לא שמים על מניה אחת כסף שכואב להפסיד.<br>3. קודם בודקים דגלים אדומים, אחר כך מתלהבים.</div>
   </div>
@@ -519,7 +532,7 @@ function drawStock(){
   document.getElementById('ext').innerHTML=L.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join('');
   SECS.forEach(([k])=>{if(k!=='ch'&&k!=='co')fillSec(k,'')});document.getElementById('fundbox').innerHTML='';document.getElementById('cobox').innerHTML='';
   document.getElementById('stocktitle').textContent='בדיקת מניה';setCrumbs('stock');
-  showSecUI('sum');tvFor='';
+  showSecUI('sum');tvFor='';drawSeq();
   renderMine(s);
 }
 let tvFor='';
@@ -548,7 +561,16 @@ document.getElementById('secview').addEventListener('click',e=>{
   const b=e.target.closest('.copy');if(!b)return;copyText(b.dataset.c);
   document.querySelectorAll('#secview .copy').forEach(x=>{x.textContent=x.dataset.c});b.textContent='הועתק ✓'});
 let stFrom='';
-function openStock(v,from){stFrom=from||'';sym=v;store.set('sym',v);if(location.hash==='#stock'){drawStock();drawn.stock=1;scrollTo(0,0)}else{drawn.stock=0;location.hash='stock'}}
+let SEQ=null;
+function seqList(from){if(from==='top')return [...document.querySelectorAll('#top5 [data-go]')].map(b=>b.dataset.go);if(from==='picks')return [...document.querySelectorAll('#cards tr[data-go]')].map(r=>r.dataset.go);return null}
+function drawSeq(){const el=document.getElementById('seqnav');if(!el)return;const L=SEQ&&SEQ.list,i=L?L.indexOf(sym):-1;if(i<0||L.length<2){el.hidden=true;return}
+  el.hidden=false;const pv=L[i-1],nx=L[i+1];
+  el.innerHTML=`<button type="button" data-seq="-1" ${pv?'':'disabled'}>→ ${pv?esc(pv):'אין קודמת'}</button><span>${i+1} מתוך ${L.length}</span><button type="button" data-seq="1" ${nx?'':'disabled'}>${nx?esc(nx):'אין הבאה'} ←</button>`}
+function seqGo(d){const L=SEQ&&SEQ.list,i=L?L.indexOf(sym):-1;const t=L&&L[i+d];if(t)openStock(t,SEQ.from,1)}
+document.getElementById('seqnav').addEventListener('click',e=>{const b=e.target.closest('[data-seq]');if(b)seqGo(+b.dataset.seq)});
+{let x0=null,y0=null;const sv=document.getElementById('v-stock');sv.addEventListener('touchstart',e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY},{passive:true});
+ sv.addEventListener('touchend',e=>{if(x0==null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(e.target.closest('svg,.tabs,.tv,iframe,table'))return;if(Math.abs(dx)>70&&Math.abs(dy)<40)seqGo(dx>0?1:-1)},{passive:true})}
+function openStock(v,from,keep){if(!keep)SEQ=from?{from,list:seqList(from)}:null;stFrom=from||'';sym=v;store.set('sym',v);if(location.hash==='#stock'){drawStock();drawn.stock=1;scrollTo(0,0)}else{drawn.stock=0;location.hash='stock'}}
 for(const [f,i] of [['look','sym'],['look2','sym2']])document.getElementById(f).addEventListener('submit',e=>{e.preventDefault();const el=document.getElementById(i);const v=el.value.trim().toUpperCase().replace(/[^A-Z0-9.\-]/g,'');if(!v)return;el.value='';el.blur();openStock(v)});
 
 /* industry in plain Hebrew: [label, one short sentence] */
@@ -770,6 +792,28 @@ function fmtT(d){const x=il(d);return `${P2(x.getHours())}:${P2(x.getMinutes())}
 function ymd(v){return typeof v==='string'&&v.length>=10?`${v.slice(8,10)}/${v.slice(5,7)}/${v.slice(0,4)}`:''}
 function ago(iso){if(!iso)return'';const d=new Date(iso);return `${fmtD(d)}, ${fmtT(d)}`}
 
+let NOWD=null;
+function nyNow(){const f=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date());const g=k=>f.find(x=>x.type===k).value;return{d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')),m:+g('hour')*60+ +g('minute')}}
+function mkt(){const {d,m}=nyNow(),O=570,C=960,wk=d>=1&&d<=5;
+  if(wk&&m>=O&&m<C)return{open:1,mins:C-m};
+  let add=0,dd=d,mm=m;if(!(wk&&m<O)){add+=1440-m;mm=0;dd=(d+1)%7;while(dd===0||dd===6){add+=1440;dd=(dd+1)%7}}
+  return{open:0,mins:add+O-mm,day:dd}}
+const HDAY=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+function drawNow(){
+  const el=document.getElementById('mood');if(!el||!NOWD)return;const {spy,upP,l3,c}=NOWD;const k=mkt();
+  const at=new Date(Date.now()+k.mins*60000),tm=fmtT(at),hh=Math.floor(k.mins/60),mm=k.mins%60,dur=hh?`${hh} שעות ו- ${mm} דקות`:`${mm} דקות`;
+  const clock=k.open?`נסגר בעוד ${dur}, ב- ${tm}.`:k.mins<1440?`נפתח בעוד ${dur}, ב- ${tm}.`:`נפתח ביום ${HDAY[il(at).getDay()]} ב- ${tm}.`;
+  let next='';
+  if(k.open&&SCAN&&SCAN.updated){const n=new Date(new Date(SCAN.updated).getTime()+30*60000);next=n>Date.now()?`הסריקה הבאה ב- ${fmtT(n)}.`:'הסריקה הבאה בדקות הקרובות.'}
+  {const today=new Date().toISOString().slice(0,10),wk=new Date(Date.now()+7*864e5).toISOString().slice(0,10),E=[],seen=new Set();
+   if(SCAN)SCAN.buckets.forEach(b=>b.items.forEach(x=>{if(!seen.has(x.s)&&typeof x.earn==='string'&&x.earn>=today&&x.earn<=wk){seen.add(x.s);E.push(x)}}));
+   E.sort((a,b)=>a.earn<b.earn?-1:1);
+   if(E.length)next+=(next?'<br>':'')+`דוחות השבוע: ${E.slice(0,2).map(x=>`<a href="#" data-sym="${esc(x.s)}">${esc(x.s)}</a> (${ymd(x.earn).slice(0,5)})`).join(', ')}${E.length>2?` ועוד ${E.length-2}`:''}.`}
+  el.innerHTML=`<div class="now"><div class="nowtop">${lt(k.open?'g':'n')}<b>${k.open?'השוק פתוח':'השוק סגור'}</b></div><p class="nowclock">${clock}</p>
+   <div class="nownum"><div><b>${spy?pct(spy.chg):'—'}</b><span>מדד <bdi>S&amp;P 500</bdi> ביום המסחר האחרון</span><span class="tr">${lt(spy?(spy.mom>=1?'g':spy.mom<=-1?'r':'y'):'n')}${spy?(spy.mom>=1?'מגמה עולה':spy.mom<=-1?'מגמה יורדת':'מגמה לא ברורה'):''}</span></div><div><b>${upP}%</b><span>מהמניות בארה"ב במגמה עולה</span></div></div>
+   ${next?`<p class="nownext"><b>הבא:</b> ${next}</p>`:''}${SCAN&&SCAN.updated?`<p class="nowupd">הנתונים עודכנו ב- ${ago(SCAN.updated)}</p>`:''}</div>`;
+}
+document.addEventListener('click',e=>{const a=e.target.closest('#mood a[data-sym]');if(!a)return;e.preventDefault();openStock(a.dataset.sym,'')});
 async function loadHome(){
   if(!SCAN){try{SCAN=await getJSON('data/scan.json')}catch(e){SCAN=null}}
   const mood=document.getElementById('mood');
@@ -780,11 +824,7 @@ async function loadHome(){
   if(spy){if(spy.chg>=0.5){c='g';head='יום חיובי בשוק'}else if(spy.chg<=-0.5){c='r';head='יום שלילי בשוק'}}
   const l2=spy?`מדד <bdi>S&amp;P 500</bdi> ${spy.chg>=0?'עלה':'ירד'} ב- ${fx(Math.abs(spy.chg),1)}% ביום המסחר האחרון.`:'';
   const l3=spy?(spy.mom>=1?'המגמה הכללית של השוק עולה.':spy.mom<=-1?'המגמה הכללית של השוק יורדת, אז כדאי להיזהר עם קניות חדשות.':'המגמה הכללית של השוק לא ברורה.'):'';
-  mood.innerHTML=`<div class="dash">
-   <div class="stat"><b>${lt(c)}${head.replace(' בשוק','')}</b><span>מצב השוק היום</span></div>
-   <div class="stat"><b>${spy?pct(spy.chg):'—'}</b><span>מדד <bdi>S&amp;P 500</bdi> ביום המסחר האחרון</span></div>
-   <div class="stat"><b>${upP}%</b><span>מהמניות בארה"ב במגמה עולה</span></div></div>
-   <p class="lead" style="text-align:center">${l3}</p>`;
+  NOWD={spy,upP,l3,c};drawNow();if(!window._nowT)window._nowT=setInterval(drawNow,30000);
   const order=['quality','breakout','catalyst'],seen=new Set(),top=[];
   for(const id of order){const bk=SCAN.buckets.find(x=>x.id===id);if(!bk)continue;
     const [plo,phi]=PR[pr]||PR[0];
@@ -796,7 +836,7 @@ async function loadHome(){
   let YES=top.map((x,k)=>{let o=x;const r=ALL&&ALL.d&&ALL.d[x.s];if(r&&ALL.cols){o={};ALL.cols.forEach((c,i)=>o[c]=r[i])}bottomLine(o,FS[k],bizCol(FS[k],o.p));return !!(BLS&&BLS.yes)});
   {const ix0=0,ix=top.map((_,k)=>k).sort((a,b)=>(YES[b]-YES[a])||(a-b)).slice(0,6);const t2=ix.map(k=>top[k]),f2=ix.map(k=>FS[k]),y2=ix.map(k=>YES[k]);top.length=0;top.push(...t2);FS.length=0;FS.push(...f2);YES=y2}
   {const n=YES.filter(Boolean).length;const rg=pr?` · מחיר ${PR[pr][2]||PR[pr][0]+'-'+PR[pr][1]}`:'';document.getElementById('topcount').textContent=(top.length?(n?`${n} מתוך ${top.length} קיבלו "כן"`:'אף אחת לא קיבלה "כן" היום'):'אין מניות בטווח המחיר שבחרת')+rg;}
-  {const AL=new Set();SCAN.buckets.forEach(b=>b.items.forEach(x=>AL.add(x.s)));document.getElementById('oppcount').textContent=`${AL.size} מניות, בטבלה עם חיפוש`;}
+  {const AL=new Set();SCAN.buckets.forEach(b=>b.items.forEach(x=>AL.add(x.s)));document.getElementById('oppcount').textContent=`${AL.size} מניות, עם חיפוש`;}
   document.getElementById('top5').innerHTML=top.length?top.map((x,k)=>{
     const c=YES[k]?'g':'y';
     return `<button type="button" class="pick" data-go="${esc(x.s)}">${lt(c)}<span class="ps">${esc(x.s)}</span><span class="pn">${esc(shortName(x.name))}</span><span class="pp">מחיר היום: <bdi>${usd(x.p)}</bdi></span>${(()=>{const r=indOf(FS[k]&&FS[k].industry,(FS[k]&&FS[k].sector)||x.sector);return r?`<span class="pt"><b>${r[0]}:</b> ${r[1].split('<br>')[0]}</span>`:''})()}<span class="pw">${pickWhy(x,FS[k]).map(t=>`<span>${t}</span>`).join('')}</span><span class="pgo">להסבר המלא ←</span></button>`}).join('')
@@ -1561,13 +1601,18 @@ const drawn={};
 const views={home:loadHome,top:loadHome,more:()=>{},picks:loadPicks,stock:drawStock,live:()=>{},tool:drawLive,learn:()=>{},lpart:()=>{}};
 const OLD={scan:'tool-scan',heatmap:'tool-heat',calendar:'tool-cal',movers:'tool-heat'};
 const NAVOF={};
+const LORD=['rules','gloss','flags','frac','find','patterns','setup'];
+function drawLseq(){const el=document.getElementById('lseq');const i=LORD.indexOf(lpart),pv=LORD[i-1],nx=LORD[i+1];
+  el.innerHTML=`<button type="button" data-l="${pv||''}" ${pv?'':'disabled'}>→ ${pv?LPN[pv]:'אין קודם'}</button><span>${i+1} מתוך ${LORD.length}</span><button type="button" data-l="${nx||''}" ${nx?'':'disabled'}>${nx?LPN[nx]:'אין הבא'} ←</button>`}
+document.getElementById('lseq').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(b&&b.dataset.l){location.replace('#learn-'+b.dataset.l);scrollTo(0,0)}});
 function route(){
   let v=location.hash.slice(1);if(OLD[v])v=OLD[v];
   if(v.startsWith('tool-')){const t=v.slice(5);if(LIVE.find(x=>x[0]===t)){if(live!==t){live=t;store.set('live',live);drawn.tool=0}}v='tool'}
   let goTerm='';if(v.startsWith('term-')&&document.getElementById(v)){goTerm=v;v='learn-patterns'}
-  if(v.startsWith('learn-')){lpart=LPN[v.slice(6)]?v.slice(6):'rules';v='lpart';document.querySelectorAll('.lpart').forEach(d=>d.hidden=d.dataset.l!==lpart);document.getElementById('lptitle').textContent=LPN[lpart]}
+  if(v.startsWith('learn-')){lpart=LPN[v.slice(6)]?v.slice(6):'rules';v='lpart';document.querySelectorAll('.lpart').forEach(d=>d.hidden=d.dataset.l!==lpart);document.getElementById('lptitle').textContent=LPN[lpart];drawLseq()}
   if(v==='more'||!views[v])v='home';
   for(const k in views){const el=document.getElementById('v-'+k);if(el)el.hidden=k!==v}
+  document.body.classList.toggle('onhome',v==='home');
   setCrumbs(v);
   for(const a of document.querySelectorAll('nav a')){if(a.getAttribute('href')==='#'+NAVOF[v])a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
   if(!drawn[v]){views[v]();drawn[v]=1}
