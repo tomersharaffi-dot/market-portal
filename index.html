@@ -969,18 +969,22 @@ function detectPattern(c,o){
   {const [h20]=mx(n-20,n);if(up&&p<=h20*.95&&p>=m50*.98&&p<=m50*1.04){const s=m50*.96;out.push({k:'pullback',state:'near',entry:p,stop:s,target:Math.max(h20,R2(p,s)),from:n-90})}}
   // 6. double top (warning)
   {const highs=ext((a,b)=>a>=b);let best=null;
-   for(let a=0;a<highs.length;a++)for(let b=a+1;b<highs.length;b++){const i=highs[a],j=highs[b];if(j-i<15||j-i>90)continue;const h1=c[i],h2=c[j];if(Math.abs(h1/h2-1)>.03)continue;if(mn(Math.max(0,i-40),i)[0]>h1/1.15)continue;const [neck]=mn(i,j);if(1-neck/Math.min(h1,h2)<.08)continue;if(n-1-j>40)continue;best={i,j,hi:Math.max(h1,h2),neck}}
+   for(let a=0;a<highs.length;a++)for(let b=a+1;b<highs.length;b++){const i=highs[a],j=highs[b];if(j-i<15||j-i>90)continue;const h1=c[i],h2=c[j];if(Math.abs(h1/h2-1)>.03)continue;if(mn(Math.max(0,i-40),i)[0]>h1/1.15)continue;const [neck]=mn(i,j);const dd=1-neck/Math.min(h1,h2);if(dd<.08||dd>.2)continue;if(n-1-j>40)continue;best={i,j,hi:Math.max(h1,h2),neck}}
    const crossDn=(lv)=>{for(let k=n-15;k<n;k++)if(c[k-1]>lv&&c[k]<=lv)return true;return false};
-   if(best&&p<best.hi&&(p>=best.neck||crossDn(best.neck))){out.push({k:'double-top',state:p<best.neck?'done':'near',warn:1,neck:best.neck,top:best.hi,from:best.i-15})}}
+   if(best&&p<best.hi&&p>=best.hi*.85&&(p>=best.neck||crossDn(best.neck))){out.push({k:'double-top',state:p<best.neck?'done':'near',warn:1,neck:best.neck,top:best.hi,from:best.i-15})}}
   const main=out.find(x=>!x.warn)||null,warn=out.find(x=>x.warn)||null;
   return{main,warn,all:out.map(x=>x.k)};
 }
 const PATN={'breakout':['פריצה','Breakout'],'cup-handle':['ספל וידית','Cup and Handle'],'flag':['דגל: מנוחה אחרי עלייה','Flag'],'double-bottom':['תחתית כפולה','Double Bottom'],'pullback':['חזרה לבדיקה','Pullback'],'double-top':['פסגה כפולה','Double Top']};
+let PATS=null;
+function fillPatLine(){const el=document.getElementById('patline');if(!el||!PATS||PATS.s!==sym.replace(/[^A-Z0-9.\-]/g,''))return;
+  const m=PATS.m,w=PATS.w;el.hidden=false;
+  el.innerHTML=`<b>התבנית בגרף:</b> ${m?`${PATN[m.k][0]}.<br>כניסה ${usd(m.entry)}, סטופ ${usd(m.stop)}, יעד ${usd(m.target)}.`:'אין תבנית ברורה עכשיו.'}${w?`<br>${lt('r')}שים לב: פסגה כפולה ליד ${usd(w.top)}.`:''}<br><button type="button" class="go" data-open="lv">לגרף ולהסבר</button>`}
 async function drawPattern(s,o){
   const box=document.getElementById('patbox');if(!box)return;
   const h=await getHist(s);if(sym.replace(/[^A-Z0-9.\-]/g,'')!==s)return;
   if(!h||!h.c||h.c.length<130){box.innerHTML='<p class="note">אין מספיק היסטוריה כדי לחפש תבנית.</p>';return}
-  const c=h.c,p=c[c.length-1],r=detectPattern(c,o),m=r.main,w=r.warn;
+  const c=h.c,p=c[c.length-1],r=detectPattern(c,o),m=r.main,w=r.warn;PATS={s,m,w};fillPatLine();
   const nm=k=>`<a href="#term-${k}" class="go">${PATN[k][0]}</a> <bdi class="hint">(${PATN[k][1]})</bdi>`;
   const dp=v=>`${v>=p?'גבוה':'נמוך'} ב- ${pcs((v/p-1)*100)}`;
   let h1='',txt='',tbl='',L=[];
@@ -994,7 +998,7 @@ async function drawPattern(s,o){
     h1=`${lt(m.state==='done'?'g':'y')}${nm(k)}`;
     L=[['entry','כניסה',m.entry,'#1D2742'],['stop','סטופ',m.stop,'#C52238'],['target','יעד',m.target,'#087D38']];
     tbl=`<table class="ma mat"><tbody><tr class="now"><td class="l">המחיר היום</td><td class="n">${usd(p)}</td><td></td></tr>
-      <tr><td class="l"><span class="sw" style="background:#1D2742"></span>כניסה<div class="hint">${k==='pullback'?'בערך המחיר של היום, כשהמחיר מתחיל לעלות מהממוצע':m.state==='done'?'הפריצה כבר קרתה.<br>כניסה רחוקה ממנה מסוכנת יותר':'רק אם המחיר עובר את הקו'}</div></td><td class="n">${usd(m.entry)}</td><td>${dp(m.entry)}</td></tr>
+      <tr><td class="l"><span class="sw" style="background:#1D2742"></span>כניסה<div class="hint">${k==='pullback'?'בערך המחיר של היום, כשהמחיר מתחיל לעלות מהממוצע':m.state==='done'?'הפריצה כבר קרתה.<br>כניסה רחוקה ממנה מסוכנת יותר':'רק אם המחיר עובר את הקו'}</div></td><td class="n">${usd(m.entry)}</td><td>${k==='pullback'?'המחיר של היום':dp(m.entry)}</td></tr>
       <tr><td class="l"><span class="sw" style="background:#C52238"></span>סטופ<div class="hint">אם המחיר יורד לכאן, התבנית נכשלה ויוצאים</div></td><td class="n">${usd(m.stop)}</td><td>${dp(m.stop)}</td></tr>
       <tr><td class="l"><span class="sw" style="background:#087D38"></span>יעד<div class="hint">${k==='cup-handle'||k==='double-bottom'?'לפי הגובה של התבנית':'פי 2 מהמרחק לסטופ'}</div></td><td class="n">${usd(m.target)}</td><td>${dp(m.target)}</td></tr></tbody></table>
       ${m.state==='done'&&p>m.entry*1.05?`<p class="hint">${lt('y')}המחיר כבר ${pcs((p/m.entry-1)*100)} מעל נקודת הכניסה.<br>כניסה עכשיו פירושה סטופ רחוק יותר וסיכון גדול יותר.</p>`:''}`;
@@ -1501,7 +1505,7 @@ async function renderFund(s,o){
   sum.innerHTML=`<div class="panel vbox"><div class="vs">${esc(s)}</div><div class="vn">${esc(shortName(name))}</div>${pNow?`<div class="vprice"><b><bdi>${usd(pNow)}</bdi></b><span>מחיר היום${o&&o.chg!=null?`, ${pct(o.chg)} ביום האחרון`:''}</span></div>`:''}${(()=>{const h=indHtml(f&&f.industry,(f&&f.sector)||(o&&o.sector));return h?`<p class="vind">${h}</p>`:''})()}
     <div class="vlabel">${lt(ov)}${lab}</div></div>`;
   fillSec('sum',`<div class="panel"><p class="verdict">${escBr(vd)}</p>${dipBox(o)}</div>
-   ${blHtml||''}${askBox()}`);
+   <div class="panel" id="patline" hidden></div>${blHtml||''}${askBox()}`);fillPatLine();
   const ih=indHtml(f&&f.industry,(f&&f.sector)||(o&&o.sector));
   document.getElementById('cobox').innerHTML=`<div class="panel"><h3>${esc(shortName(name))}</h3>${ih?`<p class="vind">${ih}</p>`:''}${f&&f.he?`<p>${sent(esc(f.he)).replace(/^([A-Za-z0-9][A-Za-z0-9 ,.&'()-]*?)(?=[,\s]*[\u0590-\u05FF])/,'<bdi>$1</bdi>')}</p>`:'<p class="hint">עדיין אין לנו תיאור של החברה.</p>'}</div>${CO_MCAP?`<div class="exg">${CO_MCAP}</div>`:''}`;
   const fh=fhPanels(f);
