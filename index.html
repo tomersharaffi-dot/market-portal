@@ -312,9 +312,11 @@ button.tl,.card button.tl{background:none;border:0;border-radius:0;min-height:0;
   <div class="crumb" role="navigation" aria-label="איפה אני"></div>
   <div class="sectop"><a class="back" href="#home">חזרה</a><h2>6 מניות לבדיקה היום</h2><span class="sp"></span></div>
   <p class="lead">אלה המניות שעברו את המסננים הכי חזקים בסריקה של כל השוק.<br>זו רשימה לבדיקה, לא המלצה לקנות.</p>
+  <p class="lead" style="margin-bottom:var(--s1);text-align:center">טווח מחיר למניה, בדולרים</p>
+  <div class="chips price" id="pr2"></div><p class="hint" style="text-align:center;margin:-8px 0 var(--s3)">מחיר גבוה למניה לא אומר שהיא יקרה.<br>ב- IBKR אפשר לקנות חלק ממניה, למשל ב- 50 דולר.<br><a href="#learn-frac">איך זה עובד</a></p>
   <div class="top5" id="top5"><div class="pick sk"></div><div class="pick sk"></div><div class="pick sk"></div><div class="pick sk"></div><div class="pick sk"></div><div class="pick sk"></div></div>
   <details class="how"><summary>איך בחרנו?</summary>
-    <p>כל חצי שעה המערכת עוברת על כ- 4,100 מניות בארה"ב.<br>נשארות רק חברות גדולות (שווי מעל 2 מיליארד דולר, מחיר מעל 10 דולר).<br>המחיר צריך להיות מעל הממוצעים של 50, 150 ו- 200 יום, וממוצע 200 צריך לעלות.<br>המניה צריכה להיות עד 15% מתחת לשיא של השנה, וחזקה יותר מ- 80% מהמניות בשנה האחרונה.<br>העסק צריך לצמוח ולהרוויח (או לייצר מזומן).<br>מניות מסוכנות ומניות שעלו מהר מדי (RSI מעל 80) יוצאות.<br>מה שנשאר מדורג לפי החוזק, ו- 6 הראשונות מוצגות כאן.</p>
+    <p>כל חצי שעה המערכת עוברת על כ- 4,100 מניות בארה"ב.<br>נשארות רק חברות גדולות (שווי מעל 2 מיליארד דולר, מחיר מעל 10 דולר).<br>המחיר צריך להיות מעל הממוצעים של 50, 150 ו- 200 יום, וממוצע 200 צריך לעלות.<br>המניה צריכה להיות עד 15% מתחת לשיא של השנה, וחזקה יותר מ- 80% מהמניות בשנה האחרונה.<br>העסק צריך לצמוח ולהרוויח (או לייצר מזומן).<br>מניות מסוכנות ומניות שעלו מהר מדי (RSI מעל 80) יוצאות.<br>מה שנשאר מדורג לפי החוזק, ו- 6 הראשונות בטווח המחיר שבחרת מוצגות כאן.<br>מניות שקיבלו "כן" מופיעות ראשונות.</p>
   </details>
 </section>
 
@@ -327,7 +329,9 @@ button.tl,.card button.tl{background:none;border:0;border-radius:0;min-height:0;
   <p class="lead">מניות שעברו את המסננים בסריקה של כל השוק.<br>זו רשימה לבדיקה, לא המלצה.</p>
   <div class="chips" id="bk"></div>
   <p class="lead" style="margin-bottom:var(--s1)">טווח מחיר למניה, בדולרים</p>
-  <div class="chips price" id="pr"></div>
+  <div class="chips price" id="pr"></div><p class="hint" style="text-align:center;margin:-8px 0 var(--s3)">מחיר גבוה למניה לא אומר שהיא יקרה.<br>ב- IBKR אפשר לקנות חלק ממניה, למשל ב- 50 דולר.<br><a href="#learn-frac">איך זה עובד</a></p>
+  <p class="lead" style="margin-bottom:var(--s1);text-align:center">סדר הטבלה</p>
+  <div class="chips" id="osort"></div>
   <p class="lead" id="bkdesc"></p>
   <form class="look" id="oppform" role="search"><input id="oppq" dir="rtl" aria-label="חיפוש מניה ברשימה" placeholder="חיפוש לפי סימול או שם, למשל &#x2066;PANW&#x2069;" autocomplete="off" spellcheck="false"></form>
   <div id="cards"><p class="note">טוען את תוצאות הסריקה…</p></div>
@@ -389,7 +393,7 @@ button.tl,.card button.tl{background:none;border:0;border-radius:0;min-height:0;
     <a href="#learn-rules"><b>שלושה כללים</b><span>לפני כל קנייה</span></a>
     <a href="#learn-gloss"><b>מילון מושגים</b><span id="glcount">כל המושגים, עם חיפוש</span></a>
     <a href="#learn-flags"><b>דגלים אדומים</b><span>לבדוק לפני כל קנייה</span></a>
-    <a href="#learn-frac"><b>מניות חלקיות</b><span>להשקיע גם בסכום קטן</span></a>
+    <a href="#learn-frac"><b>מניות חלקיות</b><span>מחיר גבוה זה לא "יקר"</span></a>
     <a href="#learn-find"><b>איך מוצאים מניות</b><span>שלא מדברים עליהן, בצורה בטוחה</span></a>
     <a href="#learn-setup"><b>"הייתי בה" או "זיהיתי סטאפ"</b><span>מזל או שיטה</span></a>
   </div>
@@ -421,6 +425,7 @@ button.tl,.card button.tl{background:none;border:0;border-radius:0;min-height:0;
   </ul>
   </div>
   <div class="lpart" data-l="frac">
+  <p class="lead"><b>מחיר גבוה למניה לא אומר שהיא יקרה.</b><br>מניה של 400 דולר יכולה להיות זולה ביחס לרווח של החברה, ומניה של 5 דולר יכולה להיות יקרה מאוד.<br>מה שקובע אם מניה יקרה הוא מכפיל הרווח (P/E), ולא המחיר של מניה אחת.</p>
   <p class="lead">ב- Interactive Brokers אפשר לקנות "מניות חלקיות" (Fractional Shares).<br>כלומר אפשר להשקיע 50 דולר במניה שעולה 500 דולר ולקבל עשירית מניה.<br>אין צורך לפנות למניות זולות רק כי הן זולות.<br>מניה זולה היא לא "מציאה", לפעמים היא זולה מסיבה טובה.</p>
   </div>
   <div class="lpart" data-l="find">
@@ -764,18 +769,20 @@ async function loadHome(){
    <p class="lead" style="text-align:center">${l3}</p>`;
   const order=['quality','breakout','catalyst'],seen=new Set(),top=[];
   for(const id of order){const bk=SCAN.buckets.find(x=>x.id===id);if(!bk)continue;
-    for(const x of bk.items){if(top.length>=12)break;if(seen.has(x.s)||x.risk>=3||(x.rsi||0)>=75||(x.ma200&&x.p/x.ma200>1.5))continue;seen.add(x.s);top.push(x)}}
+    const [plo,phi]=PR[pr]||PR[0];
+    for(const x of bk.items){if(top.length>=12)break;if(seen.has(x.s)||x.risk>=3||(x.rsi||0)>=75||(x.ma200&&x.p/x.ma200>1.5)||!(x.p>=plo&&x.p<phi))continue;seen.add(x.s);top.push(x)}}
+  drawPR('pr2');
   const FS=await Promise.all(top.map(x=>getJSON('data/f/'+encodeURIComponent(x.s)+'.json').catch(()=>null)));
   if(!ALL){try{ALL=await getJSON('data/all.json')}catch(e){ALL=null}}
   // The dot follows the same bottom line as the stock page: green only when it says yes.
   let YES=top.map((x,k)=>{let o=x;const r=ALL&&ALL.d&&ALL.d[x.s];if(r&&ALL.cols){o={};ALL.cols.forEach((c,i)=>o[c]=r[i])}bottomLine(o,FS[k],bizCol(FS[k],o.p));return !!(BLS&&BLS.yes)});
   {const ix0=0,ix=top.map((_,k)=>k).sort((a,b)=>(YES[b]-YES[a])||(a-b)).slice(0,6);const t2=ix.map(k=>top[k]),f2=ix.map(k=>FS[k]),y2=ix.map(k=>YES[k]);top.length=0;top.push(...t2);FS.length=0;FS.push(...f2);YES=y2}
-  {const n=YES.filter(Boolean).length;document.getElementById('topcount').textContent=top.length?(n?`${n} מתוך ${top.length} קיבלו "כן"`:'אף אחת לא קיבלה "כן" היום'):'היום אף מניה לא עברה';}
+  {const n=YES.filter(Boolean).length;const rg=pr?` · מחיר ${PR[pr][2]||PR[pr][0]+'-'+PR[pr][1]}`:'';document.getElementById('topcount').textContent=(top.length?(n?`${n} מתוך ${top.length} קיבלו "כן"`:'אף אחת לא קיבלה "כן" היום'):'אין מניות בטווח המחיר שבחרת')+rg;}
   {const AL=new Set();SCAN.buckets.forEach(b=>b.items.forEach(x=>AL.add(x.s)));document.getElementById('oppcount').textContent=`${AL.size} מניות, בטבלה עם חיפוש`;}
   document.getElementById('top5').innerHTML=top.length?top.map((x,k)=>{
     const c=YES[k]?'g':'y';
     return `<button type="button" class="pick" data-go="${esc(x.s)}">${lt(c)}<span class="ps">${esc(x.s)}</span><span class="pn">${esc(shortName(x.name))}</span><span class="pp">מחיר היום: <bdi>${usd(x.p)}</bdi></span>${(()=>{const r=indOf(FS[k]&&FS[k].industry,(FS[k]&&FS[k].sector)||x.sector);return r?`<span class="pt"><b>${r[0]}:</b> ${r[1].split('<br>')[0]}</span>`:''})()}<span class="pw">${pickWhy(x,FS[k]).map(t=>`<span>${t}</span>`).join('')}</span><span class="pgo">להסבר המלא ←</span></button>`}).join('')
-    :'<p class="note">היום אף מניה לא עברה את המסננים.<br>זה תקין: עדיף ריק מאשר מניה גרועה.</p>';
+    :(pr?'<p class="note">היום אף מניה בטווח המחיר הזה לא עברה את המסננים.<br>נסה טווח אחר, או "הכול".</p>':'<p class="note">היום אף מניה לא עברה את המסננים.<br>זה תקין: עדיף ריק מאשר מניה גרועה.</p>');
   document.getElementById('updpill').textContent='עודכן '+ago(SCAN.updated);
 }
 async function loadPicks(){
@@ -789,7 +796,14 @@ async function loadPicks(){
 }
 const PR=[[0,1e9,'הכול'],[0,50],[50,100],[100,150],[150,200],[200,250],[250,300],[300,350],[350,400],[400,450],[450,500],[500,1e9,'500+']];
 let pr=Number(store.get('pr','0'))||0;
+function drawPR(id){const el=document.getElementById(id);if(el)el.innerHTML=PR.map((r,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===pr}">${r[2]||(r[0]+'-'+r[1])}</button>`).join('')}
 document.getElementById('pr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pr=Number(b.dataset.i);store.set('pr',String(pr));drawBucket()});
+document.getElementById('pr2').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pr=Number(b.dataset.i);store.set('pr',String(pr));drawPR('pr2');loadHome()});
+const OS=[['st','שורה תחתונה: "כן" קודם'],['pa','מחיר: מהזול ליקר'],['pd','מחיר: מהיקר לזול']];
+let osort=store.get('osort','st');if(!OS.some(x=>x[0]===osort))osort='st';
+function setSort(k){osort=k;store.set('osort',k);drawBucket()}
+document.getElementById('osort').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setSort(b.dataset.k)});
+document.getElementById('cards').addEventListener('click',e=>{const h=e.target.closest('th button[data-s]');if(!h)return;e.stopPropagation();const k=h.dataset.s;setSort(k==='p'?(osort==='pa'?'pd':'pa'):'st')},true);
 function statusOf(o,f){if(!o)return'n';const bz=bizCol(f,o.p);bottomLine(o,f,bz);const t=o.mom>=1?'g':o.mom==0?'y':'r';
   if(BLS&&BLS.yes)return'g';if(t==='g'||(t==='r'&&bz==='g'))return'y';return'r'}
 const STL={g:['b-ok','כן'],y:['b-amb','לבדוק'],r:['b-red','לא'],n:['','…']};
@@ -809,14 +823,15 @@ function drawBucket(){
   const cur=B.find(x=>x.id===bk);
   document.getElementById('bkdesc').innerHTML=cur?(BKT[cur.id]?BKT[cur.id][1]:esc(cur.desc).replace(/\. /g,'.<br>')):'כל המניות שעברו את המסננים היום, מכל 4 הקבוצות.<br>"שורה תחתונה" כמו בעמוד של כל מניה: כן, לבדוק או לא.';
   const [lo,hi]=PR[pr]||PR[0];
-  document.getElementById('pr').innerHTML=PR.map((r,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===pr}">${r[2]||(r[0]+'-'+r[1])}</button>`).join('');
+  drawPR('pr');
+  document.getElementById('osort').innerHTML=OS.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===osort}">${l}</button>`).join('');
   const q=oppq.trim().toUpperCase();
   const base=cur?cur.items:AL;
   const items=base.filter(x=>x.p>=lo&&x.p<hi&&(!q||x.s.includes(q)||String(x.name||'').toUpperCase().includes(q)));
-  const rank={g:0,y:1,r:2,n:3};items.sort((a,b)=>(rank[STAT[a.s]||'n']-rank[STAT[b.s]||'n']));
-  document.getElementById('cards').innerHTML=items.length?`<table class="ma opp"><thead><tr><th>מניה</th><th>מחיר היום</th><th>תחום</th><th>שורה תחתונה</th></tr></thead><tbody>${items.map(x=>{const r=indOf(null,x.sector);return `<tr data-go="${esc(x.s)}" tabindex="0"><td><b class="osym">${esc(x.s)}</b><div class="hint">${esc(shortName(x.name))}</div></td><td class="n">${usd(x.p)}</td><td>${r?r[0]:'—'}</td><td class="st">${stCell(STAT[x.s])}</td></tr>`}).join('')}</tbody></table><p class="note">לחיצה על שורה פותחת את המניה.</p>`
+  const rank={g:0,y:1,r:2,n:3};items.sort((a,b)=>osort==='pa'?a.p-b.p:osort==='pd'?b.p-a.p:(rank[STAT[a.s]||'n']-rank[STAT[b.s]||'n']));
+  document.getElementById('cards').innerHTML=items.length?`<table class="ma opp"><thead><tr><th>מניה</th><th><button type="button" class="go" data-s="p">מחיר היום ${osort==='pa'?'↑':osort==='pd'?'↓':'↕'}</button></th><th>תחום</th><th><button type="button" class="go" data-s="st">שורה תחתונה${osort==='st'?' ↓':''}</button></th></tr></thead><tbody>${items.map(x=>{const r=indOf(null,x.sector);return `<tr data-go="${esc(x.s)}" tabindex="0"><td><b class="osym">${esc(x.s)}</b><div class="hint">${esc(shortName(x.name))}</div></td><td class="n">${usd(x.p)}</td><td>${r?r[0]:'—'}</td><td class="st">${stCell(STAT[x.s])}</td></tr>`}).join('')}</tbody></table><p class="note">לחיצה על שורה פותחת את המניה.</p>`
     :(q?'<p class="note">לא מצאתי מניה כזו ברשימה.<br>אפשר לחפש אותה בבית, בבדיקת מניה.</p>':'<p class="note">אין כאן מניות בטווח המחיר שבחרת.<br>נסה טווח אחר.</p>');
-  fillStat(items).then(()=>{if(items.some(x=>STAT[x.s]))reorderOpp()});
+  fillStat(items).then(()=>{if(osort==='st'&&items.some(x=>STAT[x.s]))reorderOpp()});
 }
 function reorderOpp(){const tb=document.querySelector('#cards tbody');if(!tb)return;const rank={g:0,y:1,r:2,n:3};[...tb.rows].sort((a,b)=>rank[STAT[a.dataset.go]||'n']-rank[STAT[b.dataset.go]||'n']).forEach(r=>tb.appendChild(r))}
 const MOMP={2:'מגמה: עולה חזק',1:'מגמה: עולה',0:'מגמה: לא ברורה','-1':'מגמה: יורדת','-2':'מגמה: יורדת חזק'};
@@ -887,7 +902,7 @@ function pickWhy(x,f){
   const L=[];
   const tr=x.mom>=2?'עולה בעקביות כבר חודשים':'במגמה עולה';
   {const M=[50,100,150,200].filter(n=>x['ma'+n]!=null),up=M.filter(n=>x.p>x['ma'+n]);
-   L.push(`${tr}: המחיר (${usd(x.p)}) מעל ${up.length===M.length&&M.length===4?'כל ארבעת':B_(up.length)+' מתוך 4'} הממוצעים (50, 100, 150, 200).`);}
+   L.push(`${tr}: המחיר (${usd(x.p)}) מעל ${up.length===M.length&&M.length===4?'כל ארבעת':B_(up.length)+' מתוך 4'} הממוצעים (<bdi dir="ltr">50, 100, 150, 200</bdi>).`);}
   L.push(x.offhi>-1?`נמצאת בשיא של השנה (${usd(x.hi)}).`:`השיא של השנה: ${usd(x.hi)}, כ- ${pcs((x.hi/x.p-1)*100)} מעל המחיר היום.`);
   if(f&&f.revenueGrowth!=null){const g=f.revenueGrowth,prof=(f.profitMargins||0)>0,fcf=(f.freeCashflow||0)>0;
     L.push((g>=0?`ההכנסות גדלו ב- ${pcs(g*100)} בשנה`:`ההכנסות ירדו ב- ${pcs(g*100)} בשנה`)+(prof?', והחברה רווחית.':fcf?', והחברה מייצרת מזומן.':', אבל החברה עדיין מפסידה.'));}
