@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>שוק ההון שלי</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#EFE5D3">
@@ -306,6 +306,66 @@ button.tl,.card button.tl{background:none;border:0;border-radius:0;min-height:0;
 .pick .pp{grid-area:p;font-weight:700;font-size:18px}
 .chips.price{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));max-width:900px;margin-inline:auto}
 @media(max-width:640px){.chips.price{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* app shell on phones: top bar, bottom tabs, search sheet */
+#appbar,#tabbar,#sheet{display:none}
+@media(max-width:700px){
+ html{-webkit-tap-highlight-color:transparent}
+ body{overscroll-behavior-y:none;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+ a,button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+ body:not(.onhome) header,body:not(.onhome) footer{display:none}
+ body.onhome header{padding-top:calc(12px + env(safe-area-inset-top))}
+ main section .crumb,main section .sectop{display:none}
+ main{padding-top:12px}
+ #appbar{display:grid;grid-template-columns:96px minmax(0,1fr) 96px;align-items:center;position:sticky;top:0;z-index:20;height:calc(52px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 8px 0;background:rgba(239,229,211,.88);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+ body.onhome #appbar{display:none}
+ #appbar b{font:700 18px/1.2 var(--font);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #abback{display:flex;align-items:center;gap:2px;color:var(--acc);font:500 17px var(--font);text-decoration:none;min-height:44px;overflow:hidden;white-space:nowrap}
+ #abback span{overflow:hidden;text-overflow:ellipsis}
+ #appbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+ #absearch{justify-self:end;width:44px;height:44px;border:0;background:none;color:var(--acc);display:grid;place-items:center;border-radius:999px}
+ #tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;inset:auto 0 0 0;z-index:20;padding:6px 4px env(safe-area-inset-bottom);background:rgba(247,238,223,.92);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-top:1px solid var(--line)}
+ #tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0 6px;min-height:52px;color:var(--muted);text-decoration:none;font:500 12px/1.2 var(--font)}
+ #tabbar svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+ #tabbar a[aria-current]{color:var(--acc);font-weight:700}
+ #tabbar a[aria-current] svg{fill:#E4E5E8;stroke-width:2.3}
+ #tabbar a:active svg{transform:scale(.88)}
+ #sheet:not([hidden]){display:flex;flex-direction:column;gap:12px;position:fixed;inset:0 0 auto 0;z-index:30;padding:calc(12px + env(safe-area-inset-top)) 16px 16px;background:var(--surface);box-shadow:0 8px 30px rgba(60,40,20,.25);animation:sdown .2s ease-out}
+ #sheet .look{margin:0}
+ #sheetx{align-self:center;border:0;background:none;color:var(--acc);font:700 17px var(--font);min-height:44px;padding:0 16px}
+ #v-stock #look2{display:none}
+ .tabs{top:calc(52px + env(safe-area-inset-top))}
+ .chips.price{display:flex;max-width:none;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scroll-snap-type:x proximity;padding:2px 2px 6px;scrollbar-width:none}
+ .chips.price::-webkit-scrollbar{display:none}
+ .chips.price>*{flex:none;scroll-snap-align:start}
+ main section.vback{animation:vback .22s ease-out}
+}
+
+@media(max-width:700px){
+ #tabbar a,#tabbar a[aria-current]{background:none;border-radius:0;min-height:52px;padding:4px 0 6px}
+ #tabbar a[aria-current]{color:var(--acc)}
+ body.onhome #appbar{display:grid}
+ body.onhome #abback{visibility:hidden}
+ body.onhome header,body.onhome #v-home .searchbox{display:none}
+ #appbar b{display:flex;align-items:center;justify-content:center;gap:8px}
+ .abmk{position:relative;width:28px;height:28px;border-radius:7px;background:var(--ink);color:var(--s2);font:900 12px/28px var(--font);text-align:center;flex:none}
+ .abmk i{position:absolute;width:6px;height:6px;border-radius:50%;background:#8E93A0;bottom:3px;left:3px}
+ body.onhome main{padding-top:12px}
+ body.onhome #v-home .homegrid{gap:12px}
+ body.onhome #v-home .homegrid a{min-height:84px}
+ .nowl3,.nownext{font-size:15px;line-height:1.4}
+ #sumbox .vbox{padding:16px 16px 20px}
+ #sumbox .vbox .vs{font-size:36px;line-height:1.1}
+ .seqnav button{min-height:44px}
+ #sumbox .sumhead{gap:8px}
+ #cards{overflow-x:auto}
+ #cards table.opp th,#cards table.opp td{padding:8px 4px;font-size:15px}
+}
+@keyframes vback{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+@keyframes sdown{from{transform:translateY(-100%)}to{transform:none}}
+.note.skel{color:transparent;border-radius:12px;min-height:120px;background:linear-gradient(90deg,var(--s2) 0,#EFE3CF 40%,var(--s2) 80%);background-size:300% 100%;animation:shim 1.2s linear infinite}
+@keyframes shim{from{background-position:100% 0}to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){#sheet,main section.vback,.note.skel{animation:none!important}#tabbar svg{transition:none}}
 </style>
 </head>
 <body>
@@ -314,6 +374,8 @@ button.tl,.card button.tl{background:none;border:0;border-radius:0;min-height:0;
   <p class="sub">שוק המניות האמריקאי, בעברית פשוטה</p>
   <span class="updpill" id="updpill">מתעדכן כל חצי שעה בזמן המסחר</span>
 </header>
+<div id="appbar" aria-hidden="false"><a id="abback" href="#home" aria-label="חזרה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span id="abbackt">בית</span></a><b id="abtitle"></b><button type="button" id="absearch" aria-label="חיפוש מניה"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button></div>
+<div id="sheet" hidden><form id="look3" class="look"><input id="sym3" dir="rtl" aria-label="סימול מניה" placeholder="איזו מניה לבדוק? למשל &#x2066;AAPL&#x2069;" autocomplete="off" spellcheck="false" maxlength="12"><button class="btn">בדוק</button></form><button type="button" id="sheetx">ביטול</button></div>
 <main>
 
 <section id="v-home">
@@ -481,6 +543,8 @@ button.tl,.card button.tl{background:none;border:0;border-radius:0;min-height:0;
 </section>
 </main>
 <footer>הנתונים מוצגים באמצעות ווידג'טים חינמיים של TradingView ועשויים להתעדכן בעיכוב.<br>אין באמור המלצה לקנות או למכור ניירות ערך.<br>כל החלטה על אחריותך.</footer>
+<nav id="tabbar" aria-label="ניווט ראשי"><a href="#home" data-t="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-5.5h-5V21H5a1 1 0 0 1-1-1z"/></svg><span>בית</span></a><a href="#top" data-t="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l2.4 5 5.6.6-4.2 3.8 1.2 5.6L12 16.2 7 19l1.2-5.6L4 9.6 9.6 9z"/></svg><span>לבדיקה</span></a><a href="#picks" data-t="picks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>הזדמנויות</span></a><a href="#live" data-t="live"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18 9 12l4 3 7-8"/><path d="M15 7h5v5"/></svg><span>כלים</span></a><a href="#learn" data-t="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5 12 4l9 4.5-9 4.5z"/><path d="M7 10.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-5.5"/></svg><span>למידה</span></a></nav>
+
 
 <script>
 {
@@ -531,7 +595,7 @@ function drawStock(){
     ['TradingView: עמוד מלא',`https://www.tradingview.com/symbols/${q}/`]];
   document.getElementById('ext').innerHTML=L.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join('');
   SECS.forEach(([k])=>{if(k!=='ch'&&k!=='co')fillSec(k,'')});document.getElementById('fundbox').innerHTML='';document.getElementById('cobox').innerHTML='';
-  document.getElementById('stocktitle').textContent='בדיקת מניה';setCrumbs('stock');
+  document.getElementById('stocktitle').textContent='בדיקת מניה';setCrumbs('stock');if(typeof shell==='function')shell('stock');
   showSecUI('sum');tvFor='';drawSeq();
   renderMine(s);
 }
@@ -1596,6 +1660,32 @@ function setCrumbs(v){
   const bk=document.querySelector(`#v-${v} .sectop .back`);if(bk&&C.length>1){const par=C[C.length-2];bk.setAttribute('href',par[1]);bk.textContent='חזרה'}
 }
 let lpart='rules';
+/* app shell: title, back to the level above, active tab, direction of the slide */
+const DEPTH={home:0,top:1,picks:1,live:1,learn:1,stock:2,tool:2,lpart:2};let lastV='';
+function shell(v){
+  const sh0=document.getElementById('sheet');if(sh0)sh0.hidden=true;
+  const crumbs=[...document.querySelectorAll(`#v-${v} .crumb a`)];
+  const t=document.querySelector(`#v-${v} .crumb b`);
+  document.getElementById('abtitle').innerHTML=v==='home'?'<span class="abmk">TS<i></i></span>שוק ההון שלי':esc(t?t.textContent:'');
+  const par=crumbs[crumbs.length-1];const bk=document.getElementById('abback');
+  bk.setAttribute('href',par?par.getAttribute('href'):'#home');
+  document.getElementById('abbackt').textContent=par?(par.textContent.length>12?'חזרה':par.textContent):'בית';
+  const tab=v==='stock'?(stFrom==='top'?'top':stFrom==='picks'?'picks':'home'):v==='tool'?'live':v==='lpart'?'learn':v;
+  for(const a of document.querySelectorAll('#tabbar a'))a.dataset.t===tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+  const el=document.getElementById('v-'+v);
+  if(el&&lastV&&lastV!==v){el.classList.remove('vback');if((DEPTH[v]??1)<(DEPTH[lastV]??1)){void el.offsetWidth;el.classList.add('vback')}}
+  lastV=v;
+  document.querySelectorAll('.note').forEach(n=>n.classList.toggle('skel',n.textContent.trim()==='טוען…'));
+}
+{const sh=document.getElementById('sheet'),i3=document.getElementById('sym3');
+ const close=()=>{sh.hidden=true;i3.blur()};
+ document.getElementById('absearch').addEventListener('click',()=>{sh.hidden=false;i3.value='';setTimeout(()=>i3.focus(),30)});
+ document.getElementById('sheetx').addEventListener('click',close);
+ document.getElementById('look3').addEventListener('submit',e=>{e.preventDefault();const v=i3.value.trim().toUpperCase().replace(/[^A-Z0-9.\-]/g,'');if(!v)return;close();openStock(v)});
+ document.getElementById('tabbar').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&location.hash==='#'+a.dataset.t){e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
+ new MutationObserver(()=>document.querySelectorAll('.note.skel').forEach(n=>{if(n.textContent.trim()!=='טוען…')n.classList.remove('skel')})).observe(document.querySelector('main'),{childList:true,subtree:true});
+}
+
 /* routing: draw each heavy widget only when its view opens */
 const drawn={};
 const views={home:loadHome,top:loadHome,more:()=>{},picks:loadPicks,stock:drawStock,live:()=>{},tool:drawLive,learn:()=>{},lpart:()=>{}};
@@ -1614,7 +1704,8 @@ function route(){
   for(const k in views){const el=document.getElementById('v-'+k);if(el)el.hidden=k!==v}
   document.body.classList.toggle('onhome',v==='home');
   setCrumbs(v);
-  for(const a of document.querySelectorAll('nav a')){if(a.getAttribute('href')==='#'+NAVOF[v])a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+  for(const a of document.querySelectorAll('nav:not(#tabbar) a')){if(a.getAttribute('href')==='#'+NAVOF[v])a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+  shell(v);
   if(!drawn[v]){views[v]();drawn[v]=1}
   if(v==='top'||v==='home')drawn.top=drawn.home=1;
   if(goTerm){const el=document.getElementById(goTerm);document.querySelectorAll('.pat.hl').forEach(x=>x.classList.remove('hl'));el.classList.add('hl');setTimeout(()=>el.scrollIntoView({block:'center'}),60)}
