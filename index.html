@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-15-1300">
+<meta name="build" content="2026-12-15-1310">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>שוק ההון שלי</title>
 <link rel="manifest" href="manifest.json">
@@ -362,6 +362,36 @@ button.tl,.card button.tl{background:none;border:0;border-radius:0;min-height:0;
  #cards{overflow-x:auto}
  #cards table.opp th,#cards table.opp td{padding:8px 4px;font-size:15px}
 }
+
+/* app shell on computers: one top bar with back or brand, the five tabs in the middle, search on the left */
+@media(min-width:701px){
+ header{display:none}
+ main section .crumb{display:none}
+ main section .sectop .back{visibility:hidden}
+ #appbar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;position:sticky;top:0;z-index:20;height:64px;padding:0 24px;background:rgba(239,229,211,.9);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+ #appbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+ #abback,#abtitle{grid-column:1;grid-row:1;justify-self:start}
+ #abback{display:flex;align-items:center;gap:4px;color:var(--acc);font:500 17px var(--font);text-decoration:none;min-height:44px;max-width:220px;overflow:hidden;white-space:nowrap}
+ #abback span{overflow:hidden;text-overflow:ellipsis}
+ body.onhome #abback,body:not(.onhome) #abtitle{display:none}
+ #abtitle{display:flex;align-items:center;gap:10px;font:900 20px/1.2 var(--font)}
+ .abmk{position:relative;width:32px;height:32px;border-radius:8px;background:var(--ink);color:var(--s2);font:900 13px/32px var(--font);text-align:center;flex:none}
+ .abmk i{position:absolute;width:7px;height:7px;border-radius:50%;background:#8E93A0;bottom:3px;left:3px}
+ #absearch{grid-column:3;justify-self:end;width:44px;height:44px;border:0;background:none;color:var(--acc);display:grid;place-items:center;border-radius:999px;cursor:pointer}
+ #absearch:hover{background:#E4E5E8}
+ #tabbar{display:flex;position:fixed;top:0;left:50%;transform:translateX(-50%);height:64px;align-items:center;gap:4px;z-index:21;background:none;border:0;padding:0;overflow:visible;justify-content:center}
+ #tabbar a{display:flex;flex-direction:row;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;min-height:44px;color:var(--muted);text-decoration:none;font:500 16px/1 var(--font);white-space:nowrap}
+ #tabbar a:hover{background:#EDEEF0;color:var(--acc)}
+ #tabbar a[aria-current]{background:#E4E5E8;color:var(--acc);font-weight:700}
+ #tabbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+ #sheet:not([hidden]){display:flex;align-items:center;gap:12px;position:fixed;top:72px;left:50%;transform:translateX(-50%);width:min(620px,calc(100% - 48px));z-index:30;padding:16px;background:var(--s2);border-radius:12px;box-shadow:0 8px 30px rgba(60,40,20,.25)}
+ #sheet .look{margin:0;flex:1}
+ #sheetx{border:0;background:none;color:var(--acc);font:700 17px var(--font);min-height:44px;padding:0 12px;cursor:pointer}
+ main section.vback{animation:vback .22s ease-out}
+ #v-home .searchbox,#v-stock #look2,#v-stock .sectop{display:none}
+ .tabs{top:64px}
+}
+@media(min-width:701px) and (max-width:1000px){#tabbar a{padding:8px 10px;gap:6px;font-size:15px}#abback{max-width:110px}#abback span{display:none}}
 @keyframes vback{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
 @keyframes sdown{from{transform:translateY(-100%)}to{transform:none}}
 .note.skel{color:transparent;border-radius:12px;min-height:120px;background:linear-gradient(90deg,var(--s2) 0,#EFE3CF 40%,var(--s2) 80%);background-size:300% 100%;animation:shim 1.2s linear infinite}
