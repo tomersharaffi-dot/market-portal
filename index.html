@@ -2,6 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta name="build" content="2026-12-15-1300">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>שוק ההון שלי</title>
 <link rel="manifest" href="manifest.json">
@@ -1720,6 +1721,11 @@ addEventListener('hashchange',()=>{route();scrollTo(0,0)});
   history.replaceState(null,'',location.pathname+'#stock')}}
 
 route();
+
+/* always the newest version: on open and on return to the app, compare build stamps and reload if a newer one is live */
+{const mine=document.querySelector('meta[name=build]').content;
+ const check=()=>fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/<meta name="build" content="([^"]+)"/);if(m&&m[1]!==mine&&!location.search.includes('b='+m[1]))location.replace(location.pathname+'?b='+m[1]+location.hash)}).catch(()=>{});
+ check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,600000);}
 }
 </script>
 </body>
