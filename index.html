@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-16-1700">
+<meta name="build" content="2026-12-16-2025">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>שוק ההון שלי</title>
 <link rel="manifest" href="manifest.json">
@@ -404,7 +404,7 @@ button.tl,.card button.tl{background:none;border:0;border-radius:0;min-height:0;
 .bbm{max-width:620px;margin:24px auto 0;display:grid;gap:12px}
 .bbm .row{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;text-align:start;font-size:16px;line-height:1.3}
 .bbm .bar{display:flex;height:40px;border-radius:999px;overflow:hidden;font:700 15px var(--font);color:#fff}
-.bbm .bar div{display:flex;align-items:center;justify-content:center;white-space:nowrap;padding:0 10px}
+.bbm .bar div{min-width:44px;display:flex;align-items:center;justify-content:center;white-space:nowrap;padding:0 10px}
 .bbm .bull{background:var(--g)}.bbm .bear{background:var(--r)}
 .bbline{font:900 24px/1.35 var(--font);margin:24px auto 0;max-width:700px}
 .bbkeys{max-width:700px;margin:16px auto 0;text-align:start;padding-inline-start:22px}
@@ -1799,11 +1799,11 @@ async function renderBB(s){
 function drawBB(){
   const d=BB;if(!d)return;
   const age=Math.round((Date.now()-new Date(d.d+'T12:00:00Z'))/864e5);
-  const bar=(lab,v)=>`<div class="row"><span>${lab}</span><div class="bar"><div class="bull" style="width:${v}%">שור ${v}%</div><div class="bear" style="width:${100-v}%">דוב ${100-v}%</div></div></div>`;
+  const bar=(lab,v)=>`<div class="row"><span>${lab}</span><div class="bar"><div class="bull" style="width:${v}%">${v>=25?'שור ':''}${v}%</div><div class="bear" style="width:${100-v}%">${100-v>=25?'דוב ':''}${100-v}%</div></div></div>`;
   const top=`<div class="panel bbtop"><h3>שור מול דוב</h3>
    <span class="bbtag">ניתוח מ- ${ymd(d.d)}${d.t?`, ${esc(d.t)}`:''}</span><span class="bbtag">סיכום, לא המלצה</span>
    ${age>3?`<p class="hint">הניתוח הזה ישן (${age} ימים). המניה לא נכנסה לרשימה מאז.</p>`:''}
-   <div class="bbm"><p style="margin:0;font-weight:700;text-align:center">מי ניצח בוויכוח?</p>${bar('טווח קצר<br>(שבועות)',d.short)}${bar('טווח ארוך<br>(שנה ומעלה)',d.long)}</div>
+   <div class="bbm"><p style="margin:0;font-weight:700;text-align:center">מי ניצח בוויכוח?</p><p class="hint" style="margin:0;text-align:center">${lt('g')}שור = יעלה &nbsp; ${lt('r')}דוב = ירד</p>${bar('טווח קצר<br>(שבועות)',d.short)}${bar('טווח ארוך<br>(שנה ומעלה)',d.long)}</div>
    <p class="bbline">${bbT(d.line)}</p>
    ${d.keys&&d.keys.length?`<ul class="bbkeys">${d.keys.map(k=>`<li>${bbT(k)}</li>`).join('')}</ul>`:''}
    <p class="hint">${tw('bbhow','איך הניתוח נבנה')}</p></div>`;
