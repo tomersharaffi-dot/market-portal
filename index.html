@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-15-1310">
+<meta name="build" content="2026-12-16-1700">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>שוק ההון שלי</title>
 <link rel="manifest" href="manifest.json">
@@ -397,6 +397,29 @@ button.tl,.card button.tl{background:none;border:0;border-radius:0;min-height:0;
 .note.skel{color:transparent;border-radius:12px;min-height:120px;background:linear-gradient(90deg,var(--s2) 0,#EFE3CF 40%,var(--s2) 80%);background-size:300% 100%;animation:shim 1.2s linear infinite}
 @keyframes shim{from{background-position:100% 0}to{background-position:-200% 0}}
 @media(prefers-reduced-motion:reduce){#sheet,main section.vback,.note.skel{animation:none!important}#tabbar svg{transition:none}}
+
+/* bull vs bear: daily debate block (16/12/2026) */
+.bbtop{text-align:center}
+.bbtop .bbtag{display:inline-block;font:700 15px var(--font);border-radius:999px;padding:4px 16px;background:var(--surface);margin:4px 4px 0}
+.bbm{max-width:620px;margin:24px auto 0;display:grid;gap:12px}
+.bbm .row{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;text-align:start;font-size:16px;line-height:1.3}
+.bbm .bar{display:flex;height:40px;border-radius:999px;overflow:hidden;font:700 15px var(--font);color:#fff}
+.bbm .bar div{display:flex;align-items:center;justify-content:center;white-space:nowrap;padding:0 10px}
+.bbm .bull{background:var(--g)}.bbm .bear{background:var(--r)}
+.bbline{font:900 24px/1.35 var(--font);margin:24px auto 0;max-width:700px}
+.bbkeys{max-width:700px;margin:16px auto 0;text-align:start;padding-inline-start:22px}
+.bbkeys li{margin:6px 0}
+.bbgrid{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 24px}
+@media(max-width:700px){.bbgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bbgrid .blk{min-height:112px;font-size:18px}
+.bbgrid .blk[aria-pressed=true]{outline:2px solid var(--acc);background:var(--acc-l)}
+.bbr{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 0}
+@media(max-width:640px){.bbr{grid-template-columns:1fr}}
+.bbr>div{background:var(--paper);border-radius:12px;padding:16px;font-size:17px}
+.bbr b{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.bbwin{margin:10px 0 0;font-size:16px}
+.bbround+.bbround{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.sec[data-sec=bb] ul{margin:8px 0 0;padding-inline-start:22px}.sec[data-sec=bb] li{margin:6px 0}
 </style>
 </head>
 <body>
@@ -467,6 +490,7 @@ button.tl,.card button.tl{background:none;border:0;border-radius:0;min-height:0;
   <div class="tabs" id="stabs" role="tablist" aria-label="נושאים"></div>
   <div id="secview">
     <div class="sec" data-sec="sum"></div>
+    <div class="sec" data-sec="bb" hidden></div>
     <div class="sec" data-sec="co" hidden><div id="cobox"></div><div id="fundbox"></div></div>
     <div class="sec" data-sec="tr" hidden></div>
     <div class="sec" data-sec="lv" hidden></div>
@@ -629,6 +653,7 @@ function drawStock(){
   document.getElementById('stocktitle').textContent='בדיקת מניה';setCrumbs('stock');if(typeof shell==='function')shell('stock');
   showSecUI('sum');tvFor='';drawSeq();
   renderMine(s);
+  renderBB(s);
 }
 let tvFor='';
 function loadTV(){const s=sym;if(tvFor===s)return;tvFor=s;
@@ -636,7 +661,7 @@ function loadTV(){const s=sym;if(tvFor===s)return;tvFor=s;
   {const ph=innerWidth<700;document.getElementById('fin').style.height=ph?'760px':'1000px';tv('fin','financials',{symbol:s,displayMode:ph?'compact':'regular',width:'100%',height:'100%'});}
 }
 /* stock page sections: each block opens its own view */
-const SECS=[['sum','סיכום'],['co','החברה ודוחות'],['tr','מגמה ומד חום'],['lv','תבנית ורמות'],['an','אנליסטים וחדשות'],['ch','גרפים']];
+const SECS=[['sum','סיכום'],['bb','שור מול דוב'],['co','החברה ודוחות'],['tr','מגמה ומד חום'],['lv','תבנית ורמות'],['an','אנליסטים וחדשות'],['ch','גרפים']];
 let curTab='sum';
 document.getElementById('stabs').innerHTML=SECS.map(([k,t])=>`<button type="button" role="tab" data-tab="${k}">${t}</button>`).join('');
 const secEl=k=>document.querySelector(`#secview .sec[data-sec="${k}"]`);
@@ -1367,6 +1392,7 @@ async function renderMine(s){CO_MCAP='';SCAN_NOTE='';
 
 /* ---------- terms: a link under every signal opens its explanation in place ---------- */
 const TERMS={
+bbhow:['שור מול דוב','Bull vs Bear','ויכוח בין שור לדוב','בכל יום מסחר, לפני פתיחת השוק בארה"ב, AI בודק את המניה ב- 5 שלבים.<br>1. ארבעה "אנליסטים": עסקי (הדוחות), חדשות, סנטימנט (מה הקהל והאנליסטים חושבים) וטכני (הגרף).<br>2. השור (מי שמאמין שהמחיר יעלה) והדוב (מי שמאמין שירד) מתווכחים 3 סבבים, וכל אחד חייב לענות לשני.<br>3. סקירת סיכונים: מה יכול להשתבש.<br>4. סיכום במשפט אחד.<br>אין כאן הוראה לקנות או למכור. הפסים של "מי ניצח" הם הערכה מתוך הוויכוח, לא מדידה.'],
 ma:['ממוצע נע','MA = Moving Average','ממוצע נע','המחיר הממוצע של המניה ב- X ימי המסחר האחרונים, שמתעדכן כל יום.<br>בשנה יש רק כ- 252 ימי מסחר, בלי סופי שבוע וחגים.<br>לכן ממוצע 50 הוא כ- 10 שבועות, וממוצע 200 הוא כ- 10 חודשים.<br>מחיר מעל הממוצע = הקונים חזקים יותר בתקופה הזו.'],
 ma4:['ארבעת הממוצעים','MA 50, 100, 150, 200','ארבעת הממוצעים יחד','לא מסתכלים על ממוצע אחד לבד.<br>המצב הכי בריא: המחיר מעל כולם, והם מסודרים בשורה: 50 מעל 100, 100 מעל 150, ו- 150 מעל 200.<br>זה אומר שהמניה עולה גם בטווח הקצר, גם בבינוני וגם בארוך.'],
 rsi:['RSI','RSI = Relative Strength Index','מדד חוזק יחסי, או "מד חום"','מספר בין 0 ל- 100 שבודק את 14 ימי המסחר האחרונים: כמה המניה עלתה בימי העלייה, לעומת כמה ירדה בימי הירידה.<br>תחשוב על מד מהירות ברכב.<br>מעל 70 = נוסעים מהר מדי: המניה עלתה מהר, ולעיתים קרובות באה אחר כך ירידה קטנה.<br>מתחת ל- 30 = בלמו חזק: המניה ירדה מהר מאוד, וזה לא בהכרח הזדמנות.<br>בין 30 ל- 70 = נסיעה רגילה.'],
@@ -1756,6 +1782,50 @@ route();
 {const mine=document.querySelector('meta[name=build]').content;
  const check=()=>fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/<meta name="build" content="([^"]+)"/);if(m&&m[1]!==mine&&!location.search.includes('b='+m[1]))location.replace(location.pathname+'?b='+m[1]+location.hash)}).catch(()=>{});
  check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,600000);}
+
+/* bull vs bear: a daily analysis written by the scheduled run into debate/<SYM>.json. Summary, not a recommendation. */
+const BBU=/github\.io$/.test(location.hostname)?'https://raw.githubusercontent.com/tomersharaffi-dot/market-portal/main/debate/':'debate/';
+let BB=null,bbOpen='';
+const BBP=[['fund','אנליסט עסקי','מה המספרים של החברה אומרים'],['news','אנליסט חדשות','מה קרה לאחרונה'],['sent','אנליסט סנטימנט','מה מרגישים הקהל והשוק'],['tech','אנליסט טכני','מה הגרף אומר'],['deb','הוויכוח','שור מול דוב, 3 סבבים'],['risk','סיכונים','מה יכול להשתבש']];
+const bbT=t=>esc(t).replace(/([+-]?\d[\d.,]*%)/g,'<bdi dir="ltr">$1</bdi>').replace(/(\d[\d.,]*[BMK]?)\$/g,'<bdi>$$$1</bdi>').replace(/([.!?])\s+(?=\S)/g,'$1<br>');
+async function renderBB(s){
+  BB=null;bbOpen='';
+  fillSec('bb','<p class="note skel">טוען את הניתוח…</p>');
+  let d=null;try{d=await getJSON(BBU+encodeURIComponent(s)+'.json')}catch(e){}
+  if(sym!==s)return;
+  if(!d){fillSec('bb',`<div class="panel bbtop"><h3>שור מול דוב</h3><p style="margin:0">למניה הזו אין עדיין ניתוח.</p><p class="hint">הניתוח רץ בכל יום מסחר, לפני פתיחת השוק בארה"ב.<br>הוא מכסה את 6 המניות לבדיקה של אותו בוקר ורשימה קבועה של כמה מניות.<br>אם המניה נכנסה לרשימה במהלך היום, הניתוח שלה יופיע מחר בבוקר.</p></div>`);return}
+  BB=d;drawBB();
+}
+function drawBB(){
+  const d=BB;if(!d)return;
+  const age=Math.round((Date.now()-new Date(d.d+'T12:00:00Z'))/864e5);
+  const bar=(lab,v)=>`<div class="row"><span>${lab}</span><div class="bar"><div class="bull" style="width:${v}%">שור ${v}%</div><div class="bear" style="width:${100-v}%">דוב ${100-v}%</div></div></div>`;
+  const top=`<div class="panel bbtop"><h3>שור מול דוב</h3>
+   <span class="bbtag">ניתוח מ- ${ymd(d.d)}${d.t?`, ${esc(d.t)}`:''}</span><span class="bbtag">סיכום, לא המלצה</span>
+   ${age>3?`<p class="hint">הניתוח הזה ישן (${age} ימים). המניה לא נכנסה לרשימה מאז.</p>`:''}
+   <div class="bbm"><p style="margin:0;font-weight:700;text-align:center">מי ניצח בוויכוח?</p>${bar('טווח קצר<br>(שבועות)',d.short)}${bar('טווח ארוך<br>(שנה ומעלה)',d.long)}</div>
+   <p class="bbline">${bbT(d.line)}</p>
+   ${d.keys&&d.keys.length?`<ul class="bbkeys">${d.keys.map(k=>`<li>${bbT(k)}</li>`).join('')}</ul>`:''}
+   <p class="hint">${tw('bbhow','איך הניתוח נבנה')}</p></div>`;
+  const grid=`<div class="bbgrid">${BBP.map(([k,t,sub])=>`<button type="button" class="blk" data-bb="${k}" aria-pressed="${bbOpen===k}">${t}<small>${sub}</small></button>`).join('')}</div>`;
+  fillSec('bb',top+grid+`<div id="bbpart">${bbOpen?bbPart(bbOpen):''}</div>`);
+}
+function bbPart(k){
+  const d=BB,A=d.an||{};
+  if(A[k]){const a=A[k],t=BBP.find(x=>x[0]===k)[1];
+    return `<div class="panel"><h3>${t}</h3><p style="font-weight:700;margin:0">${bbT(a.b)}</p><ul>${(a.x||[]).map(x=>`<li>${bbT(x)}</li>`).join('')}</ul>${k==='tech'?`<p class="hint">הממוצעים, מד החום והרמות המלאים ב<button type="button" class="go" data-open="tr">מגמה ומד חום</button> וב<button type="button" class="go" data-open="lv">תבנית ורמות</button>.</p>`:''}</div>`}
+  if(k==='deb'){const R=d.rounds||[],bw=R.filter(r=>r.win==='bull').length,rw=R.filter(r=>r.win==='bear').length;
+    return `<div class="panel"><h3>הוויכוח</h3>${R.map((r,i)=>`<div class="bbround"><b>סבב ${i+1}: ${esc(r.t)}</b><div class="bbr"><div><b>${lt('g')}השור</b>${bbT(r.bull)}</div><div><b>${lt('r')}הדוב</b>${bbT(r.bear)}</div></div><p class="bbwin">${lt(r.win==='bull'?'g':'r')}<b>ניצח בסבב: ${r.win==='bull'?'השור':'הדוב'}.</b> ${bbT(r.why)}</p></div>`).join('')}
+     <p class="hint" style="margin-top:20px">סופרים סבבים: השור ${bw}, הדוב ${rw}.<br>השור = מי שמאמין שהמחיר יעלה. הדוב = מי שמאמין שירד.</p></div>`}
+  if(k==='risk'){const L={3:['r','גבוהה'],2:['y','בינונית'],1:['g','נמוכה']};
+    return `<div class="panel"><h3>סיכונים</h3><table class="ma"><thead><tr><th>סיכון</th><th>חומרה</th><th>מה יגיד לנו שזה מחמיר</th></tr></thead><tbody>${(d.risk||[]).map(r=>{const l=L[r.l]||L[2];return `<tr><td>${bbT(r.r)}</td><td>${lt(l[0])}${l[1]}</td><td>${bbT(r.w)}</td></tr>`}).join('')}</tbody></table>
+     ${d.watch&&d.watch.length?`<h3 style="margin-top:28px">מה לבדוק בימים הקרובים</h3><table class="ma"><thead><tr><th>מה</th><th>סימן חיובי</th><th>סימן שלילי</th></tr></thead><tbody>${d.watch.map(w=>`<tr><td>${bbT(w.w)}</td><td>${lt('g')}${bbT(w.g)}</td><td>${lt('r')}${bbT(w.b)}</td></tr>`).join('')}</tbody></table>`:''}
+     ${d.src&&d.src.length?`<p class="hint" style="margin-top:20px">מקורות: ${d.src.map(([n,u])=>/^https:\/\//.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`:esc(n)).join(', ')}.</p>`:''}</div>`}
+  return '';
+}
+document.getElementById('secview').addEventListener('click',e=>{const b=e.target.closest('[data-bb]');if(!b||!BB)return;bbOpen=bbOpen===b.dataset.bb?'':b.dataset.bb;
+  document.querySelectorAll('[data-bb]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.bb===bbOpen));
+  const p=document.getElementById('bbpart');p.innerHTML=bbOpen?bbPart(bbOpen):'';if(bbOpen)p.scrollIntoView({behavior:'smooth',block:'start'})});
 }
 </script>
 </body>
