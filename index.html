@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-17-0430">
+<meta name="build" content="2026-12-17-0445">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>שוק ההון שלי</title>
 <link rel="manifest" href="manifest.json">
@@ -1055,7 +1055,7 @@ const pct=(v,d=1)=>`<bdi dir="ltr">${v>=0?'+':''}${fx(v,d)}%</bdi>`;
 const fx=(n,d=2)=>n==null?'—':Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const momCls=m=>m>=1?'b-ok':m<=-1?'b-red':'b-amb';
 const riskCls=r=>r>=3?'b-red':r==2?'b-amb':'b-ok';
-let TOPT="מניות לבדיקה היום",SCAN=null,ALL=null,bk=store.get('bk','all'),oppq='';const STAT={};
+let TOPS=[],TOPT="מניות לבדיקה היום",SCAN=null,ALL=null,bk=store.get('bk','all'),oppq='';const STAT={};
 async function getJSON(u){const r=await fetch(u+'?t='+Date.now());if(!r.ok)throw new Error(r.status);return r.json()}
 const P2=n=>String(n).padStart(2,'0');
 function il(d){const x=new Date(d.toLocaleString('en-US',{timeZone:'Asia/Jerusalem'}));return x}
@@ -1097,8 +1097,8 @@ function agenda(k,at){const R=[],now=Date.now(),dayKey=d=>il(d).toDateString(),t
   const dl=d=>dayKey(d)===today?fmtT(d):dayKey(d)===tom?'מחר':HDAY[il(d).getDay()];
   if(k.open&&SCAN&&SCAN.updated){let n=new Date(new Date(SCAN.updated).getTime()+30*60000);if(n<now)n=new Date(now+5*60000);R.push({ts:n.getTime(),t:fmtT(n),w:'הסריקה הבאה',d:'כל ההזדמנויות מתעדכנות',h:'#picks'})}
   if(SCAN){const seen=new Set(),lim=new Date(now+7*864e5).toISOString().slice(0,10),td=new Date().toISOString().slice(0,10);
-    SCAN.buckets.forEach(b=>b.items.forEach(x=>{if(seen.has(x.s)||typeof x.earn!=='string'||x.earn<td||x.earn>lim)return;seen.add(x.s);const d=new Date(x.earn+'T21:00:00Z');
-      R.push({ts:d.getTime()-1,t:x.earn===td?'היום':dayKey(d)===tom?'מחר':`${HDAY[new Date(x.earn+'T12:00:00Z').getDay()]}<br>${ymd(x.earn).slice(0,5)}`,w:`דוחות ${esc(x.s)}`,d:esc(shortName(x.name)),h:'#',s:x.s})}))}
+    SCAN.buckets.forEach(b=>b.items.forEach(x=>{if(seen.has(x.s)||!TOPS.includes(x.s)||typeof x.earn!=='string'||x.earn<td||x.earn>lim)return;seen.add(x.s);const d=new Date(x.earn+'T21:00:00Z');
+      R.push({ts:d.getTime()-1,t:x.earn===td?'היום':dayKey(d)===tom?'מחר':`${HDAY[new Date(x.earn+'T12:00:00Z').getDay()]}<br>${ymd(x.earn).slice(0,5)}`,w:`דוחות ${esc(x.s)}`,d:TOPS.length>1?`אחת מ- ${TOPS.length} המניות לבדיקה היום`:'המניה לבדיקה היום',h:'#',s:x.s})}))}
   const dp=document.getElementById('dplink');
   if(dp&&!dp.hidden){const wd=il(new Date()).getDay();const T=[[15,45],[19,8],[23,32]];let nx=null;
     for(let add=0;add<4&&!nx;add++){const d=il(new Date(now+add*864e5));const w=d.getDay();if(w===0||w===6)continue;for(const [h,m] of T){const c=new Date(now+add*864e5);const x=il(c);const diff=((h*60+m)-(x.getHours()*60+x.getMinutes()))*60000;const t=new Date(c.getTime()+diff);if(t>now){nx=t;break}}}
@@ -1132,7 +1132,7 @@ async function loadHome(){
   let YES=top.map((x,k)=>{let o=x;const r=ALL&&ALL.d&&ALL.d[x.s];if(r&&ALL.cols){o={};ALL.cols.forEach((c,i)=>o[c]=r[i])}bottomLine(o,FS[k],bizCol(FS[k],o.p));return !!(BLS&&BLS.yes)});
   {const ix=top.map((_,k)=>k).filter(k=>YES[k]).slice(0,6);const t2=ix.map(k=>top[k]),f2=ix.map(k=>FS[k]),y2=ix.map(k=>YES[k]);top.length=0;top.push(...t2);FS.length=0;FS.push(...f2);YES=y2}
   {const n=top.length;const rg=pr?` · מחיר ${PR[pr][2]||PR[pr][0]+'-'+PR[pr][1]}`:'';{const tb=document.querySelector('#v-home .homegrid a[href="#top"]');if(tb)tb.classList.toggle('breathe',n>0)}
-   TOPT=n>1?`${n} מניות לבדיקה היום`:n===1?'מניה אחת לבדיקה היום':'אין היום מניה לבדיקה';document.getElementById('toptitle').textContent=TOPT;document.getElementById('toph2').textContent=TOPT;if(lastV==='top'||lastV==='stock'){setCrumbs(lastV);shell(lastV)}
+   TOPS=top.map(x=>x.s);if(typeof drawNow==='function')drawNow();TOPT=n>1?`${n} מניות לבדיקה היום`:n===1?'מניה אחת לבדיקה היום':'אין היום מניה לבדיקה';document.getElementById('toptitle').textContent=TOPT;document.getElementById('toph2').textContent=TOPT;if(lastV==='top'||lastV==='stock'){setCrumbs(lastV);shell(lastV)}
    document.getElementById('topcount').textContent=(n?`כל אחת קיבלה "כן"`:'אף מניה לא קיבלה "כן" היום')+rg;}
   {const AL=new Set();SCAN.buckets.forEach(b=>b.items.forEach(x=>AL.add(x.s)));document.getElementById('oppcount').textContent=`${AL.size} מניות, עם חיפוש`;}
   document.getElementById('top5').innerHTML=top.length?top.map((x,k)=>{
