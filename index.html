@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-17-0330">
+<meta name="build" content="2026-12-17-0400">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>שוק ההון שלי</title>
 <link rel="manifest" href="manifest.json">
@@ -532,6 +532,8 @@ body.onhome #v-home .homegrid a:nth-child(3){animation-delay:.27s}body.onhome #v
 .mkcard{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l b" "t p";gap:2px 12px;align-items:center;background:var(--s2);box-shadow:var(--sh);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
 .mkl{grid-area:l;font-weight:700;font-size:17px}.mkcard b{grid-area:b;justify-self:end;font:900 22px/1.2 var(--font)}
 .mkp{grid-area:p;justify-self:end;font-size:14px;color:var(--muted)}.mkt{grid-area:t;font-size:14px;display:flex;align-items:center;gap:6px}.mkt .lt{margin:0;width:10px;height:10px}
+
+@keyframes rowin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes vback{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
 @keyframes sdown{from{transform:translateY(-100%)}to{transform:none}}
 .note.skel{color:transparent;border-radius:12px;min-height:120px;background:linear-gradient(90deg,var(--s2) 0,#EFE3CF 40%,var(--s2) 80%);background-size:300% 100%;animation:shim 1.2s linear infinite}
@@ -1989,6 +1991,27 @@ addEventListener('hashchange',()=>{route();scrollTo(0,0)});
   history.replaceState(null,'',location.pathname+'#stock')}}
 
 route();
+
+/* motion with purpose (17/12): numbers count up, lines draw, bars grow, rows arrive in order. Each element once; nothing for reduced motion. */
+{const RM=matchMedia('(prefers-reduced-motion:reduce)');const DONE=new WeakSet();
+ const NUM='.kt b,.nowspy b,.mkcard b,#sumbox .vprice b,#top5 .pq,#mktbox td b';
+ const ROWS='#top5 .pick,#mood .agrow,.bl li,.mkcard,.ktiles .kt,#cards tbody tr';
+ const vis=e=>e.offsetParent!==null;
+ function countUp(el){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const m=n.textContent.match(/\d[\d,]*(\.\d+)?/);if(!m)continue;
+   const raw=m[0],dec=(m[1]||'').length?m[1].length-1:0,val=parseFloat(raw.replace(/,/g,'')),pre=n.textContent.slice(0,m.index),post=n.textContent.slice(m.index+raw.length),node=n,t0=performance.now(),D=700;
+   if(!isFinite(val)||val===0)return;
+   const f=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3),v=val*e;node.textContent=pre+v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec})+post;if(k<1)requestAnimationFrame(f);else node.textContent=pre+raw+post};
+   requestAnimationFrame(f);return}}
+ function drawLines(svg){svg.querySelectorAll('path[fill="none"],polyline').forEach((p,i)=>{if(!p.getTotalLength)return;const L=p.getTotalLength();if(!L)return;p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.getBoundingClientRect();p.style.transition=`stroke-dashoffset .9s cubic-bezier(.4,0,.2,1) ${i*80}ms`;p.style.strokeDashoffset=0;setTimeout(()=>{p.style.strokeDasharray='';p.style.transition=''},1100+i*80)})}
+ function bars(root){root.querySelectorAll('.bull,.bear,span[style*="height:12px"][style*="width"]').forEach(b=>{if(DONE.has(b))return;DONE.add(b);const w=b.style.width;b.style.width='0';b.getBoundingClientRect();b.style.transition='width .8s cubic-bezier(.4,0,.2,1)';b.style.width=w})}
+ function animateIn(root){if(RM.matches||!root||!root.querySelectorAll)return;
+   root.querySelectorAll(NUM).forEach(el=>{if(DONE.has(el)||!vis(el))return;DONE.add(el);countUp(el)});
+   const groups=new Map();root.querySelectorAll(ROWS).forEach(el=>{if(DONE.has(el)||!vis(el))return;DONE.add(el);const g=el.parentElement;const i=groups.get(g)||0;groups.set(g,i+1);if(i>14)return;el.style.animation=`rowin .45s cubic-bezier(.2,.9,.3,1.1) ${i*60}ms both`;setTimeout(()=>{el.style.animation=''},500+i*60)});
+   root.querySelectorAll('#secview svg,#mktbox svg,#patbox svg').forEach(sv=>{if(DONE.has(sv)||!vis(sv))return;DONE.add(sv);drawLines(sv)});
+   bars(root)}
+ let q=null;const run=()=>{q=null;animateIn(document.querySelector('main'))};
+ new MutationObserver(()=>{if(!q)q=requestAnimationFrame(run)}).observe(document.querySelector('main'),{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
+ addEventListener('hashchange',()=>setTimeout(run,60));setTimeout(run,300);}
 fetch('darkpool.html',{method:'HEAD',cache:'no-store'}).then(r=>{if(r.ok)document.getElementById('dplink').hidden=false}).catch(()=>{});
 
 /* always the newest version: on open and on return to the app, compare build stamps and reload if a newer one is live */
