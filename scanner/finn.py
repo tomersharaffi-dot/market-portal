@@ -51,7 +51,9 @@ def main():
                       "buyUsd": round(sum((t.get("change") or 0) * (t.get("transactionPrice") or 0) for t in buys)),
                       "sellUsd": round(-sum((t.get("change") or 0) * (t.get("transactionPrice") or 0) for t in sells)),
                       "top": [{"n": t.get("name", "")[:40], "d": t.get("transactionDate"), "q": t.get("change"),
-                               "p": t.get("transactionPrice")} for t in sorted(buys, key=lambda t: t.get("transactionDate", ""), reverse=True)[:5]]}
+                               "p": t.get("transactionPrice")} for t in sorted(buys, key=lambda t: t.get("transactionDate", ""), reverse=True)[:30]],
+                      "sells": [{"n": t.get("name", "")[:40], "d": t.get("transactionDate"), "q": t.get("change"),
+                                 "p": t.get("transactionPrice")} for t in sorted(sells, key=lambda t: t.get("transactionDate", ""), reverse=True)[:30]]}
         news = get("/company-news", symbol=s, **{"from": (today - dt.timedelta(days=10)).isoformat(), "to": today.isoformat()}) or []
         items = []
         for n in sorted(news, key=lambda n: n.get("datetime", 0), reverse=True)[:5]:
