@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-17-0710">
+<meta name="build" content="2026-12-17-0720">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>שוק ההון שלי</title>
 <link rel="manifest" href="manifest.json">
@@ -523,6 +523,7 @@ body.onhome #v-home .homegrid a:nth-child(3){animation-delay:.27s}body.onhome #v
 .agrow{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:12px;padding:8px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
 .agrow:last-child{border-bottom:0}.rrline{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.rrline>div{background:var(--bg);border-radius:12px;padding:10px 6px;text-align:center}.rrline b{display:block;font-size:20px}.rrline span{font-size:12px;color:var(--muted)}.rrline .g b{color:#087D38}.rrline .y b{color:#A45B00}table.setup td.n,.lpart td.n{white-space:nowrap}table.setup .dn,.lpart .dn{color:#C52238}table.setup .up,.lpart .up{color:#087D38}table.setup .copy{min-height:36px;padding:4px 12px;font:700 15px/1 var(--font);direction:ltr}
 .trkn{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.trkn>*{flex:1 1 40%;background:var(--bg);border:0;border-radius:12px;padding:10px 6px;text-align:center;font:inherit;color:var(--ink);text-decoration:none}.trkn b{display:block;font-size:18px}.trkn span{font-size:12px;color:var(--muted)}.trkn button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #1D2742}.trkn .dn,.sht .dn{color:#C52238}.trkn .up,.sht .up{color:#087D38}.shw{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.shw h4{margin:0 0 4px;font-size:16px}.trkt tr,.sht tr{cursor:pointer}
+.fun p,#howpick .panel p,#howpick>div>p{background:none!important;box-shadow:none!important;padding:0!important;margin:0!important;border-radius:0}#howpick #funnel{text-align:start}#howpick #funnel>.hint{margin-top:10px!important}.fun{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}.fun>li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:start;background:var(--s2);border-radius:12px;padding:12px}.fun .fn{display:block;text-align:center;font-size:22px;background:#1D2742;color:#F7EEDF;border-radius:10px;padding:8px 4px;text-decoration:none;border:0;cursor:pointer}.fun .fn b{font-weight:900}.fun h4{margin:0 0 4px;font-size:16px}.fun p{margin:0;font-size:14px}.cond{margin:4px 0 0;padding-inline-start:18px;font-size:14px}.fun>li:nth-child(2){margin-inline:6px}.fun>li:nth-child(3){margin-inline:12px}.fun>li:nth-child(4){margin-inline:18px}.fun>li:nth-child(5){margin-inline:24px}
 .agt small{display:block;font-size:12px;font-weight:500;white-space:nowrap;color:var(--muted)}.agenda[hidden]{display:none}
 @media(max-width:700px){#mood .nowtop b{font-size:18px}#mood .nownum>div{padding:8px 10px}#mood .nownum b{font-size:22px}.nowat{margin-bottom:10px;font-size:13px}.agenda{margin-top:10px;padding-top:4px}.aghead{font-size:13px}.agrow{padding:6px 4px}#mood .nowupd{font-size:11px;margin-top:4px}}.agrow[hidden]{display:none}
 .agt{font:900 16px/1.2 var(--font);color:var(--acc);text-align:center;direction:ltr}
@@ -618,8 +619,8 @@ body.onhome #v-home .homegrid a:nth-child(3){animation-delay:.27s}body.onhome #v
   <div class="top5" id="top5"><div class="pick sk"></div><div class="pick sk"></div><div class="pick sk"></div><div class="pick sk"></div><div class="pick sk"></div><div class="pick sk"></div></div>
   <p class="tfoot">זו רשימה לבדיקה, לא המלצה לקנות.<br><a href="#learn-frac">מחיר גבוה למניה לא אומר שהיא יקרה</a></p>
   <div id="trk"></div>
-  <details class="how"><summary>איך בחרנו?</summary>
-    <p>כל חצי שעה המערכת עוברת על כ- 4,100 מניות בארה"ב.<br>נשארות רק חברות גדולות (שווי מעל 2 מיליארד דולר, מחיר מעל 10 דולר).<br>המחיר צריך להיות מעל הממוצעים של 50, 150 ו- 200 יום, וממוצע 200 צריך לעלות.<br>המניה צריכה להיות עד 15% מתחת לשיא של השנה, וחזקה יותר מ- 80% מהמניות בשנה האחרונה.<br>העסק צריך לצמוח ולהרוויח (או לייצר מזומן).<br>מניות מסוכנות ומניות שעלו מהר מדי (RSI מעל 80) יוצאות.<br>מכל אלה מוצגות כאן רק מניות שקיבלו "כן" בשורה התחתונה, הכי חזקות קודם, עד 6.<br>לכן המספר משתנה מיום ליום.<br>ביום שאף מניה לא קיבלה "כן", הרשימה ריקה.</p>
+  <details class="how" id="howpick"><summary>איך בחרנו? הכללים</summary>
+    <div id="funnel"><p class="note">טוען…</p></div>
   </details>
 </section>
 
@@ -1189,12 +1190,13 @@ async function loadHome(){
   const order=['quality','breakout','catalyst'],seen=new Set(),top=[];
   for(const id of order){const bk=SCAN.buckets.find(x=>x.id===id);if(!bk)continue;
     const [plo,phi]=PR[pr]||PR[0];
-    for(const x of bk.items){if(top.length>=30)break;if(seen.has(x.s)||x.risk>=3||(x.rsi||0)>=75||(x.ma200&&x.p/x.ma200>1.5)||!(x.p>=plo&&x.p<phi))continue;seen.add(x.s);top.push(x)}}
+    for(const x of bk.items){if(top.length>=80)break;if(seen.has(x.s)||x.risk>=3||(x.rsi||0)>=75||(x.ma200&&x.p/x.ma200>1.5)||!(x.p>=plo&&x.p<phi))continue;seen.add(x.s);top.push(x)}}
   drawPR('pr2');
   const FS=await Promise.all(top.map(x=>getJSON('data/f/'+encodeURIComponent(x.s)+'.json').catch(()=>null)));
   if(!ALL){try{ALL=await getJSON('data/all.json')}catch(e){ALL=null}}
   // The dot follows the same bottom line as the stock page: green only when it says yes.
   let YES=top.map((x,k)=>{let o=x;const r=ALL&&ALL.d&&ALL.d[x.s];if(r&&ALL.cols){o={};ALL.cols.forEach((c,i)=>o[c]=r[i])}bottomLine(o,FS[k],bizCol(FS[k],o.p));return !!(BLS&&BLS.yes)});
+  {const AL0=new Set();SCAN.buckets.forEach(b=>b.items.forEach(x=>AL0.add(x.s)));drawFunnel({uni:ALL&&ALL.d?Object.keys(ALL.d).length:0,opp:AL0.size,cand:top.length,yes:YES.filter(Boolean).length})}
   {const ix=top.map((_,k)=>k).filter(k=>YES[k]).slice(0,6);const t2=ix.map(k=>top[k]),f2=ix.map(k=>FS[k]),y2=ix.map(k=>YES[k]);top.length=0;top.push(...t2);FS.length=0;FS.push(...f2);YES=y2}
   {const n=top.length;const rg=pr?` · מחיר ${PR[pr][2]||PR[pr][0]+'-'+PR[pr][1]}`:'';{const tb=document.querySelector('#v-home .homegrid a[href="#top"]');if(tb)tb.classList.toggle('breathe',n>0)}
    TOPS=top.map(x=>x.s);if(typeof drawNow==='function')drawNow();TOPT=n>1?`${n} מניות לבדיקה היום`:n===1?'מניה אחת לבדיקה היום':'אין היום מניה לבדיקה';document.getElementById('toptitle').textContent=TOPT;document.getElementById('toph2').textContent=TOPT;if(lastV==='top'||lastV==='stock'){setCrumbs(lastV);shell(lastV)}
@@ -1247,6 +1249,18 @@ async function drawShort(){const el=document.getElementById('shorttest');if(!el)
    ${now.length?blk(`בינתיים: מאז ${ymd(first)}`,now,spNow,''):''}
    ${blk('אחרי 5 ימי מסחר',w5.rows,w5.spy,tdAfter(first,5))}
    ${blk('אחרי 20 ימי מסחר',w20.rows,w20.spy,tdAfter(first,20))}</div>`}
+
+/* "איך בחרנו?": the funnel from the whole market down to the daily list, with today's real counts */
+function drawFunnel(F){const el=document.getElementById('funnel');if(!el)return;const n=v=>Number(v).toLocaleString('en-US');
+  el.innerHTML=`<ol class="fun">
+   <li><button type="button" class="lnk fn" data-fn="search"><b>${n(F.uni)}</b></button><div><h4>כל המניות שהסורק בודק</h4><p>מניות אמריקאיות מעל 1 דולר, של חברות ששוות מעל 100 מיליון דולר.<br>הסריקה רצה כל חצי שעה בזמן המסחר.</p></div></li>
+   <li><a class="lnk fn" href="#picks"><b>${n(F.opp)}</b></a><div><h4>הזדמנויות: עברו לפחות קבוצה אחת</h4><p><b>חזקות ובריאות:</b> מעל כל הממוצעים, עד 15% מהשיא, חזקות מ- 80% מהמניות, מחיר מעל 10 דולר, שווי מעל 2 מיליארד, והעסק צומח ומרוויח.<br><b>קרובות לשיא חדש:</b> עד 3% מהשיא, נפח מסחר פי 1.5 מהרגיל לפחות.<br><b>דוחות בשבועיים הקרובים:</b> במגמה עולה, חזקות מ- 70% מהמניות, שווי מעל מיליארד.<br><b>קטנות ומסוכנות:</b> מניות קטנות עם תנועה ונפח חריגים. הן לא נכנסות לרשימה היומית.</p></div></li>
+   <li><a class="lnk fn" href="#picks"><b>${n(F.cand)}</b></a><div><h4>מועמדות לרשימה היומית</h4><p>מתוך שלוש הקבוצות הראשונות, בלי מניות בסיכון גבוה, בלי RSI של 75 ומעלה, ובלי מניות שגבוהות ביותר מ- 50% מממוצע 200.</p></div></li>
+   <li><a class="lnk fn" href="#top"><b>${n(F.yes)}</b></a><div><h4>קיבלו "כן": כל 6 התנאים</h4><ol class="cond"><li>המחיר מעל כל ארבעת הממוצעים: 50, 100, 150 ו- 200 יום.</li><li>לפחות 2 סימנים בעד יותר מנגד.</li><li>המניה לא עלתה מהר מדי: RSI מתחת ל- 75, ולא יותר מ- 50% מעל ממוצע 200.</li><li>הסיכון לא גבוה: מחיר מעל 5 דולר, שווי מעל 300 מיליון דולר, ומסחר של לפחות 2 מיליון דולר ביום.</li><li>אין סימני אזהרה בדוחות של החברה.</li><li>הרווח האפשרי עד הטייק פרופיט גדול לפחות פי 2 מהסיכון עד הסטופ לוס.</li></ol></div></li>
+   <li><a class="lnk fn" href="#top"><b>${n(Math.min(F.yes,6))}</b></a><div><h4>מוצגות כאן</h4><p>עד 6, הכי חזקות קודם.<br>לכן המספר משתנה מיום ליום, וביום שאין "כן" הרשימה ריקה.</p></div></li></ol>
+  <div class="panel" style="margin-top:12px"><h4 style="margin:0 0 6px">מאיפה הסטאפים?</h4><p style="margin:0">הסטופ לוס והטייק פרופיט כאן מחושבים על ידי הסורק שלנו, מהתמיכה וההתנגדות של כל מניה.<br>הסטאפים של דוד, שילה וברוך מהדארק פול מופיעים רק בפורטל הדארק פול.<br>אין קשר בין השניים: הדארק פול לא משפיע על הרשימה כאן.</p></div>
+  <p class="hint">המספרים מהסריקה האחרונה.<br>זה סיכום של הנתונים, לא המלצה.</p>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fn="search"]');if(b)document.getElementById('absearch').click()});
 async function loadPicks(){
   if(!SCAN){try{SCAN=await getJSON('data/scan.json')}catch(e){SCAN=null}}
   if(!SCAN||!SCAN.buckets||!SCAN.buckets.length){document.getElementById('cards').innerHTML='<p class="note">הסריקה הראשונה רצה עכשיו.<br>נסה לרענן בעוד כמה דקות.</p>';return}
