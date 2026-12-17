@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-17-0400">
+<meta name="build" content="2026-12-17-0500">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>שוק ההון שלי</title>
 <link rel="manifest" href="manifest.json">
@@ -479,6 +479,22 @@ body.onhome #v-home .homegrid a:nth-child(3){animation-delay:.27s}body.onhome #v
 .note.skel::after{content:"";position:absolute;inset:0;margin:auto;width:28px;height:28px;border-radius:50%;border:3px solid #C6C9D0;border-top-color:#1D2742;animation:spin .9s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 #tsheet{display:none}
+
+/* פתיחת היום (17/12) */
+#briefbox{max-width:720px;margin:0 auto}
+.brhero{background:#1D2742;color:#EFE5D3;border-radius:16px;padding:16px;margin:0 0 12px;text-align:start}
+.brhero .tw{color:#EFE5D3}.brhero .brk{font-size:13px;opacity:.85;margin:0}.brhero .brl{font:700 19px/1.4 var(--font);margin:6px 0 12px}
+.brfx{display:grid;grid-template-columns:1fr 1fr;gap:10px}.brfx>div{background:rgba(239,229,211,.12);border-radius:12px;padding:8px 10px}
+.brfx small{display:block;font-size:12px;opacity:.85}.brfx b{font-size:18px}.brfx b.up{color:#8FD8AE}.brfx b.dn{color:#FF9AA8}
+.brlist{display:grid;gap:10px}
+.brblk{display:flex;align-items:center;gap:10px;width:100%;background:var(--s2);border:0;border-radius:12px;padding:12px 14px;text-align:start;font:inherit;color:var(--ink);cursor:pointer;box-shadow:var(--sh)}
+.brblk:active{transform:scale(.98);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.brblk .brn{flex:1;min-width:0}.brblk b{display:block;font-size:17px;line-height:1.3}.brblk small{display:block;font-size:13px;color:var(--muted);line-height:1.35}
+.brc{font:700 13px/1 var(--font);background:#EADFCB;border-radius:999px;padding:6px 10px;min-width:28px;text-align:center}.brc.hot{background:#1D2742;color:#EFE5D3}
+.brsrc{font-size:12px;color:var(--muted);text-align:center;margin:14px 0 0}.brsrc a{color:inherit}
+.bri{border-top:1px solid var(--line);padding:10px 0;font-size:15px;line-height:1.5}.bri:first-of-type{border-top:0}.bri>b,.bri>a.brs{display:block;font-weight:700}
+.bri .brtm{color:#1D2742;font-weight:700;margin-inline-end:6px}.brs{color:#1D2742;text-decoration:underline;text-underline-offset:3px}
+.brlog{background:#EADFCB;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14px}
 @media(max-width:700px){
  #tsheet:not([hidden]){display:block;position:fixed;inset:0;z-index:40;background:rgba(28,26,23,0);transition:background .25s}
  #tsheet.on{background:rgba(28,26,23,.4)}
@@ -657,6 +673,12 @@ body.onhome #v-home .homegrid a:nth-child(3){animation-delay:.27s}body.onhome #v
   <div id="mktbox"><p class="note">טוען…</p></div>
 </section>
 
+<section id="v-brief" hidden>
+  <div class="crumb" role="navigation" aria-label="איפה אני"></div>
+  <div class="sectop"><a class="back" href="#home">חזרה</a><h2>פתיחת היום</h2><span class="sp"></span></div>
+  <div id="briefbox"><p class="note">טוען…</p></div>
+</section>
+
 <section id="v-live" hidden>
   <div class="crumb" role="navigation" aria-label="איפה אני"></div>
   <div class="sectop"><a class="back" href="#home">חזרה</a><h2>כלים חיים</h2><span class="sp"></span></div>
@@ -688,6 +710,7 @@ body.onhome #v-home .homegrid a:nth-child(3){animation-delay:.27s}body.onhome #v
     <a href="#learn-find"><b>איך מוצאים מניות</b><span>שלא מדברים עליהן, בצורה בטוחה</span></a>
     <a href="#learn-patterns"><b>תבניות בגרף</b><span>ספל וידית, ראש וכתפיים ועוד</span></a>
     <a href="#learn-setup"><b>"הייתי בה" או "זיהיתי סטאפ"</b><span>מזל או שיטה</span></a>
+    <a href="#learn-offex"><b>מסחר מחוץ לבורסה</b><span>מתי זה סימן לקרן גדולה</span></a>
   </div>
 </section>
 
@@ -744,6 +767,18 @@ body.onhome #v-home .homegrid a:nth-child(3){animation-delay:.27s}body.onhome #v
     <li><span class="badge b-amb">שים לב</span><b>מה זה אומר כשמישהו כותב "הייתי בה, אבל לא זיהיתי סטאפ"</b>הוא הרוויח ממזל או מתחושה, ולא מכלל שאפשר לחזור עליו.<br>על ניצחון אחד כזה מספרים בקבוצה.<br>על הפעמים שאותה תחושה הפסידה כסף, בדרך כלל לא כותבים.<br>אחרי שמניה כבר עלתה, קל להגיד "ידעתי".</li>
     <li><span class="badge b-ok">סימן טוב</span><b>איך זה נראה אצלך</b>לפני כל קנייה, כתוב את שלושת המספרים: כניסה, סטופ ויעד.<br>בדף כל מניה בפורטל: התמיכות וההתנגדויות בלשונית "תמיכה והתנגדות", והממוצעים בלשונית "מגמה ומד חום".<br>אם אין שלושה מספרים, אין עסקה.</li>
   </ul>
+  </div>
+  <div class="lpart" data-l="offex">
+  <p class="lead">חלק גדול מהמסחר במניות בארה"ב לא קורה בבורסה הפתוחה.<br>הוא קורה "מחוץ לבורסה": אצל ברוקרים גדולים ובמערכות סגורות שנקראות Dark Pools.</p>
+  <ul class="check">
+    <li><b>למה זה קיים</b>קרן גדולה שרוצה לקנות מיליון מניות לא רוצה שכולם יראו.<br>אם תקנה בבורסה הפתוחה, המחיר יעלה עוד לפני שסיימה.<br>אז היא קונה בשקט, מחוץ לבורסה.</li>
+    <li><b>זה רגיל</b>כמעט בכל מניה, 40% עד 50% מהמסחר היומי עובר מחוץ לבורסה.<br>לכן אחוז גבוה לבד לא אומר כלום.</li>
+    <li><b>מתי זה חריג אצלנו: שני תנאים ביחד</b>1. החלק שעובר מחוץ לבורסה גבוה לפחות ב- 15 נקודות מהממוצע של אותה מניה ב- 20 הימים האחרונים.<br>2. הווליום (כמה מניות החליפו ידיים) גבוה לפחות פי 1.5 מהממוצע שלה ב- 20 הימים האחרונים.</li>
+    <li><b>דוגמה</b>מניה שבדרך כלל נסחרת במיליון מניות ביום, ו- 45% מהן מחוץ לבורסה.<br>יום אחד נסחרו בה 1.5 מיליון מניות, ו- 60% מחוץ לבורסה.<br>שני התנאים התקיימו, וזה מה שנסמן.</li>
+    <li><span class="badge b-amb">שים לב</span><b>מה זה אומר, ומה לא</b>שני התנאים ביחד מרמזים ששחקן גדול כנראה נכנס או יוצא בשקט.<br>אנחנו לא יודעים אם הוא קנה או מכר.<br>כל תנאי לבד קורה הרבה, ולכן לא נסמן אותו.</li>
+    <li><span class="badge b-ok">סימן טוב</span><b>איך נדע אם זה שווה משהו</b>כל אות כזה נשמר ביומן ב"פתיחת היום".<br>אחרי 5 ימי מסחר נבדוק אם המניה באמת זזה.<br>אחרי כמה שבועות נראה במספרים אם כדאי להתייחס לזה.</li>
+  </ul>
+  <p class="hint">המקור: FINRA, הגוף שמפקח על הברוקרים בארה"ב. הוא מפרסם כל ערב את המסחר מחוץ לבורסה של אותו יום.</p>
   </div>
 </section>
 </main>
@@ -1064,7 +1099,9 @@ function fmtT(d){const x=il(d);return `${P2(x.getHours())}:${P2(x.getMinutes())}
 function ymd(v){return typeof v==='string'&&v.length>=10?`${v.slice(8,10)}/${v.slice(5,7)}/${v.slice(0,4)}`:''}
 function ago(iso){if(!iso)return'';const d=new Date(iso);return `${fmtD(d)}, ${fmtT(d)}`}
 
-let NOWD=null;
+let NOWD=null,BRIEF=null,BLOG=null;
+const bidiL=t=>String(t).split(/([A-Za-z][A-Za-z0-9&. ]*[A-Za-z0-9])/).map((x,i)=>i%2?`<bdi>${esc(x)}</bdi>`:esc(x)).join('');
+const brToday=()=>!!(BRIEF&&BRIEF.fut&&BRIEF.fut.length&&BRIEF.d===new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Jerusalem'}));
 function nyNow(){const f=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date());const g=k=>f.find(x=>x.type===k).value;return{d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')),m:+g('hour')*60+ +g('minute')}}
 function mkt(){const {d,m}=nyNow(),O=570,C=960,wk=d>=1&&d<=5;
   if(wk&&m>=O&&m<C)return{open:1,mins:C-m};
@@ -1077,7 +1114,7 @@ function drawNow(){
   const clock=k.open?`נסגר בעוד ${dur}, ב- ${tm}.`:k.mins<1440?`נפתח בעוד ${dur}, ב- ${tm}.`:`נפתח ביום ${HDAY[il(at).getDay()]} ב- ${tm}.`;
   const A=agenda(k,at);window._tgt=Math.floor(Date.now()/60000)*60000+k.mins*60000;
   el.innerHTML=`<div class="now" data-href="#market"><div class="nowtop">${lt(k.open?'g':'n')}<b>${k.open?'השוק פתוח, נסגר בעוד':'השוק סגור, נפתח בעוד'}</b></div><div class="flip" id="flip" role="timer" aria-live="off"></div><p class="nowat">${k.open?'סגירה':'פתיחה'} ${k.mins<1440?'':`ביום ${HDAY[il(at).getDay()]} `}ב- ${tm}, שעון ישראל</p>
-   ${spy?`<a class="nowspy" href="#market"><span>S&amp;P 500</span><b class="${spy.chg>=0?'up':'dn'}">${spy.chg>=0?'▲':'▼'} ${pct(spy.chg)}</b><span>ביום המסחר האחרון</span></a>`:''}
+   ${brToday()&&!k.open?(f=>`<a class="nowspy" href="#brief"><span>פתיחת היום</span><b class="${f.chg>=0?'up':'dn'}">${f.chg>=0?'▲':'▼'} ${pct(f.chg,2)}</b><span>${bidiL(f.l)}, נכון ל- ${esc(BRIEF.t)}</span></a>`)(BRIEF.fut[0]):spy?`<a class="nowspy" href="#market"><span>S&amp;P 500</span><b class="${spy.chg>=0?'up':'dn'}">${spy.chg>=0?'▲':'▼'} ${pct(spy.chg)}</b><span>ביום המסחר האחרון</span></a>`:''}
    ${A.length?`<div class="agenda"><p class="aghead">הבא בתור</p>${A.map(r=>`<a class="agrow" href="${r.h}"${r.s?` data-sym="${esc(r.s)}"`:''}><span class="agt">${r.t}</span><span class="agw"><b>${r.w}</b>${r.d?`<small>${r.d}</small>`:''}</span></a>`).join('')}</div>`:''}${SCAN&&SCAN.updated?`<p class="nowupd">הנתונים עודכנו ב- ${ago(SCAN.updated)}</p>`:''}</div>`;
   tick(true);requestAnimationFrame(fitHome);
 }
@@ -1103,6 +1140,7 @@ function agenda(k,at){const R=[],now=Date.now(),dayKey=d=>il(d).toDateString(),t
   if(dp&&!dp.hidden){const wd=il(new Date()).getDay();const T=[[15,45],[19,8],[23,32]];let nx=null;
     for(let add=0;add<4&&!nx;add++){const d=il(new Date(now+add*864e5));const w=d.getDay();if(w===0||w===6)continue;for(const [h,m] of T){const c=new Date(now+add*864e5);const x=il(c);const diff=((h*60+m)-(x.getHours()*60+x.getMinutes()))*60000;const t=new Date(c.getTime()+diff);if(t>now){nx=t;break}}}
     if(nx)R.push({ts:nx.getTime(),t:dl(nx)===fmtT(nx)?fmtT(nx):`${dl(nx)}<br>${fmtT(nx)}`,w:'סיכום דארק פול',d:'מה אמרו דוד, ברוך ושילה',h:'darkpool.html'})}
+  if(brToday()&&k.open)R.push({ts:0,t:esc(BRIEF.t||''),w:'פתיחת היום',d:'מה קרה בלילה',h:'#brief'})
   return R.sort((a,b)=>a.ts-b.ts).slice(0,6)}
 function fitHome(){if(!document.body.classList.contains('onhome')||!matchMedia('(max-width:700px)').matches)return;const rows=[...document.querySelectorAll('#mood .agrow')];rows.forEach(r=>r.hidden=false);
   const ag=document.querySelector('#mood .agenda');if(ag)ag.hidden=false;let i=rows.length-1;while(i>=0&&document.documentElement.scrollHeight>innerHeight+1){rows[i].hidden=true;i--}if(ag&&i<0)ag.hidden=true}
@@ -1568,6 +1606,10 @@ async function renderMine(s){CO_MCAP='';SCAN_NOTE='';
 
 /* ---------- terms: a link under every signal opens its explanation in place ---------- */
 const TERMS={
+futures:['חוזים עתידיים','Futures','חוזים עתידיים','חוזים על מדדי הבורסה שנסחרים כמעט 24 שעות, גם כשהבורסה סגורה.<br>הם מראים לאן השוק נוטה לפתוח.<br>עלייה של 0.3% בחוזה = השוק כנראה ייפתח מעט למעלה, לא יותר.'],
+uvol:['ווליום חריג','Unusual Volume','נפח מסחר חריג','כמה מניות החליפו ידיים ביום, לעומת יום רגיל של אותה מניה.<br>פי 3 ומעלה = הרבה יותר אנשים קנו או מכרו מהרגיל, לרוב בגלל חדשות.<br>זה לא אומר לאיזה כיוון המניה תמשיך.'],
+optflow:['אופציות חריגות','Unusual Options Activity','פעילות אופציות חריגה','אופציה היא הימור על המחיר של מניה עד תאריך מסוים: קנייה (Call) מהמרת על עלייה, מכירה (Put) על ירידה.<br>כשנסחרות הרבה יותר אופציות מהרגיל, מישהו שם הרבה כסף על תנועה.<br>אצלנו חריג = פי 2 לפחות מהממוצע היומי של המניה.<br>לפעמים זה מקדים תנועה, ולפעמים זה גידור (ביטוח) של מישהו גדול. לכן כל אות נבדק ביומן.'],
+offex:['מסחר מחוץ לבורסה','Off-Exchange Volume','מסחר מחוץ לבורסה','מסחר שעובר אצל ברוקרים גדולים ובמערכות סגורות (Dark Pools), לא בבורסה הפתוחה.<br>40% עד 50% זה רגיל.<br>אצלנו חריג רק כששני דברים קורים ביחד: החלק הזה גבוה ב- 15 נקודות מהממוצע של המניה, והווליום פי 1.5 לפחות.<br>הסבר מלא בלשונית הלמידה.'],
 breadth:['מניות במגמה עולה','Market Breadth','רוחב השוק','כמה מכל המניות שהסורק בודק (כל המניות בארה"ב מעל דולר אחד ושווי מעל 100 מיליון דולר) נמצאות במגמה עולה.<br>"מגמה עולה" כאן = המחיר מעל ממוצע 50 ומעל ממוצע 200.<br>מעל 60% = שוק בריא, שרוב המניות בו עולות.<br>מתחת ל- 40% = שוק חלש, וגם מניה טובה מתקשה לעלות בו.'],
 bbhow:['שור מול דוב','Bull vs Bear','ויכוח בין שור לדוב','בכל יום מסחר, לפני פתיחת השוק בארה"ב, AI בודק את המניה ב- 5 שלבים.<br>1. ארבעה "אנליסטים": עסקי (הדוחות), חדשות, סנטימנט (מה הקהל והאנליסטים חושבים) וטכני (הגרף).<br>2. השור (מי שמאמין שהמחיר יעלה) והדוב (מי שמאמין שירד) מתווכחים 3 סבבים, וכל אחד חייב לענות לשני.<br>3. סקירת סיכונים: מה יכול להשתבש.<br>4. סיכום במשפט אחד.<br>אין כאן הוראה לקנות או למכור. הפסים של "מי ניצח" הם הערכה מתוך הוויכוח, לא מדידה.'],
 ma:['ממוצע נע','MA = Moving Average','ממוצע נע','המחיר הממוצע של המניה ב- X ימי המסחר האחרונים, שמתעדכן כל יום.<br>בשנה יש רק כ- 252 ימי מסחר, בלי סופי שבוע וחגים.<br>לכן ממוצע 50 הוא כ- 10 שבועות, וממוצע 200 הוא כ- 10 חודשים.<br>מחיר מעל הממוצע = הקונים חזקים יותר בתקופה הזו.'],
@@ -1706,6 +1748,27 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-ins]
  pn.addEventListener('touchmove',e=>{if(y0==null)return;dy=Math.max(0,e.touches[0].clientY-y0);pn.style.transform=`translateY(${dy}px)`},{passive:true});
  pn.addEventListener('touchend',()=>{if(y0==null)return;y0=null;if(dy>pn.offsetHeight*.25)closeTS();else pn.style.transform=''});
  addEventListener('hashchange',()=>{if(!sh.hidden)closeTS()});}
+const BRU=/github\.io$/.test(location.hostname)?'https://raw.githubusercontent.com/tomersharaffi-dot/market-portal/main/brief/':'brief/';
+getJSON(BRU+'today.json').then(j=>{BRIEF=j;if(document.body.classList.contains('onhome'))drawNow()}).catch(()=>{});
+const sgn=v=>`<bdi>${v>=0?'+':''}${fx(v,2)}%</bdi>`;
+function brItem(i){const head=i.s?`<a href="#" class="brs" data-sym="${esc(i.s)}">${i.b}</a>`:i.k?`<b>${tw(i.k,i.b)}</b>`:i.b?`<b>${i.tm?`<span class="brtm">${esc(i.tm)}</span>`:''}${i.b}</b>`:'';return `<div class="bri">${head}${i.x||''}</div>`}
+function brLog(){if(!BLOG||!BLOG.length)return '<div class="brlog"><b>יומן מעקב</b><br>כל אות נשמר כאן. אחרי 5 ימי מסחר נבדוק אם המניה באמת זזה.<br>עדיין אין אותות שנבדקו.</div>';
+  const done=BLOG.filter(x=>x.chk),hit=done.filter(x=>x.chk.ok).length;
+  return `<div class="brlog"><b>יומן מעקב</b><br>${BLOG.length} אותות נשמרו.<br>${done.length?`${done.length} נבדקו אחרי 5 ימי מסחר. ב- ${hit} מהם המניה זזה ביותר מ- 3%.`:'עדיין אין אותות שנבדקו.'}</div>
+   ${done.slice(-10).reverse().map(x=>`<div class="bri"><a href="#" class="brs" data-sym="${esc(x.s)}">${esc(x.s)} · ${esc(x.kl||x.k)} · ${ymd(x.d)}</a>מחיר ביום האות ${usd(x.p0)}, אחרי 5 ימי מסחר ${usd(x.chk.p)} (${sgn(x.chk.chg)}).</div>`).join('')}`}
+function openBr(id){const b=(BRIEF.blocks||[]).find(x=>x.id===id);if(!b)return;const sh=document.getElementById('tsheet');
+  sh.querySelector('.tsb').innerHTML=`<h3>${esc(b.t)}</h3>${(b.items||[]).map(brItem).join('')}${id==='sig'?brLog():''}`;
+  sh.hidden=false;requestAnimationFrame(()=>sh.classList.add('on'));sh.querySelector('.tsp').style.transform='';
+  if(id==='sig'&&!BLOG)getJSON(BRU+'log.json').then(j=>{BLOG=j;if(!sh.hidden)openBr('sig')}).catch(()=>{BLOG=[]})}
+async function drawBrief(){const box=document.getElementById('briefbox');
+  if(!BRIEF){try{BRIEF=await getJSON(BRU+'today.json')}catch(e){box.innerHTML='<p class="note">פתיחת היום עוד לא מוכנה.<br>היא מתעדכנת בכל יום מסחר ב- 15:00 שעון ישראל.</p>';return}}
+  const B=BRIEF,dd=ymd(B.d),wd=HDAY[new Date(B.d+'T12:00:00Z').getDay()];
+  box.innerHTML=`<div class="brhero"><p class="brk">יום ${wd} ${dd} · נכון ל- ${esc(B.t)} שעון ישראל</p><p class="brl">${B.line}</p>
+    <div class="brfx">${(B.fut||[]).map(f=>`<div><small>${tw('futures',bidiL(f.l))}</small><b class="${f.chg>=0?'up':'dn'}">${f.chg>=0?'▲':'▼'} ${sgn(f.chg)}</b><small>${Number(f.p).toLocaleString('en-US',{minimumFractionDigits:2})}</small></div>`).join('')}</div></div>
+   <div class="brlist">${(B.blocks||[]).map(b=>`<button type="button" class="brblk" data-br="${esc(b.id)}"><span class="brn"><b>${esc(b.t)}</b><small>${b.sub||''}</small></span><span class="brc${b.hot?' hot':''}">${(b.items||[]).length}</span></button>`).join('')}</div>
+   <p class="brsrc">סיכום, לא המלצה.${(B.src||[]).length?'<br>מקורות: '+B.src.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(' · '):''}</p>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-br]');if(b){openBr(b.dataset.br);return}
+  const a=e.target.closest('#tsheet a.brs[data-sym]');if(a){e.preventDefault();closeTS();openStock(a.dataset.sym,'')}});
 async function drawMarket(){const box=document.getElementById('mktbox');
   if(!SCAN){try{SCAN=await getJSON('data/scan.json')}catch(e){SCAN=null}}
   if(!SCAN||!SCAN.breadth){box.innerHTML='<p class="note">הנתונים נטענים.<br>נסה לרענן בעוד כמה דקות.</p>';return}
@@ -1921,9 +1984,9 @@ function drawLive(){
 }
 
 /* breadcrumbs: where am I, every word clickable */
-const LPN={rules:'שלושה כללים',gloss:'מילון מושגים',flags:'דגלים אדומים',frac:'מניות חלקיות',find:'איך מוצאים מניות',setup:'"הייתי בה" או "זיהיתי סטאפ"',patterns:'תבניות בגרף'};
+const LPN={rules:'שלושה כללים',gloss:'מילון מושגים',flags:'דגלים אדומים',frac:'מניות חלקיות',find:'איך מוצאים מניות',setup:'"הייתי בה" או "זיהיתי סטאפ"',patterns:'תבניות בגרף',offex:'מסחר מחוץ לבורסה'};
 function setCrumbs(v){
-  const H=['בית','#home'],C={market:[H,['מצב השוק']],top:[H,['6 מניות לבדיקה היום']],picks:[H,['כל ההזדמנויות']],live:[H,['כלים חיים']],learn:[H,['למידה']],
+  const H=['בית','#home'],C={market:[H,['מצב השוק']],brief:[H,['פתיחת היום']],top:[H,['6 מניות לבדיקה היום']],picks:[H,['כל ההזדמנויות']],live:[H,['כלים חיים']],learn:[H,['למידה']],
     tool:[H,['כלים חיים','#live'],[(LIVE.find(x=>x[0]===live)||['',''])[1]]],lpart:[H,['למידה','#learn'],[LPN[lpart]||'']],
     stock:[H,...(stFrom==='top'?[['6 מניות לבדיקה היום','#top']]:stFrom==='picks'?[['כל ההזדמנויות','#picks']]:[]),[sym]]}[v];
   const el=document.querySelector(`#v-${v} .crumb`);if(!el||!C)return;
@@ -1932,7 +1995,7 @@ function setCrumbs(v){
 }
 let lpart='rules';
 /* app shell: title, back to the level above, active tab, direction of the slide */
-const DEPTH={market:1,home:0,top:1,picks:1,live:1,learn:1,stock:2,tool:2,lpart:2};let lastV='';
+const DEPTH={brief:1,market:1,home:0,top:1,picks:1,live:1,learn:1,stock:2,tool:2,lpart:2};let lastV='';
 function shell(v){
   const sh0=document.getElementById('sheet');if(sh0)sh0.hidden=true;
   const crumbs=[...document.querySelectorAll(`#v-${v} .crumb a`)];
@@ -1959,10 +2022,10 @@ function shell(v){
 
 /* routing: draw each heavy widget only when its view opens */
 const drawn={};
-const views={market:drawMarket,home:loadHome,top:loadHome,more:()=>{},picks:loadPicks,stock:drawStock,live:()=>{},tool:drawLive,learn:()=>{},lpart:()=>{}};
+const views={brief:drawBrief,market:drawMarket,home:loadHome,top:loadHome,more:()=>{},picks:loadPicks,stock:drawStock,live:()=>{},tool:drawLive,learn:()=>{},lpart:()=>{}};
 const OLD={scan:'tool-scan',heatmap:'tool-heat',calendar:'tool-cal',movers:'tool-heat'};
 const NAVOF={};
-const LORD=['rules','gloss','flags','frac','find','patterns','setup'];
+const LORD=['rules','gloss','flags','frac','find','patterns','setup','offex'];
 function drawLseq(){const el=document.getElementById('lseq');const i=LORD.indexOf(lpart),pv=LORD[i-1],nx=LORD[i+1];
   el.innerHTML=`<button type="button" data-l="${pv||''}" ${pv?'':'disabled'}>→ ${pv?LPN[pv]:'אין קודם'}</button><span>${i+1} מתוך ${LORD.length}</span><button type="button" data-l="${nx||''}" ${nx?'':'disabled'}>${nx?LPN[nx]:'אין הבא'} ←</button>`}
 document.getElementById('lseq').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(b&&b.dataset.l){location.replace('#learn-'+b.dataset.l);scrollTo(0,0)}});
