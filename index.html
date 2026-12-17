@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-17-0510">
+<meta name="build" content="2026-12-17-0520">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>שוק ההון שלי</title>
 <link rel="manifest" href="manifest.json">
@@ -521,7 +521,7 @@ body.onhome #v-home .homegrid a:nth-child(3){animation-delay:.27s}body.onhome #v
 .agenda{margin-top:16px;border-top:1px solid var(--line);padding-top:8px;text-align:start}
 .aghead{font-size:15px;font-weight:700;color:var(--muted);margin:0 0 4px;text-align:center}
 .agrow{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:12px;padding:8px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
-.agrow:last-child{border-bottom:0}.agenda[hidden]{display:none}
+.agrow:last-child{border-bottom:0}.agt small{display:block;font-size:12px;font-weight:500;white-space:nowrap;color:var(--muted)}.agenda[hidden]{display:none}
 @media(max-width:700px){#mood .nowtop b{font-size:18px}#mood .nownum>div{padding:8px 10px}#mood .nownum b{font-size:22px}.nowat{margin-bottom:10px;font-size:13px}.agenda{margin-top:10px;padding-top:4px}.aghead{font-size:13px}.agrow{padding:6px 4px}#mood .nowupd{font-size:11px;margin-top:4px}}.agrow[hidden]{display:none}
 .agt{font:900 16px/1.2 var(--font);color:var(--acc);text-align:center;direction:ltr}
 .agw b{display:block;font-size:16px;line-height:1.3}.agw small{display:block;font-size:13px;color:var(--muted);line-height:1.3}
@@ -1134,12 +1134,12 @@ function agenda(k,at){const R=[],now=Date.now(),dayKey=d=>il(d).toDateString(),t
   const dl=d=>dayKey(d)===today?fmtT(d):dayKey(d)===tom?'מחר':HDAY[il(d).getDay()];
   if(k.open&&SCAN&&SCAN.updated){let n=new Date(new Date(SCAN.updated).getTime()+30*60000);if(n<now)n=new Date(now+5*60000);R.push({ts:n.getTime(),t:fmtT(n),w:'הסריקה הבאה',d:'כל ההזדמנויות מתעדכנות',h:'#picks'})}
   if(SCAN){const seen=new Set(),lim=new Date(now+7*864e5).toISOString().slice(0,10),td=new Date().toISOString().slice(0,10);
-    SCAN.buckets.forEach(b=>b.items.forEach(x=>{if(seen.has(x.s)||!TOPS.includes(x.s)||typeof x.earn!=='string'||x.earn<td||x.earn>lim)return;seen.add(x.s);const d=new Date(x.earn+'T21:00:00Z');
-      R.push({ts:d.getTime()-1,t:x.earn===td?'היום':dayKey(d)===tom?'מחר':`${HDAY[new Date(x.earn+'T12:00:00Z').getDay()]}<br>${ymd(x.earn).slice(0,5)}`,w:`דוחות ${esc(x.s)}`,d:TOPS.length>1?`אחת מ- ${TOPS.length} המניות לבדיקה היום`:'המניה לבדיקה היום',h:'#',s:x.s})}))}
+    SCAN.buckets.forEach(b=>b.items.forEach(x=>{if(seen.has(x.s)||!TOPS.includes(x.s)||typeof x.earn!=='string'||x.earn<td||x.earn>lim)return;seen.add(x.s);const d=new Date(x.earn+(x.eh==='pre'?'T14:29:00Z':'T21:00:00Z'));const day=x.earn===td?'היום':dayKey(d)===tom?'מחר':`${HDAY[new Date(x.earn+'T12:00:00Z').getDay()]} ${ymd(x.earn).slice(0,5)}`;
+      R.push({ts:d.getTime()-1,t:x.eh==='pre'?`${day}<small>לפני 16:30</small>`:x.eh==='post'?`${day}<small>אחרי 23:00</small>`:day.replace(' ','<br>'),w:`דוחות ${esc(x.s)}`,d:esc(shortName(x.name)),h:'#',s:x.s})}))}
   const dp=document.getElementById('dplink');
   if(dp&&!dp.hidden){const wd=il(new Date()).getDay();const T=[[15,45],[19,8],[23,32]];let nx=null;
     for(let add=0;add<4&&!nx;add++){const d=il(new Date(now+add*864e5));const w=d.getDay();if(w===0||w===6)continue;for(const [h,m] of T){const c=new Date(now+add*864e5);const x=il(c);const diff=((h*60+m)-(x.getHours()*60+x.getMinutes()))*60000;const t=new Date(c.getTime()+diff);if(t>now){nx=t;break}}}
-    if(nx)R.push({ts:nx.getTime(),t:dl(nx)===fmtT(nx)?fmtT(nx):`${dl(nx)}<br>${fmtT(nx)}`,w:'סיכום דארק פול',d:'מה אמרו דוד, ברוך ושילה',h:'darkpool.html'})}
+    if(nx)R.push({ts:nx.getTime(),t:dl(nx)===fmtT(nx)?fmtT(nx):`${dl(nx)}<br>${fmtT(nx)}`,w:'סיכום דארק פול',d:'',h:'darkpool.html'})}
   if(brToday()&&k.open)R.push({ts:0,t:esc(BRIEF.t||''),w:'פתיחת היום',d:'מה קרה בלילה',h:'#brief'})
   return R.sort((a,b)=>a.ts-b.ts).slice(0,6)}
 function fitHome(){if(!document.body.classList.contains('onhome')||!matchMedia('(max-width:700px)').matches)return;const rows=[...document.querySelectorAll('#mood .agrow')];rows.forEach(r=>r.hidden=false);

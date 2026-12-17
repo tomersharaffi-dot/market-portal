@@ -30,6 +30,8 @@ def universe():
                     "country": x.get("country") or ""}
     return out
 
+EHR = {}  # symbol -> "pre" (before the open) / "post" (after the close), from Nasdaq's "time" field
+
 def earnings(days=14):
     res, today = {}, dt.date.today()
     for i in range(days + 1):
@@ -39,7 +41,11 @@ def earnings(days=14):
         try:
             j = requests.get(f"https://api.nasdaq.com/api/calendar/earnings?date={d.isoformat()}", headers=UA, timeout=30).json()
             for row in (j.get("data") or {}).get("rows") or []:
-                res.setdefault(row["symbol"].upper(), d.isoformat())
+                sym = row["symbol"].upper()
+                if sym not in res:
+                    res[sym] = d.isoformat()
+                    t = (row.get("time") or "").lower()
+                    EHR[sym] = "pre" if "pre-market" in t else "post" if "after-hours" in t else ""
         except Exception as e:
             print("earnings", d, e, file=sys.stderr)
         time.sleep(0.5)
@@ -205,7 +211,7 @@ def main():
                 "mcap": r2(x["mcap"] / 1e9, 2), "ma50": r2(x["ma50"]), "ma100": r2(x["ma100"]), "ma150": r2(x["ma150"]),
                 "ma200": r2(x["ma200"]), "offhi": r2(x["offhi"], 1), "r3m": r2(x["r3m"], 0), "r12m": r2(x["r12m"], 0),
                 "vr": r2(x["vr"], 1), "rsi": r2(x["rsi"], 0), "ud": r2(x["ud"], 2), "hi": r2(x["hi"]), "lo": r2(x["lo"]), "rs": int(x["rs"]), "mom": int(x["mom"]), "momL": x["momL"], "risk": int(x["risk"]),
-                "riskL": x["riskL"], "earn": x["earn"] or None, "why": reasons(x)}
+                "riskL": x["riskL"], "earn": x["earn"] or None, "eh": EHR.get(x["s"], "") if x["earn"] else "", "why": reasons(x)}
 
     buckets = [
         {"id": "quality", "title": "מומנטום חזק ואיכותי",
