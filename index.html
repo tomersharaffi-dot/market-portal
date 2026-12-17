@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-17-0130">
+<meta name="build" content="2026-12-17-0200">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>שוק ההון שלי</title>
 <link rel="manifest" href="manifest.json">
@@ -309,10 +309,10 @@ button.tl,.card button.tl{background:none;border:0;border-radius:0;min-height:0;
 @media(max-width:640px){.chips.price{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* app shell on phones: top bar, bottom tabs, search sheet */
-#appbar,#tabbar,#sheet{display:none}
+#appbar,#sheet{display:none}#tabbar{display:none!important}
 @media(max-width:700px){
  html{-webkit-tap-highlight-color:transparent}
- body{overscroll-behavior-y:none;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+ body{overscroll-behavior-y:none;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
  a,button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
  body:not(.onhome) header,body:not(.onhome) footer{display:none}
  body.onhome header{padding-top:calc(12px + env(safe-area-inset-top))}
@@ -459,6 +459,44 @@ button.tl,.card button.tl{background:none;border:0;border-radius:0;min-height:0;
  .bl .blv{display:none}
  .bl{padding:16px}.bl h3{font-size:16px;margin:12px 0 6px}.bl h3:first-of-type{margin-top:0}.bl li{font-size:15px;line-height:1.55;margin-bottom:6px}.bl ul{padding-inline-start:16px}
 }
+
+/* behaviour taken from Tommy (17/12), look from the library */
+a,button,.pick,.kt{transition:transform .3s cubic-bezier(.34,1.56,.64,1),opacity .3s}
+button:active,.btn:active,.back:active{transform:scale(.97);opacity:.85;transition:transform .08s,opacity .08s}
+.homegrid a:active,.kt:active,.panel a:active{transform:scale(.98);opacity:.85;transition:transform .08s,opacity .08s}
+#top5 .pick:active,#cards tr:active{transform:none;opacity:.7}
+#absearch:active,#abback:active{transform:scale(.92);opacity:.6}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+body.onhome #mood,body.onhome #v-home .homegrid a{animation:rise .55s cubic-bezier(.2,.9,.3,1.25) both}
+body.onhome #v-home .homegrid a:nth-child(1){animation-delay:.09s}body.onhome #v-home .homegrid a:nth-child(2){animation-delay:.18s}
+body.onhome #v-home .homegrid a:nth-child(3){animation-delay:.27s}body.onhome #v-home .homegrid a:nth-child(4){animation-delay:.36s}
+@keyframes breathe{0%,100%{box-shadow:var(--sh),0 0 0 0 rgba(29,39,66,0)}50%{box-shadow:var(--sh),0 0 16px 2px rgba(29,39,66,.28),inset 0 0 0 2px #1D2742}}
+#v-home .homegrid a.breathe{animation:rise .55s cubic-bezier(.2,.9,.3,1.25) both,breathe 2.6s ease-in-out .9s infinite}
+#mood button.lnk{border:0;background:none;padding:0;min-height:0;font:inherit;font-weight:700;color:var(--acc);text-decoration:underline;text-decoration-style:dotted}
+.up{color:#087D38;font-style:normal}.dn{color:#C52238;font-style:normal}
+.note.skel{color:transparent;background:none!important;min-height:80px;position:relative;animation:none}
+.note.skel::after{content:"";position:absolute;inset:0;margin:auto;width:28px;height:28px;border-radius:50%;border:3px solid #C6C9D0;border-top-color:#1D2742;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#tsheet{display:none}
+@media(max-width:700px){
+ #tsheet:not([hidden]){display:block;position:fixed;inset:0;z-index:40;background:rgba(28,26,23,0);transition:background .25s}
+ #tsheet.on{background:rgba(28,26,23,.4)}
+ #tsheet .tsp{position:absolute;inset:auto 0 0 0;max-height:85vh;overflow:auto;background:var(--s2);border-radius:24px 24px 0 0;padding:12px 16px calc(24px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .24s cubic-bezier(.2,.9,.3,1.05)}
+ #tsheet.on .tsp{transform:translateY(0)}
+ .tsh{display:block;width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 16px}
+ .tsb h3{font:700 24px/1.3 var(--font);margin:0 0 4px;text-align:center}
+ .tsb .tsen{font-size:16px;color:var(--muted);text-align:center;margin:0 0 16px}
+ .tsb div{font-size:18px;line-height:1.6}
+ .tsx{display:block;margin:24px auto 0;min-height:48px;padding:0 32px;border-radius:999px;border:2px solid var(--acc);background:none;color:var(--acc);font:700 18px var(--font)}
+ /* home: blocks centred, all on one screen */
+ body.onhome #v-home .homegrid{gap:16px}
+ body.onhome #v-home .homegrid a{text-align:center;align-items:center}
+ #mood .now{margin-bottom:16px;text-align:center}
+ #mood .nowtop{justify-content:center}#mood .nownum>div,#mood .nownum span{text-align:center}#mood .nownum span.tr{justify-content:center}
+ body.onhome footer{padding:8px 16px 8px;font-size:12px;text-align:center}
+ body.onhome main{padding-bottom:8px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @keyframes vback{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
 @keyframes sdown{from{transform:translateY(-100%)}to{transform:none}}
 .note.skel{color:transparent;border-radius:12px;min-height:120px;background:linear-gradient(90deg,var(--s2) 0,#EFE3CF 40%,var(--s2) 80%);background-size:300% 100%;animation:shim 1.2s linear infinite}
@@ -666,6 +704,7 @@ button.tl,.card button.tl{background:none;border:0;border-radius:0;min-height:0;
 </section>
 </main>
 <footer>הנתונים מוצגים באמצעות ווידג'טים חינמיים של TradingView ועשויים להתעדכן בעיכוב.<br>אין באמור המלצה לקנות או למכור ניירות ערך.<br>כל החלטה על אחריותך.</footer>
+<div id="tsheet" hidden role="dialog" aria-modal="true" aria-label="הסבר"><div class="tsp"><span class="tsh" aria-hidden="true"></span><div class="tsb"></div><button type="button" class="tsx btn2">סגירה</button></div></div>
 <nav id="tabbar" aria-label="ניווט ראשי"><a href="#home" data-t="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-5.5h-5V21H5a1 1 0 0 1-1-1z"/></svg><span>בית</span></a><a href="#top" data-t="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l2.4 5 5.6.6-4.2 3.8 1.2 5.6L12 16.2 7 19l1.2-5.6L4 9.6 9.6 9z"/></svg><span>לבדיקה</span></a><a href="#picks" data-t="picks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>הזדמנויות</span></a><a href="#live" data-t="live"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18 9 12l4 3 7-8"/><path d="M15 7h5v5"/></svg><span>כלים</span></a><a href="#learn" data-t="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5 12 4l9 4.5-9 4.5z"/><path d="M7 10.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-5.5"/></svg><span>למידה</span></a></nav>
 
 
@@ -1025,11 +1064,11 @@ async function loadHome(){
   // The dot follows the same bottom line as the stock page: green only when it says yes.
   let YES=top.map((x,k)=>{let o=x;const r=ALL&&ALL.d&&ALL.d[x.s];if(r&&ALL.cols){o={};ALL.cols.forEach((c,i)=>o[c]=r[i])}bottomLine(o,FS[k],bizCol(FS[k],o.p));return !!(BLS&&BLS.yes)});
   {const ix0=0,ix=top.map((_,k)=>k).sort((a,b)=>(YES[b]-YES[a])||(a-b)).slice(0,6);const t2=ix.map(k=>top[k]),f2=ix.map(k=>FS[k]),y2=ix.map(k=>YES[k]);top.length=0;top.push(...t2);FS.length=0;FS.push(...f2);YES=y2}
-  {const n=YES.filter(Boolean).length;const rg=pr?` · מחיר ${PR[pr][2]||PR[pr][0]+'-'+PR[pr][1]}`:'';document.getElementById('topcount').textContent=(top.length?(n?`${n} מתוך ${top.length} קיבלו "כן"`:'אף אחת לא קיבלה "כן" היום'):'אין מניות בטווח המחיר שבחרת')+rg;}
+  {const n=YES.filter(Boolean).length;const rg=pr?` · מחיר ${PR[pr][2]||PR[pr][0]+'-'+PR[pr][1]}`:'';{const tb=document.querySelector('#v-home .homegrid a[href="#top"]');if(tb)tb.classList.toggle('breathe',n>0)}document.getElementById('topcount').textContent=(top.length?(n?`${n} מתוך ${top.length} קיבלו "כן"`:'אף אחת לא קיבלה "כן" היום'):'אין מניות בטווח המחיר שבחרת')+rg;}
   {const AL=new Set();SCAN.buckets.forEach(b=>b.items.forEach(x=>AL.add(x.s)));document.getElementById('oppcount').textContent=`${AL.size} מניות, עם חיפוש`;}
   document.getElementById('top5').innerHTML=top.length?top.map((x,k)=>{
     const c=YES[k]?'g':'y';
-    return `<button type="button" class="pick" data-go="${esc(x.s)}">${lt(c)}<span class="pv ${c}">${YES[k]?'כן':'לבדוק'}</span><span class="pc ${x.chg>=0?'up':'dn'}">${x.chg!=null?pct(x.chg):''}</span><span class="ps">${esc(x.s)}</span><span class="pq"><bdi>${usd(x.p)}</bdi></span><span class="pn">${esc(shortName(x.name))}</span><span class="pp">מחיר היום: <bdi>${usd(x.p)}</bdi></span>${(()=>{const r=indOf(FS[k]&&FS[k].industry,(FS[k]&&FS[k].sector)||x.sector);return r?`<span class="pt"><b>${r[0]}:</b> ${r[1].split('<br>')[0]}</span>`:''})()}<span class="pw">${pickWhy(x,FS[k]).map(t=>`<span>${t}</span>`).join('')}</span><span class="pgo">להסבר המלא ←</span></button>`}).join('')
+    return `<button type="button" class="pick" data-go="${esc(x.s)}">${lt(c)}<span class="pv ${c}">${YES[k]?'כן':'לבדוק'}</span><span class="pc ${x.chg>=0?'up':'dn'}">${x.chg!=null?`${x.chg>=0?'▲':'▼'} ${pct(x.chg)}`:''}</span><span class="ps">${esc(x.s)}</span><span class="pq"><bdi>${usd(x.p)}</bdi></span><span class="pn">${esc(shortName(x.name))}</span><span class="pp">מחיר היום: <bdi>${usd(x.p)}</bdi></span>${(()=>{const r=indOf(FS[k]&&FS[k].industry,(FS[k]&&FS[k].sector)||x.sector);return r?`<span class="pt"><b>${r[0]}:</b> ${r[1].split('<br>')[0]}</span>`:''})()}<span class="pw">${pickWhy(x,FS[k]).map(t=>`<span>${t}</span>`).join('')}</span><span class="pgo">להסבר המלא ←</span></button>`}).join('')
     :(pr?'<p class="note">היום אף מניה בטווח המחיר הזה לא עברה את המסננים.<br>נסה טווח אחר, או "הכול".</p>':'<p class="note">היום אף מניה לא עברה את המסננים.<br>זה תקין: עדיף ריק מאשר מניה גרועה.</p>');
   document.getElementById('updpill').textContent='עודכן '+ago(SCAN.updated);
 }
@@ -1481,7 +1520,13 @@ earn:['דוחות','Earnings Report','דוחות רבעוניים','פעם בר�
 mom:['מגמה','Trend / Momentum','מגמה ומומנטום','לאן ובאיזה כוח המניה נעה בחודשים האחרונים.<br>מניות במגמה עולה נוטות להמשיך, עד שהן מפסיקות.']};
 const tw=(k,label)=>TERMS[k]?`<button type="button" class="tw" data-t="${k}" aria-expanded="false">${label}</button>`:label;
 const tl=k=>TERMS[k]?`<button type="button" class="tl" data-t="${k}" aria-expanded="false">מה זה ${TERMS[k][0]}?</button>`:'';
-document.addEventListener('click',e=>{const b=e.target.closest('button.tl,button.tw');if(!b)return;e.preventDefault();e.stopPropagation();
+function openTS(k){const t=TERMS[k];if(!t)return;const [,en,he,body]=t;const sh=document.getElementById('tsheet');
+  sh.querySelector('.tsb').innerHTML=`<h3>${t[0]}</h3><p class="tsen"><bdi>${en}</bdi> · בעברית: ${he}</p><div>${body}</div>`;
+  sh.hidden=false;requestAnimationFrame(()=>sh.classList.add('on'));sh.querySelector('.tsp').style.transform=''}
+function closeTS(){const sh=document.getElementById('tsheet');sh.classList.remove('on');setTimeout(()=>{sh.hidden=true},matchMedia('(prefers-reduced-motion:reduce)').matches?0:240)}
+document.addEventListener('click',e=>{const b=e.target.closest('button.tl,button.tw');if(!b)return;
+  if(matchMedia('(max-width:700px)').matches&&TERMS[b.dataset.t]){e.preventDefault();e.stopPropagation();openTS(b.dataset.t);return}
+  e.preventDefault();e.stopPropagation();
   if(b.classList.contains('tw')){const box=b.closest('li,.wl,p,td,.panel,.nownum')||b.parentNode,k=b.dataset.t,ex=box.querySelector(`:scope>.tdef[data-k="${k}"]`);
     box.querySelectorAll(`button.tw[data-t="${k}"]`).forEach(x=>x.setAttribute('aria-expanded',ex?'false':'true'));
     if(ex){ex.remove();return}const [,en,he,body]=TERMS[k];box.insertAdjacentHTML('beforeend',`<div class="tdef" data-k="${k}"><b><bdi>${en}</bdi></b><b>בעברית: ${he}</b>${body}</div>`);return}
@@ -1588,6 +1633,12 @@ function fhPanels(f){
 function insTable(L,k,n){if(!L||!L.length)return '';
   return `<div class="instab" data-insbox="${k}" ${k==='s'?'hidden':''}><table class="ma ft" style="margin-top:12px"><tbody><tr><th>מי</th><th>תאריך</th><th>מניות</th><th>מחיר למניה</th><th>סה"כ</th></tr>${L.map(t=>{const q=Math.abs(Number(t.q||0));return `<tr><td class="ltr"><bdi>${esc(t.n)}</bdi></td><td>${t.d?ymd(t.d):'—'}</td><td>${q.toLocaleString('en-US')}</td><td>${t.p?'$'+fx(t.p):'—'}</td><td>${t.p?'$'+Math.round(q*t.p).toLocaleString('en-US'):'—'}</td></tr>`}).join('')}</tbody></table>${L.length<n?`<p class="hint">מוצגות ${L.length} האחרונות מתוך ${n}.</p>`:''}</div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-ins]');if(!b)return;e.preventDefault();e.stopPropagation();const box=b.closest('.panel').querySelector(`[data-insbox="${b.dataset.ins}"]`);if(box){box.hidden=!box.hidden;b.setAttribute('aria-expanded',String(!box.hidden))}},true);
+{const sh=document.getElementById('tsheet'),pn=sh.querySelector('.tsp');let y0=null,dy=0;
+ sh.addEventListener('click',e=>{if(e.target===sh||e.target.closest('.tsx'))closeTS()});
+ pn.addEventListener('touchstart',e=>{if(pn.scrollTop>0)return;y0=e.touches[0].clientY;dy=0},{passive:true});
+ pn.addEventListener('touchmove',e=>{if(y0==null)return;dy=Math.max(0,e.touches[0].clientY-y0);pn.style.transform=`translateY(${dy}px)`},{passive:true});
+ pn.addEventListener('touchend',()=>{if(y0==null)return;y0=null;if(dy>pn.offsetHeight*.25)closeTS();else pn.style.transform=''});
+ addEventListener('hashchange',()=>{if(!sh.hidden)closeTS()});}
 let BLS=null,ASK='';
 const CHAT='https://claude.ai/code/project/chan_01LQaWw6SYp4MFT5ko4AtGvd';
 function askText(s,o,f){
@@ -1755,7 +1806,7 @@ async function renderFund(s,o){
   };
   const about=f&&f.he?f.he.split(/(?<=[\u0590-\u05FF0-9)"]\.)\s/)[0]:'';
   const pNow=o?o.p:(f&&f.currentPrice);
-  sum.innerHTML=`<div class="panel vbox"><div class="vs">${esc(s)}</div><div class="vn">${esc(shortName(name))}</div>${pNow?`<div class="vprice"><b><bdi>${usd(pNow)}</bdi></b><span>מחיר היום${o&&o.chg!=null?`, ${pct(o.chg)} ביום האחרון`:''}</span></div>`:''}${(()=>{const h=indHtml(f&&f.industry,(f&&f.sector)||(o&&o.sector));return h?`<p class="vind">${h}</p>`:''})()}
+  sum.innerHTML=`<div class="panel vbox"><div class="vs">${esc(s)}</div><div class="vn">${esc(shortName(name))}</div>${pNow?`<div class="vprice"><b><bdi>${usd(pNow)}</bdi></b><span>מחיר היום${o&&o.chg!=null?`, <em class="${o.chg>=0?'up':'dn'}">${o.chg>=0?'▲':'▼'} ${pct(o.chg)}</em> ביום האחרון`:''}</span></div>`:''}${(()=>{const h=indHtml(f&&f.industry,(f&&f.sector)||(o&&o.sector));return h?`<p class="vind">${h}</p>`:''})()}
     <div class="vlabel">${lt(ov)}${lab}</div>${ktiles(o,f)}</div>`;
   fillSec('sum',`${dipBox(o)?`<div class="panel">${dipBox(o)}</div>`:''}
    <div class="panel" id="patline" hidden></div>${blHtml||''}${askBox()}`);fillPatLine();
