@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-17-0300">
+<meta name="build" content="2026-12-17-0320">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>דארק פול · שוק ההון שלי</title>
 <link rel="manifest" href="manifest.json">
@@ -170,7 +170,7 @@ home(){const o=OPEN(),s=STOP(),a=avg();let seen='';try{seen=localStorage.getItem
  <button type="button" class="num" data-go="open"><b class="${a>=0?'up':'dn'}">${a==null?'-':`<small style="font-size:14px">${a>=0?'▲':'▼'}</small> `+pct(a)}</b><span>ממוצע הפתוחות</span><em>מהמחיר של עכשיו</em></button>
  <button type="button" class="num" data-go="stop"><b class="dn">${s.length}</b><span>נעצרו בסטופ</span><em>${s.map(c=>esc(c.t)).join(' ')}</em></button></div></div>
  <div class="grid st"><button type="button" class="blk${fresh?' breathe':''}" data-go="sum"><b>הסיכום האחרון</b><span${fresh?' class="on"':''}>${fresh?'חדש · ':''}${esc(D.summary.when.slice(0,5))} ${esc(D.summary.when.slice(11))}</span></button>
- ${D.groups.map(g=>{const n=D.calls.filter(c=>c.g===g.k).length;return `<button type="button" class="blk" data-go="g-${g.k}"><b>${esc(g.t)}</b><span>${g.scanned?(n?n+' עסקאות ותחזיות':'אין הודעות שלהם'):'נסרק מהסריקה הבאה'}</span></button>`}).join('')}
+ ${D.groups.map(g=>{const L=D.calls.filter(c=>c.g===g.k),ns=L.filter(c=>c.kind==='setup').length,nc=L.length-ns;const lab=[ns?(ns===1?'עסקה אחת':ns+' עסקאות'):'',nc?(nc===1?'תחזית אחת':nc+' תחזיות'):''].filter(Boolean).join(' · ');return `<button type="button" class="blk" data-go="g-${g.k}"><b>${esc(g.t)}</b><span>${g.scanned?(lab||'אין הודעות שלהם'):'נסרק מהסריקה הבאה'}</span></button>`}).join('')}
  <button type="button" class="blk" data-go="people"><b>שלושת האנשים</b><span>${Object.values(D.people).map(p=>esc(p.n.split(' ')[0])).join(', ')}</span></button></div>
  <p class="foot">סיכום, לא המלצה.</p>`}},
 sum(){try{localStorage.setItem('dp_seen',D.summary.when)}catch(e){}const s=D.summary;
