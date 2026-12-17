@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-17-0215">
+<meta name="build" content="2026-12-17-0320">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>שוק ההון שלי</title>
 <link rel="manifest" href="manifest.json">
@@ -501,6 +501,27 @@ body.onhome #v-home .homegrid a:nth-child(3){animation-delay:.27s}body.onhome #v
  body.onhome main{padding-bottom:8px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.agenda{margin-top:16px;border-top:1px solid var(--line);padding-top:8px;text-align:start}
+.aghead{font-size:15px;font-weight:700;color:var(--muted);margin:0 0 4px;text-align:center}
+.agrow{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:12px;padding:8px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.agrow:last-child{border-bottom:0}.agenda[hidden]{display:none}
+@media(max-width:700px){#mood .nowtop b{font-size:18px}#mood .nownum>div{padding:8px 10px}#mood .nownum b{font-size:22px}.nowat{margin-bottom:10px;font-size:13px}.agenda{margin-top:10px;padding-top:4px}.aghead{font-size:13px}.agrow{padding:6px 4px}#mood .nowupd{font-size:11px;margin-top:4px}}.agrow[hidden]{display:none}
+.agt{font:900 16px/1.2 var(--font);color:var(--acc);text-align:center;direction:ltr}
+.agw b{display:block;font-size:16px;line-height:1.3}.agw small{display:block;font-size:13px;color:var(--muted);line-height:1.3}
+.agrow:active{opacity:.7}
+
+.flip{display:flex;justify-content:center;align-items:flex-start;gap:4px;direction:ltr;margin:4px 0 6px}
+.fg{display:flex;flex-direction:column;align-items:center;gap:4px}
+.fd{display:flex;gap:3px}
+.fd i{font-style:normal;display:grid;place-items:center;width:30px;height:42px;border-radius:6px;background:#1D2742;color:#F7EEDF;font:900 26px/1 var(--font);position:relative;box-shadow:0 2px 6px rgba(29,39,66,.25);overflow:hidden}
+.fd i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(239,229,211,.18)}
+.fg small{font-size:12px;color:var(--muted);direction:rtl}
+.fsep{font:900 22px/42px var(--font);color:#8E93A0}
+.fd i.fl{animation:flp .35s cubic-bezier(.2,.9,.3,1)}
+@keyframes flp{0%{transform:rotateX(70deg);filter:brightness(1.4)}100%{transform:none;filter:none}}
+.nowat{font-size:14px;color:var(--muted);margin:0 0 12px}
+#mood .nowclock{margin:4px 0 4px}
 @keyframes vback{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
 @keyframes sdown{from{transform:translateY(-100%)}to{transform:none}}
 .note.skel{color:transparent;border-radius:12px;min-height:120px;background:linear-gradient(90deg,var(--s2) 0,#EFE3CF 40%,var(--s2) 80%);background-size:300% 100%;animation:shim 1.2s linear infinite}
@@ -1036,18 +1057,40 @@ function drawNow(){
   const el=document.getElementById('mood');if(!el||!NOWD)return;const {spy,upP,l3,c}=NOWD;const BR=SCAN&&SCAN.breadth;const k=mkt();
   const at=new Date(Date.now()+k.mins*60000),tm=fmtT(at),hh=Math.floor(k.mins/60),mm=k.mins%60,dur=hh?`${hh} שעות ו- ${mm} דקות`:`${mm} דקות`;
   const clock=k.open?`נסגר בעוד ${dur}, ב- ${tm}.`:k.mins<1440?`נפתח בעוד ${dur}, ב- ${tm}.`:`נפתח ביום ${HDAY[il(at).getDay()]} ב- ${tm}.`;
-  let next='';
-  if(k.open&&SCAN&&SCAN.updated){const n=new Date(new Date(SCAN.updated).getTime()+30*60000);next=n>Date.now()?`הסריקה הבאה ב- ${fmtT(n)}.`:'הסריקה הבאה בדקות הקרובות.'}
-  {const today=new Date().toISOString().slice(0,10),wk=new Date(Date.now()+7*864e5).toISOString().slice(0,10),E=[],seen=new Set();
-   if(SCAN)SCAN.buckets.forEach(b=>b.items.forEach(x=>{if(!seen.has(x.s)&&typeof x.earn==='string'&&x.earn>=today&&x.earn<=wk){seen.add(x.s);E.push(x)}}));
-   E.sort((a,b)=>a.earn<b.earn?-1:1);
-   if(E.length)next+=(next?'<br>':'')+`דוחות השבוע: ${E.slice(0,2).map(x=>`<a href="#" data-sym="${esc(x.s)}">${esc(x.s)}</a> (${ymd(x.earn).slice(0,5)})`).join(', ')}${E.length>2?` <button type="button" class="lnk" id="moreearn">ועוד ${E.length-2}</button>`:''}.`+(E.length>2?`<span id="earnall" hidden><br>${E.slice(2).map(x=>`<a href="#" data-sym="${esc(x.s)}">${esc(x.s)}</a> (${ymd(x.earn).slice(0,5)})`).join(', ')}.</span>`:'')}
-  el.innerHTML=`<div class="now"><div class="nowtop">${lt(k.open?'g':'n')}<b>${k.open?'השוק פתוח':'השוק סגור'}</b></div><p class="nowclock">${clock}</p>
+  const A=agenda(k,at);window._tgt=Math.floor(Date.now()/60000)*60000+k.mins*60000;
+  el.innerHTML=`<div class="now"><div class="nowtop">${lt(k.open?'g':'n')}<b>${k.open?'השוק פתוח, נסגר בעוד':'השוק סגור, נפתח בעוד'}</b></div><div class="flip" id="flip" role="timer" aria-live="off"></div><p class="nowat">${k.open?'סגירה':'פתיחה'} ${k.mins<1440?'':`ביום ${HDAY[il(at).getDay()]} `}ב- ${tm}, שעון ישראל</p>
    <div class="nownum"><div><b>${spy?`<a href="#" data-sym="SPY" class="numlink">${pct(spy.chg)}</a>`:'—'}</b><span>מדד <bdi>S&amp;P 500</bdi> ביום המסחר האחרון</span><span class="tr">${lt(spy?(spy.mom>=1?'g':spy.mom<=-1?'r':'y'):'n')}${spy?(spy.mom>=1?'מגמה עולה':spy.mom<=-1?'מגמה יורדת':'מגמה לא ברורה'):''}</span></div><div><b>${upP}%</b><span>${BR?`${BR.pos.toLocaleString('en-US')} מתוך ${BR.n.toLocaleString('en-US')} `:''}${tw('breadth','המניות בארה"ב במגמה עולה')}</span></div></div>
-   ${next?`<p class="nownext"><b>הבא:</b> ${next}</p>`:''}${SCAN&&SCAN.updated?`<p class="nowupd">הנתונים עודכנו ב- ${ago(SCAN.updated)}</p>`:''}</div>`;
+   ${A.length?`<div class="agenda"><p class="aghead">הבא בתור</p>${A.map(r=>`<a class="agrow" href="${r.h}"${r.s?` data-sym="${esc(r.s)}"`:''}><span class="agt">${r.t}</span><span class="agw"><b>${r.w}</b>${r.d?`<small>${r.d}</small>`:''}</span></a>`).join('')}</div>`:''}${SCAN&&SCAN.updated?`<p class="nowupd">הנתונים עודכנו ב- ${ago(SCAN.updated)}</p>`:''}</div>`;
+  tick(true);requestAnimationFrame(fitHome);
 }
+/* departures-board countdown, ticking every second */
+function tick(full){const el=document.getElementById('flip');if(!el||!window._tgt)return;let r=Math.max(0,Math.round((window._tgt-Date.now())/1000));
+  if(r===0){drawNow();return}
+  const d=Math.floor(r/86400),h=Math.floor(r%86400/3600),m=Math.floor(r%3600/60),sc=r%60;
+  const G=(d?[[d,'ימים']]:[]).concat([[h,'שעות'],[m,'דקות'],[sc,'שניות']]);
+  const key=G.length;
+  if(full||el.dataset.n!=key){el.dataset.n=key;el.innerHTML=G.map(([,l],i)=>`${i?'<span class="fsep">:</span>':''}<span class="fg"><span class="fd"><i></i><i></i></span><small>${l}</small></span>`).join('')}
+  const cells=el.querySelectorAll('.fd i');let j=0;
+  G.forEach(([v])=>{const t=String(v).padStart(2,'0');for(const ch of t){const c=cells[j++];if(c.textContent!==ch){c.textContent=ch;if(!full){c.classList.remove('fl');void c.offsetWidth;c.classList.add('fl')}}}});
+  el.setAttribute('aria-label',`${d?d+' ימים, ':''}${h} שעות, ${m} דקות ו- ${sc} שניות`)}
+setInterval(()=>{if(!document.hidden&&document.body.classList.contains('onhome'))tick(false)},1000);
+/* what's next, in time order: market open/close, earnings of tracked stocks, next scan, next Dark Pool summary */
+function agenda(k,at){const R=[],now=Date.now(),dayKey=d=>il(d).toDateString(),today=dayKey(new Date()),tom=dayKey(new Date(now+864e5));
+  const dl=d=>dayKey(d)===today?fmtT(d):dayKey(d)===tom?'מחר':HDAY[il(d).getDay()];
+  if(k.open&&SCAN&&SCAN.updated){let n=new Date(new Date(SCAN.updated).getTime()+30*60000);if(n<now)n=new Date(now+5*60000);R.push({ts:n.getTime(),t:fmtT(n),w:'הסריקה הבאה',d:'כל ההזדמנויות מתעדכנות',h:'#picks'})}
+  if(SCAN){const seen=new Set(),lim=new Date(now+7*864e5).toISOString().slice(0,10),td=new Date().toISOString().slice(0,10);
+    SCAN.buckets.forEach(b=>b.items.forEach(x=>{if(seen.has(x.s)||typeof x.earn!=='string'||x.earn<td||x.earn>lim)return;seen.add(x.s);const d=new Date(x.earn+'T21:00:00Z');
+      R.push({ts:d.getTime()-1,t:x.earn===td?'היום':dayKey(d)===tom?'מחר':`${HDAY[new Date(x.earn+'T12:00:00Z').getDay()]}<br>${ymd(x.earn).slice(0,5)}`,w:`דוחות ${esc(x.s)}`,d:esc(shortName(x.name)),h:'#',s:x.s})}))}
+  const dp=document.getElementById('dplink');
+  if(dp&&!dp.hidden){const wd=il(new Date()).getDay();const T=[[15,45],[19,8],[23,32]];let nx=null;
+    for(let add=0;add<4&&!nx;add++){const d=il(new Date(now+add*864e5));const w=d.getDay();if(w===0||w===6)continue;for(const [h,m] of T){const c=new Date(now+add*864e5);const x=il(c);const diff=((h*60+m)-(x.getHours()*60+x.getMinutes()))*60000;const t=new Date(c.getTime()+diff);if(t>now){nx=t;break}}}
+    if(nx)R.push({ts:nx.getTime(),t:dl(nx)===fmtT(nx)?fmtT(nx):`${dl(nx)}<br>${fmtT(nx)}`,w:'סיכום דארק פול',d:'מה אמרו דוד, ברוך ושילה',h:'darkpool.html'})}
+  return R.sort((a,b)=>a.ts-b.ts).slice(0,6)}
+function fitHome(){if(!document.body.classList.contains('onhome')||!matchMedia('(max-width:700px)').matches)return;const rows=[...document.querySelectorAll('#mood .agrow')];rows.forEach(r=>r.hidden=false);
+  const ag=document.querySelector('#mood .agenda');if(ag)ag.hidden=false;let i=rows.length-1;while(i>=0&&document.documentElement.scrollHeight>innerHeight+1){rows[i].hidden=true;i--}if(ag&&i<0)ag.hidden=true}
+addEventListener('resize',fitHome);
 document.addEventListener('click',e=>{const m=e.target.closest('#moreearn');if(m){const x=document.getElementById('earnall');x.hidden=!x.hidden;m.setAttribute('aria-expanded',String(!x.hidden));return}},true);
-document.addEventListener('click',e=>{const a=e.target.closest('#mood a[data-sym]');if(!a)return;e.preventDefault();openStock(a.dataset.sym,'')});
+document.addEventListener('click',e=>{const a=e.target.closest('#mood a[data-sym]');if(!a&&e.target.closest('#mood a.agrow'))return;if(!a)return;e.preventDefault();openStock(a.dataset.sym,'')});
 async function loadHome(){
   if(!SCAN){try{SCAN=await getJSON('data/scan.json')}catch(e){SCAN=null}}
   const mood=document.getElementById('mood');
