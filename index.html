@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-17-0700">
+<meta name="build" content="2026-12-17-0710">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>שוק ההון שלי</title>
 <link rel="manifest" href="manifest.json">
@@ -764,14 +764,14 @@ body.onhome #v-home .homegrid a:nth-child(3){animation-delay:.27s}body.onhome #v
   <p>עובדים עם שניהם.<br>סטופ לוס בלבד מגן עליך, אבל לא אומר מתי לקחת רווח.<br>בלי טייק פרופיט, רווח יפה יכול להפוך להפסד.</p></div>
   <div class="panel"><h3>הדוגמה של FIGS</h3>
   <table class="ma mat"><tbody><tr class="now"><td class="l">המחיר ביום הכניסה</td><td class="n">$21.84</td><td></td></tr>
-  <tr><td class="l"><span class="sw" style="background:#C52238"></span><b>סטופ לוס</b> (יציאה בהפסד)</td><td class="n">$19.21</td><td class="n dn"><bdi>▼ −12.0%</bdi></td></tr>
-  <tr><td class="l"><span class="sw" style="background:#087D38"></span><b>טייק פרופיט</b> (יציאה ברווח)</td><td class="n">$22.46</td><td class="n up"><bdi>▲ +2.8%</bdi></td></tr></tbody></table>
-  <p>כאן אתה מסכן 12.0% כדי להרוויח 2.8%.<br>על כל דולר שאתה מסכן, הרווח האפשרי הוא רק 0.2 דולר.<br>זו עסקה גרועה, גם אם המניה טובה.<br>לכן מעכשיו מניה כזו מקבלת "לבדוק" ולא "כן".</p></div>
+  <tr><td class="l"><span class="sw" style="background:#C52238"></span><b>סטופ לוס</b> (יציאה בהפסד)</td><td class="n">$19.21</td><td class="n dn"><bdi>▼ −12.04%</bdi></td></tr>
+  <tr><td class="l"><span class="sw" style="background:#087D38"></span><b>טייק פרופיט</b> (יציאה ברווח)</td><td class="n">$22.46</td><td class="n up"><bdi>▲ +2.84%</bdi></td></tr></tbody></table>
+  <p>כאן אתה מסכן 12.04% ($2.63) כדי להרוויח 2.84% ($0.62).<br>על כל דולר שאתה מסכן, הרווח האפשרי הוא רק 0.24 דולר.<br>זו עסקה גרועה, גם אם המניה טובה.<br>לכן מעכשיו מניה כזו מקבלת "לבדוק" ולא "כן".</p></div>
   <div class="panel"><h3>הכלל: הרווח האפשרי לפחות פי 2 מהסיכון</h3>
   <table class="ma mat"><tbody><tr class="now"><td class="l">BB, המחיר היום</td><td class="n">$11.44</td><td></td></tr>
-  <tr><td class="l"><span class="sw" style="background:#C52238"></span><b>סטופ לוס</b></td><td class="n">$10.82</td><td class="n dn"><bdi>▼ −5.4%</bdi></td></tr>
-  <tr><td class="l"><span class="sw" style="background:#087D38"></span><b>טייק פרופיט</b></td><td class="n">$13.59</td><td class="n up"><bdi>▲ +18.8%</bdi></td></tr></tbody></table>
-  <p>כאן אתה מסכן 5.4% כדי להרוויח 18.8%.<br>הרווח האפשרי גדול פי 3.5 מהסיכון.<br>גם אם רק עסקה אחת מתוך שלוש מצליחה, בסוף אתה ברווח.</p></div>
+  <tr><td class="l"><span class="sw" style="background:#C52238"></span><b>סטופ לוס</b></td><td class="n">$10.82</td><td class="n dn"><bdi>▼ −5.42%</bdi></td></tr>
+  <tr><td class="l"><span class="sw" style="background:#087D38"></span><b>טייק פרופיט</b></td><td class="n">$13.59</td><td class="n up"><bdi>▲ +18.79%</bdi></td></tr></tbody></table>
+  <p>כאן אתה מסכן 5.42% ($0.62) כדי להרוויח 18.79% ($2.15).<br>הרווח האפשרי גדול פי 3.47 מהסיכון.<br>גם אם רק עסקה אחת מתוך שלוש מצליחה, בסוף אתה ברווח.</p></div>
   <div class="panel"><h3>להזיז את הסטופ למעלה כשהמחיר עולה</h3>
   <p>כשהמחיר עולה, מעלים גם את הסטופ לוס.<br>זה נקרא <b>סטופ נגרר</b> (Trailing Stop).</p>
   <p>למשל ב- BB: אם המחיר עולה ל- $12.50, אפשר להעלות את הסטופ למחיר הכניסה, $11.44.<br>מעכשיו העסקה כבר לא יכולה להסתיים בהפסד.</p>
@@ -1212,7 +1212,7 @@ let TRK=null;const HOL=['2026-12-25','2027-01-01','2027-01-18','2027-02-15','202
 function tdAfter(d,n){let x=new Date(d+'T12:00:00Z');while(n>0){x=new Date(x.getTime()+864e5);const w=x.getUTCDay(),k=x.toISOString().slice(0,10);if(w&&w<6&&!HOL.includes(k))n--}return x.toISOString().slice(0,10)}
 async function getTrk(){if(TRK)return TRK;try{TRK=await getJSON('data/track.json')}catch(e){TRK=null}return TRK}
 const dm=d=>`${d.slice(8,10)}/${d.slice(5,7)}`;
-const sg=v=>`${v>=0?'+':'−'}${fx(Math.abs(v),1)}%`;
+const sg=v=>`${v>=0?'+':'−'}${fx(Math.abs(v),2)}%`;
 function pickOutcomes(T){const PX=Object.keys(T.px).sort(),R=[];
   for(const d of Object.keys(T.days).sort())for(const x of T.days[d].picks){const L=PX.filter(k=>k>d).slice(0,5);let k0='open',at=null,c=x.p;
     for(const k of L){const v=T.px[k].c[x.s];if(v==null)continue;c=v;if(v<=x.st){k0='stop';at=k;break}if(v>=x.t){k0='target';at=k;break}}
@@ -1445,7 +1445,7 @@ function setupOf(o,c){
   e=R2(e);st=R2(st);t=R2(t);
   return{e,st,t,src,tsrc,risk:(e-st)/e*100,pot:(t-e)/e*100,rr:(t-e)/(e-st)}}
 function setupHtml(o,S){
-  const p=o.p,dp=v=>`${v>=p?'▲ +':'▼ −'}${fx(Math.abs((v/p-1)*100),1)}%`;
+  const p=o.p,dp=v=>`${v>=p?'▲ +':'▼ −'}${fx(Math.abs((v/p-1)*100),2)}%`;
   const why={breakout:`לפי תבנית ${PATN.breakout[0]}`,'cup-handle':`לפי תבנית ${PATN['cup-handle'][0]}`,flag:`לפי תבנית ${PATN.flag[0]}`,'double-bottom':`לפי תבנית ${PATN['double-bottom'][0]}`,pullback:`לפי תבנית ${PATN.pullback[0]}`,
     sup:'לפי התמיכה הקרובה',ma50:'לפי ממוצע 50',pct:'אין תמיכה ברורה, אז 7% מתחת למחיר'}[S.src];
   const stH={sup:'1% מתחת לתמיכה הקרובה',ma50:'3% מתחת לממוצע 50',pct:'7% מתחת למחיר'}[S.src]||'כאן התבנית נכשלת';
@@ -1457,8 +1457,8 @@ function setupHtml(o,S){
   <tr><td class="l"><span class="sw" style="background:#1D2742"></span>כניסה<div class="hint">${eH}</div></td><td class="n">${usd(S.e)}</td><td><bdi>${S.e===p?'':dp(S.e)}</bdi></td></tr>
   <tr><td class="l"><span class="sw" style="background:#C52238"></span><b>סטופ לוס</b> (יציאה בהפסד)<div class="hint">${stH}</div></td><td class="n"><button class="copy" type="button" data-c="${fx(S.st).replace(/,/g,'')}">${fx(S.st).replace(/,/g,'')}</button></td><td class="n dn"><bdi>${dp(S.st)}</bdi></td></tr>
   <tr><td class="l"><span class="sw" style="background:#087D38"></span><b>טייק פרופיט</b> (יציאה ברווח)<div class="hint">${tH}</div></td><td class="n">${usd(S.t)}</td><td class="n up"><bdi>${dp(S.t)}</bdi></td></tr></tbody></table>
-  <div class="rrline"><div><b><bdi>${fx(S.risk,1)}%</bdi></b><span>סיכון</span></div><div><b><bdi>${fx(S.pot,1)}%</bdi></b><span>רווח אפשרי</span></div><div class="${ok?'g':'y'}"><b>1 ל- ${fx(S.rr,1)}</b><span>יחס</span></div></div>
-  <p class="${ok?'hint':'hot'}" style="margin:10px 0 0">${ok?`${lt('g')}על כל דולר שאתה מסכן, הרווח האפשרי הוא ${fx(S.rr,1)} דולר.`:`${lt('y')}<span>הרווח האפשרי קטן מדי ביחס לסיכון.<br>על כל דולר שאתה מסכן, הרווח האפשרי הוא רק ${fx(S.rr,1)} דולר.<br>לכן המניה לא מקבלת "כן".</span>`}</p>
+  <div class="rrline"><div><b><bdi>${fx(S.risk,2)}%</bdi></b><span>סיכון</span></div><div><b><bdi>${fx(S.pot,2)}%</bdi></b><span>רווח אפשרי</span></div><div class="${ok?'g':'y'}"><b>1 ל- ${fx(S.rr,2)}</b><span>יחס</span></div></div>
+  <p class="${ok?'hint':'hot'}" style="margin:10px 0 0">${ok?`${lt('g')}על כל דולר שאתה מסכן, הרווח האפשרי הוא ${fx(S.rr,2)} דולר.`:`${lt('y')}<span>הרווח האפשרי קטן מדי ביחס לסיכון.<br>על כל דולר שאתה מסכן, הרווח האפשרי הוא רק ${fx(S.rr,2)} דולר.<br>לכן המניה לא מקבלת "כן".</span>`}</p>
   <p class="hint" style="margin-top:10px">לחיצה על מספר הסטופ מעתיקה אותו, כדי להגדיר סטופ לוס או התראה ב- IBKR.<br><a href="#learn-stops" class="go">מה ההבדל בין סטופ לוס לטייק פרופיט</a><br>זה סיכום של הנתונים, לא המלצה.<br>ההחלטה שלך.</p>`}
 function fillPatLine(){const el=document.getElementById('patline');if(!el||!SETO)return;
   const s0=sym.replace(/[^A-Z0-9.\-]/g,'');const c=PATS&&PATS.s===s0?PATS.c:null;
@@ -1979,7 +1979,7 @@ function bottomLine(o,f,bizC){
   const weakBiz=bizC==='r';
   const yes0=mi.all&&P.length-N.length>=2&&!hot&&o.risk<3&&!weakBiz;
   const SU=o.p?setupOf(o,null):null,lowRR=!!(SU&&SU.rr<2),yes=yes0&&!lowRR,chk=yes0&&lowRR;
-  if(SU)(SU.rr>=2?P:N).push(`${tw('rr','סיכון מול סיכוי')}: סטופ לוס ב- ${usd(SU.st)} (▼ ${fx(SU.risk,1)}%), טייק פרופיט ב- ${usd(SU.t)} (▲ ${fx(SU.pot,1)}%).<br>${SU.rr>=2?`הרווח האפשרי גדול פי ${fx(SU.rr,1)} מהסיכון.`:`הרווח האפשרי רק פי ${fx(SU.rr,1)} מהסיכון. צריך לפחות פי 2.`}`);
+  if(SU)(SU.rr>=2?P:N).push(`${tw('rr','סיכון מול סיכוי')}: סטופ לוס ב- ${usd(SU.st)} (▼ ${fx(SU.risk,2)}%), טייק פרופיט ב- ${usd(SU.t)} (▲ ${fx(SU.pot,2)}%).<br>${SU.rr>=2?`הרווח האפשרי גדול פי ${fx(SU.rr,2)} מהסיכון.`:`הרווח האפשרי רק פי ${fx(SU.rr,2)} מהסיכון. צריך לפחות פי 2.`}`);
   const flip=[];
   if(yes){const top=mi.L.slice().sort((a,b)=>b[1]-a[1])[0];flip.push(`אם המחיר (${usd(o.p)}) יירד מתחת לממוצע ${top[0]} (${usd(top[1])}), התשובה תהפוך ל"לא".`)}
   else{

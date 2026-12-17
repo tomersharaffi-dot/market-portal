@@ -25,7 +25,7 @@ const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.
       while(d>e){d=new Date(d-864e5);const w=d.getUTCDay();if(w&&w<6)n++}return h.c.slice(0,h.c.length-n)};
     const picks=[];
     for(const el of document.querySelectorAll('#top5 [data-go]')){const s=el.dataset.go,o=row(s);if(!o)continue;
-      const S=setupOf(o,trim(await trackHist(s),cut));picks.push({s,p:o.p,e:S.e,st:S.st,t:S.t,src:S.src,rr:Math.round(S.rr*10)/10})}
+      const S=setupOf(o,trim(await trackHist(s),cut));picks.push({s,p:o.p,e:S.e,st:S.st,t:S.t,src:S.src,rr:Math.round(S.rr*100)/100})}
     // "short" paper test: the mirror of a "כן" — large, liquid companies under all four averages, in a falling trend; the 20 weakest
     const no=Object.keys(ALL.d).map(row).map((o,i)=>o&&Object.assign(o,{s:Object.keys(ALL.d)[i]}))
       .filter(o=>o&&o.sector&&o.mcapB>=2&&o.p>=10&&o.mom<=-1&&o.risk<3&&['ma50','ma100','ma150','ma200'].every(k=>o[k]&&o.p<o[k]))
