@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-17-0100">
+<meta name="build" content="2026-12-17-0130">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>שוק ההון שלי</title>
 <link rel="manifest" href="manifest.json">
@@ -397,41 +397,67 @@ button.tl,.card button.tl{background:none;border:0;border-radius:0;min-height:0;
 }
 @media(min-width:701px) and (max-width:1000px){#tabbar a{padding:8px 10px;gap:6px;font-size:15px}#abback{max-width:110px}#abback span{display:none}}
 
-.pick .pv,.pick .pc{display:none}
-/* phone polish: lists as rows, a tidy stock header, calmer tabs and text */
+.pick .pv,.pick .pc,.pick .pq,.tfoot,.ktiles{display:none}
+
+/* phone redesign (17/12): rows not cards, start-aligned text, quiet chips, clear hierarchy */
 @media(max-width:700px){
  main{padding-inline:12px}
- .lead{font-size:15px;line-height:1.5;color:var(--muted);margin-bottom:12px}
- #v-top .hint,#v-picks .hint{font-size:14px}
- #top5{display:flex;flex-direction:column;gap:8px}
- .pick{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"s v" "n p" "w w";column-gap:12px;row-gap:2px;padding:12px 16px!important;border-radius:12px;min-height:0;align-items:center}
- .pick .lt,.pick .pt,.pick .pgo{display:none!important}
- .pick .ps{grid-area:s;font-size:22px;line-height:1.1}
- .pick .pn{grid-area:n;font-size:14px;line-height:1.3;color:var(--muted)}
- .pick .pv{display:inline-block!important;grid-area:v;justify-self:end;font:700 15px/1 var(--font);border-radius:999px;padding:6px 12px}
- .pick .pv.g{background:#E4F4E8;color:#087D38}.pick .pv.y{background:#FFF0D6;color:#A45B00}
- .pick .pp{grid-area:p;justify-self:end;font-size:16px;font-weight:700;display:flex;gap:6px;align-items:baseline}
- .pick .pp{font-size:0}.pick .pp bdi{font-size:17px}
- .pick .pc{grid-area:p;justify-self:start;font-size:14px;font-weight:700;display:none}
- .pick .pw{grid-area:w;font-size:15px;line-height:1.45;margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
- .pick .pw span:not(:first-child){display:none}
- .pick::after{content:"";}
+ /* home */
+ #mood .now{text-align:start;padding:16px}
+ #mood .nowtop{justify-content:flex-start;gap:8px}#mood .nowtop b{font-size:20px}#mood .nowtop .lt{width:10px;height:10px}
+ #mood .nowclock{font-size:14px;color:var(--muted);margin:2px 0 12px}
+ #mood .nownum{border:0;padding:0;gap:8px}
+ #mood .nownum>div{background:var(--surface);border-radius:10px;padding:10px 12px;text-align:start}
+ #mood .nownum b{font-size:24px;line-height:1.2}
+ #mood .nownum span{font-size:13px;line-height:1.35;text-align:start}
+ #mood .nownum span.tr{justify-content:flex-start;font-size:13px}
+ #mood .nownext{font-size:14px;line-height:1.5;margin-top:12px}
+ #mood .nowupd{font-size:12px;margin-top:8px}
+ body.onhome #v-home .homegrid{gap:8px}
+ body.onhome #v-home .homegrid a{min-height:76px;padding:12px 14px;text-align:start;align-items:flex-start;justify-content:center}
+ body.onhome #v-home .homegrid a b{font-size:17px;line-height:1.25}
+ body.onhome #v-home .homegrid a span{font-size:13px;color:var(--muted);line-height:1.3}
+ /* lists */
+ #v-top>.lead,#v-top>.hint,#v-picks>.hint{display:none}
+ .chips.price{margin:0 0 12px;gap:6px}
+ .chips.price button{min-height:34px;padding:4px 14px;font-size:14px;border-width:1.5px}
+ #top5{display:block;background:var(--s2);border-radius:12px;box-shadow:var(--sh);overflow:hidden}
+ #top5 .pick{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"s v q" "n v c";column-gap:12px;row-gap:0;padding:12px 16px!important;border-radius:0;box-shadow:none;background:none;min-height:0;align-items:center;border-bottom:1px solid var(--line);margin:0}
+ #top5 .pick:last-child{border-bottom:0}
+ #top5 .pick>*{display:none!important}
+ #top5 .pick .ps{display:block!important;grid-area:s;font-size:17px;line-height:1.3}
+ #top5 .pick .pn{display:block!important;grid-area:n;font-size:13px;line-height:1.3;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #top5 .pick .pv{display:inline-block!important;grid-area:v;font:700 13px/1 var(--font);border-radius:999px;padding:5px 10px}
+ #top5 .pick .pv.g{background:#E4F4E8;color:#087D38}#top5 .pick .pv.y{background:#FFF0D6;color:#A45B00}
+ #top5 .pick .pq{display:block!important;grid-area:q;justify-self:end;font-size:16px;font-weight:700;line-height:1.3}
+ #top5 .pick .pc{display:block!important;grid-area:c;justify-self:end;font-size:13px;font-weight:500;line-height:1.3}
+ #top5 .pick .pc.up{color:#087D38}#top5 .pick .pc.dn{color:#C52238}
+ #top5 .pick.sk{height:60px;display:block!important}
+ .tfoot{display:block;font-size:13px;line-height:1.5;color:var(--muted);text-align:start;margin:10px 4px 16px}
+ .tfoot a{color:var(--acc)}
+ details.how summary{font-size:15px}
+ body.onhome footer{font-size:12px;line-height:1.5;color:var(--muted);text-align:start;padding:12px 16px 16px;border:0}
  /* stock header */
- #sumbox .vbox{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"s p" "n c" "l l";text-align:start;padding:16px!important;row-gap:2px;column-gap:12px;align-items:center}
- #sumbox .vbox .vs{grid-area:s;font-size:30px!important;line-height:1.1;text-align:right}
- #sumbox .vbox .vn{grid-area:n;font-size:14px;color:var(--muted);text-align:right}
+ #sumbox .vbox{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"s p" "n c" "l l" "k k";text-align:start;padding:16px!important;row-gap:0;column-gap:12px;align-items:center}
+ #sumbox .vbox .vs{grid-area:s;font-size:26px!important;line-height:1.15;text-align:right}
+ #sumbox .vbox .vn{grid-area:n;font-size:13px;color:var(--muted);text-align:right}
  #sumbox .vprice{display:contents}
- #sumbox .vprice b{grid-area:p;justify-self:end;font-size:28px;line-height:1.1}
- #sumbox .vprice span{grid-area:c;justify-self:end;font-size:14px;color:var(--muted)}
+ #sumbox .vprice b{grid-area:p;justify-self:end;font-size:26px;line-height:1.15}
+ #sumbox .vprice span{grid-area:c;justify-self:end;font-size:13px;color:var(--muted)}
  #sumbox .vind{display:none}
- #sumbox .vlabel{grid-area:l;justify-self:stretch;justify-content:center;font-size:18px;line-height:1.3;margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--surface)}
- #sumbox .vlabel .lt{width:14px;height:14px}
- .seqnav{margin:0 0 10px}.seqnav button{min-height:40px;padding:6px 14px;font-size:15px}
- .tabs{gap:6px;padding:6px 0 10px;margin-bottom:12px}
- .tabs button{min-height:38px;padding:6px 14px;font-size:15px;border-width:1.5px}
+ #sumbox .vlabel{grid-area:l;justify-self:start;font-size:16px;line-height:1.3;margin:12px 0 0;padding:0}
+ #sumbox .vlabel .lt{width:10px;height:10px}
+ .ktiles{grid-area:k;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+ .kt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:start;background:var(--surface);border:0;border-radius:10px;padding:10px 12px;font:inherit;color:var(--ink);cursor:pointer;text-decoration:none}
+ .kt .kl{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);font-weight:500}.kt .kl .lt{width:8px;height:8px;margin:0}
+ .kt b{font-size:19px;line-height:1.25;font-weight:900}
+ .kt .kh{font-size:12px;line-height:1.3;color:var(--muted)}
+ .seqnav{margin:0 0 8px}.seqnav button{min-height:36px;padding:4px 12px;font-size:14px;border-width:1.5px}.seqnav span{font-size:13px;color:var(--muted)}
+ .tabs{gap:6px;padding:6px 0 8px;margin-bottom:12px}
+ .tabs button{min-height:34px;padding:4px 14px;font-size:14px;border-width:1.5px}
  .panel{padding:16px}
- .bl{padding:16px}.bl li{font-size:16px;line-height:1.55;margin-bottom:6px}.blv b{font-size:36px;line-height:1.1}.blv span{font-size:17px}
- .bl ul{padding-inline-start:16px}
+ .bl .blv{display:none}
+ .bl{padding:16px}.bl h3{font-size:16px;margin:12px 0 6px}.bl h3:first-of-type{margin-top:0}.bl li{font-size:15px;line-height:1.55;margin-bottom:6px}.bl ul{padding-inline-start:16px}
 }
 @keyframes vback{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
 @keyframes sdown{from{transform:translateY(-100%)}to{transform:none}}
@@ -496,6 +522,7 @@ button.tl,.card button.tl{background:none;border:0;border-radius:0;min-height:0;
   <p class="lead" style="margin-bottom:var(--s1);text-align:center">טווח מחיר למניה, בדולרים</p>
   <div class="chips price" id="pr2"></div><p class="hint" style="text-align:center;margin:-8px 0 var(--s3)">מחיר גבוה למניה לא אומר שהיא יקרה.<br>ב- IBKR אפשר לקנות חלק ממניה, למשל ב- 50 דולר.<br><a href="#learn-frac">איך זה עובד</a></p>
   <div class="top5" id="top5"><div class="pick sk"></div><div class="pick sk"></div><div class="pick sk"></div><div class="pick sk"></div><div class="pick sk"></div><div class="pick sk"></div></div>
+  <p class="tfoot">זו רשימה לבדיקה, לא המלצה לקנות.<br><a href="#learn-frac">מחיר גבוה למניה לא אומר שהיא יקרה</a></p>
   <details class="how"><summary>איך בחרנו?</summary>
     <p>כל חצי שעה המערכת עוברת על כ- 4,100 מניות בארה"ב.<br>נשארות רק חברות גדולות (שווי מעל 2 מיליארד דולר, מחיר מעל 10 דולר).<br>המחיר צריך להיות מעל הממוצעים של 50, 150 ו- 200 יום, וממוצע 200 צריך לעלות.<br>המניה צריכה להיות עד 15% מתחת לשיא של השנה, וחזקה יותר מ- 80% מהמניות בשנה האחרונה.<br>העסק צריך לצמוח ולהרוויח (או לייצר מזומן).<br>מניות מסוכנות ומניות שעלו מהר מדי (RSI מעל 80) יוצאות.<br>מה שנשאר מדורג לפי החוזק, ו- 6 הראשונות בטווח המחיר שבחרת מוצגות כאן.<br>מניות שקיבלו "כן" מופיעות ראשונות.</p>
   </details>
@@ -716,6 +743,7 @@ function showSecUI(k){
 function openSec(k){if(k===curTab)return;history.pushState({sec:k},'');showSecUI(k);const t=document.getElementById('stabs');if(t.getBoundingClientRect().top<0)t.scrollIntoView({block:'start'})}
 addEventListener('popstate',e=>{if(location.hash==='#stock')showSecUI(e.state&&e.state.sec||'sum')});
 document.getElementById('stabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)openSec(b.dataset.tab)});
+document.getElementById('sumbox').addEventListener('click',e=>{const g=e.target.closest('.kt[data-open]');if(!g)return;e.preventDefault();openSec(g.dataset.open);const t=document.getElementById('stabs');if(t)t.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 document.getElementById('secview').addEventListener('click',e=>{
   const g=e.target.closest('[data-open]');if(g){e.preventDefault();openSec(g.dataset.open);return}
   const fd=e.target.closest('[data-fd]');if(fd){const r=fd.closest('tr').nextElementSibling;if(r){r.hidden=!r.hidden;fd.setAttribute('aria-expanded',!r.hidden)}return}
@@ -1001,7 +1029,7 @@ async function loadHome(){
   {const AL=new Set();SCAN.buckets.forEach(b=>b.items.forEach(x=>AL.add(x.s)));document.getElementById('oppcount').textContent=`${AL.size} מניות, עם חיפוש`;}
   document.getElementById('top5').innerHTML=top.length?top.map((x,k)=>{
     const c=YES[k]?'g':'y';
-    return `<button type="button" class="pick" data-go="${esc(x.s)}">${lt(c)}<span class="pv ${c}">${YES[k]?'כן':'לבדוק'}</span><span class="pc">${x.chg!=null?pct(x.chg):''}</span><span class="ps">${esc(x.s)}</span><span class="pn">${esc(shortName(x.name))}</span><span class="pp">מחיר היום: <bdi>${usd(x.p)}</bdi></span>${(()=>{const r=indOf(FS[k]&&FS[k].industry,(FS[k]&&FS[k].sector)||x.sector);return r?`<span class="pt"><b>${r[0]}:</b> ${r[1].split('<br>')[0]}</span>`:''})()}<span class="pw">${pickWhy(x,FS[k]).map(t=>`<span>${t}</span>`).join('')}</span><span class="pgo">להסבר המלא ←</span></button>`}).join('')
+    return `<button type="button" class="pick" data-go="${esc(x.s)}">${lt(c)}<span class="pv ${c}">${YES[k]?'כן':'לבדוק'}</span><span class="pc ${x.chg>=0?'up':'dn'}">${x.chg!=null?pct(x.chg):''}</span><span class="ps">${esc(x.s)}</span><span class="pq"><bdi>${usd(x.p)}</bdi></span><span class="pn">${esc(shortName(x.name))}</span><span class="pp">מחיר היום: <bdi>${usd(x.p)}</bdi></span>${(()=>{const r=indOf(FS[k]&&FS[k].industry,(FS[k]&&FS[k].sector)||x.sector);return r?`<span class="pt"><b>${r[0]}:</b> ${r[1].split('<br>')[0]}</span>`:''})()}<span class="pw">${pickWhy(x,FS[k]).map(t=>`<span>${t}</span>`).join('')}</span><span class="pgo">להסבר המלא ←</span></button>`}).join('')
     :(pr?'<p class="note">היום אף מניה בטווח המחיר הזה לא עברה את המסננים.<br>נסה טווח אחר, או "הכול".</p>':'<p class="note">היום אף מניה לא עברה את המסננים.<br>זה תקין: עדיף ריק מאשר מניה גרועה.</p>');
   document.getElementById('updpill').textContent='עודכן '+ago(SCAN.updated);
 }
@@ -1610,6 +1638,13 @@ function bizCol(f,p){if(!f)return'n';const L=fundRows(f,p).filter(r=>r.c!=='n');
 const MAP=[[50,'#2563EB','כ- 10 שבועות'],[100,'#7C3AED','כ- 5 חודשים'],[150,'#D97706','כ- 7 חודשים'],[200,'#DB2777','כ- 10 חודשים']];
 function maInfo(o){const L=MAP.map(([n])=>[n,o['ma'+n]]).filter(x=>x[1]!=null);const below=L.filter(x=>o.p<=x[1]);
   return{L,below,above:L.length-below.length,all:L.length===4&&!below.length,stack:L.length===4&&o.ma50>o.ma100&&o.ma100>o.ma150&&o.ma150>o.ma200}}
+function ktiles(o,f){if(!o||o.p==null)return '';const mi=maInfo(o);const T=[];
+  T.push(['tr','ממוצעים',`${mi.above} מתוך ${mi.L.length}`,mi.all?'המחיר מעל כולם':'המחיר מעל',mi.all?'g':mi.above>=2?'y':'r']);
+  if(o.rs!=null)T.push(['tr','חוזק מול השוק',`${o.rs}/99`,`חזקה מ- ${o.rs}% מהמניות`,o.rs>=80?'g':o.rs>=50?'y':'r']);
+  const sp=(o.sup||[]).map(x=>x[0]).filter(v=>v<o.p).sort((a,b)=>b-a)[0];
+  if(sp)T.push(['lv','תמיכה',usd(sp),`${fx((1-sp/o.p)*100,1)}% מתחת למחיר`,(1-sp/o.p)*100<=8?'g':'y']);
+  const r=f&&f.rec&&f.rec[0];if(r){const t=r.sb+r.b+r.h+r.s+r.ss;if(t)T.push(['an','אנליסטים',`${r.sb+r.b} מתוך ${t}`,'ממליצים לקנות',(r.sb+r.b)/t>=.6?'g':(r.sb+r.b)/t>=.4?'y':'r'])}
+  return `<div class="ktiles">${T.slice(0,4).map(([k,l,v,h,c])=>`<button type="button" class="go kt" data-open="${k}"><span class="kl">${lt(c)}${l}</span><b><bdi>${v}</bdi></b><span class="kh">${h}</span></button>`).join('')}</div>`}
 const maList=a=>a.map(([n,v])=>`ממוצע ${n} (${usd(v)})`).join(', ');
 const BIZW={g:'טוב',y:'בינוני',r:'אזהרה',n:'לא נספר'};
 function bizFacts(f,p){if(!f)return null;const R=fundRows(f,p),L=R.filter(r=>r.c!=='n');return{R,L,gN:L.filter(r=>r.c==='g').length,rN:L.filter(r=>r.c==='r').length,not:L.filter(r=>r.c!=='g')}}
@@ -1721,7 +1756,7 @@ async function renderFund(s,o){
   const about=f&&f.he?f.he.split(/(?<=[\u0590-\u05FF0-9)"]\.)\s/)[0]:'';
   const pNow=o?o.p:(f&&f.currentPrice);
   sum.innerHTML=`<div class="panel vbox"><div class="vs">${esc(s)}</div><div class="vn">${esc(shortName(name))}</div>${pNow?`<div class="vprice"><b><bdi>${usd(pNow)}</bdi></b><span>מחיר היום${o&&o.chg!=null?`, ${pct(o.chg)} ביום האחרון`:''}</span></div>`:''}${(()=>{const h=indHtml(f&&f.industry,(f&&f.sector)||(o&&o.sector));return h?`<p class="vind">${h}</p>`:''})()}
-    <div class="vlabel">${lt(ov)}${lab}</div></div>`;
+    <div class="vlabel">${lt(ov)}${lab}</div>${ktiles(o,f)}</div>`;
   fillSec('sum',`${dipBox(o)?`<div class="panel">${dipBox(o)}</div>`:''}
    <div class="panel" id="patline" hidden></div>${blHtml||''}${askBox()}`);fillPatLine();
   const ih=indHtml(f&&f.industry,(f&&f.sector)||(o&&o.sector));
