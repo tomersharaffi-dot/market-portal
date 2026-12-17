@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-17-0320">
+<meta name="build" content="2026-12-17-0330">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>שוק ההון שלי</title>
 <link rel="manifest" href="manifest.json">
@@ -522,6 +522,16 @@ body.onhome #v-home .homegrid a:nth-child(3){animation-delay:.27s}body.onhome #v
 @keyframes flp{0%{transform:rotateX(70deg);filter:brightness(1.4)}100%{transform:none;filter:none}}
 .nowat{font-size:14px;color:var(--muted);margin:0 0 12px}
 #mood .nowclock{margin:4px 0 4px}
+
+#v-home .homegrid a span{display:none}
+.now[data-href]{cursor:pointer}
+.nowspy{display:flex;align-items:baseline;justify-content:center;gap:8px;flex-wrap:wrap;text-decoration:none;color:var(--ink);margin:8px 0 0;padding:10px 12px;border-radius:10px;background:var(--surface)}
+.nowspy b{font:900 22px/1.2 var(--font)}.nowspy span{font-size:14px;color:var(--muted)}.nowspy span:first-child{font-weight:700;color:var(--ink);font-size:16px}
+.mkgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 16px}
+@media(max-width:700px){.mkgrid{grid-template-columns:1fr}}
+.mkcard{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l b" "t p";gap:2px 12px;align-items:center;background:var(--s2);box-shadow:var(--sh);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.mkl{grid-area:l;font-weight:700;font-size:17px}.mkcard b{grid-area:b;justify-self:end;font:900 22px/1.2 var(--font)}
+.mkp{grid-area:p;justify-self:end;font-size:14px;color:var(--muted)}.mkt{grid-area:t;font-size:14px;display:flex;align-items:center;gap:6px}.mkt .lt{margin:0;width:10px;height:10px}
 @keyframes vback{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
 @keyframes sdown{from{transform:translateY(-100%)}to{transform:none}}
 .note.skel{color:transparent;border-radius:12px;min-height:120px;background:linear-gradient(90deg,var(--s2) 0,#EFE3CF 40%,var(--s2) 80%);background-size:300% 100%;animation:shim 1.2s linear infinite}
@@ -637,6 +647,12 @@ body.onhome #v-home .homegrid a:nth-child(3){animation-delay:.27s}body.onhome #v
   <div class="links" id="ext"></div>
     </div>
   </div>
+</section>
+
+<section id="v-market" hidden>
+  <div class="crumb" role="navigation" aria-label="איפה אני"></div>
+  <div class="sectop"><a class="back" href="#home">חזרה</a><h2>מצב השוק</h2><span class="sp"></span></div>
+  <div id="mktbox"><p class="note">טוען…</p></div>
 </section>
 
 <section id="v-live" hidden>
@@ -1058,8 +1074,8 @@ function drawNow(){
   const at=new Date(Date.now()+k.mins*60000),tm=fmtT(at),hh=Math.floor(k.mins/60),mm=k.mins%60,dur=hh?`${hh} שעות ו- ${mm} דקות`:`${mm} דקות`;
   const clock=k.open?`נסגר בעוד ${dur}, ב- ${tm}.`:k.mins<1440?`נפתח בעוד ${dur}, ב- ${tm}.`:`נפתח ביום ${HDAY[il(at).getDay()]} ב- ${tm}.`;
   const A=agenda(k,at);window._tgt=Math.floor(Date.now()/60000)*60000+k.mins*60000;
-  el.innerHTML=`<div class="now"><div class="nowtop">${lt(k.open?'g':'n')}<b>${k.open?'השוק פתוח, נסגר בעוד':'השוק סגור, נפתח בעוד'}</b></div><div class="flip" id="flip" role="timer" aria-live="off"></div><p class="nowat">${k.open?'סגירה':'פתיחה'} ${k.mins<1440?'':`ביום ${HDAY[il(at).getDay()]} `}ב- ${tm}, שעון ישראל</p>
-   <div class="nownum"><div><b>${spy?`<a href="#" data-sym="SPY" class="numlink">${pct(spy.chg)}</a>`:'—'}</b><span>מדד <bdi>S&amp;P 500</bdi> ביום המסחר האחרון</span><span class="tr">${lt(spy?(spy.mom>=1?'g':spy.mom<=-1?'r':'y'):'n')}${spy?(spy.mom>=1?'מגמה עולה':spy.mom<=-1?'מגמה יורדת':'מגמה לא ברורה'):''}</span></div><div><b>${upP}%</b><span>${BR?`${BR.pos.toLocaleString('en-US')} מתוך ${BR.n.toLocaleString('en-US')} `:''}${tw('breadth','המניות בארה"ב במגמה עולה')}</span></div></div>
+  el.innerHTML=`<div class="now" data-href="#market"><div class="nowtop">${lt(k.open?'g':'n')}<b>${k.open?'השוק פתוח, נסגר בעוד':'השוק סגור, נפתח בעוד'}</b></div><div class="flip" id="flip" role="timer" aria-live="off"></div><p class="nowat">${k.open?'סגירה':'פתיחה'} ${k.mins<1440?'':`ביום ${HDAY[il(at).getDay()]} `}ב- ${tm}, שעון ישראל</p>
+   ${spy?`<a class="nowspy" href="#market"><span>S&amp;P 500</span><b class="${spy.chg>=0?'up':'dn'}">${spy.chg>=0?'▲':'▼'} ${pct(spy.chg)}</b><span>ביום המסחר האחרון</span></a>`:''}
    ${A.length?`<div class="agenda"><p class="aghead">הבא בתור</p>${A.map(r=>`<a class="agrow" href="${r.h}"${r.s?` data-sym="${esc(r.s)}"`:''}><span class="agt">${r.t}</span><span class="agw"><b>${r.w}</b>${r.d?`<small>${r.d}</small>`:''}</span></a>`).join('')}</div>`:''}${SCAN&&SCAN.updated?`<p class="nowupd">הנתונים עודכנו ב- ${ago(SCAN.updated)}</p>`:''}</div>`;
   tick(true);requestAnimationFrame(fitHome);
 }
@@ -1090,6 +1106,7 @@ function fitHome(){if(!document.body.classList.contains('onhome')||!matchMedia('
   const ag=document.querySelector('#mood .agenda');if(ag)ag.hidden=false;let i=rows.length-1;while(i>=0&&document.documentElement.scrollHeight>innerHeight+1){rows[i].hidden=true;i--}if(ag&&i<0)ag.hidden=true}
 addEventListener('resize',fitHome);
 document.addEventListener('click',e=>{const m=e.target.closest('#moreearn');if(m){const x=document.getElementById('earnall');x.hidden=!x.hidden;m.setAttribute('aria-expanded',String(!x.hidden));return}},true);
+document.addEventListener('click',e=>{if(e.target.closest('#mood a,#mood button'))return;const n=e.target.closest('#mood .now[data-href]');if(n)location.hash=n.dataset.href});
 document.addEventListener('click',e=>{const a=e.target.closest('#mood a[data-sym]');if(!a&&e.target.closest('#mood a.agrow'))return;if(!a)return;e.preventDefault();openStock(a.dataset.sym,'')});
 async function loadHome(){
   if(!SCAN){try{SCAN=await getJSON('data/scan.json')}catch(e){SCAN=null}}
@@ -1687,6 +1704,21 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-ins]
  pn.addEventListener('touchmove',e=>{if(y0==null)return;dy=Math.max(0,e.touches[0].clientY-y0);pn.style.transform=`translateY(${dy}px)`},{passive:true});
  pn.addEventListener('touchend',()=>{if(y0==null)return;y0=null;if(dy>pn.offsetHeight*.25)closeTS();else pn.style.transform=''});
  addEventListener('hashchange',()=>{if(!sh.hidden)closeTS()});}
+async function drawMarket(){const box=document.getElementById('mktbox');
+  if(!SCAN){try{SCAN=await getJSON('data/scan.json')}catch(e){SCAN=null}}
+  if(!SCAN||!SCAN.breadth){box.innerHTML='<p class="note">הנתונים נטענים.<br>נסה לרענן בעוד כמה דקות.</p>';return}
+  const b=SCAN.breadth,M=SCAN.market||[],tr=m=>m>=1?['g','מגמה עולה']:m<=-1?['r','מגמה יורדת']:['y','מגמה לא ברורה'];
+  const spy=M.find(x=>x.s==='SPY');
+  box.innerHTML=`<div class="mkgrid">${M.map(x=>{const t=tr(x.mom);return `<a href="#" class="mkcard" data-sym="${esc(x.s)}"><span class="mkl">${esc(x.label)}</span><b class="${x.chg>=0?'up':'dn'}">${x.chg>=0?'▲':'▼'} ${pct(x.chg)}</b><span class="mkp">${usd(x.p)}</span><span class="mkt">${lt(t[0])}${t[1]}</span></a>`}).join('')}</div>
+   <div class="panel"><h3>${tw('breadth','כמה מניות עולות')}</h3>
+    <table class="ma ft"><tbody>
+     <tr><td>במגמה עולה</td><td><b>${b.pos.toLocaleString('en-US')}</b> מתוך ${b.n.toLocaleString('en-US')}</td><td><bdi>${fx(b.pos/b.n*100,1)}%</bdi></td></tr>
+     <tr><td>במגמה יורדת</td><td><b>${b.neg.toLocaleString('en-US')}</b> מתוך ${b.n.toLocaleString('en-US')}</td><td><bdi>${fx(b.neg/b.n*100,1)}%</bdi></td></tr>
+     ${b.with200?`<tr><td>מעל ${tw('ma','ממוצע 200')}</td><td><b>${b.above200.toLocaleString('en-US')}</b> מתוך ${b.with200.toLocaleString('en-US')}</td><td><bdi>${fx(b.above200/b.with200*100,1)}%</bdi></td></tr>`:''}
+    </tbody></table>
+    <p class="hint">${b.pos/b.n>=.6?'רוב המניות עולות: שוק בריא.':b.pos/b.n<.4?'רוב המניות לא עולות: שוק חלש, וגם מניה טובה מתקשה לעלות בו.':'השוק חצוי: אין צד ששולט.'}</p></div>
+   ${spy?`<p class="hint" style="text-align:center">${spy.mom>=1?'המגמה הכללית של השוק עולה.':spy.mom<=-1?'המגמה הכללית של השוק יורדת, אז כדאי להיזהר עם קניות חדשות.':'המגמה הכללית של השוק לא ברורה.'}<br>הנתונים עודכנו ב- ${ago(SCAN.updated)}.</p>`:''}`}
+document.addEventListener('click',e=>{const a=e.target.closest('#mktbox a[data-sym]');if(!a)return;e.preventDefault();openStock(a.dataset.sym,'')});
 let BLS=null,ASK='';
 const CHAT='https://claude.ai/code/project/chan_01LQaWw6SYp4MFT5ko4AtGvd';
 function askText(s,o,f){
@@ -1889,7 +1921,7 @@ function drawLive(){
 /* breadcrumbs: where am I, every word clickable */
 const LPN={rules:'שלושה כללים',gloss:'מילון מושגים',flags:'דגלים אדומים',frac:'מניות חלקיות',find:'איך מוצאים מניות',setup:'"הייתי בה" או "זיהיתי סטאפ"',patterns:'תבניות בגרף'};
 function setCrumbs(v){
-  const H=['בית','#home'],C={top:[H,['6 מניות לבדיקה היום']],picks:[H,['כל ההזדמנויות']],live:[H,['כלים חיים']],learn:[H,['למידה']],
+  const H=['בית','#home'],C={market:[H,['מצב השוק']],top:[H,['6 מניות לבדיקה היום']],picks:[H,['כל ההזדמנויות']],live:[H,['כלים חיים']],learn:[H,['למידה']],
     tool:[H,['כלים חיים','#live'],[(LIVE.find(x=>x[0]===live)||['',''])[1]]],lpart:[H,['למידה','#learn'],[LPN[lpart]||'']],
     stock:[H,...(stFrom==='top'?[['6 מניות לבדיקה היום','#top']]:stFrom==='picks'?[['כל ההזדמנויות','#picks']]:[]),[sym]]}[v];
   const el=document.querySelector(`#v-${v} .crumb`);if(!el||!C)return;
@@ -1898,7 +1930,7 @@ function setCrumbs(v){
 }
 let lpart='rules';
 /* app shell: title, back to the level above, active tab, direction of the slide */
-const DEPTH={home:0,top:1,picks:1,live:1,learn:1,stock:2,tool:2,lpart:2};let lastV='';
+const DEPTH={market:1,home:0,top:1,picks:1,live:1,learn:1,stock:2,tool:2,lpart:2};let lastV='';
 function shell(v){
   const sh0=document.getElementById('sheet');if(sh0)sh0.hidden=true;
   const crumbs=[...document.querySelectorAll(`#v-${v} .crumb a`)];
@@ -1925,7 +1957,7 @@ function shell(v){
 
 /* routing: draw each heavy widget only when its view opens */
 const drawn={};
-const views={home:loadHome,top:loadHome,more:()=>{},picks:loadPicks,stock:drawStock,live:()=>{},tool:drawLive,learn:()=>{},lpart:()=>{}};
+const views={market:drawMarket,home:loadHome,top:loadHome,more:()=>{},picks:loadPicks,stock:drawStock,live:()=>{},tool:drawLive,learn:()=>{},lpart:()=>{}};
 const OLD={scan:'tool-scan',heatmap:'tool-heat',calendar:'tool-cal',movers:'tool-heat'};
 const NAVOF={};
 const LORD=['rules','gloss','flags','frac','find','patterns','setup'];
