@@ -25,7 +25,9 @@ push_hist(){  # price history for the charts: one orphan commit, force-pushed, s
     && git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" hist ) || echo "hist push failed"
 }
 full(){ python scanner/fund.py || true; python scanner/finn.py || true; }
-scan(){ python scanner/scan.py || echo "scan failed"; }
+scan(){ python scanner/scan.py || echo "scan failed"; track; }
+# paper tracking of the picks and the 20 weakest stocks: start from the newest copy on main, then add this scan
+track(){ git fetch -q origin main && git show origin/main:data/track.json > /tmp/track.json 2>/dev/null && mv /tmp/track.json data/track.json; timeout 300 node scanner/track.js . || echo "track failed"; }
 
 if [ "${EVENT}" = "workflow_dispatch" ] && ! inwin; then
   scan; [ "${FULL:-false}" = "true" ] && full; push; exit 0

@@ -29,6 +29,12 @@ jobs:
         with: { python-version: "3.12" }
       - if: steps.gate.outputs.go == '1'
         run: pip install -q yfinance pandas numpy requests
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.go == '1'
+        with: { node-version: "20" }
+      - name: browser for paper tracking
+        if: steps.gate.outputs.go == '1'
+        run: npm i --no-save --no-package-lock playwright@1 && npx playwright install --with-deps chromium || echo "no browser, tracking skipped"
       - name: live loop
         if: steps.gate.outputs.go == '1'
         run: bash scanner/live.sh

@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-17-0520">
+<meta name="build" content="2026-12-17-0600">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>שוק ההון שלי</title>
 <link rel="manifest" href="manifest.json">
@@ -521,7 +521,9 @@ body.onhome #v-home .homegrid a:nth-child(3){animation-delay:.27s}body.onhome #v
 .agenda{margin-top:16px;border-top:1px solid var(--line);padding-top:8px;text-align:start}
 .aghead{font-size:15px;font-weight:700;color:var(--muted);margin:0 0 4px;text-align:center}
 .agrow{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:12px;padding:8px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
-.agrow:last-child{border-bottom:0}.agt small{display:block;font-size:12px;font-weight:500;white-space:nowrap;color:var(--muted)}.agenda[hidden]{display:none}
+.agrow:last-child{border-bottom:0}.rrline{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.rrline>div{background:var(--bg);border-radius:12px;padding:10px 6px;text-align:center}.rrline b{display:block;font-size:20px}.rrline span{font-size:12px;color:var(--muted)}.rrline .g b{color:#087D38}.rrline .y b{color:#A45B00}table.setup .copy{min-height:36px;padding:4px 12px;font:700 15px/1 var(--font);direction:ltr}
+.trkn{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.trkn>*{flex:1 1 40%;background:var(--bg);border:0;border-radius:12px;padding:10px 6px;text-align:center;font:inherit;color:var(--ink);text-decoration:none}.trkn b{display:block;font-size:18px}.trkn span{font-size:12px;color:var(--muted)}.trkn button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #1D2742}.trkn .dn,.sht .dn{color:#C52238}.trkn .up,.sht .up{color:#087D38}.shw{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.shw h4{margin:0 0 4px;font-size:16px}.trkt tr,.sht tr{cursor:pointer}
+.agt small{display:block;font-size:12px;font-weight:500;white-space:nowrap;color:var(--muted)}.agenda[hidden]{display:none}
 @media(max-width:700px){#mood .nowtop b{font-size:18px}#mood .nownum>div{padding:8px 10px}#mood .nownum b{font-size:22px}.nowat{margin-bottom:10px;font-size:13px}.agenda{margin-top:10px;padding-top:4px}.aghead{font-size:13px}.agrow{padding:6px 4px}#mood .nowupd{font-size:11px;margin-top:4px}}.agrow[hidden]{display:none}
 .agt{font:900 16px/1.2 var(--font);color:var(--acc);text-align:center;direction:ltr}
 .agw b{display:block;font-size:16px;line-height:1.3}.agw small{display:block;font-size:13px;color:var(--muted);line-height:1.3}
@@ -615,6 +617,7 @@ body.onhome #v-home .homegrid a:nth-child(3){animation-delay:.27s}body.onhome #v
   <div class="chips price" id="pr2"></div><p class="hint" style="text-align:center;margin:-8px 0 var(--s3)">מחיר גבוה למניה לא אומר שהיא יקרה.<br>ב- IBKR אפשר לקנות חלק ממניה, למשל ב- 50 דולר.<br><a href="#learn-frac">איך זה עובד</a></p>
   <div class="top5" id="top5"><div class="pick sk"></div><div class="pick sk"></div><div class="pick sk"></div><div class="pick sk"></div><div class="pick sk"></div><div class="pick sk"></div></div>
   <p class="tfoot">זו רשימה לבדיקה, לא המלצה לקנות.<br><a href="#learn-frac">מחיר גבוה למניה לא אומר שהיא יקרה</a></p>
+  <div id="trk"></div>
   <details class="how"><summary>איך בחרנו?</summary>
     <p>כל חצי שעה המערכת עוברת על כ- 4,100 מניות בארה"ב.<br>נשארות רק חברות גדולות (שווי מעל 2 מיליארד דולר, מחיר מעל 10 דולר).<br>המחיר צריך להיות מעל הממוצעים של 50, 150 ו- 200 יום, וממוצע 200 צריך לעלות.<br>המניה צריכה להיות עד 15% מתחת לשיא של השנה, וחזקה יותר מ- 80% מהמניות בשנה האחרונה.<br>העסק צריך לצמוח ולהרוויח (או לייצר מזומן).<br>מניות מסוכנות ומניות שעלו מהר מדי (RSI מעל 80) יוצאות.<br>מכל אלה מוצגות כאן רק מניות שקיבלו "כן" בשורה התחתונה, הכי חזקות קודם, עד 6.<br>לכן המספר משתנה מיום ליום.<br>ביום שאף מניה לא קיבלה "כן", הרשימה ריקה.</p>
   </details>
@@ -634,6 +637,7 @@ body.onhome #v-home .homegrid a:nth-child(3){animation-delay:.27s}body.onhome #v
   <p class="lead" id="bkdesc"></p>
   <form class="look" id="oppform" role="search"><input id="oppq" dir="rtl" aria-label="חיפוש מניה ברשימה" placeholder="חיפוש לפי סימול או שם, למשל &#x2066;PANW&#x2069;" autocomplete="off" spellcheck="false"></form>
   <div id="cards"><p class="note">טוען את תוצאות הסריקה…</p></div>
+  <div id="shorttest"></div>
   <p class="note" id="upd"></p>
 </section>
 
@@ -1090,6 +1094,7 @@ const pct=(v,d=1)=>`<bdi dir="ltr">${v>=0?'+':''}${fx(v,d)}%</bdi>`;
 const fx=(n,d=2)=>n==null?'—':Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const momCls=m=>m>=1?'b-ok':m<=-1?'b-red':'b-amb';
 const riskCls=r=>r>=3?'b-red':r==2?'b-amb':'b-ok';
+function trackState(){return{SCAN,ALL,STAT}}
 let TOPS=[],TOPT="מניות לבדיקה היום",SCAN=null,ALL=null,bk=store.get('bk','all'),oppq='';const STAT={};
 async function getJSON(u){const r=await fetch(u+'?t='+Date.now());if(!r.ok)throw new Error(r.status);return r.json()}
 const P2=n=>String(n).padStart(2,'0');
@@ -1177,8 +1182,49 @@ async function loadHome(){
     const c=YES[k]?'g':'y';
     return `<button type="button" class="pick" data-go="${esc(x.s)}">${lt(c)}<span class="pv ${c}">${YES[k]?'כן':'לבדוק'}</span><span class="pc ${x.chg>=0?'up':'dn'}">${x.chg!=null?`${x.chg>=0?'▲':'▼'} ${pct(x.chg)}`:''}</span><span class="ps">${esc(x.s)}</span><span class="pq"><bdi>${usd(x.p)}</bdi></span><span class="pn">${esc(shortName(x.name))}</span><span class="pp">מחיר היום: <bdi>${usd(x.p)}</bdi></span>${(()=>{const r=indOf(FS[k]&&FS[k].industry,(FS[k]&&FS[k].sector)||x.sector);return r?`<span class="pt"><b>${r[0]}:</b> ${r[1].split('<br>')[0]}</span>`:''})()}<span class="pw">${pickWhy(x,FS[k]).map(t=>`<span>${t}</span>`).join('')}</span><span class="pgo">להסבר המלא ←</span></button>`}).join('')
     :(pr?'<p class="note">היום אף מניה בטווח המחיר הזה לא קיבלה "כן".<br>נסה טווח אחר, או "הכול".</p>':'<p class="note">היום אף מניה לא קיבלה "כן".<br>זה תקין: עדיף ריק מאשר מניה גרועה.</p>');
-  document.getElementById('updpill').textContent='עודכן '+ago(SCAN.updated);
+  document.getElementById('updpill').textContent='עודכן '+ago(SCAN.updated);drawTrk();
 }
+
+/* paper tracking (data/track.json, written by scanner/track.js after every scan) */
+let TRK=null;const HOL=['2026-12-25','2027-01-01','2027-01-18','2027-02-15','2027-03-26','2027-05-31','2027-06-18','2027-07-05','2027-09-06','2027-11-25','2027-12-24'];
+function tdAfter(d,n){let x=new Date(d+'T12:00:00Z');while(n>0){x=new Date(x.getTime()+864e5);const w=x.getUTCDay(),k=x.toISOString().slice(0,10);if(w&&w<6&&!HOL.includes(k))n--}return x.toISOString().slice(0,10)}
+async function getTrk(){if(TRK)return TRK;try{TRK=await getJSON('data/track.json')}catch(e){TRK=null}return TRK}
+const dm=d=>`${d.slice(8,10)}/${d.slice(5,7)}`;
+const sg=v=>`${v>=0?'+':'−'}${fx(Math.abs(v),1)}%`;
+function pickOutcomes(T){const PX=Object.keys(T.px).sort(),R=[];
+  for(const d of Object.keys(T.days).sort())for(const x of T.days[d].picks){const L=PX.filter(k=>k>d).slice(0,5);let k0='open',at=null,c=x.p;
+    for(const k of L){const v=T.px[k].c[x.s];if(v==null)continue;c=v;if(v<=x.st){k0='stop';at=k;break}if(v>=x.t){k0='target';at=k;break}}
+    if(k0==='open'&&L.length>=5)k0='done';R.push({d,...x,k:k0,at,c,n:L.length,chg:(c/x.p-1)*100})}
+  return R.reverse()}
+async function drawTrk(){const el=document.getElementById('trk');if(!el)return;const T=await getTrk();if(!T||!T.days){el.innerHTML='';return}
+  const R=pickOutcomes(T).filter(x=>x.n>0);if(!R.length){el.innerHTML='';return}
+  const G={target:R.filter(x=>x.k==='target'),stop:R.filter(x=>x.k==='stop'),done:R.filter(x=>x.k==='done'),open:R.filter(x=>x.k==='open')};
+  const lab={target:['הגיעו ליעד','g'],stop:['נגעו בסטופ','r'],done:['5 ימים בלי סטופ ויעד','y'],open:['עוד במעקב','n']};
+  const first=Object.keys(T.days).sort()[0];
+  el.innerHTML=`<h3 class="gap">מה קרה לסטאפים של הימים הקודמים</h3><div class="panel trk">
+   <p class="hint" style="margin-top:0">כל מניה שהופיעה כאן נבדקת 5 ימי מסחר: מה הגיע קודם, הסטופ או היעד.<br>לפי מחיר הסגירה של כל יום, מאז ${ymd(first)}.<br>לחיצה על מספר פותחת את המניות.</p>
+   <div class="trkn">${Object.entries(G).filter(([,v])=>v.length).map(([k,v])=>`<button type="button" class="lnk" data-tk="${k}" aria-pressed="false"><b>${v.length}</b><span>${lt(lab[k][1])}${lab[k][0]}</span></button>`).join('')}</div>
+   <div class="instab" hidden><table class="ma trkt"><thead><tr><th>מניה</th><th>מחיר אז</th><th>סטופ<br>יעד</th><th>מה קרה</th></tr></thead><tbody>${R.map(x=>`<tr data-go="${esc(x.s)}" data-st="${x.k}" hidden><td><b>${esc(x.s)}</b><div class="hint">${dm(x.d)}</div></td><td class="n">${usd(x.p)}</td><td class="n">${usd(x.st)}<div class="hint">${usd(x.t)}</div></td><td>${x.k==='target'?`${lt('g')}יעד ב- ${dm(x.at)}`:x.k==='stop'?`${lt('r')}סטופ ב- ${dm(x.at)}`:x.k==='done'?`${lt('y')}5 ימים עברו`:`יום ${x.n} מתוך 5`}<div class="hint"><bdi>${usd(x.c)} (${sg(x.chg)})</bdi></div></td></tr>`).join('')}</tbody></table></div>
+   <p class="hint">זה מעקב על הנייר, בלי כסף אמיתי.<br>הוא בודק אם הסטאפים עובדים, לא ממליץ.</p></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tk]');if(b){const on=b.getAttribute('aria-pressed')==='true';const box=b.closest('.shw,.trk');box.querySelectorAll('[data-tk]').forEach(x=>x.setAttribute('aria-pressed','false'));if(!on)b.setAttribute('aria-pressed','true');
+  box.querySelectorAll('tbody tr').forEach(r=>r.hidden=on||r.dataset.st!==b.dataset.tk);box.querySelectorAll('table').forEach(t=>t.closest('.instab').hidden=on);return}
+  const t=e.target.closest('.trkt tr[data-go],.sht tr[data-go]');if(t)openStock(t.dataset.go,'')});
+async function drawShort(){const el=document.getElementById('shorttest');if(!el)return;const T=await getTrk();if(!T||!T.days){el.innerHTML='';return}
+  const PX=Object.keys(T.px).sort(),D=Object.keys(T.days).sort(),first=D[0],last=PX[PX.length-1];
+  const win=n=>{const rows=[],sp=[];for(const d of D){const L=PX.filter(k=>k>d);if(L.length<n)continue;const k=L[n-1],r=T.days[d];
+      sp.push((T.px[k].spy/r.spy-1)*100);for(const x of r.no){const v=T.px[k].c[x.s];if(v!=null)rows.push({d,s:x.s,p:x.p,c:v,chg:(v/x.p-1)*100})}}
+    return{rows,spy:sp.length?sp.reduce((a,b)=>a+b,0)/sp.length:null}};
+  const r0=T.days[first],now=last&&last>first?r0.no.map(x=>{const v=T.px[last].c[x.s];return v==null?null:{d:first,s:x.s,p:x.p,c:v,chg:(v/x.p-1)*100}}).filter(Boolean):[];
+  const spNow=last&&last>first?(T.px[last].spy/r0.spy-1)*100:null;
+  const blk=(title,rows,spy,when)=>{if(!rows.length)return `<div class="shw"><h4>${title}</h4><p class="hint" style="margin:0">תוצאה ראשונה ב- ${ymd(when)}.</p></div>`;
+    const dn=rows.filter(x=>x.chg<0),avg=rows.reduce((a,x)=>a+x.chg,0)/rows.length;
+    return `<div class="shw"><h4>${title}</h4><div class="trkn"><button type="button" class="lnk" data-tk="dn" aria-pressed="false"><b>${dn.length} מתוך ${rows.length}</b><span>ירדו</span></button><button type="button" class="lnk" data-tk="up" aria-pressed="false"><b>${rows.length-dn.length} מתוך ${rows.length}</b><span>עלו</span></button><div><b class="${avg<0?'dn':'up'}"><bdi>${sg(avg)}</bdi></b><span>שינוי ממוצע</span></div><div><b><bdi>${spy==null?'—':sg(spy)}</bdi></b><span><bdi>S&amp;P 500</bdi> באותה תקופה</span></div></div>
+     <div class="instab" hidden><table class="ma sht"><thead><tr><th>מניה</th><th>מחיר אז</th><th>מחיר אחרי</th><th>שינוי</th></tr></thead><tbody>${rows.sort((a,b)=>a.chg-b.chg).map(x=>`<tr data-go="${esc(x.s)}" data-st="${x.chg<0?'dn':'up'}" hidden><td><b>${esc(x.s)}</b><div class="hint">מ- ${dm(x.d)}</div></td><td class="n">${usd(x.p)}</td><td class="n">${usd(x.c)}</td><td class="n ${x.chg<0?'dn':'up'}"><bdi>${x.chg>=0?'▲ ':'▼ '}${sg(x.chg)}</bdi></td></tr>`).join('')}</tbody></table></div></div>`};
+  const w5=win(5),w20=win(20);
+  el.innerHTML=`<h3 class="gap">מבחן שורט על הנייר</h3><div class="panel trk"><p class="hint" style="margin-top:0">בכל יום נרשמות 20 המניות הכי חלשות: חברות גדולות שהמחיר שלהן מתחת לכל ארבעת הממוצעים.<br>בודקים אם הן באמת ממשיכות לרדת, אחרי 5 ואחרי 20 ימי מסחר.<br>אין כאן שורט אמיתי ואין כסף.<br>לחיצה על מספר פותחת את המניות.</p>
+   ${now.length?blk(`בינתיים: מאז ${ymd(first)}`,now,spNow,''):''}
+   ${blk('אחרי 5 ימי מסחר',w5.rows,w5.spy,tdAfter(first,5))}
+   ${blk('אחרי 20 ימי מסחר',w20.rows,w20.spy,tdAfter(first,20))}</div>`}
 async function loadPicks(){
   if(!SCAN){try{SCAN=await getJSON('data/scan.json')}catch(e){SCAN=null}}
   if(!SCAN||!SCAN.buckets||!SCAN.buckets.length){document.getElementById('cards').innerHTML='<p class="note">הסריקה הראשונה רצה עכשיו.<br>נסה לרענן בעוד כמה דקות.</p>';return}
@@ -1186,7 +1232,7 @@ async function loadPicks(){
   const mk=M.map(x=>`<div class="stat"><b><bdi>${x.chg>=0?'+':''}${fx(x.chg,1)}%</bdi></b><span>${esc(x.label)}</span><small><span class="lt ${x.mom>=1?'g':x.mom<=-1?'r':'y'}"></span>${x.mom>=1?'מגמה עולה':x.mom<=-1?'מגמה יורדת':'מגמה לא ברורה'}</small></div>`).join('');
   document.getElementById('updpill').textContent='עודכן '+ago(SCAN.updated);
   document.getElementById('upd').innerHTML='עודכן לאחרונה: '+esc(ago(SCAN.updated))+' (שעון ישראל).<br>מתעדכן אוטומטית כל חצי שעה בזמן המסחר.';
-  drawBucket();
+  drawBucket();drawShort();
 }
 const PR=[[0,1e9,'הכול'],[0,50],[50,100],[100,150],[150,200],[200,250],[250,300],[300,350],[350,400],[400,450],[450,500],[500,1e9,'500+']];
 let pr=Number(store.get('pr','0'))||0;
@@ -1364,14 +1410,44 @@ function detectPattern(c,o){
 }
 const PATN={'breakout':['פריצה','Breakout'],'cup-handle':['ספל וידית','Cup and Handle'],'flag':['דגל: מנוחה אחרי עלייה','Flag'],'double-bottom':['תחתית כפולה','Double Bottom'],'pullback':['חזרה לבדיקה','Pullback'],'double-top':['פסגה כפולה','Double Top']};
 let PATS=null;
-function fillPatLine(){const el=document.getElementById('patline');if(!el||!PATS||PATS.s!==sym.replace(/[^A-Z0-9.\-]/g,''))return;
-  const m=PATS.m,w=PATS.w;el.hidden=false;
-  el.innerHTML=`<b>התבנית בגרף:</b> ${m?`${PATN[m.k][0]}.<br>כניסה ${usd(m.entry)}, סטופ ${usd(m.stop)}, יעד ${usd(m.target)}.`:'אין תבנית ברורה עכשיו.'}${w?`<br>${lt('r')}שים לב: פסגה כפולה ליד ${usd(w.top)}.`:''}<br><button type="button" class="go" data-open="lv">לגרף ולהסבר</button>`}
+let SETO=null;
+/* setup = entry, stop and target for one stock: from the chart pattern when there is one, otherwise from support and resistance */
+function setupOf(o,c){
+  const p=o.p,R2=v=>Math.round(v*100)/100;let e,st,t,src,tsrc;
+  const m=c&&c.length>=130?detectPattern(c,o).main:null;
+  if(m&&m.stop<Math.min(p,m.entry)&&m.target>Math.max(p,m.entry)&&(m.entry-m.stop)/m.entry<=.12){e=m.entry;st=m.stop;t=m.target;src=m.k;tsrc='pat'}
+  else{const sup=(o.sup||[]).map(x=>x[0]).filter(v=>v<p*.995).sort((a,b)=>b-a)[0];
+    const res=(o.res||[]).map(x=>x[0]).filter(v=>v>p*1.02).sort((a,b)=>a-b)[0];
+    e=p;if(sup){st=sup*.99;src='sup'}else if(o.ma50&&o.ma50<p){st=o.ma50*.97;src='ma50'}else{st=p*.93;src='pct'}
+    if(res){t=res;tsrc='res'}else if(o.hi&&o.hi>p*1.02){t=o.hi;tsrc='hi'}else{t=e+2*(e-st);tsrc='2r'}}
+  e=R2(e);st=R2(st);t=R2(t);
+  return{e,st,t,src,tsrc,risk:(e-st)/e*100,pot:(t-e)/e*100,rr:(t-e)/(e-st)}}
+function setupHtml(o,S){
+  const p=o.p,dp=v=>`${v>=p?'+':'−'}${fx(Math.abs((v/p-1)*100),1)}%`;
+  const why={breakout:`לפי תבנית ${PATN.breakout[0]}`,'cup-handle':`לפי תבנית ${PATN['cup-handle'][0]}`,flag:`לפי תבנית ${PATN.flag[0]}`,'double-bottom':`לפי תבנית ${PATN['double-bottom'][0]}`,pullback:`לפי תבנית ${PATN.pullback[0]}`,
+    sup:'לפי התמיכה הקרובה',ma50:'לפי ממוצע 50',pct:'אין תמיכה ברורה, אז 7% מתחת למחיר'}[S.src];
+  const stH={sup:'1% מתחת לתמיכה הקרובה',ma50:'3% מתחת לממוצע 50',pct:'7% מתחת למחיר'}[S.src]||'כאן התבנית נכשלת';
+  const tH={res:'ההתנגדות הקרובה',hi:'השיא של השנה',pat:'לפי גובה התבנית','2r':'פי 2 מהמרחק לסטופ'}[S.tsrc];
+  const eH=S.e===p?'בערך המחיר של היום':S.e>p?'רק אם המחיר עובר את הקו':'מתחת למחיר של היום';
+  const ok=S.rr>=2;
+  return `<h3 style="margin:0 0 8px">סטאפ: כניסה, סטופ ויעד</h3><p class="hint" style="margin:0 0 10px">${why}.</p>
+  <table class="ma mat setup"><tbody><tr class="now"><td class="l">המחיר היום</td><td class="n">${usd(p)}</td><td></td></tr>
+  <tr><td class="l"><span class="sw" style="background:#1D2742"></span>כניסה<div class="hint">${eH}</div></td><td class="n">${usd(S.e)}</td><td><bdi>${S.e===p?'':dp(S.e)}</bdi></td></tr>
+  <tr><td class="l"><span class="sw" style="background:#C52238"></span>סטופ<div class="hint">${stH}</div></td><td class="n"><button class="copy" type="button" data-c="${fx(S.st).replace(/,/g,'')}">${fx(S.st).replace(/,/g,'')}</button></td><td><bdi>${dp(S.st)}</bdi></td></tr>
+  <tr><td class="l"><span class="sw" style="background:#087D38"></span>יעד<div class="hint">${tH}</div></td><td class="n">${usd(S.t)}</td><td><bdi>${dp(S.t)}</bdi></td></tr></tbody></table>
+  <div class="rrline"><div><b><bdi>${fx(S.risk,1)}%</bdi></b><span>סיכון עד הסטופ</span></div><div><b><bdi>${fx(S.pot,1)}%</bdi></b><span>פוטנציאל עד היעד</span></div><div class="${ok?'g':'y'}"><b>1 ל- ${fx(S.rr,1)}</b><span>יחס סיכון לסיכוי</span></div></div>
+  <p class="${ok?'hint':'hot'}" style="margin:10px 0 0">${ok?`${lt('g')}על כל דולר שאתה מסכן, הפוטנציאל הוא ${fx(S.rr,1)} דולר.`:`${lt('y')}<span>הפוטנציאל קטן מפי 2 מהסיכון.<br>על כל דולר שאתה מסכן, הפוטנציאל הוא רק ${fx(S.rr,1)} דולר.</span>`}</p>
+  <p class="hint" style="margin-top:10px">לחיצה על מספר הסטופ מעתיקה אותו, כדי להגדיר סטופ לוס או התראה ב- IBKR.<br><button type="button" class="go" data-open="lv">איך מגדירים התראה</button><br>זה סיכום של הנתונים, לא המלצה.<br>ההחלטה שלך.</p>`}
+function fillPatLine(){const el=document.getElementById('patline');if(!el||!SETO)return;
+  const s0=sym.replace(/[^A-Z0-9.\-]/g,'');const c=PATS&&PATS.s===s0?PATS.c:null;
+  const S=setupOf(SETO,c);el.hidden=false;el.innerHTML=setupHtml(SETO,S);
+  const w=PATS&&PATS.s===s0?PATS.w:null;if(w)el.insertAdjacentHTML('beforeend',`<p class="hot" style="margin-top:10px">${lt('r')}<span>שים לב: פסגה כפולה ליד ${usd(w.top)}.<br><button type="button" class="go" data-open="lv">לגרף ולהסבר</button></span></p>`);
+  const ul=document.getElementById('setalerts');if(ul)ul.innerHTML=[['סטופ מהסטאפ',S.st,'אם המחיר יורד לכאן, הרעיון נכשל'],['יעד מהסטאפ',S.t,'כאן אפשר לשקול לממש רווח']].map(([l,v,h])=>`<li><div><b>${l}</b><div class="hint">${h}</div></div><button class="copy" type="button" data-c="${fx(v).replace(/,/g,'')}">${fx(v).replace(/,/g,'')}</button></li>`).join('')}
 async function drawPattern(s,o){
   const box=document.getElementById('patbox');if(!box)return;
   const h=await getHist(s);if(sym.replace(/[^A-Z0-9.\-]/g,'')!==s)return;
-  if(!h||!h.c||h.c.length<130){box.innerHTML='<p class="note">אין מספיק היסטוריה כדי לחפש תבנית.</p>';return}
-  const c=h.c,p=c[c.length-1],r=detectPattern(c,o),m=r.main,w=r.warn;PATS={s,m,w};fillPatLine();
+  if(!h||!h.c||h.c.length<130){box.innerHTML='<p class="note">אין מספיק היסטוריה כדי לחפש תבנית.</p>';fillPatLine();return}
+  const c=h.c,p=c[c.length-1],r=detectPattern(c,o),m=r.main,w=r.warn;PATS={s,m,w,c};fillPatLine();
   const nm=k=>`<a href="#term-${k}" class="go">${PATN[k][0]}</a> <bdi class="hint">(${PATN[k][1]})</bdi>`;
   const dp=v=>`${v>=p?'גבוה':'נמוך'} ב- ${pcs((v/p-1)*100)}`;
   let h1='',txt='',tbl='',L=[];
@@ -1500,6 +1576,7 @@ function techEx(o){
 }
 const HIST='https://raw.githubusercontent.com/tomersharaffi-dot/market-portal/hist/h/';
 const HC={};
+function trackHist(s){return getHist(s)}
 async function getHist(s){if(HC[s])return HC[s];let h=null;try{const r=await fetch(HIST+encodeURIComponent(s)+'.json',{cache:'no-cache'});if(r.ok)h=await r.json()}catch(e){}if(h)HC[s]=h;return h}
 function maTable(o){
   const mi=maInfo(o);
@@ -1567,7 +1644,7 @@ async function renderMine(s){CO_MCAP='';SCAN_NOTE='';
   if(ALL.none||!ALL.cols||!ALL.cols.length){el.innerHTML='<div class="warn"><b>הסריקה הראשונה עדיין רצה.</b> בעוד כמה דקות יופיעו כאן הממוצעים, המומנטום והרמזור.<br>הגרפים למטה כבר עובדים.</div>';ALL=null;document.getElementById('sumbox').innerHTML='';document.getElementById('fundbox').innerHTML='';return}
   const r=ALL.d&&ALL.d[s];
   if(!r){el.innerHTML=`<div class="warn"><b>${esc(s)} לא נמצאת בסריקה שלנו.</b> הסריקה כוללת מניות אמריקאיות מעל דולר ושווי שוק מעל 100 מיליון.<br>אם המניה קטנה מזה, היא בסיכון גבוה מאוד.<br>הגרפים למטה עדיין עובדים.</div>`;renderFund(s,null);return}
-  const o={};ALL.cols.forEach((c,i)=>o[c]=r[i]);
+  const o={};ALL.cols.forEach((c,i)=>o[c]=r[i]);SETO=o;
   const momL={2:'חיובי חזק',1:'חיובי',0:'מעורב','-1':'שלילי','-2':'שלילי חזק'}[o.mom];
   const momTxt={2:'המחיר מעל כל הממוצעים, והם מסודרים מהקצר לארוך.<br>זו המגמה העולה הכי ברורה.',1:'המחיר מעל ממוצע 50 וממוצע 200.<br>המגמה למעלה.',0:'תמונה לא ברורה: מעל חלק מהממוצעים ומתחת לאחרים.','-1':'המחיר מתחת לממוצע 50 ולממוצע 200.<br>המגמה למטה.','-2':'מתחת לכל הממוצעים.<br>מגמה יורדת ברורה, לא להיכנס "כי זול".'}[o.mom];
   const rows=[['ממוצע 50','ma50','המגמה בחודשיים וחצי האחרונים'],['ממוצע 100','ma100','כחמישה חודשים'],['ממוצע 150','ma150','כשבעה חודשים'],['ממוצע 200','ma200','המגמה השנתית.<br>הקו הכי חשוב']].map(([l,k,h])=>{
@@ -1596,7 +1673,7 @@ async function renderMine(s){CO_MCAP='';SCAN_NOTE='';
     <h3 class="gap">התראה בטלפון כשהמחיר מגיע לרמה</h3>
     <div class="panel"><ol class="steps"><li><span>לחץ על המספר שבחרת למטה.<br>הוא מועתק.</span></li><li><span>לחץ "פתח את IBKR".<br>באפליקציה: תפריט ☰ ← Alerts ← Create Alert.</span></li><li><span>לחץ + ← Price ← חפש <bdi>${esc(s)}</bdi> ← הדבק את המספר ← Done ← Done.</span></li></ol>
     <a class="ibk" href="https://www.interactivebrokers.com/sso/ibkr-mobile-launch" target="_blank" rel="noopener">פתח את IBKR</a>
-    <ul class="alerts">${lv.map(([l,v,h])=>`<li><div><b>${l}</b><div class="hint">${h}</div></div><button class="copy" type="button" data-c="${fx(v).replace(/,/g,'')}">${fx(v).replace(/,/g,'')}</button></li>`).join('')}</ul>
+    <ul class="alerts" id="setalerts"></ul><ul class="alerts">${lv.map(([l,v,h])=>`<li><div><b>${l}</b><div class="hint">${h}</div></div><button class="copy" type="button" data-c="${fx(v).replace(/,/g,'')}">${fx(v).replace(/,/g,'')}</button></li>`).join('')}</ul>
     <p class="hint">המחיר היום: ${usd(o.p)}.<br>הפורטל רק מציג את הרמות.<br>את ההתראה אתה מגדיר בעצמך באפליקציה.</p></div>`);
   drawSRChart(s,o);drawPattern(s,o);
   CO_MCAP=K.mcap||'';
