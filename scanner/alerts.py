@@ -27,8 +27,10 @@ SITE = "https://tomersharaffi-dot.github.io/market-portal/"
 LOG = "data/alerts.json"
 MEGA = ["NVDA", "AMD", "AVGO", "MSFT", "AMZN", "GOOGL", "META", "AAPL", "TSM", "ASML"]
 MKT = ["SPY", "QQQ"]
+NAMES = {"NVDA": "Nvidia", "AMD": "AMD", "AVGO": "Broadcom", "MSFT": "Microsoft", "AMZN": "Amazon", "GOOGL": "Google", "GOOG": "Google", "META": "Meta", "AAPL": "Apple", "TSM": "TSMC", "ASML": "ASML"}
 WHO = {"d": "דוד אריאל", "b": "ברוך אקילוב", "s": "שילה כהן"}
 CAP = 8
+KINDS = ("pre", "move", "lvl", "mkt")
 START = time.time()
 RUN_LIMIT = 5 * 3600 + 40 * 60
 
@@ -143,8 +145,10 @@ def headline(s):
     try:
         r = requests.get("https://finnhub.io/api/v1/company-news", params={"symbol": s, "from": d0.isoformat(), "to": d1.isoformat(), "token": FKEY}, timeout=15)
         if r.ok and r.json():
-            n = max(r.json(), key=lambda x: x.get("datetime", 0))
-            return (n.get("headline") or "").strip()
+            nm = (NAMES.get(s) or "").split(" ")[0].strip(",.").lower()
+            keys = [s.lower()] + ([nm] if len(nm) >= 3 else [])
+            ok = [n for n in r.json() if any(k in (n.get("headline") or "").lower() for k in keys)]
+            if ok: return max(ok, key=lambda x: x.get("datetime", 0))["headline"].strip()
     except Exception:
         pass
     return ""
@@ -207,7 +211,7 @@ class Day:
         xs = [a for a in self.d["a"] if a["k"] == key]
         return xs[-1] if xs else None
     def sent_count(self):
-        return sum(1 for a in self.d["a"] if a["k"].split(":")[0] in ("pre", "move", "lvl", "mkt") and not a.get("held"))
+        return sum(1 for a in self.d["a"] if a["k"].split(":")[0] in KINDS and not a.get("held"))
     def add(self, key, s, title, body, p, ch, prio=4, tags=None):
         held = self.sent_count() >= CAP
         if not held:
@@ -216,26 +220,34 @@ class Day:
         save_log(self.log)
 
 def check_moves(day, px, base, pre):
+    """raw move >= max(4%, k x normal) AND beyond the market (QQQ) by >= max(2%, 1 x normal).
+    Strongest first, so the cap never holds back the big one."""
+    def chg(s):
+        b = base.get(s); p = px.get(s)
+        return (p / b["pc"] - 1) * 100 if b and p else None
+    mk = chg("QQQ") or 0.0
+    for s in MKT:
+        c = chg(s)
+        if c is not None and abs(c) >= 2 and not day.last("mkt"):
+            lab = "S&P 500" if s == "SPY" else "נאסד\"ק 100"
+            day.add("mkt", s, f"השוק: {lab} {pct(c)}", f"{s} ב־{f2(px[s])}$, אתמול {f2(base[s]['pc'])}$.", px[s], c)
+    k = "pre" if pre else "move"
+    cands = []
     for s, p in px.items():
-        b = base.get(s)
-        if not b: continue
-        ch = (p / b["pc"] - 1) * 100
-        if s in MKT:
-            if abs(ch) >= 2 and not day.last(f"mkt:{s}"):
-                lab = "S&P 500" if s == "SPY" else "נאסד\"ק 100"
-                day.add(f"mkt:{s}", s, f"השוק: {lab} {pct(ch)}", f"{s} ב־{f2(p)}$, אתמול {f2(b['pc'])}$.", p, ch)
-            continue
-        med = b["med"]; k = "pre" if pre else "move"
-        need = max(4.0, (1.5 if pre else 2.0) * med)
-        if abs(ch) < need: continue
+        b = base.get(s); c = chg(s)
+        if s in MKT or c is None: continue
+        med = b["med"]; ex = c - mk
+        if abs(c) < max(4.0, (1.5 if pre else 2.0) * med) or abs(ex) < max(2.0, med): continue
         last = day.last(f"{k}:{s}")
-        if last and abs(ch) < 2 * abs(last["c"]): continue
-        when = "לפני הפתיחה" if pre else "תנועה חריגה"
-        body = f"{f2(p)}$, אתמול {f2(b['pc'])}$. פי {abs(ch) / med:.2f} מהתנועה הרגילה שלה ({med:.2f}%)."
+        if last and abs(c) < 2 * abs(last["c"]): continue
+        cands.append((abs(ex) / med, s, p, c, ex, med))
+    for _, s, p, c, ex, med in sorted(cands, reverse=True):
+        b = base[s]
+        body = f"{f2(p)}$, אתמול {f2(b['pc'])}$.\n{'עלתה' if ex > 0 else 'ירדה'} {abs(ex):.2f}% יותר מהשוק (נאסד\"ק 100 {pct(mk)}). התנועה הרגילה שלה ביום: {med:.2f}%."
         if pre: body += "\nהמסחר נפתח ב־16:30."
         h = headline(s)
         if h: body += f"\nכותרת: {h}"
-        day.add(f"{k}:{s}", s, f"{s} {pct(ch)} {when}", body, p, ch, prio=5 if abs(ch) >= 2 * need else 4)
+        day.add(f"{k}:{s}", s, f"{s} {pct(c)} {'לפני הפתיחה' if pre else 'תנועה חריגה'}", body, p, c, prio=5 if abs(ex) >= 3 * med else 4)
 
 def check_levels(day, px, levels, ref):
     for s, lv, why, kind in levels:
@@ -275,7 +287,7 @@ def summary(day, base, names):
     if not rows: print("no trading today, no summary"); return
     rows.sort(reverse=True)
     lines = [f"{s} {pct(ch)} · {f2(p)}$" for _, s, p, ch in rows[:3]]
-    al = [a for a in day.d["a"] if a["k"].split(":")[0] in ("pre", "move", "lvl", "mkt")]
+    al = [a for a in day.d["a"] if a["k"].split(":")[0] in KINDS]
     held = [a for a in al if a.get("held")]
     body = "הכי חזקות ברדאר היום:\n" + "\n".join(lines)
     body += f"\n\nהתראות היום: {len(al) - len(held)}."
@@ -305,6 +317,7 @@ def main():
     if MODE == "test":
         send("בדיקה: מערכת ההתראות מחוברת", "מכאן יגיעו התראות על מניות ברדאר.\nלחיצה פותחת את הפורטל.", None, 3, ["white_check_mark"]); return
     names, levels = radar()
+    for k, v in names.items(): NAMES.setdefault(k, v)
     tickers = sorted(names)
     print(f"radar: {len(tickers)} tickers, {len(levels)} levels")
     base = daily(tickers)
