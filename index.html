@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-17-0200">
+<meta name="build" content="2026-12-17-0210">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>שוק ההון שלי</title>
 <link rel="manifest" href="manifest.json">
@@ -81,8 +81,8 @@ table.ft tr.fdet td{background:var(--paper);font-size:15px;line-height:24px}
 .crumb{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;font-size:16px;margin:0 0 8px}
 .crumb a{color:var(--acc);font-weight:700;text-underline-offset:3px;padding:6px 0}
 .crumb span{color:var(--muted)}.crumb b{font-weight:700}
-.homegrid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media(max-width:1000px){.homegrid.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.homegrid.four{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:1000px){.homegrid.four{grid-template-columns:repeat(2,minmax(0,1fr))}.homegrid.four a.wide{grid-column:1/-1}}
 .tabs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;margin:0 0 24px;position:sticky;top:0;z-index:4;background:var(--surface)}
 .tabs button{flex:none;scroll-snap-align:start;border-radius:999px;min-height:48px;padding:10px 20px;border:2px solid var(--line);background:transparent;color:var(--ink);font:700 16px var(--font);cursor:pointer}
 .tabs button[aria-pressed=true]{background:var(--acc-l);border-color:var(--acc);color:var(--acc)}
@@ -469,7 +469,7 @@ button:active,.btn:active,.back:active{transform:scale(.97);opacity:.85;transiti
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
 body.onhome #mood,body.onhome #v-home .homegrid a{animation:rise .55s cubic-bezier(.2,.9,.3,1.25) both}
 body.onhome #v-home .homegrid a:nth-child(1){animation-delay:.09s}body.onhome #v-home .homegrid a:nth-child(2){animation-delay:.18s}
-body.onhome #v-home .homegrid a:nth-child(3){animation-delay:.27s}body.onhome #v-home .homegrid a:nth-child(4){animation-delay:.36s}
+body.onhome #v-home .homegrid a:nth-child(3){animation-delay:.27s}body.onhome #v-home .homegrid a:nth-child(4){animation-delay:.36s}body.onhome #v-home .homegrid a:nth-child(5){animation-delay:.45s}
 @keyframes breathe{0%,100%{box-shadow:var(--sh),0 0 0 0 rgba(29,39,66,0)}50%{box-shadow:var(--sh),0 0 16px 2px rgba(29,39,66,.28),inset 0 0 0 2px #1D2742}}
 #v-home .homegrid a.breathe{animation:rise .55s cubic-bezier(.2,.9,.3,1.25) both,breathe 2.6s ease-in-out .9s infinite}
 #mood button.lnk{border:0;background:none;padding:0;min-height:0;font:inherit;font-weight:700;color:var(--acc);text-decoration:underline;text-decoration-style:dotted}
@@ -491,9 +491,12 @@ body.onhome #v-home .homegrid a:nth-child(3){animation-delay:.27s}body.onhome #v
  /* home: blocks centred, all on one screen */
  body.onhome #v-home .homegrid{gap:16px}
  body.onhome #v-home .homegrid a{text-align:center;align-items:center}
+ body.onhome #v-home .homegrid a{min-height:70px;padding:10px 12px}
+ body.onhome #v-home .homegrid a.wide{min-height:58px}
+ body.onhome #v-home .homegrid{gap:12px}
  #mood .now{margin-bottom:16px;text-align:center}
  #mood .nowtop{justify-content:center}#mood .nownum>div,#mood .nownum span{text-align:center}#mood .nownum span.tr{justify-content:center}
- body.onhome footer{padding:8px 16px 8px;font-size:12px;text-align:center}
+ body.onhome footer{padding:4px 16px 8px;font-size:11px;line-height:1.4;text-align:center}
  body.onhome main{padding-bottom:8px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -550,6 +553,7 @@ body.onhome #v-home .homegrid a:nth-child(3){animation-delay:.27s}body.onhome #v
     <a href="#picks"><b>כל ההזדמנויות</b><span id="oppcount">כל המניות שעברו את המסננים</span></a>
     <a href="#live"><b>כלים חיים</b><span>מפת חום, סורק וחדשות</span></a>
     <a href="#learn"><b>למידה</b><span>מילון, כללים ודגלים</span></a>
+    <a href="darkpool.html" class="wide" id="dplink" hidden><b>דארק פול</b><span>העסקאות והתחזיות של דוד, ברוך ושילה</span></a>
   </div>
 </section>
 
@@ -1909,6 +1913,7 @@ addEventListener('hashchange',()=>{route();scrollTo(0,0)});
   history.replaceState(null,'',location.pathname+'#stock')}}
 
 route();
+fetch('darkpool.html',{method:'HEAD',cache:'no-store'}).then(r=>{if(r.ok)document.getElementById('dplink').hidden=false}).catch(()=>{});
 
 /* always the newest version: on open and on return to the app, compare build stamps and reload if a newer one is live */
 {const mine=document.querySelector('meta[name=build]').content;
