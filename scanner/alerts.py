@@ -195,8 +195,10 @@ def send(title, body, sym=None, prio=4, tags=None):
     if sym: msg["click"] = f"{SITE}?tvwidgetsymbol={sym}"
     else: msg["click"] = SITE
     if tags: msg["tags"] = tags
-    if MODE == "dry" or not TOPIC:
+    if MODE == "dry":
         print("WOULD SEND:", title, "|", body.replace("\n", " / ")); return True
+    if not TOPIC:
+        print("NTFY_TOPIC secret missing, nothing sent"); return False
     for _ in range(3):
         try:
             r = requests.post("https://ntfy.sh/", data=json.dumps(msg, ensure_ascii=False).encode(), timeout=15)
@@ -329,6 +331,9 @@ def main():
     print(f"history ok for {len(base)}")
     log = fresh_log(); log.setdefault("days", {})
     day = Day(log)
+    if TOPIC and MODE == "loop" and not log.get("hello"):
+        if send("מערכת ההתראות פועלת", "מכאן יגיעו התראות על מניות ברדאר: תנועה חריגה, רמות מהפורטל ומהדארק פול, וסיכום ב־23:00.\nלחיצה פותחת את הפורטל.", None, 3, ["white_check_mark"]):
+            log["hello"] = today(); save_log(log)
     if MODE == "summary": summary(day, base, names); return
     il = dt.datetime.now(IL)
     if MODE == "digest" or (phase() == "night" and il.hour >= 8):
