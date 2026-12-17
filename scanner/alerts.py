@@ -56,8 +56,8 @@ def radar():
         d = sorted(tr)[-1]
         for p in tr[d].get("picks", []):
             s = p["s"]; names.setdefault(s, "")
-            if p.get("st"): levels.append((s, p["st"], f"הסטופ לוס בבחירות היומיות בפורטל ({f2(p['st'])}$)", "stop"))
-            if p.get("t"): levels.append((s, p["t"], f"הטייק פרופיט בבחירות היומיות בפורטל ({f2(p['t'])}$)", "target"))
+            if p.get("st"): levels.append((s, p["st"], f"הסטופ לוס בבחירות היומיות בפורטל ({f2(p['st'])}$)", "stop", -1))
+            if p.get("t"): levels.append((s, p["t"], f"הטייק פרופיט בבחירות היומיות בפורטל ({f2(p['t'])}$)", "target", 1))
     dp = load("darkpool/data.json", {})
     cutoff = dt.date.today() - dt.timedelta(days=45)
     for c in dp.get("calls", []):
@@ -67,16 +67,20 @@ def radar():
         except Exception: pass
         s = c["t"]; names.setdefault(s, "")
         who = WHO[c["w"]]; said = (c.get("said") or "").strip()
-        nums = set()
-        for k in ("e", "s"):
-            if isinstance(c.get(k), (int, float)): nums.add(float(c[k]))
-        for v in c.get("tg") or []:
-            if isinstance(v, (int, float)): nums.add(float(v))
-        for m in re.findall(r"(\d+(?:\.\d+)?)(?:\s*-\s*(\d+(?:\.\d+)?))?\s*\$", said):
-            for v in m:
-                if v: nums.add(float(v))
-        for v in nums:
-            levels.append((s, v, f"{who} בדארק פול: \"{said}\"", "dp"))
+        sg = {"L": 1, "S": -1}.get(c.get("dir"), 0)
+        nums = {}  # level -> allowed crossing direction (+1 up, -1 down, 0 any)
+        if sg and c.get("kind") == "setup":  # entry toward it, stop against, targets with the trade
+            if isinstance(c.get("e"), (int, float)): nums[float(c["e"])] = 0
+            if isinstance(c.get("s"), (int, float)): nums[float(c["s"])] = -sg
+            for v in c.get("tg") or []:
+                if isinstance(v, (int, float)): nums[float(v)] = sg
+        else:
+            txt = re.sub(r"המחיר (אז|אז היה)[^.]*\.", "", said)
+            for m in re.findall(r"(\d+(?:\.\d+)?)(?:\s*-\s*(\d+(?:\.\d+)?))?\s*\$", txt):
+                for v in m:
+                    if v: nums.setdefault(float(v), 0)
+        for v, dr in nums.items():
+            levels.append((s, v, f"{who} בדארק פול: \"{said}\"", "dp", dr))
     for s in MEGA + MKT: names.setdefault(s, "")
     return names, levels
 
@@ -250,11 +254,11 @@ def check_moves(day, px, base, pre):
         day.add(f"{k}:{s}", s, f"{s} {pct(c)} {'לפני הפתיחה' if pre else 'תנועה חריגה'}", body, p, c, prio=5 if abs(ex) >= 3 * med else 4)
 
 def check_levels(day, px, levels, ref):
-    for s, lv, why, kind in levels:
+    for s, lv, why, kind, dr in levels:
         p = px.get(s); r = ref.get(s)
         if p is None or r is None: continue
         up = r < lv <= p; down = r > lv >= p
-        if not (up or down): continue
+        if not (up or down) or (dr == 1 and not up) or (dr == -1 and not down): continue
         key = f"lvl:{s}:{lv:g}"
         if day.last(key): continue
         if kind == "stop": title = f"{s} הגיעה לסטופ לוס"
