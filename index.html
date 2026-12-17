@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-17-0500">
+<meta name="build" content="2026-12-17-0510">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>שוק ההון שלי</title>
 <link rel="manifest" href="manifest.json">
@@ -599,7 +599,7 @@ body.onhome #v-home .homegrid a:nth-child(3){animation-delay:.27s}body.onhome #v
   </div>
   <div id="mood"><p class="note">טוען…</p></div>
   <div class="morelist homegrid four">
-    <a href="#top"><b>6 מניות לבדיקה היום</b><span id="topcount">המניות הכי חזקות בסריקה</span></a>
+    <a href="#top"><b id="toptitle">מניות לבדיקה היום</b><span id="topcount">המניות הכי חזקות בסריקה</span></a>
     <a href="#picks"><b>כל ההזדמנויות</b><span id="oppcount">כל המניות שעברו את המסננים</span></a>
     <a href="#live"><b>כלים חיים</b><span>מפת חום, סורק וחדשות</span></a>
     <a href="#learn"><b>למידה</b><span>מילון, כללים ודגלים</span></a>
@@ -609,14 +609,14 @@ body.onhome #v-home .homegrid a:nth-child(3){animation-delay:.27s}body.onhome #v
 
 <section id="v-top" hidden>
   <div class="crumb" role="navigation" aria-label="איפה אני"></div>
-  <div class="sectop"><a class="back" href="#home">חזרה</a><h2>6 מניות לבדיקה היום</h2><span class="sp"></span></div>
+  <div class="sectop"><a class="back" href="#home">חזרה</a><h2 id="toph2">מניות לבדיקה היום</h2><span class="sp"></span></div>
   <p class="lead">אלה המניות שעברו את המסננים הכי חזקים בסריקה של כל השוק.<br>זו רשימה לבדיקה, לא המלצה לקנות.</p>
   <p class="lead" style="margin-bottom:var(--s1);text-align:center">טווח מחיר למניה, בדולרים</p>
   <div class="chips price" id="pr2"></div><p class="hint" style="text-align:center;margin:-8px 0 var(--s3)">מחיר גבוה למניה לא אומר שהיא יקרה.<br>ב- IBKR אפשר לקנות חלק ממניה, למשל ב- 50 דולר.<br><a href="#learn-frac">איך זה עובד</a></p>
   <div class="top5" id="top5"><div class="pick sk"></div><div class="pick sk"></div><div class="pick sk"></div><div class="pick sk"></div><div class="pick sk"></div><div class="pick sk"></div></div>
   <p class="tfoot">זו רשימה לבדיקה, לא המלצה לקנות.<br><a href="#learn-frac">מחיר גבוה למניה לא אומר שהיא יקרה</a></p>
   <details class="how"><summary>איך בחרנו?</summary>
-    <p>כל חצי שעה המערכת עוברת על כ- 4,100 מניות בארה"ב.<br>נשארות רק חברות גדולות (שווי מעל 2 מיליארד דולר, מחיר מעל 10 דולר).<br>המחיר צריך להיות מעל הממוצעים של 50, 150 ו- 200 יום, וממוצע 200 צריך לעלות.<br>המניה צריכה להיות עד 15% מתחת לשיא של השנה, וחזקה יותר מ- 80% מהמניות בשנה האחרונה.<br>העסק צריך לצמוח ולהרוויח (או לייצר מזומן).<br>מניות מסוכנות ומניות שעלו מהר מדי (RSI מעל 80) יוצאות.<br>מה שנשאר מדורג לפי החוזק, ו- 6 הראשונות בטווח המחיר שבחרת מוצגות כאן.<br>מניות שקיבלו "כן" מופיעות ראשונות.</p>
+    <p>כל חצי שעה המערכת עוברת על כ- 4,100 מניות בארה"ב.<br>נשארות רק חברות גדולות (שווי מעל 2 מיליארד דולר, מחיר מעל 10 דולר).<br>המחיר צריך להיות מעל הממוצעים של 50, 150 ו- 200 יום, וממוצע 200 צריך לעלות.<br>המניה צריכה להיות עד 15% מתחת לשיא של השנה, וחזקה יותר מ- 80% מהמניות בשנה האחרונה.<br>העסק צריך לצמוח ולהרוויח (או לייצר מזומן).<br>מניות מסוכנות ומניות שעלו מהר מדי (RSI מעל 80) יוצאות.<br>מכל אלה מוצגות כאן רק מניות שקיבלו "כן" בשורה התחתונה, הכי חזקות קודם, עד 6.<br>לכן המספר משתנה מיום ליום.<br>ביום שאף מניה לא קיבלה "כן", הרשימה ריקה.</p>
   </details>
 </section>
 
@@ -1090,7 +1090,7 @@ const pct=(v,d=1)=>`<bdi dir="ltr">${v>=0?'+':''}${fx(v,d)}%</bdi>`;
 const fx=(n,d=2)=>n==null?'—':Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const momCls=m=>m>=1?'b-ok':m<=-1?'b-red':'b-amb';
 const riskCls=r=>r>=3?'b-red':r==2?'b-amb':'b-ok';
-let SCAN=null,ALL=null,bk=store.get('bk','all'),oppq='';const STAT={};
+let TOPS=[],TOPT="מניות לבדיקה היום",SCAN=null,ALL=null,bk=store.get('bk','all'),oppq='';const STAT={};
 async function getJSON(u){const r=await fetch(u+'?t='+Date.now());if(!r.ok)throw new Error(r.status);return r.json()}
 const P2=n=>String(n).padStart(2,'0');
 function il(d){const x=new Date(d.toLocaleString('en-US',{timeZone:'Asia/Jerusalem'}));return x}
@@ -1134,8 +1134,8 @@ function agenda(k,at){const R=[],now=Date.now(),dayKey=d=>il(d).toDateString(),t
   const dl=d=>dayKey(d)===today?fmtT(d):dayKey(d)===tom?'מחר':HDAY[il(d).getDay()];
   if(k.open&&SCAN&&SCAN.updated){let n=new Date(new Date(SCAN.updated).getTime()+30*60000);if(n<now)n=new Date(now+5*60000);R.push({ts:n.getTime(),t:fmtT(n),w:'הסריקה הבאה',d:'כל ההזדמנויות מתעדכנות',h:'#picks'})}
   if(SCAN){const seen=new Set(),lim=new Date(now+7*864e5).toISOString().slice(0,10),td=new Date().toISOString().slice(0,10);
-    SCAN.buckets.forEach(b=>b.items.forEach(x=>{if(seen.has(x.s)||typeof x.earn!=='string'||x.earn<td||x.earn>lim)return;seen.add(x.s);const d=new Date(x.earn+'T21:00:00Z');
-      R.push({ts:d.getTime()-1,t:x.earn===td?'היום':dayKey(d)===tom?'מחר':`${HDAY[new Date(x.earn+'T12:00:00Z').getDay()]}<br>${ymd(x.earn).slice(0,5)}`,w:`דוחות ${esc(x.s)}`,d:esc(shortName(x.name)),h:'#',s:x.s})}))}
+    SCAN.buckets.forEach(b=>b.items.forEach(x=>{if(seen.has(x.s)||!TOPS.includes(x.s)||typeof x.earn!=='string'||x.earn<td||x.earn>lim)return;seen.add(x.s);const d=new Date(x.earn+'T21:00:00Z');
+      R.push({ts:d.getTime()-1,t:x.earn===td?'היום':dayKey(d)===tom?'מחר':`${HDAY[new Date(x.earn+'T12:00:00Z').getDay()]}<br>${ymd(x.earn).slice(0,5)}`,w:`דוחות ${esc(x.s)}`,d:TOPS.length>1?`אחת מ- ${TOPS.length} המניות לבדיקה היום`:'המניה לבדיקה היום',h:'#',s:x.s})}))}
   const dp=document.getElementById('dplink');
   if(dp&&!dp.hidden){const wd=il(new Date()).getDay();const T=[[15,45],[19,8],[23,32]];let nx=null;
     for(let add=0;add<4&&!nx;add++){const d=il(new Date(now+add*864e5));const w=d.getDay();if(w===0||w===6)continue;for(const [h,m] of T){const c=new Date(now+add*864e5);const x=il(c);const diff=((h*60+m)-(x.getHours()*60+x.getMinutes()))*60000;const t=new Date(c.getTime()+diff);if(t>now){nx=t;break}}}
@@ -1162,19 +1162,21 @@ async function loadHome(){
   const order=['quality','breakout','catalyst'],seen=new Set(),top=[];
   for(const id of order){const bk=SCAN.buckets.find(x=>x.id===id);if(!bk)continue;
     const [plo,phi]=PR[pr]||PR[0];
-    for(const x of bk.items){if(top.length>=12)break;if(seen.has(x.s)||x.risk>=3||(x.rsi||0)>=75||(x.ma200&&x.p/x.ma200>1.5)||!(x.p>=plo&&x.p<phi))continue;seen.add(x.s);top.push(x)}}
+    for(const x of bk.items){if(top.length>=30)break;if(seen.has(x.s)||x.risk>=3||(x.rsi||0)>=75||(x.ma200&&x.p/x.ma200>1.5)||!(x.p>=plo&&x.p<phi))continue;seen.add(x.s);top.push(x)}}
   drawPR('pr2');
   const FS=await Promise.all(top.map(x=>getJSON('data/f/'+encodeURIComponent(x.s)+'.json').catch(()=>null)));
   if(!ALL){try{ALL=await getJSON('data/all.json')}catch(e){ALL=null}}
   // The dot follows the same bottom line as the stock page: green only when it says yes.
   let YES=top.map((x,k)=>{let o=x;const r=ALL&&ALL.d&&ALL.d[x.s];if(r&&ALL.cols){o={};ALL.cols.forEach((c,i)=>o[c]=r[i])}bottomLine(o,FS[k],bizCol(FS[k],o.p));return !!(BLS&&BLS.yes)});
-  {const ix0=0,ix=top.map((_,k)=>k).sort((a,b)=>(YES[b]-YES[a])||(a-b)).slice(0,6);const t2=ix.map(k=>top[k]),f2=ix.map(k=>FS[k]),y2=ix.map(k=>YES[k]);top.length=0;top.push(...t2);FS.length=0;FS.push(...f2);YES=y2}
-  {const n=YES.filter(Boolean).length;const rg=pr?` · מחיר ${PR[pr][2]||PR[pr][0]+'-'+PR[pr][1]}`:'';{const tb=document.querySelector('#v-home .homegrid a[href="#top"]');if(tb)tb.classList.toggle('breathe',n>0)}document.getElementById('topcount').textContent=(top.length?(n?`${n} מתוך ${top.length} קיבלו "כן"`:'אף אחת לא קיבלה "כן" היום'):'אין מניות בטווח המחיר שבחרת')+rg;}
+  {const ix=top.map((_,k)=>k).filter(k=>YES[k]).slice(0,6);const t2=ix.map(k=>top[k]),f2=ix.map(k=>FS[k]),y2=ix.map(k=>YES[k]);top.length=0;top.push(...t2);FS.length=0;FS.push(...f2);YES=y2}
+  {const n=top.length;const rg=pr?` · מחיר ${PR[pr][2]||PR[pr][0]+'-'+PR[pr][1]}`:'';{const tb=document.querySelector('#v-home .homegrid a[href="#top"]');if(tb)tb.classList.toggle('breathe',n>0)}
+   TOPS=top.map(x=>x.s);if(typeof drawNow==='function')drawNow();TOPT=n>1?`${n} מניות לבדיקה היום`:n===1?'מניה אחת לבדיקה היום':'אין היום מניה לבדיקה';document.getElementById('toptitle').textContent=TOPT;document.getElementById('toph2').textContent=TOPT;if(lastV==='top'||lastV==='stock'){setCrumbs(lastV);shell(lastV)}
+   document.getElementById('topcount').textContent=(n?`כל אחת קיבלה "כן"`:'אף מניה לא קיבלה "כן" היום')+rg;}
   {const AL=new Set();SCAN.buckets.forEach(b=>b.items.forEach(x=>AL.add(x.s)));document.getElementById('oppcount').textContent=`${AL.size} מניות, עם חיפוש`;}
   document.getElementById('top5').innerHTML=top.length?top.map((x,k)=>{
     const c=YES[k]?'g':'y';
     return `<button type="button" class="pick" data-go="${esc(x.s)}">${lt(c)}<span class="pv ${c}">${YES[k]?'כן':'לבדוק'}</span><span class="pc ${x.chg>=0?'up':'dn'}">${x.chg!=null?`${x.chg>=0?'▲':'▼'} ${pct(x.chg)}`:''}</span><span class="ps">${esc(x.s)}</span><span class="pq"><bdi>${usd(x.p)}</bdi></span><span class="pn">${esc(shortName(x.name))}</span><span class="pp">מחיר היום: <bdi>${usd(x.p)}</bdi></span>${(()=>{const r=indOf(FS[k]&&FS[k].industry,(FS[k]&&FS[k].sector)||x.sector);return r?`<span class="pt"><b>${r[0]}:</b> ${r[1].split('<br>')[0]}</span>`:''})()}<span class="pw">${pickWhy(x,FS[k]).map(t=>`<span>${t}</span>`).join('')}</span><span class="pgo">להסבר המלא ←</span></button>`}).join('')
-    :(pr?'<p class="note">היום אף מניה בטווח המחיר הזה לא עברה את המסננים.<br>נסה טווח אחר, או "הכול".</p>':'<p class="note">היום אף מניה לא עברה את המסננים.<br>זה תקין: עדיף ריק מאשר מניה גרועה.</p>');
+    :(pr?'<p class="note">היום אף מניה בטווח המחיר הזה לא קיבלה "כן".<br>נסה טווח אחר, או "הכול".</p>':'<p class="note">היום אף מניה לא קיבלה "כן".<br>זה תקין: עדיף ריק מאשר מניה גרועה.</p>');
   document.getElementById('updpill').textContent='עודכן '+ago(SCAN.updated);
 }
 async function loadPicks(){
@@ -1986,9 +1988,9 @@ function drawLive(){
 /* breadcrumbs: where am I, every word clickable */
 const LPN={rules:'שלושה כללים',gloss:'מילון מושגים',flags:'דגלים אדומים',frac:'מניות חלקיות',find:'איך מוצאים מניות',setup:'"הייתי בה" או "זיהיתי סטאפ"',patterns:'תבניות בגרף',offex:'מסחר מחוץ לבורסה'};
 function setCrumbs(v){
-  const H=['בית','#home'],C={market:[H,['מצב השוק']],brief:[H,['פתיחת היום']],top:[H,['6 מניות לבדיקה היום']],picks:[H,['כל ההזדמנויות']],live:[H,['כלים חיים']],learn:[H,['למידה']],
+  const H=['בית','#home'],C={market:[H,['מצב השוק']],brief:[H,['פתיחת היום']],top:[H,[TOPT]],picks:[H,['כל ההזדמנויות']],live:[H,['כלים חיים']],learn:[H,['למידה']],
     tool:[H,['כלים חיים','#live'],[(LIVE.find(x=>x[0]===live)||['',''])[1]]],lpart:[H,['למידה','#learn'],[LPN[lpart]||'']],
-    stock:[H,...(stFrom==='top'?[['6 מניות לבדיקה היום','#top']]:stFrom==='picks'?[['כל ההזדמנויות','#picks']]:[]),[sym]]}[v];
+    stock:[H,...(stFrom==='top'?[[TOPT,'#top']]:stFrom==='picks'?[['כל ההזדמנויות','#picks']]:[]),[sym]]}[v];
   const el=document.querySelector(`#v-${v} .crumb`);if(!el||!C)return;
   el.innerHTML=C.map(([t,h],i)=>h?`<a href="${h}">${esc(t)}</a><span aria-hidden="true">›</span>`:`<b aria-current="page">${esc(t)}</b>`).join('');
   const bk=document.querySelector(`#v-${v} .sectop .back`);if(bk&&C.length>1){const par=C[C.length-2];bk.setAttribute('href',par[1]);bk.textContent='חזרה'}
@@ -2092,7 +2094,7 @@ async function renderBB(s){
   fillSec('bb','<p class="note skel">טוען את הניתוח…</p>');
   let d=null;try{d=await getJSON(BBU+encodeURIComponent(s)+'.json')}catch(e){}
   if(sym!==s)return;
-  if(!d){fillSec('bb',`<div class="panel bbtop"><h3>שור מול דוב</h3><p style="margin:0">למניה הזו אין עדיין ניתוח.</p><p class="hint">הניתוח רץ בכל יום מסחר, לפני פתיחת השוק בארה"ב.<br>הוא מכסה את 6 המניות לבדיקה של אותו בוקר ורשימה קבועה של כמה מניות.<br>אם המניה נכנסה לרשימה במהלך היום, הניתוח שלה יופיע מחר בבוקר.</p></div>`);return}
+  if(!d){fillSec('bb',`<div class="panel bbtop"><h3>שור מול דוב</h3><p style="margin:0">למניה הזו אין עדיין ניתוח.</p><p class="hint">הניתוח רץ בכל יום מסחר, לפני פתיחת השוק בארה"ב.<br>הוא מכסה את המניות לבדיקה של אותו בוקר ורשימה קבועה של כמה מניות.<br>אם המניה נכנסה לרשימה במהלך היום, הניתוח שלה יופיע מחר בבוקר.</p></div>`);return}
   BB=d;drawBB();
 }
 function drawBB(){
