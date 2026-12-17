@@ -257,6 +257,7 @@ def check_levels(day, px, levels, ref):
     for s, lv, why, kind, dr in levels:
         p = px.get(s); r = ref.get(s)
         if p is None or r is None: continue
+        if not (0.5 * r <= lv <= 2 * r): continue  # a number in the text that isn't a price level
         up = r < lv <= p; down = r > lv >= p
         if not (up or down) or (dr == 1 and not up) or (dr == -1 and not down): continue
         key = f"lvl:{s}:{lv:g}"
