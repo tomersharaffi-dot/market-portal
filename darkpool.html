@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-18-0355">
+<meta name="build" content="2026-12-18-1600">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>דארק פול · שוק ההון שלי</title>
 <link rel="manifest" href="manifest.json">
@@ -76,7 +76,7 @@ button:active,.blk:active,.num:active{transform:scale(.97);opacity:.85;transitio
 .row .end{display:flex;align-items:center;gap:8px;justify-content:flex-end}
 .row .pc{font:700 15px var(--f);direction:ltr;white-space:nowrap}
 .pill{display:inline-block;font:700 13px/1 var(--f);border-radius:999px;padding:6px 10px;white-space:nowrap}
-.p-open{color:var(--am);background:var(--amb)}.p-hit{color:var(--up);background:var(--upb)}.p-miss,.p-stop{color:var(--dn);background:var(--dnb)}.p-nofill,.p-nonum{color:var(--muted);background:var(--nt)}
+.p-open{color:var(--am);background:var(--amb)}.p-hit{color:var(--up);background:var(--upb)}.p-miss,.p-stop{color:var(--dn);background:var(--dnb)}.p-wait{color:var(--acc);background:var(--acc1)}.p-nofill,.p-nonum{color:var(--muted);background:var(--nt)}
 .sec{font:700 16px var(--f);color:var(--muted);margin:16px 4px 8px;text-align:right}
 .empty{padding:20px;text-align:center;color:var(--muted);font-size:16px;line-height:1.5}
 .box{padding:16px;margin-bottom:16px}
@@ -135,7 +135,7 @@ const pct=x=>`<bdi dir="ltr">${x>0?'+':''}${(+x).toFixed(2)}%</bdi>`;
 const arrow=x=>`<span class="${x>=0?'up':'dn'}">${x>=0?'▲':'▼'} ${pct(x)}</span>`;
 const px=t=>{const r=A[t];if(r)return {p:r[A._i.p],chg:r[A._i.chg],name:r[A._i.name],r};const q=D.px&&D.px[t];return q?{p:q.p,chg:q.chg,name:q.name}:null};
 const pnl=c=>{if(c.kind==='call'||c.st!=='open'||c.e==null)return null;const q=px(c.t);if(!q)return null;return (c.dir==='S'?(c.e-q.p)/c.e:(q.p-c.e)/c.e)*100};
-const ST={open:'פתוח',hit:'הגיע',miss:'לא הגיע',stop:'נעצר בסטופ',nofill:'לא התבצע',nonum:'בלי מספרים'};
+const ST={open:'פתוח',hit:'הגיע',miss:'לא הגיע',stop:'נעצר בסטופ',nofill:'לא התבצע',nonum:'בלי מספרים',wait:'ממתין לכניסה'};
 const pill=c=>`<span class="pill p-${c.st}">${ST[c.st]}</span>`;
 const first=w=>D.people[w].n.split(' ')[0];
 const G=k=>D.groups.find(g=>g.k===k);
