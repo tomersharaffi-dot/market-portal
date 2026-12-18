@@ -14,7 +14,7 @@ KEYS = ["longName", "sector", "industry", "country", "website", "fullTimeEmploye
         "priceToSalesTrailing12Months", "totalCash", "totalDebt", "freeCashflow", "sharesOutstanding",
         "heldPercentInsiders", "heldPercentInstitutions", "shortPercentOfFloat", "recommendationKey",
         "targetMeanPrice", "numberOfAnalystOpinions", "netIncomeToCommon", "mostRecentQuarter", "dividendYield",
-        "trailingEps", "forwardEps", "currentPrice", "financialCurrency"]
+        "trailingEps", "forwardEps", "currentPrice", "financialCurrency", "averageVolume", "floatShares"]
 
 def he(text):
     if not text:
@@ -75,6 +75,31 @@ def firms(t):
             break
     return out
 
+def shares_history(t):
+    """Red flags on the stock page: splits in the last year (a ratio below 1 is a reverse split),
+    and the share count a year ago vs now (more shares = the company sold new ones, dilution)."""
+    cut = dt.datetime.now() - dt.timedelta(days=365)
+    sp, sh = [], None
+    try:
+        for d, r in t.splits.items():
+            d0 = d.tz_localize(None) if getattr(d, "tzinfo", None) else d
+            if d0 >= cut:
+                sp.append([str(d0.date()), round(float(r), 4)])
+    except Exception as e:
+        print("splits", e, file=sys.stderr)
+    try:
+        x = t.get_shares_full(start=(dt.date.today() - dt.timedelta(days=400)).isoformat())
+        if x is not None and len(x):
+            x = x[~x.index.duplicated(keep="last")].sort_index()
+            idx = [i.tz_localize(None) if getattr(i, "tzinfo", None) else i for i in x.index]
+            old = [float(v) for i, v in zip(idx, x.values) if i <= cut]
+            then = old[-1] if old else float(x.values[0])
+            first = str((idx[len(old) - 1] if old else idx[0]).date())
+            sh = [then, float(x.values[-1]), first, str(idx[-1].date())]
+    except Exception as e:
+        print("shares", e, file=sys.stderr)
+    return sp, sh
+
 def main():
     cache = {}
     if os.path.exists(PATH):
@@ -97,7 +122,7 @@ def main():
         # files written before the price/EPS fields existed get refreshed early, so P/E can follow today's price
         try:
             j = json.load(open(os.path.join(DIR, s + ".json")))
-            return "currentPrice" not in j or "ud" not in j
+            return "currentPrice" not in j or "ud" not in j or "sh1y" not in j
         except Exception:
             return True
     todo = [s for s in picks if stale(s)] + [s for s in rest if s not in picks and stale(s)]
@@ -124,6 +149,7 @@ def main():
         rec["en"] = (info.get("longBusinessSummary") or "")[:600]
         u = firms(tk)
         rec["ud"] = u if u is not None else old.get("ud", [])
+        rec["splits"], rec["sh1y"] = shares_history(tk)
         for k in ("rec", "ins", "news", "fh_asof"):
             if k in old:
                 rec[k] = old[k]
