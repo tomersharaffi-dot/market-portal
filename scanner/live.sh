@@ -25,7 +25,8 @@ push_hist(){  # price history for the charts: one orphan commit, force-pushed, s
     && git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" hist ) || echo "hist push failed"
 }
 full(){ python scanner/fund.py || true; python scanner/finn.py || true; }
-scan(){ python scanner/scan.py || echo "scan failed"; track; }
+# a failed scan (e.g. a data site timing out) is retried twice, 5 minutes apart, instead of waiting a whole round
+scan(){ local i; for i in 1 2 3; do python scanner/scan.py && break; echo "scan failed (try $i)"; [ $i -lt 3 ] && inwin && sleep 300 || break; done; track; }
 # paper tracking of the picks and the 20 weakest stocks: start from the newest copy on main, then add this scan
 track(){ git fetch -q origin main && git show origin/main:data/track.json > /tmp/track.json 2>/dev/null && mv /tmp/track.json data/track.json; timeout 300 node scanner/track.js . || echo "track failed"; }
 
