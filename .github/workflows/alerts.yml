@@ -24,6 +24,6 @@ jobs:
         run: python scanner/alerts.py
         env:
           MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'loop' }}
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC || 'tommy-alerts-a0a62c2394f5' }}  # market info only; holdings never go on this channel
           FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
           GH_TOKEN: ${{ github.token }}
