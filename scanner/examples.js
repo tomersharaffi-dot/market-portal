@@ -81,7 +81,9 @@ for(const [key,inv] of [['head-shoulders',false],['inverse-head-shoulders',true]
 /* 4. today's numbers from the scan (volume has no history in our files, so these are snapshots) */
 const big=Object.keys(ALL.d).map(row).filter(o=>o&&o.mcapB>=30);
 const top=(f,k)=>big.filter(f).sort((a,b)=>b[k]-a[k])[0];
-const vrX=top(o=>o.vr!=null,'vr'),udX=top(o=>o.ud!=null&&o.vr>=0.8,'ud'),rsX=top(o=>o.rs!=null,'rs'),rsLo=big.filter(o=>o.rs!=null).sort((a,b)=>a.rs-b.rs)[0];
+// Volume counts are only whole after the close (or before the open): mid-session they are a fraction of the day.
+const hm=+ALL.updated.slice(11,13)*60+ +ALL.updated.slice(14,16),whole=hm>=21*60||hm<13*60+30;
+const vrX=whole&&top(o=>o.vr!=null,'vr'),udX=whole&&top(o=>o.ud!=null&&o.vr>=0.8,'ud'),rsX=top(o=>o.rs!=null,'rs'),rsLo=big.filter(o=>o.rs!=null).sort((a,b)=>a.rs-b.rs)[0];
 const snap={asof:ALL.updated,vr:vrX&&{s:vrX.s,name:vrX.name,v:vrX.vr,p:vrX.p,chg:vrX.chg},ud:udX&&{s:udX.s,name:udX.name,v:udX.ud,p:udX.p},rs:rsX&&{s:rsX.s,name:rsX.name,v:rsX.rs,p:rsX.p},rsLo:rsLo&&{s:rsLo.s,name:rsLo.name,v:rsLo.rs,p:rsLo.p}};
 const F=s=>{try{return JSON.parse(fs.readFileSync(path.join(ROOT,'data/f',s+'.json'),'utf8'))}catch(e){return null}};
 for(const s of ['NVDA','AAPL','MSFT']){const f=F(s),o=row(s);if(f&&o&&f.trailingPE&&f.trailingEps){snap.pe={s,name:o.name,p:o.p,pe:R2(f.trailingPE),eps:R2(f.trailingEps),mcapB:o.mcapB,shares:f.sharesOutstanding,asof:f.asof};break}}
