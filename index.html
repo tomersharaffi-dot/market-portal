@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-18-0430">
+<meta name="build" content="2026-12-18-0500">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>שוק ההון שלי</title>
 <link rel="manifest" href="manifest.json">
@@ -2200,7 +2200,7 @@ function flagRows(o,f){
     else{const run=cash?cash/Math.abs(fcf):0;add('מזומן',run?B_(fx(run,1)+' שנים'):'—',run<2?'y':'g',`שורפת ${B_(bn(Math.abs(fcf)))} בשנה.`+(run?` המזומן בקופה יספיק לבערך ${B_(fx(run,1))} שנים.`:'')+(run<2?'<br>גיוס כסף כנראה בדרך.':''))}}
   else add('מזומן','—','n','אין עדיין נתון.');
   const ins=f&&f.ins;
-  if(ins)add('מנהלים קונים',ins.buyN?B_(ins.buyN+' קניות'):'אין',ins.buyN?'g':'n',ins.buyN?`קנו מניות ב- ${usd(ins.buyUsd)} מהכסף שלהם.`:'אין קניות של מנהלים בנתונים שלנו.');
+  if(ins)add('מנהלים קונים',ins.buyN?(ins.buyN===1?'קנייה אחת':B_(ins.buyN)+' קניות'):'אין',ins.buyN?'g':'n',ins.buyN?`קנו מניות ב- ${usd(ins.buyUsd)} מהכסף שלהם.`:'אין קניות של מנהלים בנתונים שלנו.');
   const g=f&&f.revenueGrowth;
   if(g!=null)add('הכנסות לעומת שנה שעברה',B_((g>=0?'▲ +':'▼ −')+fx(Math.abs(g*100),2)+'%'),g>=0?'g':'y',g>=0?'ההכנסות גדלו.':'ההכנסות ירדו.');
   add('ספק אם החברה תשרוד','—','n','הפורטל לא בודק את זה לבד.');
