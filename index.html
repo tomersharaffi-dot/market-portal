@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-17-0730">
+<meta name="build" content="2026-12-18-0400">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>שוק ההון שלי</title>
 <link rel="manifest" href="manifest.json">
@@ -524,6 +524,7 @@ body.onhome #v-home .homegrid a:nth-child(3){animation-delay:.27s}body.onhome #v
 .agrow:last-child{border-bottom:0}.rrline{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.rrline>div{background:var(--bg);border-radius:12px;padding:10px 6px;text-align:center}.rrline b{display:block;font-size:20px}.rrline span{font-size:12px;color:var(--muted)}.rrline .g b{color:#087D38}.rrline .y b{color:#A45B00}table.setup td.n,.lpart td.n{white-space:nowrap}table.setup .dn,.lpart .dn{color:#C52238}table.setup .up,.lpart .up{color:#087D38}table.setup .copy{min-height:36px;padding:4px 12px;font:700 15px/1 var(--font);direction:ltr}
 .trkn{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.trkn>*{flex:1 1 40%;background:var(--bg);border:0;border-radius:12px;padding:10px 6px;text-align:center;font:inherit;color:var(--ink);text-decoration:none}.trkn b{display:block;font-size:18px}.trkn span{font-size:12px;color:var(--muted)}.trkn button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #1D2742}.trkn .dn,.sht .dn{color:#C52238}.trkn .up,.sht .up{color:#087D38}.shw{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.shw h4{margin:0 0 4px;font-size:16px}.trkt tr,.sht tr{cursor:pointer}
 .fun p,#howpick .panel p,#howpick>div>p{background:none!important;box-shadow:none!important;padding:0!important;margin:0!important;border-radius:0}#howpick #funnel{text-align:start}#howpick #funnel>.hint{margin-top:10px!important}.fun{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}.fun>li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:start;background:var(--s2);border-radius:12px;padding:12px}.fun .fn{display:block;text-align:center;font-size:22px;background:#1D2742;color:#F7EEDF;border-radius:10px;padding:8px 4px;text-decoration:none;border:0;cursor:pointer}.fun .fn b{font-weight:900}.fun h4{margin:0 0 4px;font-size:16px}.fun p{margin:0;font-size:14px}.cond{margin:4px 0 0;padding-inline-start:18px;font-size:14px}.fun>li:nth-child(2){margin-inline:6px}.fun>li:nth-child(3){margin-inline:12px}.fun>li:nth-child(4){margin-inline:18px}.fun>li:nth-child(5){margin-inline:24px}
+.lp{text-align:start}.lp p{margin:0 0 6px}.lp h3{margin:0 0 10px}.ex1{background:var(--bg);border-radius:12px;padding:12px;margin-top:10px}.ex1>b{display:block;margin-bottom:6px;color:#1D2742}.ex1 table{margin:6px 0 10px}ul.dot{margin:0 0 8px;padding-inline-start:20px}ul.dot li{margin-bottom:6px}
 .agt small{display:block;font-size:12px;font-weight:500;white-space:nowrap;color:var(--muted)}.agenda[hidden]{display:none}
 @media(max-width:700px){#mood .nowtop b{font-size:18px}#mood .nownum>div{padding:8px 10px}#mood .nownum b{font-size:22px}.nowat{margin-bottom:10px;font-size:13px}.agenda{margin-top:10px;padding-top:4px}.aghead{font-size:13px}.agrow{padding:6px 4px}#mood .nowupd{font-size:11px;margin-top:4px}}.agrow[hidden]{display:none}
 .agt{font:900 16px/1.2 var(--font);color:var(--acc);text-align:center;direction:ltr}
@@ -747,8 +748,34 @@ body.onhome #v-home .homegrid a:nth-child(3){animation-delay:.27s}body.onhome #v
   </ul>
   </div>
   <div class="lpart" data-l="frac">
-  <p class="lead"><b>מחיר גבוה למניה לא אומר שהיא יקרה.</b><br>מניה של 400 דולר יכולה להיות זולה ביחס לרווח של החברה, ומניה של 5 דולר יכולה להיות יקרה מאוד.<br>מה שקובע אם מניה יקרה הוא מכפיל הרווח (P/E), ולא המחיר של מניה אחת.</p>
-  <p class="lead">ב- Interactive Brokers אפשר לקנות "מניות חלקיות" (Fractional Shares).<br>כלומר אפשר להשקיע 50 דולר במניה שעולה 500 דולר ולקבל עשירית מניה.<br>אין צורך לפנות למניות זולות רק כי הן זולות.<br>מניה זולה היא לא "מציאה", לפעמים היא זולה מסיבה טובה.</p>
+  <div class="panel lp"><h3>מה זה מניה חלקית</h3>
+   <p>מניה חלקית היא חלק ממניה אחת.</p>
+   <p>ב- IBKR אפשר לקנות מניה בכל סכום, גם אם מניה אחת עולה הרבה.</p>
+   <div class="ex1"><b>דוגמה</b>
+    <p>מניה אחת עולה 500 דולר.</p>
+    <p>אתה קונה ב- 50 דולר, ומקבל עשירית מניה (0.1).</p>
+    <p>המניה עולה ב- 10%, ל- 550 דולר.</p>
+    <p>ה- 50 דולר שלך הופכים ל- 55 דולר: גם אצלך עלייה של 10%.</p>
+    <p>בדיוק כמו למי שמחזיק מניה שלמה.</p></div></div>
+  <div class="panel lp"><h3>מחיר גבוה לא אומר יקר</h3>
+   <p>המחיר של מניה אחת לא אומר אם היא יקרה או זולה.</p>
+   <p>מה שקובע הוא כמה אתה משלם על הרווח של החברה.</p>
+   <p>לזה קוראים <b>מכפיל רווח</b> (P/E).</p>
+   <p>מכפיל רווח = כמה דולר אתה משלם על כל דולר שהחברה מרוויחה בשנה.</p>
+   <p>החישוב: מחיר מניה אחת, חלקי הרווח של החברה על מניה אחת בשנה.</p>
+   <div class="ex1"><b>דוגמה: שתי מניות</b>
+   <table class="ma mat"><thead><tr><th></th><th>מניה א'</th><th>מניה ב'</th></tr></thead><tbody>
+    <tr><td class="l">מחיר מניה אחת</td><td class="n">$500.00</td><td class="n">$5.00</td></tr>
+    <tr><td class="l">רווח על מניה אחת בשנה</td><td class="n">$25.00</td><td class="n">$0.05</td></tr>
+    <tr class="now"><td class="l">מכפיל רווח</td><td class="n">20</td><td class="n">100</td></tr></tbody></table>
+   <p>במניה א' אתה משלם 20 דולר על כל דולר רווח (500 חלקי 25).</p>
+   <p>במניה ב' אתה משלם 100 דולר על כל דולר רווח (5 חלקי 0.05).</p>
+   <p>כלומר המניה של 5 דולר יקרה פי 5 מהמניה של 500 דולר.</p></div></div>
+  <div class="panel lp"><h3>מה זה אומר בשבילך</h3>
+   <p>• אל תבחר מניה רק כי מניה אחת שלה זולה.</p>
+   <p>• אם מניה טובה עולה הרבה, קנה חלק ממנה.</p>
+   <p>• כדי לדעת אם מניה יקרה, הסתכל על מכפיל הרווח בעמוד המניה, בלשונית "החברה ודוחות".</p>
+   <p class="hint">זה הסבר, לא המלצה.</p></div>
   </div>
   <div class="lpart" data-l="find">
   <ul class="check">
@@ -1261,6 +1288,7 @@ function drawFunnel(F){const el=document.getElementById('funnel');if(!el)return;
   <div class="panel" style="margin-top:12px"><h4 style="margin:0 0 6px">מאיפה הסטאפים?</h4><p style="margin:0">הסטופ לוס והטייק פרופיט כאן מחושבים על ידי הסורק שלנו, מהתמיכה וההתנגדות של כל מניה.<br>הסטאפים של דוד, שילה וברוך מהדארק פול מופיעים רק בפורטל הדארק פול.<br>אין קשר בין השניים: הדארק פול לא משפיע על הרשימה כאן.</p></div>
   <p class="hint">המספרים מהסריקה האחרונה.<br>זה סיכום של הנתונים, לא המלצה.</p>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fn="search"]');if(b)document.getElementById('absearch').click()});
+
 async function loadPicks(){
   if(!SCAN){try{SCAN=await getJSON('data/scan.json')}catch(e){SCAN=null}}
   if(!SCAN||!SCAN.buckets||!SCAN.buckets.length){document.getElementById('cards').innerHTML='<p class="note">הסריקה הראשונה רצה עכשיו.<br>נסה לרענן בעוד כמה דקות.</p>';return}
