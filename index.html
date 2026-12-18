@@ -582,6 +582,8 @@ body.onhome #v-home .homegrid a:nth-child(3){animation-delay:.27s}body.onhome #v
 .bbr>div{background:var(--paper);border-radius:12px;padding:16px;font-size:17px}
 .bbr b{display:flex;align-items:center;gap:6px;margin-bottom:4px}
 .bbwin{margin:10px 0 0;font-size:16px}
+.bbrow{background:var(--paper);border-radius:12px;padding:16px;margin-top:12px;display:flex;flex-direction:column;gap:4px;font-size:16px}.bbrow>span{display:block}
+.bbk{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}.bbk .kpi{background:var(--paper);border-radius:12px;padding:16px;text-align:center}.bbk .kpi b{display:block;font:900 26px/1.2 var(--font)}.bbk .kpi span{font-size:15px}
 .bbround+.bbround{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
 .sec[data-sec=bb] ul{margin:8px 0 0;padding-inline-start:22px}.sec[data-sec=bb] li{margin:6px 0}
 </style>
@@ -2456,8 +2458,8 @@ fetch('darkpool.html',{method:'HEAD',cache:'no-store'}).then(r=>{if(r.ok)documen
 
 /* bull vs bear: a daily analysis written by the scheduled run into debate/<SYM>.json. Summary, not a recommendation. */
 const BBU=/github\.io$/.test(location.hostname)?'https://raw.githubusercontent.com/tomersharaffi-dot/market-portal/main/debate/':'debate/';
-var BB=null,bbOpen='';
-const BBP=[['fund','אנליסט עסקי','מה המספרים של החברה אומרים'],['news','אנליסט חדשות','מה קרה לאחרונה'],['sent','אנליסט סנטימנט','מה מרגישים הקהל והשוק'],['tech','אנליסט טכני','מה הגרף אומר'],['deb','הוויכוח','שור מול דוב, 3 סבבים'],['risk','סיכונים','מה יכול להשתבש']];
+var BB=null,bbOpen='',BBS=null;
+const BBP=[['fund','אנליסט עסקי','מה המספרים של החברה אומרים'],['news','אנליסט חדשות','מה קרה לאחרונה'],['sent','אנליסט סנטימנט','מה מרגישים הקהל והשוק'],['tech','אנליסט טכני','מה הגרף אומר'],['big','כסף גדול','מה עושים המנהלים והאופציות'],['deb','הוויכוח','שור מול דוב, 3 סבבים'],['risk','סיכונים','מה יכול להשתבש'],['score','כמה הניתוח צודק','בדיקה אחרי 5 ו- 20 ימי מסחר']];
 const bbT=t=>esc(t).replace(/([+-]?\d[\d.,]*%)/g,'<bdi dir="ltr">$1</bdi>').replace(/(\d[\d.,]*[BMK]?)\$/g,'<bdi>$$$1</bdi>').replace(/([.!?])\s+(?=\S)/g,'$1<br>');
 async function renderBB(s){
   BB=null;bbOpen='';
@@ -2465,6 +2467,8 @@ async function renderBB(s){
   let d=null;try{d=await getJSON(BBU+encodeURIComponent(s)+'.json')}catch(e){}
   if(sym!==s)return;
   if(!d){fillSec('bb',`<div class="panel bbtop"><h3>שור מול דוב</h3><p style="margin:0">למניה הזו אין עדיין ניתוח.</p><p class="hint">הניתוח רץ בכל יום מסחר, לפני פתיחת השוק בארה"ב.<br>הוא מכסה את המניות לבדיקה של אותו בוקר ורשימה קבועה של כמה מניות.<br>אם המניה נכנסה לרשימה במהלך היום, הניתוח שלה יופיע מחר בבוקר.</p></div>`);return}
+  if(!BBS){try{BBS=await getJSON(BBU+'score.json')}catch(e){BBS={}}}
+  if(sym!==s)return;
   BB=d;drawBB();
 }
 function drawBB(){
@@ -2481,6 +2485,22 @@ function drawBB(){
   const grid=`<div class="bbgrid">${BBP.map(([k,t,sub])=>`<button type="button" class="blk" data-bb="${k}" aria-pressed="${bbOpen===k}">${t}<small>${sub}</small></button>`).join('')}</div>`;
   fillSec('bb',top+grid+`<div id="bbpart">${bbOpen?bbPart(bbOpen):''}</div>`);
 }
+function bbScore(){
+  const S=BBS||{},R=(S.rows&&S.rows[BB.s])||[],pc=(a,b)=>b?Math.round(a/b*100):0;
+  const sd=v=>v==='bull'?`${lt('g')}שור`:v==='bear'?`${lt('r')}דוב`:'תיקו';
+  const ok=v=>v===true?`${lt('g')}צדק`:v===false?`${lt('r')}טעה`:'עוד לא';
+  const tot=(n,h,lab)=>`<div class="kpi"><b>${n?`${h} מתוך ${n}`:'—'}</b><span>${lab}${n?`<br>${pc(h,n)}% צדק`:''}</span></div>`;
+  return `<div class="panel"><h3>כמה הניתוח צודק</h3>
+   <p style="margin:0">כל ניתוח נשמר עם המחיר של אותו יום.<br>אחרי 5 ימי מסחר בודקים את הטווח הקצר, ואחרי 20 ימי מסחר את הטווח הארוך.<br>צדק = המחיר זז לכיוון של מי שניצח בוויכוח.</p>
+   <h3 style="margin-top:24px">כל המניות יחד</h3>
+   <div class="bbk">${tot(S.n5||0,S.h5||0,'טווח קצר, אחרי 5 ימים')}${tot(S.n20||0,S.h20||0,'טווח ארוך, אחרי 20 ימים')}</div>
+   ${S.n5?'':`<p class="hint">הבדיקה הראשונה תהיה ב- ${esc(S.first5||'23/12/2026')}.<br>הבדיקה הראשונה של 20 ימים תהיה ב- ${esc(S.first20||'15/01/2027')}.</p>`}
+   <p class="hint">להשוואה: ניחוש עיוור צודק בערך 50% מהפעמים.<br>צריך לפחות 100 בדיקות כדי שהמספר יגיד משהו.</p>
+   <h3 style="margin-top:24px">${esc(BB.s)}: כל הניתוחים</h3>
+   ${R.length?R.map(r=>`<div class="bbrow"><b>${ymd(r.d)}, מחיר אז: <bdi>$${fx(r.p0)}</bdi></b>
+     <span>טווח קצר: ${sd(r.s5)}. ${r.p5!=null?`אחרי 5 ימים: <bdi>$${fx(r.p5)}</bdi> (${pct((r.p5/r.p0-1)*100)}). ${ok(r.ok5)}`:'הבדיקה עוד לא הגיעה.'}</span>
+     <span>טווח ארוך: ${sd(r.s20)}. ${r.p20!=null?`אחרי 20 ימים: <bdi>$${fx(r.p20)}</bdi> (${pct((r.p20/r.p0-1)*100)}). ${ok(r.ok20)}`:'הבדיקה עוד לא הגיעה.'}</span></div>`).join(''):'<p class="hint">עוד אין ניתוחים שאפשר לבדוק למניה הזו.</p>'}</div>`;
+}
 function bbPart(k){
   const d=BB,A=d.an||{};
   if(A[k]){const a=A[k],t=BBP.find(x=>x[0]===k)[1];
@@ -2488,6 +2508,7 @@ function bbPart(k){
   if(k==='deb'){const R=d.rounds||[],bw=R.filter(r=>r.win==='bull').length,rw=R.filter(r=>r.win==='bear').length;
     return `<div class="panel"><h3>הוויכוח</h3>${R.map((r,i)=>`<div class="bbround"><b>סבב ${i+1}: ${esc(r.t)}</b><div class="bbr"><div><b>${lt('g')}השור</b>${bbT(r.bull)}</div><div><b>${lt('r')}הדוב</b>${bbT(r.bear)}</div></div><p class="bbwin">${lt(r.win==='bull'?'g':'r')}<b>ניצח בסבב: ${r.win==='bull'?'השור':'הדוב'}.</b> ${bbT(r.why)}</p></div>`).join('')}
      <p class="hint" style="margin-top:20px">סופרים סבבים: השור ${bw}, הדוב ${rw}.<br>השור = מי שמאמין שהמחיר יעלה. הדוב = מי שמאמין שירד.</p></div>`}
+  if(k==='score')return bbScore();
   if(k==='risk'){const L={3:['r','גבוהה'],2:['y','בינונית'],1:['g','נמוכה']};
     return `<div class="panel"><h3>סיכונים</h3><table class="ma"><thead><tr><th>סיכון</th><th>חומרה</th><th>מה יגיד לנו שזה מחמיר</th></tr></thead><tbody>${(d.risk||[]).map(r=>{const l=L[r.l]||L[2];return `<tr><td>${bbT(r.r)}</td><td>${lt(l[0])}${l[1]}</td><td>${bbT(r.w)}</td></tr>`}).join('')}</tbody></table>
      ${d.watch&&d.watch.length?`<h3 style="margin-top:28px">מה לבדוק בימים הקרובים</h3><table class="ma"><thead><tr><th>מה</th><th>סימן חיובי</th><th>סימן שלילי</th></tr></thead><tbody>${d.watch.map(w=>`<tr><td>${bbT(w.w)}</td><td>${lt('g')}${bbT(w.g)}</td><td>${lt('r')}${bbT(w.b)}</td></tr>`).join('')}</tbody></table>`:''}
