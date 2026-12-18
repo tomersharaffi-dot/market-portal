@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-18-0400">
+<meta name="build" content="2026-12-18-0430">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>שוק ההון שלי</title>
 <link rel="manifest" href="manifest.json">
@@ -525,6 +525,8 @@ body.onhome #v-home .homegrid a:nth-child(3){animation-delay:.27s}body.onhome #v
 .trkn{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.trkn>*{flex:1 1 40%;background:var(--bg);border:0;border-radius:12px;padding:10px 6px;text-align:center;font:inherit;color:var(--ink);text-decoration:none}.trkn b{display:block;font-size:18px}.trkn span{font-size:12px;color:var(--muted)}.trkn button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #1D2742}.trkn .dn,.sht .dn{color:#C52238}.trkn .up,.sht .up{color:#087D38}.shw{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.shw h4{margin:0 0 4px;font-size:16px}.trkt tr,.sht tr{cursor:pointer}
 .fun p,#howpick .panel p,#howpick>div>p{background:none!important;box-shadow:none!important;padding:0!important;margin:0!important;border-radius:0}#howpick #funnel{text-align:start}#howpick #funnel>.hint{margin-top:10px!important}.fun{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}.fun>li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:start;background:var(--s2);border-radius:12px;padding:12px}.fun .fn{display:block;text-align:center;font-size:22px;background:#1D2742;color:#F7EEDF;border-radius:10px;padding:8px 4px;text-decoration:none;border:0;cursor:pointer}.fun .fn b{font-weight:900}.fun h4{margin:0 0 4px;font-size:16px}.fun p{margin:0;font-size:14px}.cond{margin:4px 0 0;padding-inline-start:18px;font-size:14px}.fun>li:nth-child(2){margin-inline:6px}.fun>li:nth-child(3){margin-inline:12px}.fun>li:nth-child(4){margin-inline:18px}.fun>li:nth-child(5){margin-inline:24px}
 .lp{text-align:start}.lp p{margin:0 0 6px}.lp h3{margin:0 0 10px}.ex1{background:var(--bg);border-radius:12px;padding:12px;margin-top:10px}.ex1>b{display:block;margin-bottom:6px;color:#1D2742}.ex1 table{margin:6px 0 10px}ul.dot{margin:0 0 8px;padding-inline-start:20px}ul.dot li{margin-bottom:6px}
+.fl h3 .badge{display:table;margin:0 0 6px}.fl details.ex1{padding:0;margin:8px 0}.fl details.ex1>summary{cursor:pointer;font-weight:700;color:#1D2742;padding:10px 12px;list-style:none}.fl details.ex1>summary::-webkit-details-marker{display:none}.fl details.ex1>summary::after{content:" ▾"}.fl details[open].ex1>summary::after{content:" ▴"}.fl details.ex1>p{padding:0 12px}.fl details.ex1>p:last-child{padding-bottom:10px}
+.gxb{margin-top:8px;font-weight:700}.gxr td{padding:0 0 12px!important}.gxr .ex1{margin:0}.exc svg{width:100%;height:auto;display:block;background:var(--s2);border-radius:10px}.exl{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:4px}.exl i{display:inline-block;width:12px;height:3px;margin-inline-end:4px;vertical-align:middle}
 .agt small{display:block;font-size:12px;font-weight:500;white-space:nowrap;color:var(--muted)}.agenda[hidden]{display:none}
 @media(max-width:700px){#mood .nowtop b{font-size:18px}#mood .nownum>div{padding:8px 10px}#mood .nownum b{font-size:22px}.nowat{margin-bottom:10px;font-size:13px}.agenda{margin-top:10px;padding-top:4px}.aghead{font-size:13px}.agrow{padding:6px 4px}#mood .nowupd{font-size:11px;margin-top:4px}}.agrow[hidden]{display:none}
 .agt{font:900 16px/1.2 var(--font);color:var(--acc);text-align:center;direction:ltr}
@@ -726,7 +728,35 @@ body.onhome #v-home .homegrid a:nth-child(3){animation-delay:.27s}body.onhome #v
   <div class="sectop"><a class="back" href="#learn">חזרה</a><h2><span id="lptitle"></span></h2><span class="sp"></span></div>
   <div class="seqnav" id="lseq"></div>
   <div class="lpart" data-l="rules">
-  <div class="warn"><b>שלושה כללים לפני הכול</b><br>1. לא קונים מניה רק כי קבוצה אמרה.<br>2. לא שמים על מניה אחת כסף שכואב להפסיד.<br>3. קודם בודקים דגלים אדומים, אחר כך מתלהבים.</div>
+  <div class="panel lp"><h3>כלל 1: לא קונים רק כי מישהו אמר</h3>
+   <p>מי שממליץ על מניה בקבוצה לא מפסיד כלום אם אתה מפסיד.</p>
+   <p>לפעמים הוא כבר קנה, ומרוויח כשאתה קונה אחריו.</p>
+   <div class="ex1"><b>דוגמה</b>
+    <p>מישהו כותב בקבוצה: "המניה הזו תכפיל את עצמה".</p>
+    <p>הוא קנה ב- $10, ומאות אנשים קונים אחריו, והמחיר עולה ל- $13.</p>
+    <p>הוא מוכר ב- $13 ומרוויח 30.00%.</p>
+    <p>המחיר חוזר ל- $10, ומי שקנה ב- $13 מפסיד 23.08%.</p></div></div>
+  <div class="panel lp"><h3>כלל 2: לא שמים על מניה אחת כסף שכואב להפסיד</h3>
+   <p>כל מניה יכולה לרדת הרבה, גם מניה טובה.</p>
+   <p>לכן מחלקים את הכסף לכמה מניות, וכל אחת מקבלת רק חלק קטן.</p>
+   <div class="ex1"><b>דוגמה</b>
+    <p>יש לך 10,000 דולר.</p>
+    <p>שמת את כולם על מניה אחת, והיא ירדה ב- 40%: הפסדת 4,000 דולר.</p>
+    <p>אם היית שם רק 1,000 דולר על אותה מניה, היית מפסיד 400 דולר.</p>
+    <p>שאר הכסף היה בטוח, ויכולת להמשיך.</p></div></div>
+  <div class="panel lp"><h3>כלל 3: קודם בודקים דגלים אדומים</h3>
+   <p>לפני שמתלהבים ממניה, בודקים אם יש בה סימן אזהרה.</p>
+   <p>מספיק סימן אחד כדי לוותר.</p>
+   <div class="ex1"><b>דוגמה</b>
+    <p>מניה עלתה 60% בשבוע, וכולם מדברים עליה.</p>
+    <p>בבדיקה מתברר שהחברה מכרה הרבה מניות חדשות החודש.</p>
+    <p>זה דגל אדום: החלק של כל משקיע בחברה קטן, והמחיר נוטה לרדת.</p>
+    <p>מוותרים, גם אם היא ממשיכה לעלות.</p></div></div>
+  <div class="panel lp"><h3>מה זה אומר בשבילך</h3>
+   <p>• לפני כל קנייה, פתח את המניה בפורטל ובדוק אותה בעצמך.</p>
+   <p>• החלט מראש כמה כסף אתה שם על כל מניה, ואל תעבור את הסכום.</p>
+   <p>• עבור על <a href="#learn-flags">הדגלים האדומים</a> לפני שאתה קונה.</p>
+   <p class="hint">זה הסבר, לא המלצה.</p></div>
   </div>
   <div class="lpart" data-l="gloss">
   <form class="look" id="glform" role="search"><input id="glq" dir="rtl" aria-label="חיפוש מושג" placeholder="חיפוש מושג, למשל &#x2066;RSI&#x2069;" autocomplete="off" spellcheck="false"></form>
@@ -734,18 +764,89 @@ body.onhome #v-home .homegrid a:nth-child(3){animation-delay:.27s}body.onhome #v
   <div id="gloss"></div>
   </div>
   <div class="lpart" data-l="flags">
-  <p class="lead">לפני כל קנייה, עבור על כל כרטיס.</p>
-  <ul class="check">
-    <li><span class="badge b-red">סיכון גבוה</span><b>מחיר מתחת ל- 5 דולר</b>מניות "פני" זזות בקלות מכסף קטן, וקבוצות משתמשות בזה כדי לנפח ולמכור לך.</li>
-    <li><span class="badge b-red">סיכון גבוה</span><b>איחוד מניות (Reverse Split) בשנה האחרונה</b>סימן שהחברה ירדה מאוד ונאבקת לא להימחק מהבורסה.<br>בדוק בקישור SEC למעלה.</li>
-    <li><span class="badge b-red">סיכון גבוה</span><b>הנפקה / דילול (S-1, S-3, 424B, ATM)</b>החברה מוכרת מניות חדשות, ובדרך כלל המחיר צונח.<br>זה בדיוק מה שקרה ל- RETO ו- JEM.</li>
-    <li><span class="badge b-red">סיכון גבוה</span><b>אזהרת "Going Concern" בדוח</b>רואה החשבון בספק אם החברה תשרוד את השנה הקרובה.</li>
-    <li><span class="badge b-amb">שים לב</span><b>שווי שוק מתחת ל- 300 מיליון דולר</b>חברה קטנה מאוד.<br>יכולה לעלות, אבל גם להיעלם.</li>
-    <li><span class="badge b-amb">שים לב</span><b>נפח מסחר יומי נמוך (פחות מ- 500 אלף מניות)</b>קשה לצאת מהר כשרוצים למכור.</li>
-    <li><span class="badge b-amb">שים לב</span><b>החברה מפסידה כסף ומזומן נגמר</b>במדור "דוחות" למעלה: הכנסות קטנות, הפסד גדול, מעט מזומן = הנפקה בדרך.</li>
-    <li><span class="badge b-ok">סימן טוב</span><b>מנהלים קונים מכספם (Form 4, קוד P)</b>בקישור OpenInsider.<br>מנהל שקונה בכסף שלו מאמין בחברה.</li>
-    <li><span class="badge b-ok">סימן טוב</span><b>הכנסות שגדלות כמה רבעונים ברצף</b>עסק אמיתי שצומח, לא רק סיפור.</li>
-  </ul>
+  <div class="panel lp"><h3>מה זה דגל אדום</h3>
+   <p>דגל אדום הוא סימן שמשהו בחברה עלול להיות לא בסדר.</p>
+   <p>מספיק דגל אדום אחד כדי לוותר על מניה, או לקנות בסכום קטן מאוד.</p>
+   <p>דגל ירוק הוא סימן טוב.</p>
+   <p>בעמוד כל מניה, בלשונית "החברה ודוחות", יש טבלה שבודקת לבד את רוב הדגלים.</p></div>
+  <div class="panel lp fl"><h3><span class="badge b-red">דגל אדום</span>מניה זולה מאוד, מתחת ל- 5 דולר</h3>
+   <p>מניה זולה זזה חזק גם מכסף קטן, ולכן קל לנפח אותה ולמכור אותה למי שמגיע מאוחר.</p>
+   <details class="ex1"><summary>דוגמה</summary>
+    <p>מניה עולה $0.80.</p>
+    <p>קבוצה קונה, והמחיר קופץ ל- $1.20: עלייה של 50.00%.</p>
+    <p>מי שהתחיל לקנות מוכר לך ב- $1.20.</p>
+    <p>המחיר חוזר ל- $0.80, ואתה בהפסד של 33.33%.</p></details>
+   <p><b>מה לעשות:</b> הימנע, או קנה בסכום שלא כואב לך להפסיד כולו.</p></div>
+  <div class="panel lp fl"><h3><span class="badge b-red">דגל אדום</span>איחוד מניות בשנה האחרונה</h3>
+   <p>איחוד מניות (Reverse Split) הוא כשהחברה מחליפה כמה מניות ישנות במניה אחת חדשה, כדי שהמחיר ייראה גבוה יותר.</p>
+   <details class="ex1"><summary>דוגמה</summary>
+    <p>יש לך 100 מניות ב- $0.50: שווי $50.00.</p>
+    <p>החברה עושה איחוד של 1 ל- 10.</p>
+    <p>עכשיו יש לך 10 מניות ב- $5.00: עדיין $50.00.</p>
+    <p>שום דבר לא השתנה, רק המחיר נראה גבוה יותר.</p>
+    <p>חברות עושות את זה בדרך כלל כשהמחיר ירד מתחת לדולר, והבורסה מאיימת להוציא אותן.</p></details>
+   <p><b>מה לעשות:</b> בעמוד המניה כתוב אם היה איחוד בשנה האחרונה, ומתי.<br>אם היה, וותר.</p></div>
+  <div class="panel lp fl"><h3><span class="badge b-red">דגל אדום</span>החברה מוכרת מניות חדשות (דילול)</h3>
+   <p>כשחברה מדפיסה מניות חדשות ומוכרת אותן, החלק שלך בחברה קטן, ובדרך כלל המחיר יורד.</p>
+   <details class="ex1"><summary>דוגמה</summary>
+    <p>לחברה יש 10 מיליון מניות, ולך יש 1,000 מהן.</p>
+    <p>החברה מוכרת עוד 10 מיליון מניות חדשות.</p>
+    <p>עכשיו יש 20 מיליון מניות, ולך עדיין 1,000.</p>
+    <p>החלק שלך בחברה, וגם ברווח שלה, קטן בחצי.</p></details>
+   <p><b>מה לעשות:</b> בעמוד המניה כתוב בכמה גדל מספר המניות בשנה האחרונה.<br>גידול של יותר מ- 10% הוא דגל אדום.</p></div>
+  <div class="panel lp fl"><h3><span class="badge b-red">דגל אדום</span>רואה החשבון בספק אם החברה תשרוד</h3>
+   <p>לפעמים רואה החשבון כותב בדוח שהוא לא בטוח שלחברה יש מספיק כסף לשנה הקרובה (באנגלית <bdi>Going Concern</bdi>).</p>
+   <details class="ex1"><summary>דוגמה</summary>
+    <p>לחברה יש 20 מיליון דולר בקופה.</p>
+    <p>היא מפסידה 40 מיליון דולר בשנה.</p>
+    <p>בעוד חצי שנה הכסף ייגמר.</p>
+    <p>היא תצטרך למכור מניות חדשות או לסגור.</p></details>
+   <p><b>מה לעשות:</b> הפורטל לא בודק את זה לבד.<br>אם קראת על זה בחדשות או בקבוצה, וותר על המניה.</p></div>
+  <div class="panel lp fl"><h3><span class="badge b-amb">שים לב</span>חברה קטנה מאוד</h3>
+   <p>שווי שוק הוא כמה עולה כל החברה: מחיר מניה אחת כפול מספר המניות.</p>
+   <p>חברה ששווה פחות מ- 300 מיליון דולר יכולה לעלות מהר, אבל גם להיעלם.</p>
+   <details class="ex1"><summary>דוגמה</summary>
+    <p>לחברה יש 30 מיליון מניות, ומניה עולה $5.00.</p>
+    <p>שווי השוק: 30 מיליון כפול 5 = 150 מיליון דולר.</p>
+    <p>זו חברה קטנה מאוד.</p>
+    <p>לשם השוואה, חברה גדולה בסריקה שלנו שווה יותר מ- 10 מיליארד דולר.</p></details>
+   <p><b>מה לעשות:</b> קנה בסכום קטן, וקבע סטופ לוס מראש.</p></div>
+  <div class="panel lp fl"><h3><span class="badge b-amb">שים לב</span>מעט מסחר ביום</h3>
+   <p>אם נסחרות פחות מ- 500 אלף מניות ביום, יכול להיות שלא תמצא קונה כשתרצה למכור.</p>
+   <details class="ex1"><summary>דוגמה</summary>
+    <p>במניה נסחרות 50 אלף מניות ביום.</p>
+    <p>ביום רע כולם רוצים למכור, וכמעט אין מי שיקנה.</p>
+    <p>כדי לצאת תצטרך למכור במחיר נמוך בהרבה מהמחיר שראית על המסך.</p></details>
+   <p><b>מה לעשות:</b> בעמוד המניה כתוב כמה מניות נסחרות ביום בממוצע.<br>מתחת ל- 500 אלף, הקטן את הסכום.</p></div>
+  <div class="panel lp fl"><h3><span class="badge b-amb">שים לב</span>החברה מפסידה והמזומן נגמר</h3>
+   <p>חברה שמפסידה כסף ונשאר לה מעט בקופה תצטרך לגייס כסף, בדרך כלל במכירת מניות חדשות.</p>
+   <details class="ex1"><summary>דוגמה</summary>
+    <p>לחברה יש 50 מיליון דולר בקופה.</p>
+    <p>היא שורפת 25 מיליון דולר בשנה.</p>
+    <p>נשארו לה בערך שנתיים.</p>
+    <p>פחות משנתיים הוא דגל: גיוס כסף בדרך, והמחיר צפוי לרדת.</p></details>
+   <p><b>מה לעשות:</b> בעמוד המניה כתוב לכמה שנים יספיק המזומן.</p></div>
+  <div class="panel lp fl"><h3><span class="badge b-ok">דגל ירוק</span>מנהלים קונים מניות מהכסף שלהם</h3>
+   <p>מנהל שקונה מניות של החברה שלו מכסף פרטי מאמין שהמחיר יעלה.</p>
+   <details class="ex1"><summary>דוגמה</summary>
+    <p>מנכ"ל החברה קנה מניות ב- 500 אלף דולר מהכסף הפרטי שלו.</p>
+    <p>זה סימן טוב, כי הוא מכיר את החברה יותר מכולם.</p>
+    <p>מכירה של מנהל אומרת פחות.</p>
+    <p>מנהלים מוכרים גם כדי לשלם מס או לקנות דירה.</p></details>
+   <p><b>מה לעשות:</b> בעמוד המניה, בלשונית "אנליסטים וחדשות", רואים כל קנייה ומכירה של מנהלים.</p></div>
+  <div class="panel lp fl"><h3><span class="badge b-ok">דגל ירוק</span>ההכנסות גדלות לעומת שנה שעברה</h3>
+   <p>חברה שמוכרת יותר מאשר לפני שנה היא עסק אמיתי שצומח, ולא רק סיפור.</p>
+   <details class="ex1"><summary>דוגמה</summary>
+    <p>לפני שנה החברה מכרה ב- 100 מיליון דולר ברבעון.</p>
+    <p>השנה, באותו רבעון, היא מכרה ב- 120 מיליון דולר.</p>
+    <p>זו צמיחה של 20.00%.</p>
+    <p>צמיחה של יותר מ- 15% נחשבת מהירה.</p></details>
+   <p><b>מה לעשות:</b> בעמוד המניה, בלשונית "החברה ודוחות", בשורה "הכנסות וצמיחה".</p></div>
+  <div class="panel lp"><h3>מה זה אומר בשבילך</h3>
+   <p>• לפני כל קנייה, פתח את הלשונית "החברה ודוחות" בעמוד המניה.</p>
+   <p>• דגל אדום אחד מספיק כדי לוותר.</p>
+   <p>• דגל ירוק לבד לא מספיק כדי לקנות.</p>
+   <p class="hint">זה הסבר, לא המלצה.</p></div>
   </div>
   <div class="lpart" data-l="frac">
   <div class="panel lp"><h3>מה זה מניה חלקית</h3>
@@ -778,12 +879,26 @@ body.onhome #v-home .homegrid a:nth-child(3){animation-delay:.27s}body.onhome #v
    <p class="hint">זה הסבר, לא המלצה.</p></div>
   </div>
   <div class="lpart" data-l="find">
-  <ul class="check">
-    <li><b>1.<br>סורק השוק → "נפח חריג" או "שיא 52 שבועות"</b>מניות שמשהו קורה בהן, לפני שכולם שמו לב.</li>
-    <li><b>2.<br>סנן: מחיר מעל 5 דולר ושווי שוק מעל מיליארד</b>כך נשארות חברות אמיתיות ונזילות.</li>
-    <li><b>3.<br>בדיקת מניה → צ'ק-ליסט דגלים</b>מספיק דגל אדום אחד כדי לוותר.</li>
-    <li><b>4.<br>כתוב לעצמך למה אתה קונה ובאיזה מחיר תצא</b>אם אין תשובה ברורה, אין עסקה.</li>
-  </ul>
+  <div class="panel lp"><h3>איך הפורטל מוצא מניות</h3>
+   <p>בשוק האמריקאי יש אלפי מניות, ואי אפשר לבדוק את כולן בעצמך.</p>
+   <p>הפורטל סורק את כולן כל חצי שעה, ומשאיר רק את המעטות שעוברות את כל הבדיקות.</p>
+   <div class="ex1"><b>דוגמה: המסננת</b>
+    <p>נניח שבשוק יש 4,000 מניות.</p>
+    <p>נשארות רק חברות ששוות יותר מ- 100 מיליון דולר, ומניה בהן עולה יותר מדולר.</p>
+    <p>מתוכן נשארות רק מניות שהמחיר שלהן עולה כבר חודשים.</p>
+    <p>מתוכן נשארות רק חברות עם עסק בריא, ושהרווח האפשרי בהן גדול לפחות פי 2 מהסיכון.</p>
+    <p>בסוף נשארות כמה מניות בודדות.</p>
+    <p>את המספרים האמיתיים של היום רואים בכפתור "איך בחרנו?" בדף "מניות לבדיקה היום".</p></div></div>
+  <div class="panel lp"><h3>ארבעה צעדים</h3>
+   <p><b>1.</b> בדף הבית, פתח את <a href="#top">"מניות לבדיקה היום"</a>.<br>אלה המניות שעברו את כל הבדיקות.</p>
+   <p><b>2.</b> רוצה עוד אפשרויות? פתח את <a href="#picks">"כל ההזדמנויות"</a>.<br>שם כל מניה מקבלת "כן", "לבדוק" או "לא".</p>
+   <p><b>3.</b> לחץ על מניה, ובדוק בלשונית "החברה ודוחות" שאין <a href="#learn-flags">דגל אדום</a>.</p>
+   <p><b>4.</b> כתוב לעצמך את שלושת המספרים: מחיר כניסה, <a href="#learn-stops">סטופ לוס וטייק פרופיט</a>.<br>הפורטל מציע אותם בעמוד המניה.</p></div>
+  <div class="panel lp"><h3>מה זה אומר בשבילך</h3>
+   <p>• אל תחפש מניות בקבוצות או ברשת.<br>התחל מהרשימה של הפורטל.</p>
+   <p>• "כן" אומר שהמניה עברה את הבדיקות, לא שהיא בטוח תעלה.</p>
+   <p>• אם אין לך שלושה מספרים כתובים, אל תקנה.</p>
+   <p class="hint">זה הסבר, לא המלצה.</p></div>
   </div>
   <div class="lpart" data-l="stops">
   <div class="panel"><h3>שני מחירי יציאה, לפני שנכנסים</h3>
@@ -812,15 +927,18 @@ body.onhome #v-home .homegrid a:nth-child(3){animation-delay:.27s}body.onhome #v
   <ul class="check pats"><li class="pat" id="term-cup-handle"><svg viewBox="0 0 160 80" role="img" aria-label="ספל וידית"><path d="M5 18 C30 75 75 75 100 18 L112 30 L124 24 L155 4" fill="none" stroke="#1C1A17" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="5" y1="18" x2="128" y2="18" stroke="#C52238" stroke-width="2" stroke-dasharray="5 4"/><text x="52" y="74" font-size="10" font-weight="700" fill="#5E574D" text-anchor="middle">ספל</text><text x="114" y="44" font-size="10" font-weight="700" fill="#5E574D" text-anchor="middle">ידית</text></svg><b>ספל וידית <bdi class="hint">(Cup and Handle)</bdi></b>המחיר ירד ועלה בצורה מעוגלת, כמו ספל.<br>אחר כך ירד קצת ("ידית") ועלה שוב.<br><b class="pm">מה זה מרמז</b>פריצה מעל שפת הספל (הקו האדום) נחשבת סימן חוזק, ולעיתים תחילת עלייה.</li><li class="pat" id="term-head-shoulders"><svg viewBox="0 0 160 80" role="img" aria-label="ראש וכתפיים"><path d="M5 62 L30 35 L45 50 L75 10 L100 50 L120 35 L140 52 L155 72" fill="none" stroke="#1C1A17" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="35" y1="50" x2="150" y2="50" stroke="#C52238" stroke-width="2" stroke-dasharray="5 4"/><text x="75" y="8" font-size="10" font-weight="700" fill="#5E574D" text-anchor="middle"></text><text x="30" y="30" font-size="10" font-weight="700" fill="#5E574D" text-anchor="middle">כתף</text><text x="75" y="8" font-size="10" font-weight="700" fill="#5E574D" text-anchor="middle"></text><text x="120" y="30" font-size="10" font-weight="700" fill="#5E574D" text-anchor="middle">כתף</text><text x="88" y="14" font-size="10" font-weight="700" fill="#5E574D" text-anchor="middle">ראש</text></svg><b>ראש וכתפיים <bdi class="hint">(Head and Shoulders)</bdi></b>שלוש פסגות: האמצעית ("ראש") הכי גבוהה, ושתי נמוכות יותר בצדדים ("כתפיים").<br>הקו מתחת נקרא "קו צוואר".<br><b class="pm">מה זה מרמז</b>ירידה מתחת לקו הצוואר נחשבת סימן חולשה: העלייה כנראה נגמרה.</li><li class="pat" id="term-inverse-head-shoulders"><svg viewBox="0 0 160 80" role="img" aria-label="ראש וכתפיים הפוך"><path d="M5 18 L30 45 L45 30 L75 70 L100 30 L120 45 L140 28 L155 6" fill="none" stroke="#1C1A17" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="35" y1="30" x2="150" y2="30" stroke="#087D38" stroke-width="2" stroke-dasharray="5 4"/><text x="30" y="57" font-size="10" font-weight="700" fill="#5E574D" text-anchor="middle">כתף</text><text x="120" y="57" font-size="10" font-weight="700" fill="#5E574D" text-anchor="middle">כתף</text><text x="88" y="74" font-size="10" font-weight="700" fill="#5E574D" text-anchor="middle">ראש</text></svg><b>ראש וכתפיים הפוך <bdi class="hint">(Inverse Head and Shoulders)</bdi></b>אותה צורה, אבל הפוכה: שלוש תחתיות, והאמצעית הכי נמוכה.<br><b class="pm">מה זה מרמז</b>עלייה מעל קו הצוואר נחשבת סימן שהירידה נגמרה.</li><li class="pat" id="term-double-top"><svg viewBox="0 0 160 80" role="img" aria-label="פסגה כפולה"><path d="M5 72 L40 14 L65 45 L95 14 L125 55 L155 74" fill="none" stroke="#1C1A17" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="30" y1="14" x2="105" y2="14" stroke="#C52238" stroke-width="2" stroke-dasharray="5 4"/><line x1="55" y1="45" x2="140" y2="45" stroke="#5E574D" stroke-width="2" stroke-dasharray="5 4"/></svg><b>פסגה כפולה <bdi class="hint">(Double Top)</bdi></b>המחיר עלה פעמיים לאותו גובה, ונעצר בשתי הפעמים.<br><b class="pm">מה זה מרמז</b>הקונים לא הצליחו לעבור את התקרה.<br>ירידה מתחת לשפל שבאמצע נחשבת סימן חולשה.</li><li class="pat" id="term-double-bottom"><svg viewBox="0 0 160 80" role="img" aria-label="תחתית כפולה"><path d="M5 8 L40 66 L65 35 L95 66 L125 25 L155 6" fill="none" stroke="#1C1A17" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="30" y1="66" x2="105" y2="66" stroke="#087D38" stroke-width="2" stroke-dasharray="5 4"/><line x1="55" y1="35" x2="140" y2="35" stroke="#5E574D" stroke-width="2" stroke-dasharray="5 4"/></svg><b>תחתית כפולה <bdi class="hint">(Double Bottom)</bdi></b>המחיר ירד פעמיים לאותו מקום, ועלה משם בשתי הפעמים.<br><b class="pm">מה זה מרמז</b>הקונים מגינים על הרצפה.<br>עלייה מעל השיא שבאמצע נחשבת סימן חוזק.</li><li class="pat" id="term-flag"><svg viewBox="0 0 160 80" role="img" aria-label="דגל"><path d="M5 72 L45 14 L58 24 L68 17 L82 27 L92 20 L106 30 L155 2" fill="none" stroke="#1C1A17" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="45" y1="12" x2="108" y2="26" stroke="#5E574D" stroke-width="2" stroke-dasharray="5 4"/><line x1="52" y1="28" x2="112" y2="40" stroke="#5E574D" stroke-width="2" stroke-dasharray="5 4"/><text x="16" y="40" font-size="10" font-weight="700" fill="#5E574D" text-anchor="middle">תורן</text></svg><b>דגל <bdi class="hint">(Flag)</bdi></b>עלייה חדה ("תורן"), ואחריה מנוחה קצרה עם ירידה קטנה ("דגל").<br><b class="pm">מה זה מרמז</b>אחרי מנוחה כזו המחיר ממשיך לפעמים באותו כיוון של העלייה.</li><li class="pat" id="term-triangle"><svg viewBox="0 0 160 80" role="img" aria-label="משולש"><path d="M5 70 L30 15 L45 55 L70 15 L85 42 L105 15 L117 30 L130 15 L155 2" fill="none" stroke="#1C1A17" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="20" y1="15" x2="135" y2="15" stroke="#C52238" stroke-width="2" stroke-dasharray="5 4"/><line x1="5" y1="72" x2="130" y2="22" stroke="#087D38" stroke-width="2" stroke-dasharray="5 4"/></svg><b>משולש <bdi class="hint">(Triangle)</bdi></b>התנודות של המחיר הולכות וקטנות, בין קו עליון לקו תחתון שמתקרבים.<br><b class="pm">מה זה מרמז</b>המחיר נדחס, ולרוב יוצא בתנועה חזקה.<br>הכיוון נקבע לפי הצד שהמחיר פורץ.</li><li class="pat" id="term-breakout"><svg viewBox="0 0 160 80" role="img" aria-label="פריצה"><path d="M5 42 L20 20 L35 45 L55 20 L75 45 L95 20 L110 18 L155 2" fill="none" stroke="#1C1A17" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="5" y1="20" x2="110" y2="20" stroke="#C52238" stroke-width="2" stroke-dasharray="5 4"/><rect x="15" y="74" width="6" height="6" fill="#D9CBB3"/><rect x="35" y="75" width="6" height="5" fill="#D9CBB3"/><rect x="55" y="73" width="6" height="7" fill="#D9CBB3"/><rect x="75" y="75" width="6" height="5" fill="#D9CBB3"/><rect x="95" y="74" width="6" height="6" fill="#D9CBB3"/><rect x="120" y="60" width="6" height="20" fill="#087D38"/></svg><b>פריצה <bdi class="hint">(Breakout)</bdi></b>המחיר עובר רמה שהוא נעצר בה כמה פעמים בעבר (התנגדות).<br><b class="pm">מה זה מרמז</b>פריצה עם נפח מסחר גבוה מהרגיל (העמודה הירוקה) נחשבת אמינה יותר.<br>פריצה בלי נפח נכשלת לעיתים קרובות.</li><li class="pat" id="term-pullback"><svg viewBox="0 0 160 80" role="img" aria-label="חזרה לבדיקה"><path d="M5 72 L45 30 L60 22 L80 44 L95 38 L155 6" fill="none" stroke="#1C1A17" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M5 78 Q85 58 155 30" fill="none" stroke="#2563EB" stroke-width="2" stroke-dasharray="5 4"/><text x="130" y="52" font-size="10" font-weight="700" fill="#2563EB" text-anchor="middle">ממוצע</text></svg><b>חזרה לבדיקה <bdi class="hint">(Pullback)</bdi></b>מניה במגמה עולה יורדת קצת, למשל עד ממוצע 50 או עד רמה שפרצה, ועולה משם שוב.<br><b class="pm">מה זה מרמז</b>זו נקודת כניסה שמשקיעים רבים מחפשים: נכנסים במגמה עולה, אבל לא בשיא.</li><li class="pat" id="term-fibonacci"><svg viewBox="0 0 160 80" role="img" aria-label="פיבונאצ'י"><path d="M5 74 L80 8 L110 40 L155 4" fill="none" stroke="#1C1A17" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="5" y1="34" x2="155" y2="34" stroke="#A45B00" stroke-width="2" stroke-dasharray="5 4"/><line x1="5" y1="41" x2="155" y2="41" stroke="#A45B00" stroke-width="2" stroke-dasharray="5 4"/><line x1="5" y1="49" x2="155" y2="49" stroke="#A45B00" stroke-width="2" stroke-dasharray="5 4"/><text x="140" y="32" font-size="10" font-weight="700" fill="#A45B00" text-anchor="middle">38%</text><text x="140" y="39" font-size="10" font-weight="700" fill="#5E574D" text-anchor="middle"></text><text x="140" y="47" font-size="10" font-weight="700" fill="#A45B00" text-anchor="middle">50%</text><text x="140" y="60" font-size="10" font-weight="700" fill="#A45B00" text-anchor="middle">62%</text></svg><b>פיבונאצ'י <bdi class="hint">(Fibonacci Retracement)</bdi></b>קווים שמסמנים כמה מהעלייה האחרונה המחיר "החזיר" בירידה: 38%, 50% או 62%.<br><b class="pm">מה זה מרמז</b>סוחרים רבים מצפים שהירידה תיעצר באחד הקווים.<br>אין לזה בסיס מדעי, אבל כי הרבה מסתכלים על זה, זה לפעמים עובד.</li><li class="pat" id="term-support-resistance"><svg viewBox="0 0 160 80" role="img" aria-label="תמיכה והתנגדות"><path d="M5 50 L25 20 L45 60 L70 20 L95 60 L120 22 L140 58 L155 40" fill="none" stroke="#1C1A17" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="5" y1="20" x2="155" y2="20" stroke="#C52238" stroke-width="2" stroke-dasharray="5 4"/><line x1="5" y1="60" x2="155" y2="60" stroke="#087D38" stroke-width="2" stroke-dasharray="5 4"/><text x="80" y="14" font-size="10" font-weight="700" fill="#C52238" text-anchor="middle">התנגדות</text><text x="80" y="74" font-size="10" font-weight="700" fill="#087D38" text-anchor="middle">תמיכה</text></svg><b>תמיכה והתנגדות <bdi class="hint">(Support and Resistance)</bdi></b>תמיכה = מחיר שבו המניה הפסיקה לרדת בעבר, כמו רצפה.<br>התנגדות = מחיר שבו היא הפסיקה לעלות, כמו תקרה.<br><b class="pm">מה זה מרמז</b>ירידה מתחת לרצפה = חולשה.<br>עלייה מעל התקרה = חוזק.<br>בדף כל מניה יש גרף עם הרמות שלה.</li></ul>
   </div>
   <div class="lpart" data-l="setup">
-  <p class="lead">בקבוצות כמו Dark Pool כותבים הרבה "הייתי עליה", אבל "לא זיהיתי סטאפ".<br>אלה שני דברים שונים לגמרי.</p>
-  <ul class="check">
-    <li><b>"הייתי במניה"</b>החזקתי אותה, או שהיא הייתה ברשימת המעקב שלי.<br>זה לא אומר שהיתה סיבה ברורה להיכנס דווקא אז.</li>
-    <li><b>"זיהיתי סטאפ" (Setup)</b>סטאפ הוא מצב מוגדר מראש בגרף, עם שלושה מספרים שכתובים לפני הקנייה.<br>מחיר כניסה: מתי קונים.<br>סטופ (Stop): באיזה מחיר יוצאים אם טעיתי.<br>יעד: באיזה מחיר לוקחים רווח.</li>
-    <li><b>דוגמה 1: פריצה</b>המחיר עובר רמת התנגדות, ביום עם נפח מסחר גבוה מהרגיל.<br>הכניסה מעל ההתנגדות, והסטופ קצת מתחתיה.</li>
-    <li><b>דוגמה 2: חזרה לממוצע</b>מניה במגמה עולה יורדת ונוגעת בממוצע 50, ומתחילה לעלות ממנו שוב.<br>הכניסה בזמן הפנייה למעלה, והסטופ מתחת לממוצע.</li>
-    <li><span class="badge b-amb">שים לב</span><b>מה זה אומר כשמישהו כותב "הייתי בה, אבל לא זיהיתי סטאפ"</b>הוא הרוויח ממזל או מתחושה, ולא מכלל שאפשר לחזור עליו.<br>על ניצחון אחד כזה מספרים בקבוצה.<br>על הפעמים שאותה תחושה הפסידה כסף, בדרך כלל לא כותבים.<br>אחרי שמניה כבר עלתה, קל להגיד "ידעתי".</li>
-    <li><span class="badge b-ok">סימן טוב</span><b>איך זה נראה אצלך</b>לפני כל קנייה, כתוב את שלושת המספרים: כניסה, סטופ ויעד.<br>בדף כל מניה בפורטל: התמיכות וההתנגדויות בלשונית "תמיכה והתנגדות", והממוצעים בלשונית "מגמה ומד חום".<br>אם אין שלושה מספרים, אין עסקה.</li>
-  </ul>
+  <div class="panel lp"><h3>מזל או שיטה</h3>
+   <p>בקבוצות כותבים הרבה "הייתי בה, אבל לא זיהיתי סטאפ".</p>
+   <p>סטאפ (Setup) הוא תוכנית עם שלושה מספרים שכתובים לפני הקנייה: כניסה, סטופ לוס וטייק פרופיט.</p>
+   <p>מי שהרוויח בלי סטאפ הרוויח ממזל או מתחושה, ולא מכלל שאפשר לחזור עליו.</p>
+   <p>על הניצחון כותבים בקבוצה.</p>
+   <p>על הפעמים שאותה תחושה הפסידה כסף, בדרך כלל לא כותבים.</p>
+   <p>אחרי שמניה כבר עלתה, קל להגיד "ידעתי".</p></div>
+  <div class="panel lp"><h3>מה זה אומר בשבילך</h3>
+   <p>• לפני כל קנייה, כתוב את שלושת המספרים: כניסה, סטופ לוס וטייק פרופיט.</p>
+   <p>• בעמוד כל מניה בפורטל, בלשונית "סיכום", יש הצעה לשלושתם.</p>
+   <p>• אם אין שלושה מספרים, אין עסקה.</p>
+   <p class="hint">זה הסבר, לא המלצה.</p></div>
   </div>
   <div class="lpart" data-l="offex">
   <p class="lead">חלק גדול מהמסחר במניות בארה"ב לא קורה בבורסה הפתוחה.<br>הוא קורה "מחוץ לבורסה": אצל ברוקרים גדולים ובמערכות סגורות שנקראות Dark Pools.</p>
@@ -1124,10 +1242,79 @@ const G=[['ספל וידית (Cup and Handle)','המחיר ירד ועלה בצ�
 ['תשתיות (Utilities)','חשמל, גז ומים.<br>עסק יציב שמחלק דיבידנד, ועולה לאט.']];
 const GCAT=t=>/ספל|ראש וכתפיים|פסגה כפולה|תחתית כפולה|דגל|משולש|פריצה|חזרה לבדיקה|פיבונאצ|Setup|Stop Loss/.test(t)?'תבניות בגרף':/ממוצע|מומנטום|RSI|RS\)/.test(t)?'מגמה ומומנטום':/נפח|Volume|Float|לחץ/.test(t)?'נפח מסחר':/10-Q|8-K|Form 4|P\/E|EPS|Going|הנפקה|דילול/.test(t)?'דוחות':/ביוטק|פינטק|שבבים|ענן|REIT|נדל"ן|צריכה|תשתיות/.test(t)?'תחומים':'סיכון';
 const GC=['הכל','תבניות בגרף','מגמה ומומנטום','נפח מסחר','דוחות','סיכון','תחומים'];let glc='הכל',glq='';
+
+/* glossary: a real example for every term, opened by a tap (data/examples.json from scanner/examples.js) */
+let EXD=null;async function getEx(){if(EXD)return EXD;try{EXD=await getJSON('data/examples.json')}catch(e){EXD={ex:{},snap:{},stat:{}}}return EXD}
+const GEX=['cup-handle','head-shoulders','inverse-head-shoulders','double-top','double-bottom','flag','triangle','breakout','pullback','fibonacci','setup','stop','10q','8k','form4','float','mcap','dilution','rsplit','offering','gc','halt','volume','pump','frac','ma','ma4','mom','rsi','rvol','ud','rs','pe','eps','vix','biotech','fintech','semis','saas','reit','staples','cyc','util'];
+function exChart(X){const W=340,H=190,pl=4,pr=64,pt=10,pb=22,c=X.c,ys=[...c];(X.lines||[]).forEach(l=>ys.push(l.y));Object.values(X.mas||{}).forEach(a=>a.forEach(v=>v!=null&&ys.push(v)));
+  const lo=Math.min(...ys),hi=Math.max(...ys),pad=(hi-lo)*.06||1,y0=lo-pad,y1=hi+pad,n=c.length;
+  const x=i=>pl+(W-pl-pr)*i/(n-1),y=v=>pt+(H-pt-pb)*(1-(v-y0)/(y1-y0));
+  const pth=a=>a.map((v,i)=>v==null?null:`${x(i).toFixed(1)},${y(v).toFixed(1)}`).filter(Boolean).join(' ');
+  const COL={r:'#C52238',g:'#087D38',b:'#1D2742',n:'#8A7E6A'},MC={50:'#A45B00',100:'#6B7BA8',150:'#9C8AC0',200:'#8A7E6A'};
+  let g='';(X.lines||[]).forEach(l=>{g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(l.y)}" y2="${y(l.y)}" stroke="${COL[l.t]}" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${W-pr+4}" y="${y(l.y)+4}" font-size="11" fill="${COL[l.t]}" text-anchor="start">${l.l} ${fx(l.y,2)}</text>`});
+  Object.entries(X.mas||{}).forEach(([k,a])=>{g+=`<polyline points="${pth(a)}" fill="none" stroke="${MC[k]}" stroke-width="1.4"/>`});
+  g+=`<polyline points="${pth(c)}" fill="none" stroke="#1C1A17" stroke-width="2"/>`;
+  (X.pts||[]).forEach(p=>{if(p.i<0||p.i>=n)return;const cx=x(p.i),cy=y(c[p.i]);g+=`<circle cx="${cx}" cy="${cy}" r="4.5" fill="#F7EEDF" stroke="#1D2742" stroke-width="2"/><text x="${cx}" y="${cy-9}" font-size="11" font-weight="700" fill="#1D2742" text-anchor="middle">${p.l}</text>`});
+  const lg=Object.keys(X.mas||{}).map(k=>`<span><i style="background:${MC[k]}"></i>ממוצע ${k}</span>`).join('');
+  return `<div class="exc"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="גרף של ${esc(X.s)}">${g}<text x="${pl}" y="${H-6}" font-size="11" fill="#5E574D">${ymd(X.d0)}</text><text x="${W-pr}" y="${H-6}" font-size="11" fill="#5E574D" text-anchor="end">${ymd(X.d1)}</text></svg>${lg?`<div class="exl">${lg}</div>`:''}</div>`}
+const sgn2=v=>`${v>=0?'▲ +':'▼ −'}${fx(Math.abs(v),2)}%`,chg2=(a,b)=>sgn2((b/a-1)*100);
+const nm=(s,n)=>`<a href="#" class="go" data-sym="${esc(s)}">${esc(shortName(n||s))}</a> <bdi>(${esc(s)})</bdi>`;
+function exStat(E,k){const t=E.stat[k];if(!t||!t.n)return'';const bad=k==='double-top'?'המחיר לא ירד':'נגעו בסטופ קודם';
+  return `<p class="hint">בדקנו ${E.big} חברות גדולות בשנה וחצי האחרונות.<br>התבנית הופיעה ${t.n} פעמים.<br>ב- ${t.good} ${k==='double-top'?'המחיר ירד 5% ומעלה':'הגיעו ליעד לפני הסטופ'}, ב- ${t.bad} ${bad}, וב- ${t.open} עוד לא קרה אף אחד מהם תוך 30 ימי מסחר.<br>כאן מוצג מקרה שהצליח, כדי שיהיה ברור איך זה נראה.<br>תבנית היא לא הבטחה.</p>`}
+function exHtml(E,key){const X=E.ex[key],S=E.snap||{},m=X&&X.meta,P=[];
+  const pat={breakout:'פריצה','cup-handle':'ספל וידית',flag:'דגל','double-bottom':'תחתית כפולה',pullback:'חזרה לבדיקה'};
+  if(pat[key]&&X){P.push(`${nm(X.s,X.name)}, ${ymd(X.d0)} עד ${ymd(X.d1)}.`,`ב- ${ymd(m.day)} המחיר היה ${usd(m.p)}, והתבנית אושרה.`,`כניסה ${usd(m.entry)}, סטופ ${usd(m.stop)}, יעד ${usd(m.target)}.`,`ב- ${ymd(m.atday)}, אחרי ${m.days} ימי מסחר, המחיר הגיע ל- ${usd(m.pat)} ועבר את היעד (${chg2(m.p,m.pat)}).`);return chartBox(E,key,X,P)}
+  if(key==='double-top'&&X){const top=X.lines[1].y;P.push(`${nm(X.s,X.name)}, ${ymd(X.d0)} עד ${ymd(X.d1)}.`,`המחיר נעצר פעמיים ליד ${usd(top)}.`,`ב- ${ymd(m.day)} הוא ירד מתחת לקו האזהרה (${usd(m.neck)}).`,`עד ${ymd(m.atday)} הוא ירד ל- ${usd(m.pat)} (${chg2(m.p,m.pat)} מיום השבירה).`);return chartBox(E,key,X,P)}
+  if(key==='head-shoulders'&&X){P.push(`${nm(X.s,X.name)}, ${ymd(X.d0)} עד ${ymd(X.d1)}.`,`הראש: ${usd(m.head)}, והכתפיים נמוכות ממנו משני הצדדים.`,`ב- ${ymd(m.day)} המחיר ירד מתחת לקו הצוואר (${usd(m.neck)}).`,`עד ${ymd(m.atday)} הוא ירד ל- ${usd(m.pat)} (${chg2(m.p,m.pat)} מיום השבירה).`);return chartBox(E,key,X,P)}
+  if(key==='inverse-head-shoulders'&&X){P.push(`${nm(X.s,X.name)}, ${ymd(X.d0)} עד ${ymd(X.d1)}.`,`שלוש תחתיות, והאמצעית (הראש) הכי נמוכה.`,`ב- ${ymd(m.day)} המחיר עלה מעל קו הצוואר (${usd(m.neck)}).`,`עד ${ymd(m.atday)} הוא עלה ל- ${usd(m.pat)} (${chg2(m.p,m.pat)} מיום הפריצה).`);return chartBox(E,key,X,P)}
+  if(key==='triangle'&&X){P.push(`${nm(X.s,X.name)}, ${ymd(X.d0)} עד ${ymd(X.d1)}.`,`המחיר נע בטווח שהלך והצטמצם, בין ${usd(m.bot)} ל- ${usd(m.top)}.`,`ב- ${ymd(m.day)} הוא יצא למעלה מהטווח, ב- ${usd(m.p)}.`,`עד ${ymd(m.atday)} הוא עלה ל- ${usd(m.pat)} (${chg2(m.p,m.pat)}).`);return chartBox(E,key,X,P)}
+  if(key==='fibonacci'&&X){P.push(`${nm(X.s,X.name)}, ${ymd(X.d0)} עד ${ymd(X.d1)}.`,`המחיר עלה מ- ${usd(m.lo)} לשיא של ${usd(m.hi)} ב- ${ymd(m.day)}.`,`אחר כך ירד ל- ${usd(m.m)} ב- ${ymd(m.mday)}: תיקון של ${fx(m.r,2)}% מהעלייה, בין הקווים של 38.2% ל- 61.8%.`,`משם חזר לעלות, ועד ${ymd(m.atday)} הגיע ל- ${usd(m.pat)}, מעל השיא הקודם.`);return chartBox(E,key,X,P)}
+  if(key==='ma'&&X){P.push(`${nm(X.s,X.name)}, ${ymd(X.d0)} עד ${ymd(X.d1)}.`,`המחיר היום ${usd(m.p)}.`,`ממוצע 50: ${usd(m.ma50)}. ממוצע 200: ${usd(m.ma200)}.`,`המחיר מעל שניהם, וזה סימן שהמגמה עולה.`);return chartBox(E,key,X,P)}
+  if(key==='ma4'&&X){P.push(`${nm(X.s,X.name)}, ${ymd(X.d0)} עד ${ymd(X.d1)}.`,`המחיר היום ${usd(m.p)}.`,`ממוצע 50: ${usd(m.ma50)}, ממוצע 100: ${usd(m.ma100)}, ממוצע 150: ${usd(m.ma150)}, ממוצע 200: ${usd(m.ma200)}.`,`המחיר מעל כולם, והם בסדר הנכון: 50 מעל 100, 100 מעל 150, 150 מעל 200.`);return chartBox(E,key,X,P)}
+  if(key==='mom'&&X){P.push(`${nm(X.s,X.name)}, ${ymd(X.d0)} עד ${ymd(X.d1)}.`,`המחיר עלה מ- ${usd(m.c0)} ל- ${usd(m.p)} (${sgn2(m.ch)}).`,`הוא נשאר מעל ממוצע 50 רוב הזמן: מומנטום חיובי.`);return chartBox(E,key,X,P)}
+  if(key==='rsi'&&X){P.push(`${nm(X.s,X.name)}, ${ymd(X.d0)} עד ${ymd(X.d1)}.`,`ב- ${ymd(m.day)} ה- RSI הגיע ל- ${fx(m.r,2)}, כשהמחיר היה ${usd(m.p)}.`,`תוך 10 ימי מסחר המחיר ירד ל- ${usd(m.m)} (${sgn2(m.ch)}).`,`RSI גבוה לא אומר שהמחיר חייב לרדת, אבל שהוא עלה מהר.`);return chartBox(E,key,X,P)}
+  const ED=(t,typ)=>`https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&ticker=${t}&type=${encodeURIComponent(typ)}&dateb=&owner=include&count=40`;
+  const L=(h,t)=>`<a href="${h}" target="_blank" rel="noopener">${t}</a>`;const pe=S.pe;
+  const T={
+   setup:['כל מניה בפורטל מקבלת סטאפ בעמוד שלה: כניסה, סטופ לוס וטייק פרופיט.','פתח מניה מהרשימה היומית, והסטאפ מופיע בלשונית "סיכום".',`${L('#learn-stops','ההסבר המלא, עם דוגמה במספרים')}`],
+   stop:['סטופ לוס = המחיר שבו יוצאים בהפסד, לפני שההפסד גדל.',`${L('#learn-stops','ההסבר המלא, עם דוגמה במספרים')}`],
+   '10q':[`הדוחות הרבעוניים (10-Q) והשנתיים (10-K) של ${pe?nm(pe.s,pe.name):'NVIDIA'} באתר של רשות ניירות הערך האמריקאית:`,`${L(ED(pe?pe.s:'NVDA','10-Q'),'דוחות רבעוניים')} · ${L(ED(pe?pe.s:'NVDA','10-K'),'דוחות שנתיים')}`],
+   '8k':[`כל הדיווחים המיידיים (8-K) של ${pe?nm(pe.s,pe.name):'NVIDIA'}: תוצאות, עסקאות והחלפת מנהלים.`,L(ED(pe?pe.s:'NVDA','8-K'),'הרשימה המלאה')],
+   form4:[`כל הדיווחים של מנהלים שקנו או מכרו מניות (Form 4) ב- ${pe?nm(pe.s,pe.name):'NVIDIA'}:`,L(ED(pe?pe.s:'NVDA','4'),'הרשימה המלאה'),'בעמוד כל מניה בפורטל, בלשונית "אנליסטים וחדשות", יש את הקניות והמכירות של המנהלים.'],
+   float:pe?[`ל- ${nm(pe.s,pe.name)} יש ${fx(pe.shares/1e9,2)} מיליארד מניות.`,S.small&&S.small.shares?`ל- ${nm(S.small.s,S.small.name)} יש רק ${fx(S.small.shares/1e6,2)} מיליון מניות.`:'','כשיש מעט מניות, כסף קטן מזיז את המחיר חזק.'].filter(Boolean):null,
+   mcap:pe?[`${nm(pe.s,pe.name)}: מחיר מניה ${usd(pe.p)}.`,`שווי השוק: ${fx(pe.mcapB,2)} מיליארד דולר.`,S.small?`לעומתה ${nm(S.small.s,S.small.name)}: מחיר ${usd(S.small.p)}, שווי שוק ${fx(S.small.mcapB*1000,0)} מיליון דולר.`:''].filter(Boolean):null,
+   dilution:['כשחברה מוכרת מניות חדשות, כל מניה שלך שווה חלק קטן יותר מהחברה.','דוגמה: לחברה 100 מניות, ויש לך 10. אתה מחזיק 10% ממנה.','החברה מנפיקה עוד 100 מניות. עכשיו אותן 10 מניות שוות רק 5% מהחברה.','בעמוד כל מניה בפורטל כתוב אם מספר המניות של החברה גדל בשנה האחרונה.'],
+   rsplit:['דוגמה: יש לך 100 מניות במחיר 0.50 דולר, שוות 50 דולר.','החברה מאחדת 10 מניות לאחת: עכשיו יש לך 10 מניות במחיר 5 דולר.','השווי שלך לא השתנה, רק המחיר נראה גבוה יותר.','חברות עושות את זה בעיקר כדי לא להימחק מהבורסה, כשהמחיר ירד מתחת לדולר.','בעמוד כל מניה בפורטל כתוב אם היה איחוד מניות בשנה האחרונה.'],
+   offering:['כל ההנפקות של השבוע (טופס 424B5) באתר רשות ניירות הערך:',L('https://www.sec.gov/edgar/search/#/forms=424B5','רשימה חיה של הנפקות'),'בעמוד כל מניה בפורטל כתוב אם מספר המניות של החברה גדל בשנה האחרונה.'],
+   gc:['רשימה חיה של דוחות שנתיים שכתוב בהם "Going Concern":',L('https://www.sec.gov/edgar/search/#/q=%22substantial%20doubt%22%20%22going%20concern%22&forms=10-K','חיפוש באתר רשות ניירות הערך'),'אלה חברות שרואה החשבון שלהן בספק אם הן ישרדו את השנה.'],
+   halt:['הרשימה החיה של עצירות המסחר היום, באתר של נאסד"ק:',L('https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts','עצירות מסחר היום')],
+   volume:S.vr?[`היום ${nm(S.vr.s,S.vr.name)} נסחרה פי ${fx(S.vr.v,2)} מיום רגיל.`,`המחיר זז ${sgn2(S.vr.chg)}.`,'נפח גבוה עם תנועה חזקה = משהו קורה במניה.']:null,
+   rvol:S.vr?[`${nm(S.vr.s,S.vr.name)}: נפח יחסי ${fx(S.vr.v,2)}.`,`כלומר נסחרו בה היום פי ${fx(S.vr.v,2)} מניות מיום ממוצע.`]:null,
+   ud:S.ud?[`${nm(S.ud.s,S.ud.name)}: לחץ קנייה ${fx(S.ud.v,2)}.`,'כלומר בימי עלייה נסחרו בה יותר מניות מאשר בימי ירידה.','מעל 1.3 = נראה שגופים גדולים קונים.']:null,
+   rs:S.rs?[`${nm(S.rs.s,S.rs.name)}: חוזק יחסי ${S.rs.v}, חזקה מ- ${S.rs.v}% מהמניות בשנה האחרונה.`,S.rsLo?`${nm(S.rsLo.s,S.rsLo.name)}: חוזק יחסי ${S.rsLo.v}, חזקה רק מ- ${S.rsLo.v}% מהמניות.`:''].filter(Boolean):null,
+   pe:pe?[`${nm(pe.s,pe.name)}: מחיר ${usd(pe.p)}, רווח למניה בשנה ${usd(pe.eps)}.`,`מכפיל רווח: ${usd(pe.p)} חלקי ${usd(pe.eps)} = ${fx(pe.p/pe.eps,2)}.`,`כלומר משלמים ${fx(pe.p/pe.eps,2)} דולר על כל דולר שהחברה מרוויחה בשנה.`]:null,
+   eps:pe?[`${nm(pe.s,pe.name)} הרוויחה ${usd(pe.eps)} על כל מניה בשנה האחרונה.`,`מחיר המניה ${usd(pe.p)}, ולכן מכפיל הרווח ${fx(pe.p/pe.eps,2)}.`]:null,
+   frac:pe?[`מניה של ${nm(pe.s,pe.name)} עולה ${usd(pe.p)}.`,`עם 50 דולר מקבלים ${fx(50/pe.p,4)} מניה.`,`${L('#learn-frac','ההסבר המלא')}`]:null,
+   pump:['דוגמה מהפורטל: המניה הזולה שזזה הכי חזק בשלושת החודשים האחרונים.'],
+   vix:SCAN&&SCAN.vix?[`ה- VIX היום: ${fx(SCAN.vix.p,2)}.`,`לפני חודש: ${fx(SCAN.vix.m1,2)}.`,`השיא של השנה: ${fx(SCAN.vix.hi,2)}, ב- ${ymd(SCAN.vix.hid)}. הנמוך: ${fx(SCAN.vix.lo,2)}, ב- ${ymd(SCAN.vix.lod)}.`,SCAN.vix.p>=25?'עכשיו השוק לחוץ.':'עכשיו השוק רגוע יחסית.']:['הנתון יופיע אחרי הסריקה הבאה.']};
+  const IN={biotech:'ביוטק',fintech:'פינטק',semis:'שבבים',saas:'תוכנה בענן',reit:'קרן נדל"ן',staples:'צריכה בסיסית',cyc:'צריכה מחזורית',util:'תשתיות'};
+  if(IN[key]){const o=S.ind&&S.ind[key];if(!o)return'<p class="hint">אין עדיין דוגמה.</p>';
+    const xtra=[o.rg!=null?`ההכנסות שלה ${o.rg>=0?'גדלו':'ירדו'} ב- ${fx(Math.abs(o.rg*100),2)}% בשנה האחרונה.`:'',o.dy?`היא מחלקת דיבידנד של ${fx(o.dy,2)}% בשנה.`:''].filter(Boolean);
+    return `<div class="ex1"><b>דוגמה אמיתית</b><p>החברה הכי גדולה בתחום שבסריקה: ${nm(o.s,o.name)}.</p><p>שווי ${fx(o.mcapB,2)} מיליארד דולר, מחיר מניה ${usd(o.p)}.</p>${xtra.map(t=>`<p>${t}</p>`).join('')}</div>`}
+  if(key==='pump'&&S.penny){const p=S.penny,X2={s:p.s,c:p.c,d0:p.d0,d1:p.d1,pts:[{i:p.c.indexOf(Math.max(...p.c)),l:'שיא'},{i:p.c.indexOf(Math.min(...p.c)),l:'נמוך'}]};
+    return `<div class="ex1"><b>דוגמה אמיתית</b>${exChart(X2)}<p>${nm(p.s,p.name)}: מניה של ${usd(p.p)}, שווי ${fx(p.mcapB*1000,0)} מיליון דולר.</p><p>בשלושה חודשים היא נעה בין ${usd(p.lo)} (${ymd(p.loD)}) ל- ${usd(p.hi)} (${ymd(p.hiD)}): פי ${fx(p.r,2)}.</p><p>תנועות כאלה במניות קטנות הן בדיוק מה שמנפחים מנצלים.</p><p class="hint">זה לא אומר שבמניה הזו היה ניפוח, רק שהיא זזה כמו מניות שמנפחים.</p></div>`}
+  const t=T[key];if(!t)return'<p class="hint">אין עדיין דוגמה.</p>';
+  return `<div class="ex1"><b>${['dilution','rsplit','stop','setup'].includes(key)?'דוגמה':'דוגמה אמיתית'}</b>${t.map(x=>`<p>${x}</p>`).join('')}${S.asof&&['volume','rvol','ud','rs'].includes(key)?`<p class="hint">נכון ל- ${ago(S.asof)}.</p>`:''}</div>`}
+function chartBox(E,key,X,P){return `<div class="ex1"><b>דוגמה אמיתית</b>${exChart(X)}${P.map(t=>`<p>${t}</p>`).join('')}${exStat(E,key)}</div>`}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-gx]');if(b){const tr=b.closest('tr'),nx=tr.nextElementSibling;
+   if(nx&&nx.classList.contains('gxr')){nx.remove();b.setAttribute('aria-expanded','false');b.textContent='דוגמה אמיתית';return}
+   b.setAttribute('aria-expanded','true');b.textContent='סגור דוגמה';const E=await getEx();if(!SCAN){try{SCAN=await getJSON('data/scan.json')}catch(_){}}
+   tr.insertAdjacentHTML('afterend',`<tr class="gxr"><td colspan="3">${exHtml(E,b.dataset.gx)}</td></tr>`);return}
+  const a=e.target.closest('.gxr a[data-sym],.ex1 a[data-sym]');if(a){e.preventDefault();openStock(a.dataset.sym,'')}});
 function drawGloss(){
   document.getElementById('glcats').innerHTML=GC.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===glc}">${c}</button>`).join('');
-  const q=glq.trim().toLowerCase(),L=G.filter(([t,d])=>(glc==='הכל'||GCAT(t)===glc)&&(!q||(t+' '+d).toLowerCase().includes(q)));
-  document.getElementById('gloss').innerHTML=L.length?`<table class="ma gtab"><thead><tr><th>מושג</th><th>מה זה</th><th>נושא</th></tr></thead><tbody>${L.map(([t,d])=>`<tr><td><b>${t}</b></td><td>${d}</td><td>${GCAT(t)}</td></tr>`).join('')}</tbody></table>`:'<p class="note">לא מצאתי מושג כזה.<br>נסה מילה אחרת.</p>';
+  const q=glq.trim().toLowerCase(),L=G.map((g,i)=>[g[0],g[1],i]).filter(([t,d])=>(glc==='הכל'||GCAT(t)===glc)&&(!q||(t+' '+d).toLowerCase().includes(q)));
+  document.getElementById('gloss').innerHTML=L.length?`<table class="ma gtab"><thead><tr><th>מושג</th><th>מה זה</th><th>נושא</th></tr></thead><tbody>${L.map(([t,d,i])=>`<tr><td><b>${t.replace(/\(([^)]*[A-Za-z][^)]*)\)/,'<bdi>($1)</bdi>')}</b></td><td>${d}<br><button type="button" class="lnk gxb" data-gx="${GEX[i]}" aria-expanded="false">דוגמה אמיתית</button></td><td>${GCAT(t)}</td></tr>`).join('')}</tbody></table>`:'<p class="note">לא מצאתי מושג כזה.<br>נסה מילה אחרת.</p>';
 }
 document.getElementById('glcount').textContent=G.length+' מושגים, עם חיפוש וסינון';
 document.getElementById('glcats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;glc=b.dataset.c;drawGloss()});
@@ -1986,6 +2173,43 @@ function ktiles(o,f){if(!o||o.p==null)return '';const mi=maInfo(o);const T=[];
   const r=f&&f.rec&&f.rec[0];if(r){const t=r.sb+r.b+r.h+r.s+r.ss;if(t)T.push(['an','אנליסטים',`${r.sb+r.b} מתוך ${t}`,'ממליצים לקנות',(r.sb+r.b)/t>=.6?'g':(r.sb+r.b)/t>=.4?'y':'r'])}
   return `<div class="ktiles">${T.slice(0,4).map(([k,l,v,h,c])=>`<button type="button" class="go kt" data-open="${k}"><span class="kl">${lt(c)}${l}</span><b><bdi>${v}</bdi></b><span class="kh">${h}</span></button>`).join('')}</div>`}
 const maList=a=>a.map(([n,v])=>`ממוצע ${n} (${usd(v)})`).join(', ');
+function flagRows(o,f){
+  // Red flags the portal can check by itself (learning page "דגלים אדומים" explains each one).
+  const R=[],add=(l,v,c,g)=>R.push({l,v,c,g});
+  const p=o?o.p:f&&f.currentPrice;
+  if(p)add('מחיר מניה',usd(p),p<5?'r':'g',p<5?'מתחת ל- 5 דולר: זזה חזק מכסף קטן.':'מעל 5 דולר.');
+  const sp=f&&f.splits;let split=false;
+  if(!f||sp===undefined)add('איחוד מניות בשנה האחרונה','—','n','אין עדיין נתון.');
+  else{const rv=sp.filter(x=>x[1]<1);split=sp.length>0;
+    if(rv.length){const x=rv[rv.length-1];add('איחוד מניות בשנה האחרונה','כן','r',`ב- ${ymd(x[0])}: כל ${B_(Math.round(1/x[1]))} מניות הפכו למניה אחת.`)}
+    else add('איחוד מניות בשנה האחרונה','לא','g',sp.length?`היה פיצול רגיל ב- ${ymd(sp[sp.length-1][0])}, וזה לא דגל.`:'לא היה איחוד מניות.')}
+  const sh=f&&f.sh1y;
+  if(!f||(sh===undefined&&sp===undefined))add('מניות חדשות (דילול)','—','n','אין עדיין נתון.');
+  else if(split)add('מניות חדשות (דילול)','—','n','לא נבדק, כי היה פיצול או איחוד שמשנה את מספר המניות.');
+  else if(!sh||!(sh[0]>0))add('מניות חדשות (דילול)','—','n','אין נתון על מספר המניות.');
+  else{const ch=(sh[1]/sh[0]-1)*100,m=v=>B_(fx(v/1e6,1)+' מיליון');
+    if(ch>300||ch<-50)add('מניות חדשות (דילול)','—','n','הנתון על מספר המניות לא נראה אמין.');
+    else add('מניות חדשות (דילול)',B_((ch>=0?'▲ +':'▼ −')+fx(Math.abs(ch),2)+'%'),ch>10?'r':ch>3?'y':'g',
+      `ב- ${ymd(sh[2])} היו ${m(sh[0])} מניות, וב- ${ymd(sh[3])} ${m(sh[1])}.`+(ch>10?'<br>החברה מכרה הרבה מניות חדשות.':ch<0?'<br>החברה קנתה בחזרה מניות, וזה טוב לך.':''))}
+  const mc=o&&o.mcapB!=null?o.mcapB*1e9:f&&f.sharesOutstanding&&p?f.sharesOutstanding*p:null;
+  if(mc)add('שווי שוק',B_(bn(mc)),mc<3e8?'y':'g',mc<3e8?'חברה קטנה מאוד: מתחת ל- 300 מיליון דולר.':'כמה עולה כל החברה.');
+  const av=f&&f.averageVolume;
+  add('מסחר ביום, בממוצע',av?B_(fx(av,0)+' מניות'):'—',av?(av<5e5?'y':'g'):'n',av?(av<5e5?'פחות מ- 500 אלף: יכול להיות קשה למכור מהר.':'מספיק מסחר כדי לצאת מהר.'):'אין עדיין נתון.');
+  const cash=f&&f.totalCash,fcf=f&&f.freeCashflow;
+  if(fcf!=null){if(fcf>=0)add('מזומן','מרוויחה','g','החברה מכניסה יותר מזומן ממה שהיא מוציאה.');
+    else{const run=cash?cash/Math.abs(fcf):0;add('מזומן',run?B_(fx(run,1)+' שנים'):'—',run<2?'y':'g',`שורפת ${B_(bn(Math.abs(fcf)))} בשנה.`+(run?` המזומן בקופה יספיק לבערך ${B_(fx(run,1))} שנים.`:'')+(run<2?'<br>גיוס כסף כנראה בדרך.':''))}}
+  else add('מזומן','—','n','אין עדיין נתון.');
+  const ins=f&&f.ins;
+  if(ins)add('מנהלים קונים',ins.buyN?B_(ins.buyN+' קניות'):'אין',ins.buyN?'g':'n',ins.buyN?`קנו מניות ב- ${usd(ins.buyUsd)} מהכסף שלהם.`:'אין קניות של מנהלים בנתונים שלנו.');
+  const g=f&&f.revenueGrowth;
+  if(g!=null)add('הכנסות לעומת שנה שעברה',B_((g>=0?'▲ +':'▼ −')+fx(Math.abs(g*100),2)+'%'),g>=0?'g':'y',g>=0?'ההכנסות גדלו.':'ההכנסות ירדו.');
+  add('ספק אם החברה תשרוד','—','n','הפורטל לא בודק את זה לבד.');
+  return R;
+}
+function flagPanel(o,f){const R=flagRows(o,f),rN=R.filter(r=>r.c==='r').length,yN=R.filter(r=>r.c==='y').length;
+  return `<div class="panel"><h3>${lt(rN?'r':yN?'y':'g')}דגלים אדומים: ${rN?B_(rN)+' אדומים':'אין דגל אדום'}${yN?`, ${B_(yN)} לשים לב`:''}</h3>
+   <table class="ma ft"><tbody>${R.map(r=>`<tr><td>${lt(r.c)}<a href="#learn-flags">${r.l}</a><div class="hint" style="margin:2px 0 0">${r.g}</div></td><td class="n">${r.v}</td></tr>`).join('')}</tbody></table>
+   <p class="hint">לחץ על שם הדגל כדי לקרוא מה זה אומר.</p></div>`}
 const BIZW={g:'טוב',y:'בינוני',r:'אזהרה',n:'לא נספר'};
 function bizFacts(f,p){if(!f)return null;const R=fundRows(f,p),L=R.filter(r=>r.c!=='n');return{R,L,gN:L.filter(r=>r.c==='g').length,rN:L.filter(r=>r.c==='r').length,not:L.filter(r=>r.c!=='g')}}
 const gradeOf=g=>{g=String(g||'');return /under|sell|reduce|negative/i.test(g)?['r','מכירה']:/buy|outperform|overweight|accumulate|positive|top pick|add\b|conviction/i.test(g)?['g','קנייה']:g?['y','החזקה']:['n','—']};
@@ -2112,6 +2336,7 @@ async function renderFund(s,o){
     <table class="ma ft"><tbody>${rows.map((r,i)=>`<tr><td><button type="button" class="go" data-fd="${i}" aria-expanded="false">${r.l}</button></td><td class="n">${r.v}</td><td>${lt(r.c)}<b>${BIZW[r.c]}</b><br>${r.g}</td></tr><tr class="fdet" hidden><td colspan="3"><b>מה זה:</b> ${r.w}<br><b>כאן:</b> ${r.h}<br><b>למה לשים לב:</b> ${r.k}</td></tr>`).join('')}</tbody></table>
     <p class="hint">לחץ על שם המדד כדי לראות הסבר.<br>ירוק = טוב, צהוב = בינוני, אדום = אזהרה.<br>"לא נספר" = לא נכנס לספירת הירוקים.<br>נתונים מ- ${esc(ymd(f.asof))}${f.mostRecentQuarter?`, הרבעון האחרון שדווח הסתיים ב- ${fmtD(new Date(f.mostRecentQuarter*1000))}`:''}.</p></div>`
    :`<div class="panel"><h3>בריאות העסק (פונדמנטלס)</h3><p class="hint">עדיין אין לנו ניתוח מוכן למניה הזו (המערכת מכסה בהדרגה חברות מעל מיליארד דולר).<br>בינתיים, טבלת הדוחות של TradingView למטה מציגה את המספרים.</p></div>`;
+  box.insertAdjacentHTML('beforeend',flagPanel(o,f));
   if(o&&typeof o.earn==='string')box.insertAdjacentHTML('afterbegin',`<div class="panel"><h3>${lt(ue0?'y':'n')}הדוחות הבאים</h3><p style="margin:0">${ue0?`החברה תפרסם דוחות ב- ${ymd(o.earn)}.<br>ביום הזה המחיר יכול לקפוץ או לצנוח חזק.`:'אין תאריך דוחות קרוב.'}</p><p class="hint">מה זה ${tw('earn','דוחות')}?</p></div>`);
 }
 
