@@ -13,10 +13,30 @@ def num(s):
     except Exception:
         return None
 
+def last_all():
+    """The previous scan's list, used when Nasdaq's site does not answer (it times out from time to time)."""
+    try:
+        j = json.load(open("data/all.json"))
+        return {s: dict(zip(j["cols"], r)) for s, r in j["d"].items()}
+    except Exception:
+        return {}
+
 def universe():
-    r = requests.get("https://api.nasdaq.com/api/screener/stocks?tableonly=true&limit=25&offset=0&download=true", headers=UA, timeout=60)
-    r.raise_for_status()
-    rows = r.json()["data"]["rows"]
+    rows = None
+    for i in range(3):
+        try:
+            r = requests.get("https://api.nasdaq.com/api/screener/stocks?tableonly=true&limit=25&offset=0&download=true", headers=UA, timeout=90)
+            r.raise_for_status()
+            rows = r.json()["data"]["rows"]
+            break
+        except Exception as e:
+            print("universe try", i + 1, e, file=sys.stderr)
+            time.sleep(20)
+    if rows is None:
+        old = last_all()
+        print("universe: Nasdaq did not answer, using the previous list of", len(old), file=sys.stderr)
+        return {s: {"name": o.get("name") or "", "mcap": (o.get("mcapB") or 0) * 1e9, "sector": o.get("sector") or "", "industry": "", "country": ""}
+                for s, o in old.items()}
     out = {}
     for x in rows:
         sym = x["symbol"].strip().upper()
@@ -49,6 +69,19 @@ def earnings(days=14):
         except Exception as e:
             print("earnings", d, e, file=sys.stderr)
         time.sleep(0.5)
+    if not res:  # Nasdaq did not answer: keep the dates we already had that are still ahead
+        today_s = today.isoformat()
+        for sym, o in last_all().items():
+            if isinstance(o.get("earn"), str) and o["earn"] >= today_s:
+                res[sym] = o["earn"]
+        try:
+            for b in json.load(open("data/scan.json")).get("buckets", []):
+                for x in b.get("items", []):
+                    if x.get("eh"):
+                        EHR[x["s"]] = x["eh"]
+        except Exception:
+            pass
+        print("earnings: using", len(res), "saved dates", file=sys.stderr)
     return res
 
 def history(syms):
@@ -236,10 +269,17 @@ def main():
                 market.append({"s": t, "label": label, "p": r2(m["p"]), "chg": r2(m["chg"], 2), "mom": mk, "momL": "מומנטום " + ml})
     except Exception as e:
         print("market", e, file=sys.stderr)
+    vix = None  # the "fear index", for the glossary example: last close, a month ago, and the year's high and low
+    try:
+        v = yf.download("^VIX", period="1y", auto_adjust=True, progress=False)["Close"].dropna()
+        v = v.iloc[:, 0] if hasattr(v, "columns") else v
+        vix = {"p": r2(float(v.iloc[-1])), "d": str(v.index[-1].date()), "m1": r2(float(v.iloc[-22])), "hi": r2(float(v.max())), "hid": str(v.idxmax().date()), "lo": r2(float(v.min())), "lod": str(v.idxmin().date())}
+    except Exception as e:
+        print("vix", e, file=sys.stderr)
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     breadth = {"n": int(len(df)), "pos": int((df["mom"] >= 1).sum()), "neg": int((df["mom"] <= -1).sum()),
                "above200": int((df["p"] > df["ma200"]).sum()), "with200": int(df["ma200"].notna().sum())}
-    json.dump({"updated": now, "breadth": breadth, "market": market, "buckets": buckets}, open("data/scan.json", "w"), ensure_ascii=False, separators=(",", ":"))
+    json.dump({"updated": now, "breadth": breadth, "market": market, "vix": vix, "buckets": buckets}, open("data/scan.json", "w"), ensure_ascii=False, separators=(",", ":"))
     lookup = {x["s"]: [x["name"], r2(x["p"]), r2(x["ma50"]), r2(x["ma100"]), r2(x["ma150"]), r2(x["ma200"]), int(x["mom"]),
                        int(x["rs"]), r2(x["offhi"], 1), int(x["risk"]), r2(x["mcap"] / 1e9, 2), x["earn"] or None, r2(x["rsi"], 0), r2(x["vr"], 1), r2(x["ud"], 2), r2(x["hi"]), r2(x["lo"]), r2(x["chg"], 1), x["sector"], x["hid"], x["lod"], x["sup"], x["res"]] for _, x in df.iterrows()}
     json.dump({"updated": now, "cols": ["name", "p", "ma50", "ma100", "ma150", "ma200", "mom", "rs", "offhi", "risk", "mcapB", "earn", "rsi", "vr", "ud", "hi", "lo", "chg", "sector", "hid", "lod", "sup", "res"],
