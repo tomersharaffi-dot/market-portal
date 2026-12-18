@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-18-1145">
+<meta name="build" content="2026-12-18-1320">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>שוק ההון שלי</title>
 <link rel="manifest" href="manifest.json">
@@ -583,6 +583,7 @@ body.onhome #v-home .homegrid a:nth-child(3){animation-delay:.27s}body.onhome #v
 .bbr b{display:flex;align-items:center;gap:6px;margin-bottom:4px}
 .bbwin{margin:10px 0 0;font-size:16px}
 .bbrow{background:var(--paper);border-radius:12px;padding:16px;margin-top:12px;display:flex;flex-direction:column;gap:4px;font-size:16px}.bbrow>span{display:block}
+.bblive{margin:16px auto 0;font-size:17px}.bbhit{font-size:15px}.bbhit.g{color:var(--g)}.bbhit.r{color:var(--r)}
 .bbk{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}.bbk .kpi{background:var(--paper);border-radius:12px;padding:16px;text-align:center}.bbk .kpi b{display:block;font:900 26px/1.2 var(--font)}.bbk .kpi span{font-size:15px}
 .bbround+.bbround{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
 .sec[data-sec=bb] ul{margin:8px 0 0;padding-inline-start:22px}.sec[data-sec=bb] li{margin:6px 0}
@@ -2468,15 +2469,21 @@ async function renderBB(s){
   if(sym!==s)return;
   if(!d){fillSec('bb',`<div class="panel bbtop"><h3>שור מול דוב</h3><p style="margin:0">למניה הזו אין עדיין ניתוח.</p><p class="hint">הניתוח רץ בכל יום מסחר, לפני פתיחת השוק בארה"ב.<br>הוא מכסה את המניות לבדיקה של אותו בוקר ורשימה קבועה של כמה מניות.<br>אם המניה נכנסה לרשימה במהלך היום, הניתוח שלה יופיע מחר בבוקר.</p></div>`);return}
   if(!BBS){try{BBS=await getJSON(BBU+'score.json')}catch(e){BBS={}}}
+  if(!ALL){try{ALL=await getJSON('data/all.json')}catch(e){}}
+  if(!SCAN){try{SCAN=await getJSON('data/scan.json')}catch(e){}}
   if(sym!==s)return;
   BB=d;drawBB();
 }
+function bbLive(sy){
+  try{if(ALL&&ALL.d&&ALL.d[sy]&&ALL.cols){const i=ALL.cols.indexOf('p');return {p:ALL.d[sy][i],u:ALL.updated}}}catch(e){}
+  const m=SCAN&&(SCAN.market||[]).find(x=>x.s===sy);return m?{p:m.p,u:SCAN.updated}:null}
+function bbHit(t,p){if(p==null)return '';let m=String(t).match(/מעל ([\d.,]+)\$/);if(m&&p>parseFloat(m[1].replace(/,/g,'')))return 'yes';m=String(t).match(/מתחת ל- ([\d.,]+)\$/);if(m&&p<parseFloat(m[1].replace(/,/g,'')))return 'yes';return ''}
 function drawBB(){
   const d=BB;if(!d)return;
   const age=Math.round((Date.now()-new Date(d.d+'T12:00:00Z'))/864e5);
   const bar=(lab,v)=>`<div class="row"><span>${lab}</span><div class="bar"><div class="bull" style="width:${v}%">${v>=25?'שור ':''}${v}%</div><div class="bear" style="width:${100-v}%">${100-v>=25?'דוב ':''}${100-v}%</div></div></div>`;
   const top=`<div class="panel bbtop"><h3>שור מול דוב</h3>
-   <span class="bbtag">ניתוח מ- ${ymd(d.d)}${d.t?`, ${esc(d.t)}`:''}</span><span class="bbtag">סיכום, לא המלצה</span>
+   <span class="bbtag">ניתוח מ- ${ymd(d.d)}${d.t?`, ${esc(d.t)}`:''}</span><span class="bbtag">סיכום, לא המלצה</span>${(()=>{const L=bbLive(d.s);if(!L||!L.p||!d.p)return '';const ch=(L.p/d.p-1)*100;return `<p class="bblive">${lt(ch>=0?'g':'r')}מחיר עכשיו: <b><bdi>$${fx(L.p)}</bdi></b>, ${pct(ch)} מאז הניתוח (<bdi>$${fx(d.p)}</bdi>)<br><span class="hint">המחיר מתעדכן כל 30 דקות בזמן המסחר. עודכן ב- ${ago(L.u)}.</span></p>`})()}
    ${age>3?`<p class="hint">הניתוח הזה ישן (${age} ימים). המניה לא נכנסה לרשימה מאז.</p>`:''}
    <div class="bbm"><p style="margin:0;font-weight:700;text-align:center">מי ניצח בוויכוח?</p><p class="hint" style="margin:0;text-align:center">${lt('g')}שור = יעלה &nbsp; ${lt('r')}דוב = ירד</p>${bar('טווח קצר<br>(שבועות)',d.short)}${bar('טווח ארוך<br>(שנה ומעלה)',d.long)}</div>
    <p class="bbline">${bbT(d.line)}</p>
@@ -2509,9 +2516,9 @@ function bbPart(k){
     return `<div class="panel"><h3>הוויכוח</h3>${R.map((r,i)=>`<div class="bbround"><b>סבב ${i+1}: ${esc(r.t)}</b><div class="bbr"><div><b>${lt('g')}השור</b>${bbT(r.bull)}</div><div><b>${lt('r')}הדוב</b>${bbT(r.bear)}</div></div><p class="bbwin">${lt(r.win==='bull'?'g':'r')}<b>ניצח בסבב: ${r.win==='bull'?'השור':'הדוב'}.</b> ${bbT(r.why)}</p></div>`).join('')}
      <p class="hint" style="margin-top:20px">סופרים סבבים: השור ${bw}, הדוב ${rw}.<br>השור = מי שמאמין שהמחיר יעלה. הדוב = מי שמאמין שירד.</p></div>`}
   if(k==='score')return bbScore();
-  if(k==='risk'){const L={3:['r','גבוהה'],2:['y','בינונית'],1:['g','נמוכה']};
+  if(k==='risk'){const L={3:['r','גבוהה'],2:['y','בינונית'],1:['g','נמוכה']};const LP=(bbLive(d.s)||{}).p;
     return `<div class="panel"><h3>סיכונים</h3><table class="ma"><thead><tr><th>סיכון</th><th>חומרה</th><th>מה יגיד לנו שזה מחמיר</th></tr></thead><tbody>${(d.risk||[]).map(r=>{const l=L[r.l]||L[2];return `<tr><td>${bbT(r.r)}</td><td>${lt(l[0])}${l[1]}</td><td>${bbT(r.w)}</td></tr>`}).join('')}</tbody></table>
-     ${d.watch&&d.watch.length?`<h3 style="margin-top:28px">מה לבדוק בימים הקרובים</h3><table class="ma"><thead><tr><th>מה</th><th>סימן חיובי</th><th>סימן שלילי</th></tr></thead><tbody>${d.watch.map(w=>`<tr><td>${bbT(w.w)}</td><td>${lt('g')}${bbT(w.g)}</td><td>${lt('r')}${bbT(w.b)}</td></tr>`).join('')}</tbody></table>`:''}
+     ${d.watch&&d.watch.length?`<h3 style="margin-top:28px">מה לבדוק בימים הקרובים</h3><table class="ma"><thead><tr><th>מה</th><th>סימן חיובי</th><th>סימן שלילי</th></tr></thead><tbody>${d.watch.map(w=>`<tr><td>${bbT(w.w)}</td><td>${lt('g')}${bbT(w.g)}${bbHit(w.g,LP)?'<br><b class="bbhit g">✓ המחיר עכשיו שם</b>':''}</td><td>${lt('r')}${bbT(w.b)}${bbHit(w.b,LP)?'<br><b class="bbhit r">! המחיר עכשיו שם</b>':''}</td></tr>`).join('')}</tbody></table>`:''}
      ${d.src&&d.src.length?`<p class="hint" style="margin-top:20px">מקורות: ${d.src.map(([n,u])=>/^https:\/\//.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`:esc(n)).join(', ')}.</p>`:''}</div>`}
   return '';
 }
