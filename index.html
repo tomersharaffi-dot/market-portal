@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-21-1900">
+<meta name="build" content="2026-12-21-1955">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>שוק ההון שלי</title>
 <link rel="manifest" href="manifest.json">
@@ -1604,7 +1604,9 @@ async function loadHome(){
   if(!ALL){try{ALL=await getJSON('data/all.json')}catch(e){ALL=null}}
   // The dot follows the same bottom line as the stock page: green only when it says yes.
   // 21/12: a pick must be a good stock ("כן") AND a good moment (timing "עכשיו").
-  const TMK=[];let YES=top.map((x,k)=>{let o=x;const r=ALL&&ALL.d&&ALL.d[x.s];if(r&&ALL.cols){o={};ALL.cols.forEach((c,i)=>o[c]=r[i])}bottomLine(o,FS[k],bizCol(FS[k],o.p));const y=!!(BLS&&BLS.yes);const T=y?timingOf(o,null):null;TMK[k]=T?T.k:'';return y});
+  const TMK=[];let YES=top.map((x,k)=>{let o=x;const r=ALL&&ALL.d&&ALL.d[x.s];if(r&&ALL.cols){o={};ALL.cols.forEach((c,i)=>o[c]=r[i])}bottomLine(o,FS[k],bizCol(FS[k],o.p));const y=!!(BLS&&BLS.yes);const T=y?timingOf(o,null):null;TMK[k]=T?T.k:(y?'?':'');top[k]._o=o;return y});
+  // no short averages in the data yet (older scan): compute the timing from the price history of the few "כן" stocks
+  await Promise.all(top.map(async(x,k)=>{if(TMK[k]!=='?')return;const h=await getHist(x.s);const T=timingOf(x._o,h&&h.c);TMK[k]=T?T.k:''}));
   {const AL0=new Set();SCAN.buckets.forEach(b=>b.items.forEach(x=>AL0.add(x.s)));drawFunnel({uni:ALL&&ALL.d?Object.keys(ALL.d).length:0,opp:AL0.size,cand:top.length,yes:YES.filter(Boolean).length,now:YES.filter((y,k)=>y&&TMK[k]==='g').length})}
   {const ix=top.map((_,k)=>k).filter(k=>YES[k]&&TMK[k]==='g').slice(0,6);const t2=ix.map(k=>top[k]),f2=ix.map(k=>FS[k]),y2=ix.map(k=>YES[k]);top.length=0;top.push(...t2);FS.length=0;FS.push(...f2);YES=y2}
   {const n=top.length;const rg=pr?` · מחיר ${PR[pr][2]||PR[pr][0]+'-'+PR[pr][1]}`:'';{const tb=document.querySelector('#v-home .homegrid a[href="#top"]');if(tb)tb.classList.toggle('breathe',n>0)}
