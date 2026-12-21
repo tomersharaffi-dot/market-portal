@@ -30,8 +30,12 @@ const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.
     const no=Object.keys(ALL.d).map(row).map((o,i)=>o&&Object.assign(o,{s:Object.keys(ALL.d)[i]}))
       .filter(o=>o&&o.sector&&o.mcapB>=2&&o.p>=10&&o.mom<=-1&&o.risk<3&&['ma50','ma100','ma150','ma200'].every(k=>o[k]&&o.p<o[k]))
       .sort((a,b)=>a.rs-b.rs).slice(0,20).map(o=>({s:o.s,p:o.p}));
+    // timing test (21/12): large, liquid companies split by the stock-page timing answer; up to 30 per group, the biggest first
+    const tm={g:[],y:[],r:[]};
+    if(typeof timingOf==='function')for(const s of Object.keys(ALL.d).sort((a,b)=>(row(b).mcapB||0)-(row(a).mcapB||0))){const o=row(s);
+      if(!o||!o.sector||!(o.mcapB>=2)||!(o.p>=10)||o.risk>=3||o.ma10==null)continue;const T=timingOf(o,null);if(T&&tm[T.k].length<30)tm[T.k].push({s,p:o.p})}
     const px={};for(const s of Object.keys(ALL.d))px[s]=row(s).p;
-    return{D,spy:spy&&spy.p,picks,no,px};
+    return{D,spy:spy&&spy.p,picks,no,tm,px};
   },CUT);
   await b.close();srv.close();
   const F=path.join(ROOT,'data/track.json');
@@ -40,10 +44,10 @@ const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.
   const dates=Object.keys(T.days).filter(d=>d<day.D).sort();
   const need=new Set();
   for(const d of dates){const later=Object.keys(T.px).filter(x=>x>d&&x<day.D).length;const r=T.days[d];
-    if(later<5)r.picks.forEach(x=>need.add(x.s));if(later<20)r.no.forEach(x=>need.add(x.s))}
+    if(later<5)r.picks.forEach(x=>need.add(x.s));if(later<20){r.no.forEach(x=>need.add(x.s));if(r.tm)['g','y','r'].forEach(k=>r.tm[k].forEach(x=>need.add(x.s)))}}
   if(need.size){const c={};for(const s of need)if(day.px[s]!=null)c[s]=day.px[s];T.px[day.D]={spy:day.spy,c}}
-  T.days[day.D]={spy:day.spy,picks:day.picks,no:day.no};
+  T.days[day.D]={spy:day.spy,picks:day.picks,no:day.no,tm:day.tm};
   T.updated=new Date().toISOString();
   fs.writeFileSync(F,JSON.stringify(T));
-  console.log(`track ${day.D}: ${day.picks.length} picks, ${day.no.length} "לא", prices for ${need.size}`);
+  console.log(`track ${day.D}: ${day.picks.length} picks, ${day.no.length} "לא", timing ${day.tm.g.length}/${day.tm.y.length}/${day.tm.r.length}, prices for ${need.size}`);
 })().catch(e=>{console.error('track failed',e);process.exit(1)});

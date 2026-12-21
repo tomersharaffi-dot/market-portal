@@ -103,7 +103,7 @@ def history(syms):
             try:
                 sub = df[k] if isinstance(df.columns, pd.MultiIndex) else df
                 sub = sub.dropna(subset=["Close"])
-                if len(sub) >= 60:
+                if len(sub) >= 20:  # 21/12: new listings (e.g. IPOs) join after one trading month; long averages stay empty until they have the days
                     frames[s] = sub
             except Exception:
                 pass
@@ -144,6 +144,9 @@ def metrics(df):
     p = c.iloc[-1]
     ma = {n: (c.rolling(n).mean().iloc[-1] if len(c) >= n else None) for n in (50, 100, 150, 200)}
     ma200_prev = c.rolling(200).mean().iloc[-21] if len(c) >= 221 else None
+    # short averages for entry timing (21/12): 10 and 20 days, and the 20-day average 5 days ago (is it rising?)
+    ma10, ma20 = c.iloc[-10:].mean(), c.iloc[-20:].mean()
+    ma20p = c.iloc[-25:-5].mean() if len(c) >= 25 else None
     def ret(n):
         return (p / c.iloc[-n - 1] - 1) * 100 if len(c) > n else None
     hi, lo = c.iloc[-252:].max(), c.iloc[-252:].min()
@@ -156,7 +159,7 @@ def metrics(df):
     ud = upv / dnv if dnv else None
     sup, res = levels(df, float(p))
     return {"sup": sup, "res": res, "p": p, "chg": (p / c.iloc[-2] - 1) * 100, "ma50": ma[50], "ma100": ma[100], "ma150": ma[150], "ma200": ma[200],
-            "ma200up": (ma[200] is not None and ma200_prev is not None and ma[200] > ma200_prev),
+            "ma10": ma10, "ma20": ma20, "ma20p": ma20p, "ma200up": (ma[200] is not None and ma200_prev is not None and ma[200] > ma200_prev),
             "hi": hi, "lo": lo, "hid": str(c.iloc[-252:].idxmax().date()), "lod": str(c.iloc[-252:].idxmin().date()), "offhi": (p / hi - 1) * 100, "uplo": (p / lo - 1) * 100,
             "r1m": ret(21), "r3m": ret(63), "r6m": ret(126), "r12m": ret(250),
             "vr": (v.iloc[-1] / avgv) if avgv else None, "rsi": rsi, "ud": ud, "vol": v.iloc[-1], "avgv": avgv, "dvol": avgv * c.iloc[-50:].mean() if avgv else None}
@@ -281,8 +284,8 @@ def main():
                "above200": int((df["p"] > df["ma200"]).sum()), "with200": int(df["ma200"].notna().sum())}
     json.dump({"updated": now, "breadth": breadth, "market": market, "vix": vix, "buckets": buckets}, open("data/scan.json", "w"), ensure_ascii=False, separators=(",", ":"))
     lookup = {x["s"]: [x["name"], r2(x["p"]), r2(x["ma50"]), r2(x["ma100"]), r2(x["ma150"]), r2(x["ma200"]), int(x["mom"]),
-                       int(x["rs"]), r2(x["offhi"], 1), int(x["risk"]), r2(x["mcap"] / 1e9, 2), x["earn"] or None, r2(x["rsi"], 0), r2(x["vr"], 1), r2(x["ud"], 2), r2(x["hi"]), r2(x["lo"]), r2(x["chg"], 1), x["sector"], x["hid"], x["lod"], x["sup"], x["res"]] for _, x in df.iterrows()}
-    json.dump({"updated": now, "cols": ["name", "p", "ma50", "ma100", "ma150", "ma200", "mom", "rs", "offhi", "risk", "mcapB", "earn", "rsi", "vr", "ud", "hi", "lo", "chg", "sector", "hid", "lod", "sup", "res"],
+                       int(x["rs"]), r2(x["offhi"], 1), int(x["risk"]), r2(x["mcap"] / 1e9, 2), x["earn"] or None, r2(x["rsi"], 0), r2(x["vr"], 1), r2(x["ud"], 2), r2(x["hi"]), r2(x["lo"]), r2(x["chg"], 1), x["sector"], x["hid"], x["lod"], x["sup"], x["res"], r2(x["ma10"]), r2(x["ma20"]), r2(x["ma20p"])] for _, x in df.iterrows()}
+    json.dump({"updated": now, "cols": ["name", "p", "ma50", "ma100", "ma150", "ma200", "mom", "rs", "offhi", "risk", "mcapB", "earn", "rsi", "vr", "ud", "hi", "lo", "chg", "sector", "hid", "lod", "sup", "res", "ma10", "ma20", "ma20p"],
                "d": lookup}, open("data/all.json", "w"), ensure_ascii=False, separators=(",", ":"))
     print("done", breadth, [len(b["items"]) for b in buckets], file=sys.stderr)
 
