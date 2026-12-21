@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-21-1955">
+<meta name="build" content="2026-12-21-2200">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>שוק ההון שלי</title>
 <link rel="manifest" href="manifest.json">
@@ -695,6 +695,63 @@ body.onhome footer{font-size:15px!important;line-height:1.45!important}
 .tmw{margin:0 0 8px}.tmpx{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:8px 0 0}
 .tmwhy{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 @media(min-width:701px){.scg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* stock page in one screen (21/12) */
+#stabs{display:none!important}
+#sumbox .vlabel,#sumbox .vcount,#sumbox .ktiles,#sumbox .vind,#sumbox .vtag{display:none!important}
+#sumbox .panel.vbox{margin-bottom:6px}
+@media(max-width:700px){#sumbox .panel.vbox{padding:8px 14px!important}#sumbox .vbox .vn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}}
+#stmain,#v-stock #sumbox,#v-stock #mine,#v-stock #seqnav{max-width:640px;margin-left:auto;margin-right:auto}
+.svd{display:block;width:100%;border:0;border-top:5px solid var(--line);background:#F7EEDF;border-radius:16px;padding:8px 14px 10px;text-align:center;font:inherit;color:var(--ink);cursor:pointer}
+.svd.g{border-top-color:#1f8a50}.svd.y{border-top-color:#c8611c}.svd.r{border-top-color:#C52238}
+.svq{display:block;font-size:15px;color:var(--muted);line-height:1.3}
+.svd strong{display:block;font:900 28px/1.25 var(--font)}
+.svd.g strong{color:#1f8a50}.svd.y strong{color:#c8611c}.svd.r strong{color:#C52238}
+.svw{display:block;font-size:16px;line-height:1.45;margin-top:2px}
+.svm{display:inline-block;margin-top:4px;font-size:15px;font-weight:700;color:var(--acc);text-decoration:underline;text-underline-offset:4px}
+.ss3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+.ss3>div{background:#F7EEDF;border-radius:12px;padding:6px 4px;text-align:center}
+.ss3 b,.ss3 .copy{display:block;margin:0 auto;font:900 19px/1.3 var(--font);background:none;border:0;padding:0;color:var(--ink);min-height:0}
+.ss3 b,.ss3 .copy{min-height:40px!important;display:flex!important;align-items:center;justify-content:center}.ss3 .copy{color:#C52238;text-decoration:underline dotted;text-underline-offset:4px;cursor:pointer}.ss3 b.up{color:#1f8a50}
+.ss3 span{display:block;font-size:15px;color:var(--muted);line-height:1.25}
+.stiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+.stile{display:flex;flex-direction:column;align-items:flex-start;gap:0;text-align:start;background:#F7EEDF;border:0;border-radius:14px;padding:8px 10px;font:inherit;color:var(--ink);cursor:pointer;min-height:44px}
+.stl{display:flex;align-items:center;font-size:15px;color:var(--muted);line-height:1.3}.stl .lt{width:10px;height:10px}
+.stile b{font:900 19px/1.3 var(--font);white-space:nowrap}.sth{font-size:15px;line-height:1.3}
+.stnote{margin:8px 0 0;text-align:center;font-size:15px;color:var(--muted)}
+#stmain .tmwhy{background:#F7EEDF;border-radius:12px;padding:8px 12px;margin:0 0 8px;font-size:15px;line-height:1.4;text-align:center}
+#sdim{position:fixed;inset:0;background:rgba(28,26,23,.38);z-index:40;opacity:0;transition:opacity .3s}
+#sdim.on{opacity:1}
+#ssheet{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:720px;height:92dvh;background:var(--surface);border-radius:22px 22px 0 0;z-index:41;display:flex;flex-direction:column;transform:translateY(102%);transition:transform .35s cubic-bezier(.34,1.2,.64,1);box-shadow:0 -10px 30px rgba(0,0,0,.18)}
+#ssheet[hidden]{display:none}#ssheet.on{transform:none}
+.shn{width:44px;height:5px;border-radius:3px;background:var(--line);margin:8px auto 0;flex:none}
+.shh{display:flex;align-items:center;justify-content:space-between;padding:4px 16px 8px;flex:none}
+.shh h3{margin:0;font:900 22px/1.3 var(--font);color:var(--acc)}
+#sshx{width:44px;height:44px;border-radius:50%;border:0;background:#E3D5BC;font-size:20px;color:var(--ink);cursor:pointer}
+#secview{flex:1;overflow:auto;overscroll-behavior:contain;padding:0 16px calc(24px + env(safe-area-inset-bottom))}
+#secview .panel:first-child,#secview .sec>h3.gap:first-child{margin-top:0}
+.shans{display:flex;gap:10px;align-items:flex-start;background:#F7EEDF;border-radius:12px;padding:12px 14px;margin:0 0 12px;font-size:16px;line-height:1.45}.shans .lt{margin-top:6px;flex:none}
+.shlink{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:52px;margin-top:12px;padding:0 16px;border:0;border-radius:12px;background:#F7EEDF;font:700 16px var(--font);color:var(--acc);cursor:pointer}
+body.shopen{overflow:hidden}
+/* "why" sheet: the card on the main screen already says the answer and the 3 numbers */
+.sec[data-sec="why"] #timing .tml,.sec[data-sec="why"] #timing .tmt,.sec[data-sec="why"] #timing .tmw,.sec[data-sec="why"] #timing .tmpx,.sec[data-sec="why"] #timing .tmwhy,
+.sec[data-sec="why"] .bl>h2,.sec[data-sec="why"] .bl .blv,.sec[data-sec="why"] .bl .blwhy,.sec[data-sec="why"] #patline>h3,.sec[data-sec="why"] #patline>.s3{display:none!important}
+.sec[data-sec="why"] #patline>p.s3l,.sec[data-sec="why"] #patline>p.hot{margin-top:0!important}
+.sec[data-sec="why"] #timing{border-top:0!important;padding-top:4px!important;padding-bottom:4px!important}.sec[data-sec="why"] #timing>details,.sec[data-sec="why"] .bl .blg>details:first-child{border-top:0!important;margin-top:0!important}
+.shdet>summary{font-weight:700;color:var(--acc);min-height:48px;display:flex;align-items:center;cursor:pointer;list-style:none}.shdet>summary::after{content:'פתח';margin-inline-start:auto;font-size:15px}.shdet[open]>summary::after{content:'סגור'}.shdet[open]>summary{margin-bottom:8px}
+/* compact explainer: term, number, one line; tap for the rest */
+.ex.exc{padding:12px 14px}
+.exb{width:100%;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:start;cursor:pointer}
+.exb b{text-decoration:underline dotted;text-underline-offset:5px;text-decoration-color:var(--acc)}
+.exs{margin:2px 0 0;padding-inline-start:26px;font-size:15px;line-height:1.4;color:var(--muted)}
+.exm{margin-top:4px}
+.exg{gap:8px!important}
+#abend{grid-column:3;justify-self:end;display:flex;gap:2px}
+#abask{display:none;width:44px;height:44px;border:0;background:none;color:var(--acc);place-items:center;border-radius:999px;cursor:pointer}
+#abask svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+body.onstock #abask{display:grid}
+#abask:active{transform:scale(.92);opacity:.6}
+@media(prefers-reduced-motion:reduce){#ssheet,#sdim{transition:none}}
 </style>
 </head>
 <body>
@@ -703,7 +760,7 @@ body.onhome footer{font-size:15px!important;line-height:1.45!important}
   <p class="sub">שוק המניות האמריקאי, בעברית פשוטה</p>
   <span class="updpill" id="updpill">מתעדכן כל חצי שעה בזמן המסחר</span>
 </header>
-<div id="appbar" aria-hidden="false"><a id="abback" href="#home" aria-label="חזרה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span id="abbackt">בית</span></a><b id="abtitle"></b><button type="button" id="absearch" aria-label="חיפוש מניה"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button></div>
+<div id="appbar" aria-hidden="false"><a id="abback" href="#home" aria-label="חזרה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span id="abbackt">בית</span></a><b id="abtitle"></b><span id="abend"><button type="button" id="abask" aria-label="שאל את Claude על המניה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v10H10l-5 4z"/></svg></button><button type="button" id="absearch" aria-label="חיפוש מניה"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button></span></div>
 <div id="sheet" hidden><form id="look3" class="look"><input id="sym3" dir="rtl" aria-label="סימול מניה" placeholder="איזו מניה לבדוק? למשל &#x2066;AAPL&#x2069;" autocomplete="off" spellcheck="false" maxlength="12"><button class="btn">בדוק</button></form><button type="button" id="sheetx">ביטול</button></div>
 <main>
 <div class="stale" id="stale" role="status" hidden></div>
@@ -769,24 +826,31 @@ body.onhome footer{font-size:15px!important;line-height:1.45!important}
   </form>
   <div id="mine"></div>
   <div id="sumbox"><p class="note">טוען…</p></div>
+  <div id="stmain"></div>
   <div class="seqnav" id="seqnav" hidden></div>
-  <div class="tabs" id="stabs" role="tablist" aria-label="נושאים"></div>
+  <div class="tabs" id="stabs" role="tablist" aria-label="נושאים" hidden></div>
+  <div id="sdim" hidden></div>
+  <div id="ssheet" role="dialog" aria-modal="true" aria-labelledby="ssht" hidden><div class="shn" aria-hidden="true"></div><div class="shh"><h3 id="ssht"></h3><button type="button" id="sshx" aria-label="סגירה">✕</button></div>
   <div id="secview">
     <div class="sec" data-sec="sum"></div>
+    <div class="sec" data-sec="why" hidden></div>
+    <div class="sec" data-sec="ck" hidden></div>
+    <div class="sec" data-sec="ask" hidden></div>
     <div class="sec" data-sec="bb" hidden></div>
-    <div class="sec" data-sec="co" hidden><div id="cobox"></div><div id="fundbox"></div></div>
+    <div class="sec" data-sec="co" hidden><div id="coans"></div><div id="fundbox"></div><div id="cobox"></div></div>
     <div class="sec" data-sec="tr" hidden></div>
     <div class="sec" data-sec="lv" hidden></div>
     <div class="sec" data-sec="an" hidden></div>
     <div class="sec" data-sec="ch" hidden>
   <div class="panel"><h3>מה רואים בגרף</h3><p style="margin:0">כל "נר" הוא יום מסחר אחד.<br>נר ירוק = המחיר עלה באותו יום.<br>נר אדום = המחיר ירד באותו יום.<br>העמודות בתחתית הן נפח המסחר: כמה מניות נסחרו באותו יום.</p>
-  <p class="hint">אפשר להתעלם מכל הכפתורים שמסביב לגרף.<br>את מה שחשוב כבר סיכמנו בשאר הלשוניות.<br>ארבעת הממוצעים נמצאים ב<button type="button" class="go" data-open="tr">מגמה ומד חום</button>.<br>התמיכות וההתנגדויות נמצאות ב<button type="button" class="go" data-open="lv">תמיכה והתנגדות</button>.</p></div>
+  <p class="hint">אפשר להתעלם מכל הכפתורים שמסביב לגרף.<br>את מה שחשוב כבר סיכמנו באריחים של המניה.<br>ארבעת הממוצעים נמצאים ב<button type="button" class="go" data-open="tr">המגמה</button>.<br>התמיכות וההתנגדויות נמצאות ב<button type="button" class="go" data-open="lv">רמות מחיר</button>.</p></div>
   <div class="tvbox"><div class="tvhead">TradingView · גרף</div><div class="tv tall" id="chart"></div></div>
-  <div class="panel"><h3>הדוחות המלאים</h3><p class="hint" style="margin:0">כל המספרים מהדוחות של החברה, כפי שהם ב- TradingView.<br>את העיקר, בעברית פשוטה, סיכמנו ב<button type="button" class="go" data-open="co">החברה ודוחות</button>.</p></div>
+  <div class="panel"><h3>הדוחות המלאים</h3><p class="hint" style="margin:0">כל המספרים מהדוחות של החברה, כפי שהם ב- TradingView.<br>את העיקר, בעברית פשוטה, סיכמנו ב<button type="button" class="go" data-open="co">העסק</button>.</p></div>
   <div class="tvbox"><div class="tvhead">TradingView · דוחות</div><div class="tv fin" id="fin"></div></div>
   <h3 class="gap">מקורות נוספים</h3>
   <div class="links" id="ext"></div>
     </div>
+  </div>
   </div>
 </section>
 
@@ -882,7 +946,7 @@ body.onhome footer{font-size:15px!important;line-height:1.45!important}
    <p>דגל אדום הוא סימן שמשהו בחברה עלול להיות לא בסדר.</p>
    <p>מספיק דגל אדום אחד כדי לוותר על מניה, או לקנות בסכום קטן מאוד.</p>
    <p>דגל ירוק הוא סימן טוב.</p>
-   <p>בעמוד כל מניה, בלשונית "החברה ודוחות", יש טבלה שבודקת לבד את רוב הדגלים.</p></div>
+   <p>בעמוד כל מניה, באריח "העסק", יש טבלה שבודקת לבד את רוב הדגלים.</p></div>
   <div class="panel lp fl"><h3><span class="badge b-red">דגל אדום</span>מניה זולה מאוד, מתחת ל- 5 דולר</h3>
    <p>מניה זולה זזה חזק גם מכסף קטן, ולכן קל לנפח אותה ולמכור אותה למי שמגיע מאוחר.</p>
    <details class="ex1"><summary>דוגמה</summary>
@@ -947,7 +1011,7 @@ body.onhome footer{font-size:15px!important;line-height:1.45!important}
     <p>זה סימן טוב, כי הוא מכיר את החברה יותר מכולם.</p>
     <p>מכירה של מנהל אומרת פחות.</p>
     <p>מנהלים מוכרים גם כדי לשלם מס או לקנות דירה.</p></details>
-   <p><b>מה לעשות:</b> בעמוד המניה, בלשונית "אנליסטים וחדשות", רואים כל קנייה ומכירה של מנהלים.</p></div>
+   <p><b>מה לעשות:</b> בעמוד המניה, באריח "מה אומרים", רואים כל קנייה ומכירה של מנהלים.</p></div>
   <div class="panel lp fl"><h3><span class="badge b-ok">דגל ירוק</span>ההכנסות גדלות לעומת שנה שעברה</h3>
    <p>חברה שמוכרת יותר מאשר לפני שנה היא עסק אמיתי שצומח, ולא רק סיפור.</p>
    <details class="ex1"><summary>דוגמה</summary>
@@ -955,9 +1019,9 @@ body.onhome footer{font-size:15px!important;line-height:1.45!important}
     <p>השנה, באותו רבעון, היא מכרה ב- 120 מיליון דולר.</p>
     <p>זו צמיחה של 20.00%.</p>
     <p>צמיחה של יותר מ- 15% נחשבת מהירה.</p></details>
-   <p><b>מה לעשות:</b> בעמוד המניה, בלשונית "החברה ודוחות", בשורה "הכנסות וצמיחה".</p></div>
+   <p><b>מה לעשות:</b> בעמוד המניה, באריח "העסק", בשורה "הכנסות וצמיחה".</p></div>
   <div class="panel lp"><h3>מה זה אומר בשבילך</h3>
-   <p>• לפני כל קנייה, פתח את הלשונית "החברה ודוחות" בעמוד המניה.</p>
+   <p>• לפני כל קנייה, פתח את האריח "העסק" בעמוד המניה.</p>
    <p>• דגל אדום אחד מספיק כדי לוותר.</p>
    <p>• דגל ירוק לבד לא מספיק כדי לקנות.</p>
    <p class="hint">זה הסבר, לא המלצה.</p></div>
@@ -989,7 +1053,7 @@ body.onhome footer{font-size:15px!important;line-height:1.45!important}
   <div class="panel lp"><h3>מה זה אומר בשבילך</h3>
    <p>• אל תבחר מניה רק כי מניה אחת שלה זולה.</p>
    <p>• אם מניה טובה עולה הרבה, קנה חלק ממנה.</p>
-   <p>• כדי לדעת אם מניה יקרה, הסתכל על מכפיל הרווח בעמוד המניה, בלשונית "החברה ודוחות".</p>
+   <p>• כדי לדעת אם מניה יקרה, הסתכל על מכפיל הרווח בעמוד המניה, באריח "העסק".</p>
    <p class="hint">זה הסבר, לא המלצה.</p></div>
   </div>
   <div class="lpart" data-l="find">
@@ -1006,7 +1070,7 @@ body.onhome footer{font-size:15px!important;line-height:1.45!important}
   <div class="panel lp"><h3>ארבעה צעדים</h3>
    <p><b>1.</b> בדף הבית, פתח את <a href="#top">"מניות לבדיקה היום"</a>.<br>אלה המניות שעברו את כל הבדיקות.</p>
    <p><b>2.</b> רוצה עוד אפשרויות? פתח את <a href="#picks">"כל ההזדמנויות"</a>.<br>שם כל מניה מקבלת "כן", "לבדוק" או "לא".</p>
-   <p><b>3.</b> לחץ על מניה, ובדוק בלשונית "החברה ודוחות" שאין <a href="#learn-flags">דגל אדום</a>.</p>
+   <p><b>3.</b> לחץ על מניה, ובדוק באריח "העסק" שאין <a href="#learn-flags">דגל אדום</a>.</p>
    <p><b>4.</b> כתוב לעצמך את שלושת המספרים: מחיר כניסה, <a href="#learn-stops">סטופ לוס וטייק פרופיט</a>.<br>הפורטל מציע אותם בעמוד המניה.</p></div>
   <div class="panel lp"><h3>מה זה אומר בשבילך</h3>
    <p>• אל תחפש מניות בקבוצות או ברשת.<br>התחל מהרשימה של הפורטל.</p>
@@ -1104,7 +1168,7 @@ body.onhome footer{font-size:15px!important;line-height:1.45!important}
    <p>אחרי שמניה כבר עלתה, קל להגיד "ידעתי".</p></div>
   <div class="panel lp"><h3>מה זה אומר בשבילך</h3>
    <p>• לפני כל קנייה, כתוב את שלושת המספרים: כניסה, סטופ לוס וטייק פרופיט.</p>
-   <p>• בעמוד כל מניה בפורטל, בלשונית "סיכום", יש הצעה לשלושתם.</p>
+   <p>• בעמוד כל מניה בפורטל, במסך הראשי, יש הצעה לשלושתם.</p>
    <p>• אם אין שלושה מספרים, אין עסקה.</p>
    <p class="hint">זה הסבר, לא המלצה.</p></div>
   </div>
@@ -1175,7 +1239,7 @@ function drawStock(){
     ['StockAnalysis: היסטוריה',`https://stockanalysis.com/stocks/${s.toLowerCase()}/`],
     ['TradingView: עמוד מלא',`https://www.tradingview.com/symbols/${q}/`]];
   document.getElementById('ext').innerHTML=L.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join('');
-  SECS.forEach(([k])=>{if(k!=='ch'&&k!=='co')fillSec(k,'')});document.getElementById('fundbox').innerHTML='';document.getElementById('cobox').innerHTML='';
+  SECS.forEach(([k])=>{if(k!=='ch'&&k!=='co')fillSec(k,'')});document.getElementById('stmain').innerHTML='';document.getElementById('coans').innerHTML='';PTC=null;document.getElementById('fundbox').innerHTML='';document.getElementById('cobox').innerHTML='';
   document.getElementById('stocktitle').textContent='בדיקת מניה';setCrumbs('stock');if(typeof shell==='function')shell('stock');
   showSecUI('sum');tvFor='';drawSeq();
   renderMine(s);
@@ -1187,22 +1251,32 @@ function loadTV(){const s=sym;if(tvFor===s)return;tvFor=s;
   {const ph=innerWidth<700;document.getElementById('fin').style.height=ph?'760px':'1000px';tv('fin','financials',{symbol:s,displayMode:ph?'compact':'regular',width:'100%',height:'100%'});}
 }
 /* stock page sections: each block opens its own view */
-const SECS=[['sum','סיכום'],['bb','שור מול דוב'],['co','החברה ודוחות'],['tr','מגמה ומד חום'],['lv','תבנית ורמות'],['an','אנליסטים וחדשות'],['ch','גרפים']];
+const SECS=[['sum','סיכום'],['why','למה'],['tr','המגמה'],['co','העסק'],['lv','רמות מחיר'],['an','מה אומרים'],['bb','שור מול דוב'],['ck','לפני שקונים'],['ask','שאל את Claude'],['ch','הגרף והדוחות המלאים']];
 let curTab='sum';
 document.getElementById('stabs').innerHTML=SECS.map(([k,t])=>`<button type="button" role="tab" data-tab="${k}">${t}</button>`).join('');
 const secEl=k=>document.querySelector(`#secview .sec[data-sec="${k}"]`);
 function fillSec(k,h){const el=secEl(k);if(el)el.innerHTML=h}
+/* stock page (21/12): one screen + 6 tiles; every topic opens in a bottom sheet */
 function showSecUI(k){
-  k=SECS.some(x=>x[0]===k)?k:'sum';curTab=k;
+  k=SECS.some(x=>x[0]===k)?k:'sum';const was=curTab;curTab=k;
   document.querySelectorAll('#secview .sec').forEach(el=>el.hidden=el.dataset.sec!==k);
-  {const v=document.getElementById('v-stock');if(v)v.classList.toggle('inner',k!=='sum')}
+  {const sh=document.getElementById('ssheet'),dm=document.getElementById('sdim'),on=k!=='sum';
+   if(on){document.getElementById('ssht').textContent=(SECS.find(x=>x[0]===k)||[])[1]||'';sh.hidden=false;dm.hidden=false;requestAnimationFrame(()=>{sh.classList.add('on');dm.classList.add('on')});if(was!==k)document.getElementById('secview').scrollTop=0}
+   else{sh.classList.remove('on');dm.classList.remove('on');setTimeout(()=>{if(curTab==='sum'){sh.hidden=true;dm.hidden=true}},matchMedia('(prefers-reduced-motion:reduce)').matches?0:320)}
+   document.body.classList.toggle('shopen',on)}
   document.querySelectorAll('#stabs button').forEach(b=>{const on=b.dataset.tab===k;b.setAttribute('aria-pressed',on);b.setAttribute('aria-selected',on);if(on){const p=b.parentNode,br=b.getBoundingClientRect(),pr=p.getBoundingClientRect();if(br.left<pr.left||br.right>pr.right)p.scrollLeft+=br.left-pr.left-16}});
   if(k==='ch')loadTV();
 }
-function openSec(k){if(k===curTab)return;history.pushState({sec:k},'');showSecUI(k);const t=document.getElementById('stabs');if(t.getBoundingClientRect().top<0)t.scrollIntoView({block:'start'})}
+function openSec(k){if(k===curTab)return;history.pushState({sec:k},'');showSecUI(k)}
+function closeSec(){if(curTab==='sum')return;if(history.state&&history.state.sec)history.back();else showSecUI('sum')}
+document.getElementById('sshx').addEventListener('click',closeSec);document.getElementById('sdim').addEventListener('click',closeSec);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&curTab!=='sum'&&location.hash==='#stock')closeSec()});
+document.getElementById('abask').addEventListener('click',()=>openSec('ask'));
+document.getElementById('stmain').addEventListener('click',e=>{const g=e.target.closest('[data-open]');if(g){e.preventDefault();openSec(g.dataset.open);return}const b=e.target.closest('.copy');if(b){copyText(b.dataset.c);const t=b.textContent;b.textContent='הועתק ✓';setTimeout(()=>b.textContent=t,1500)}});
 addEventListener('popstate',e=>{if(location.hash==='#stock')showSecUI(e.state&&e.state.sec||'sum')});
 document.getElementById('stabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)openSec(b.dataset.tab)});
-document.getElementById('sumbox').addEventListener('click',e=>{const g=e.target.closest('.kt[data-open]');if(!g)return;e.preventDefault();openSec(g.dataset.open);const t=document.getElementById('stabs');if(t)t.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+document.getElementById('sumbox').addEventListener('click',e=>{const g=e.target.closest('.kt[data-open]');if(!g)return;e.preventDefault();openSec(g.dataset.open)});
+document.addEventListener('click',e=>{const x=e.target.closest('.exb');if(!x)return;const m=x.parentNode.querySelector('.exm');if(!m)return;m.hidden=!m.hidden;x.setAttribute('aria-expanded',String(!m.hidden))});
 document.getElementById('secview').addEventListener('click',e=>{
   const g=e.target.closest('[data-open]');if(g){e.preventDefault();openSec(g.dataset.open);return}
   const fd=e.target.closest('[data-fd]');if(fd){const r=fd.closest('tr').nextElementSibling;if(r){r.hidden=!r.hidden;fd.setAttribute('aria-expanded',!r.hidden)}return}
@@ -1446,11 +1520,11 @@ function exHtml(E,key){if(key==='offex')return '<div class="ex1"><b>דוגמה</
   const ED=(t,typ)=>`https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&ticker=${t}&type=${encodeURIComponent(typ)}&dateb=&owner=include&count=40`;
   const L=(h,t)=>`<a href="${h}" target="_blank" rel="noopener">${t}</a>`;const pe=S.pe;
   const T={
-   setup:['כל מניה בפורטל מקבלת סטאפ בעמוד שלה: כניסה, סטופ לוס וטייק פרופיט.','פתח מניה מהרשימה היומית, והסטאפ מופיע בלשונית "סיכום".',`${L('#learn-stops','ההסבר המלא, עם דוגמה במספרים')}`],
+   setup:['כל מניה בפורטל מקבלת סטאפ בעמוד שלה: כניסה, סטופ לוס וטייק פרופיט.','פתח מניה מהרשימה היומית, והסטאפ מופיע במסך הראשי שלה.',`${L('#learn-stops','ההסבר המלא, עם דוגמה במספרים')}`],
    stop:['סטופ לוס = המחיר שבו יוצאים בהפסד, לפני שההפסד גדל.',`${L('#learn-stops','ההסבר המלא, עם דוגמה במספרים')}`],
    '10q':[`הדוחות הרבעוניים (10-Q) והשנתיים (10-K) של ${pe?nm(pe.s,pe.name):'NVIDIA'} באתר של רשות ניירות הערך האמריקאית:`,`${L(ED(pe?pe.s:'NVDA','10-Q'),'דוחות רבעוניים')} · ${L(ED(pe?pe.s:'NVDA','10-K'),'דוחות שנתיים')}`],
    '8k':[`כל הדיווחים המיידיים (8-K) של ${pe?nm(pe.s,pe.name):'NVIDIA'}: תוצאות, עסקאות והחלפת מנהלים.`,L(ED(pe?pe.s:'NVDA','8-K'),'הרשימה המלאה')],
-   form4:[`כל הדיווחים של מנהלים שקנו או מכרו מניות (Form 4) ב- ${pe?nm(pe.s,pe.name):'NVIDIA'}:`,L(ED(pe?pe.s:'NVDA','4'),'הרשימה המלאה'),'בעמוד כל מניה בפורטל, בלשונית "אנליסטים וחדשות", יש את הקניות והמכירות של המנהלים.'],
+   form4:[`כל הדיווחים של מנהלים שקנו או מכרו מניות (Form 4) ב- ${pe?nm(pe.s,pe.name):'NVIDIA'}:`,L(ED(pe?pe.s:'NVDA','4'),'הרשימה המלאה'),'בעמוד כל מניה בפורטל, באריח "מה אומרים", יש את הקניות והמכירות של המנהלים.'],
    float:pe?[`ל- ${nm(pe.s,pe.name)} יש ${fx(pe.shares/1e9,2)} מיליארד מניות.`,S.small&&S.small.shares?`ל- ${nm(S.small.s,S.small.name)} יש רק ${fx(S.small.shares/1e6,2)} מיליון מניות.`:'','כשיש מעט מניות, כסף קטן מזיז את המחיר חזק.'].filter(Boolean):null,
    mcap:pe?[`${nm(pe.s,pe.name)}: מחיר מניה ${usd(pe.p)}.`,`שווי השוק: ${fx(pe.mcapB,2)} מיליארד דולר.`,S.small?`לעומתה ${nm(S.small.s,S.small.name)}: מחיר ${usd(S.small.p)}, שווי שוק ${fx(S.small.mcapB*1000,0)} מיליון דולר.`:''].filter(Boolean):null,
    dilution:['כשחברה מוכרת מניות חדשות, כל מניה שלך שווה חלק קטן יותר מהחברה.','דוגמה: לחברה 100 מניות, ויש לך 10. אתה מחזיק 10% ממנה.','החברה מנפיקה עוד 100 מניות. עכשיו אותן 10 מניות שוות רק 5% מהחברה.','בעמוד כל מניה בפורטל כתוב אם מספר המניות של החברה גדל בשנה האחרונה.'],
@@ -1647,7 +1721,7 @@ async function drawScore(){const el=document.getElementById('score');if(!el)retu
    bb:`<div class="panel"><h3>שור מול דוב</h3><p class="hint" style="margin-top:0">צדק = המחיר זז לכיוון של מי שניצח בוויכוח.<br>ניחוש עיוור צודק בערך 50% מהפעמים.</p>
      <table class="ma"><tbody><tr><td>טווח קצר, אחרי 5 ימים</td><td class="n">${SCB.n5?`${SCB.h5} מתוך ${SCB.n5}<div class="hint"><bdi>${pc(SCB.h5,SCB.n5)}</bdi></div>`:`בדיקה ראשונה ב- ${esc(SCB.first5||'—')}`}</td></tr>
      <tr><td>טווח ארוך, אחרי 20 ימים</td><td class="n">${SCB.n20?`${SCB.h20} מתוך ${SCB.n20}<div class="hint"><bdi>${pc(SCB.h20,SCB.n20)}</bdi></div>`:`בדיקה ראשונה ב- ${esc(SCB.first20||'—')}`}</td></tr></tbody></table>
-     ${few(SCB.n5||0)}<p class="hint">הפירוט לכל מניה: בעמוד המניה, לשונית "שור מול דוב", "כמה הניתוח צודק".</p></div>`,
+     ${few(SCB.n5||0)}<p class="hint">הפירוט לכל מניה: בעמוד המניה, אריח "שור מול דוב", "כמה הניתוח צודק".</p></div>`,
    dp:`<div class="panel"><h3>האדמינים של Dark Pool</h3><p class="hint" style="margin-top:0">רק המלצות עם מספרים שכבר הוכרעו.<br>הגיע = המחיר נגע ביעד בדיוק.</p>
      <table class="ma"><thead><tr><th></th><th>הוכרעו</th><th>הגיעו ליעד</th><th>נכשלו</th></tr></thead><tbody>${per.map(r=>`<tr><td><b>${DPN[r.w]}</b><div class="hint">עוד ${r.open} פתוחות</div></td><td class="n">${r.n}</td><td class="n">${r.n?`${r.h}<div class="hint">${pc(r.h,r.n)}</div>`:'—'}</td><td class="n">${r.st+r.ms}<div class="hint">${r.st} סטופ, ${r.ms} לא הגיעו</div></td></tr>`).join('')}</tbody></table>
      ${few(dpN)}<p class="hint">אין כאן רווח בדולרים, כי רוב ההמלצות בלי סטופ ובלי גודל עסקה.<br><a href="darkpool.html">כל ההמלצות, אחת-אחת</a></p></div>`};
@@ -1845,9 +1919,10 @@ function dirRow(d,why){
 }
 function ex(t,v,c,what,here,good,watch,d,why){
   if(d===undefined)d={g:'+',r:'-'}[c]||'0';
-  return `<div class="ex"><div class="exh">${lt(c)}<b>${t}</b><span class="exv">${v}</span></div><dl>
+  const one=String(here).split(/(?<=\.)(?:\s|<br>)/)[0];
+  return `<div class="ex exc"><button type="button" class="exh exb" aria-expanded="false">${lt(c)}<b>${t}</b><span class="exv">${v}</span></button><p class="exs">${one}</p><div class="exm" hidden><dl>
    <dt>מה זה</dt><dd>${sent(what)}</dd><dt>מה זה אומר כאן</dt><dd>${sent(here)}</dd>
-   <dt>${{g:'טוב',y:'בינוני',r:'לא טוב',n:'ניטרלי'}[c]}, ולמה</dt><dd>${sent(good)}</dd><dt>למה לשים לב</dt><dd>${sent(watch)}</dd></dl>${dirRow(d,why)}</div>`;
+   <dt>${{g:'טוב',y:'בינוני',r:'לא טוב',n:'ניטרלי'}[c]}, ולמה</dt><dd>${sent(good)}</dd><dt>למה לשים לב</dt><dd>${sent(watch)}</dd></dl>${dirRow(d,why)}</div></div>`;
 }
 function pickWhy(x,f){
   const L=[];
@@ -1925,7 +2000,47 @@ function detectPattern(c,o){
 }
 const PATN={'breakout':['פריצה','Breakout'],'cup-handle':['ספל וידית','Cup and Handle'],'flag':['דגל: מנוחה אחרי עלייה','Flag'],'double-bottom':['תחתית כפולה','Double Bottom'],'pullback':['חזרה לבדיקה','Pullback'],'retest':['פריצה וחזרה לבדיקה','Breakout Retest'],'double-top':['פסגה כפולה','Double Top']};
 let PATS=null;
-let SETO=null,PTF=null,PTB=null;
+let SETO=null,PTF=null,PTB=null,PTC=null;
+/* one answer for "now?": the timing rules + the stock rules, so the page never says two different things (21/12) */
+function verdictOf(o,c){
+  if(!o||o.p==null)return null;const T=timingOf(o,c),B=PTB||BLS,q=!!(B&&(B.yes||B.chk));
+  if(T&&T.k==='r')return{k:'r',t:'לא עכשיו',why:T.why,px:T.px,pxl:T.pxl,T};
+  if(B&&!q)return{k:'r',t:'לא עכשיו',why:['המניה לא עומדת בכללים.',`הסיבה: ${B.why}.`],T};
+  if(!T)return{k:'n',t:'אין מספיק נתונים',why:['אין מספיק היסטוריה כדי לבדוק תזמון.'],T};
+  if(T.k==='g')return{k:'g',t:'עכשיו זמן טוב',why:['המניה עומדת בכללים.',...T.why],px:null,T};
+  return{k:'y',t:'לחכות',why:['המניה עומדת בכללים, אבל הזמן עוד לא.',...T.why],px:T.px,pxl:T.pxl,T};
+}
+function coAns(o,f){const b=bizFacts(f,o&&o.p);if(!b||!b.L.length)return'';const R=flagRows(o,f).filter(r=>r.c==='r');
+  const k=R.length||b.rN>=3?'r':b.gN>=b.L.length/2&&b.rN<=1?'g':'y';
+  return `<div class="shans">${lt(k)}<span>${{g:'עסק בריא',y:'עסק בינוני',r:'יש סימני אזהרה בעסק'}[k]}: ${B_(b.gN)} מתוך ${B_(b.L.length)} מדדים ירוקים.<br>${R.length?`${R.length===1?'דגל אדום אחד':B_(R.length)+' דגלים אדומים'}: ${R.map(r=>r.l).join(', ')}.`:'אין דגל אדום.'}</span></div>`}
+function drawMain(){
+  const el=document.getElementById('stmain');if(!el)return;const s0=sym.replace(/[^A-Z0-9.\-]/g,''),o=ALL&&ALL.d&&ALL.d[s0]?SETO:null,f=PTF;
+  const c=PATS&&PATS.s===s0?PATS.c:null;
+  const tiles=[];const tile=(k,l,v,h,col)=>tiles.push(`<button type="button" class="stile" data-open="${k}"><span class="stl">${lt(col)}${l}</span><b>${v}</b><span class="sth">${h}</span></button>`);
+  let top='';
+  if(o&&o.p!=null){
+    const V=verdictOf(o,c),S=setupOf(o,c),dp=v=>`${v>=o.p?'+':'−'}${fx(Math.abs((v/o.p-1)*100),2)}%`;
+    const whyAll=V.why.join('<br>'),why=V.k==='y'&&V.px?`${V.pxl} <b>${usd(V.px)}</b>`:V.k==='r'&&V.why[0]==='המניה לא עומדת בכללים.'?`המניה לא עומדת בכללים: ${(PTB||BLS).why}.`:V.k==='g'?V.why[1]:V.why[0];
+    const ans=document.getElementById('whyans');if(ans)ans.innerHTML=`${lt(V.k)}<span><b>${V.t}.</b><br>${whyAll}</span>`;
+    const B=PTB||BLS;
+    top=`${whyMoved(o,f)}<button type="button" class="svd ${V.k}" data-open="why" aria-label="אם נכנסים עכשיו: ${V.t}. לפירוט"><strong>${V.t}</strong><span class="svw">${why}</span><span class="svm">למה?${B?` ${B.p} בעד · ${B.n} נגד${B.m?` · ${B.m} באמצע`:''}`:''}</span></button>
+    <div class="ss3"><div><button class="copy dn" type="button" data-c="${fx(S.st).replace(/,/g,'')}" aria-label="העתק את הסטופ לוס">${usd(S.st)}</button><span>סטופ לוס<br><bdi dir="ltr">${dp(S.st)}</bdi></span></div><div><b>${usd(S.e)}</b><span>כניסה<br>${S.e===o.p?'המחיר עכשיו':'רמת כניסה'}</span></div><div><b class="up">${usd(S.t)}</b><span>טייק פרופיט<br><bdi dir="ltr">${dp(S.t)}</bdi></span></div></div>`;
+    const mi=maInfo(o);
+    if(mi.L.length)tile('tr','המגמה',`${mi.above} מתוך ${mi.L.length}`,mi.all?'מעל כולם':'המחיר מעל',mi.all?'g':mi.above>=2?'y':'r');
+  }
+  const b=bizFacts(f,o&&o.p);
+  if(b&&b.L.length){const R=flagRows(o,f).filter(r=>r.c==='r').length,k=R||b.rN>=3?'r':b.gN>=b.L.length/2&&b.rN<=1?'g':'y';tile('co','העסק',`${b.gN} מתוך ${b.L.length}`,R?(R===1?'דגל אדום אחד':R+' דגלים אדומים'):'מדדים ירוקים',k)}
+  else tile('co','העסק','—','אין עדיין נתונים','n');
+  if(o&&o.p!=null){const sp=(o.sup||[]).map(x=>x[0]).filter(v=>v<o.p).sort((a,b)=>b-a)[0];
+    if(sp){const d=(1-sp/o.p)*100;tile('lv','תמיכה',usd(sp),`${B_(fx(d,1)+'%')} מתחת`,d<=8?'g':'y')}else tile('lv','תמיכה','אין','מתחת למחיר','y')}
+  const r=f&&f.rec&&f.rec[0],t=r?r.sb+r.b+r.h+r.s+r.ss:0;
+  if(t){const q=(r.sb+r.b)/t;tile('an','מה אומרים',`${r.sb+r.b} מתוך ${t}`,'ממליצים לקנות',q>=.6?'g':q>=.4?'y':'r')}else tile('an','מה אומרים','—','אין נתוני אנליסטים','n');
+  if(BB&&BB.s===s0&&BB.short!=null){const v=BB.short,none=BB.v==='none';tile('bb','שור מול דוב',none?'אין הכרעה':`${v}% שור`,none?'אין מספיק מידע':v>=60?'השור מוביל':v<=40?'הדוב מוביל':'כמעט תיקו',none?'n':v>=60?'g':v<=40?'r':'y')}
+  else tile('bb','שור מול דוב','—','אין עדיין ניתוח','n');
+  if(PTC)tile('ck','לפני שקונים',`${PTC.ok} מתוך ${PTC.tot}`,'בדיקות עברו',PTC.red?'r':PTC.ok===PTC.tot?'g':'y');
+  else tile('ch','הגרף המלא','TradingView','גרף ודוחות','n');
+  el.innerHTML=`${top}<div class="stiles">${tiles.join('')}</div>`;
+}
 /* "לפני שקונים": the portal checks what it can by itself; the rest Tommy ticks. Saved per stock per day on this device only. Not an order ticket. */
 function fillPreTrade(o,S){const el=document.getElementById('pretrade');if(!el||!o)return;
   const s0=sym.replace(/[^A-Z0-9.\-]/g,''),today=new Date().toISOString().slice(0,10),F=fresh(),B=PTB;
@@ -1934,7 +2049,7 @@ function fillPreTrade(o,S){const el=document.getElementById('pretrade');if(!el||
   const per=1000,lossP=per*S.risk/100,gp=Math.round(S.st*0.9*100)/100,lossG=per*(1-gp/S.e);
   const auto=[
    [F?!F.late:null,F&&!F.late?`הנתונים עדכניים.<br>${F.when}.`:F?`הנתונים באיחור.<br>${F.when}.`:'אין נתון על זמן העדכון.',''],
-   [B?!!B.yes:null,B&&B.yes?'השורה התחתונה: "כן".':`השורה התחתונה: "${B&&B.chk?'לבדוק':'לא'}".<br>הסיבה מופיעה למטה, בשורה התחתונה.`,''],
+   [B?!!(B.yes||B.chk):null,B&&(B.yes||B.chk)?'המניה עומדת בכללים.':`המניה לא עומדת בכללים.<br>הסיבה: ${B?B.why:'אין נתון'}.`,'why'],
    [!es,es?`דוחות ב- ${ymd(o.earn)}, בתוך 5 ימי מסחר.`:'אין דוחות בתוך 5 ימי המסחר הקרובים.','co'],
    [S.rr>=2,`רווח אפשרי פי ${fx(S.rr,2)} מהסיכון.${S.rr>=2?'':' צריך לפחות פי 2.'}`,''],
    [!reds.length,reds.length?`${reds.length===1?'דגל אדום אחד':reds.length+' דגלים אדומים'}: ${reds.map(r=>r.l).join(', ')}.`:'אין דגל אדום בבדיקה האוטומטית.','co']];
@@ -1943,7 +2058,7 @@ function fillPreTrade(o,S){const el=document.getElementById('pretrade');if(!el||
    ['gap',`אני בסדר עם ההפסד גם אם המניה תיפתח בנפילה.<br>על כל ${usd(per).replace('.00','')}: הפסד מתוכנן ${usd(lossP)}, ואם היא נפתחת 10% מתחת לסטופ (${usd(gp)}), ${usd(lossG)}.<br><a href="#learn-stops" class="go">למה זה קורה</a>`],
    ['fomo','אני לא קונה כי "כולם קונים" או מפחד לפספס.']];
   const K='pt:'+s0+':'+today;let M={};try{M=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
-  const okA=auto.filter(a=>a[0]===true).length,okM=man.filter(m=>M[m[0]]).length,tot=auto.length+man.length,ok=okA+okM;
+  const okA=auto.filter(a=>a[0]===true).length,okM=man.filter(m=>M[m[0]]).length,tot=auto.length+man.length,ok=okA+okM;PTC={ok,tot,red:auto.some(a=>a[0]===false)};
   const mk=v=>v===true?lt('g'):v===false?lt('r'):lt('n');
   el.hidden=false;el.innerHTML=`<h3 style="margin:0 0 4px;text-align:center">לפני שקונים: ${tot} בדיקות</h3>
    <p class="hint" style="margin:0 0 12px;text-align:center">את ${auto.length} הראשונות הפורטל בודק לבד.<br>את ${man.length} האחרונות אתה מסמן.</p>
@@ -1951,7 +2066,7 @@ function fillPreTrade(o,S){const el=document.getElementById('pretrade');if(!el||
    ${man.map(m=>`<li><label><input type="checkbox" data-pt="${m[0]}"${M[m[0]]?' checked':''}><span>${m[1]}</span></label></li>`).join('')}</ul>
    <p class="ptres ${ok===tot?'g':'y'}">${ok===tot?`${lt('g')}כל ${tot} הבדיקות עברו.<br>ההחלטה שלך.`:`${lt('y')}${ok} מתוך ${tot} עברו.<br>${auto.some(a=>a[0]===false)?'בדיקה אדומה של הפורטל = לפי הכללים, לא נכנסים עכשיו.':'סמן את מה שנשאר לפני שאתה מחליט.'}`}</p>
    <p class="hint" style="margin:8px 0 0;text-align:center">זו לא פקודה ולא המלצה.<br>הסימונים נשמרים רק במכשיר הזה, עד סוף היום.</p>`;
-  el.onchange=e=>{const c=e.target.closest('[data-pt]');if(!c)return;M[c.dataset.pt]=c.checked;try{localStorage.setItem(K,JSON.stringify(M))}catch(x){}fillPreTrade(o,S)}}
+  el.onchange=e=>{const c=e.target.closest('[data-pt]');if(!c)return;M[c.dataset.pt]=c.checked;try{localStorage.setItem(K,JSON.stringify(M))}catch(x){}fillPreTrade(o,S);drawMain()}}
 /* setup = entry, stop and target for one stock: from the chart pattern when there is one, otherwise from support and resistance */
 /* an old ceiling that the price broke and came back to test counts as the nearest floor (21/12) */
 function retestPivot(o,c){if(!c||c.length<20)return null;const r=detectPattern(c,o);return r&&r.main&&r.main.k==='retest'?r.main.pivot:null}
@@ -1965,7 +2080,7 @@ function setupOf(o,c){
     e=p;if(sup){st=sup*.99;src=cand[1];fl0=R2(sup)}else if(o.ma50&&o.ma50<p){st=o.ma50*.97;src='ma50'}else{st=p*.93;src='pct'}
     if(res){t=res;tsrc='res'}else if(o.hi&&o.hi>p*1.02){t=o.hi;tsrc='hi'}else{t=e+2*(e-st);tsrc='2r'}}
   e=R2(e);st=R2(st);t=R2(t);
-  return{e,st,t,src,tsrc,fl:fl0,risk:(e-st)/e*100,pot:(t-e)/e*100,rr:(t-e)/(e-st)}}
+  return{e,st,t,src,tsrc,fl:fl0,risk:(e-st)/e*100,pot:(t-e)/e*100,rr:tsrc==='2r'?2:(t-e)/(e-st)}}
 function setupHtml(o,S){
   const p=o.p,dp=v=>`${v>=p?'▲ +':'▼ −'}${fx(Math.abs((v/p-1)*100),2)}%`;
   const why={breakout:`לפי תבנית ${PATN.breakout[0]}`,'cup-handle':`לפי תבנית ${PATN['cup-handle'][0]}`,flag:`לפי תבנית ${PATN.flag[0]}`,'double-bottom':`לפי תבנית ${PATN['double-bottom'][0]}`,pullback:`לפי תבנית ${PATN.pullback[0]}`,
@@ -1977,7 +2092,7 @@ function setupHtml(o,S){
   return `<h3 style="margin:0 0 12px;text-align:center">אם נכנסים עכשיו</h3>
   <div class="s3"><div><button class="copy" type="button" data-c="${fx(S.st).replace(/,/g,'')}">${usd(S.st)}</button><span>סטופ לוס<br>(יציאה בהפסד)</span><em class="dn"><bdi>${dp(S.st)}</bdi></em></div><div><b>${usd(S.e)}</b><span>כניסה<br>${S.e===p?PXW():'רמת כניסה'}</span><em>${S.e===p?'&nbsp;':`<bdi>${dp(S.e)}</bdi>`}</em></div><div><b class="up">${usd(S.t)}</b><span>טייק פרופיט<br>(יציאה ברווח)</span><em class="up"><bdi>${dp(S.t)}</bdi></em></div></div>
   <p class="${ok?'s3l':'hot'}" style="margin:12px 0 0">${ok?`${lt('g')}על כל דולר שבסיכון, רווח אפשרי של ${fx(S.rr,2)} דולר.`:`${lt('y')}<span>הרווח האפשרי קטן מדי ביחס לסיכון.<br>על כל דולר שבסיכון, רווח אפשרי של ${fx(S.rr,2)} דולר בלבד.<br>לכן המניה לא מקבלת "כן".</span>`}</p>
-  <details class="blgrp"><summary>הפירוט: מאיפה המספרים</summary><p class="hint" style="margin:8px 0 10px">${why}.</p>
+  <details class="blgrp"><summary>הסטופ והיעד: מאיפה המספרים</summary><p class="hint" style="margin:8px 0 10px">${why}.</p>
   <table class="ma mat setup"><tbody><tr class="now"><td class="l">${PXW()}</td><td class="n">${usd(p)}</td><td></td></tr>
   <tr><td class="l"><span class="sw" style="background:#1D2742"></span>כניסה<div class="hint">${eH}</div></td><td class="n">${usd(S.e)}</td><td><bdi>${S.e===p?'':dp(S.e)}</bdi></td></tr>
   <tr><td class="l"><span class="sw" style="background:#C52238"></span><b>סטופ לוס</b> (יציאה בהפסד)<div class="hint">${stH}</div></td><td class="n"><button class="copy" type="button" data-c="${fx(S.st).replace(/,/g,'')}">${fx(S.st).replace(/,/g,'')}</button></td><td class="n dn"><bdi>${dp(S.st)}</bdi></td></tr>
@@ -2018,7 +2133,7 @@ function fillTiming(o,c){const el=document.getElementById('timing');if(!el||!o)r
   el.hidden=false;el.className='panel tmg '+T.k;
   el.innerHTML=`<span class="tml">התזמון</span><div class="tmt">${T.t}</div><p class="tmw">${T.why.join('<br>')}</p>${pxBtn}
    ${T.weak?`<p class="hint" style="margin:8px 0 0">${lt('y')}השוק כולו חלש עכשיו: 3 המדדים במגמה שלילית.</p>`:''}${w}
-   <details class="blgrp"><summary>הפירוט: 5 הבדיקות</summary><table class="ma mat"><tbody>
+   <details class="blgrp"><summary>התזמון: 5 הבדיקות</summary><table class="ma mat"><tbody>
    <tr><td class="l">${tw('ma4','ממוצע 10')}<div class="hint">שבועיים מסחר</div></td><td class="n">${usd(T.m10)}</td><td>${lt(o.p>T.m10?'g':'r')}${o.p>T.m10?'מעל':'מתחת'}</td></tr>
    <tr><td class="l">${tw('ma4','ממוצע 20')}<div class="hint">חודש מסחר</div></td><td class="n">${usd(T.m20)}</td><td>${lt(o.p>T.m20&&T.up20?'g':o.p>T.m20?'y':'r')}${o.p>T.m20?'מעל':'מתחת'}, ${T.up20?'עולה':'יורד'}</td></tr>
    <tr><td class="l">רצפה<div class="hint">תמיכה או ממוצע 20, הקרוב מתחת למחיר</div></td><td class="n">${T.floor?usd(T.floor):'—'}</td><td>${T.dist==null?'':`${lt(T.dist<=5?'g':T.dist<=8?'y':'r')}<bdi>${pcs(T.dist)}</bdi> מעל`}</td></tr>
@@ -2027,7 +2142,7 @@ function fillTiming(o,c){const el=document.getElementById('timing');if(!el||!o)r
    </tbody></table><p class="hint" style="margin-top:8px">מחושב לבד ממחירי הסגירה. זה לא חיזוי ולא המלצה. ההחלטה שלך.<br><a href="#learn-timing" class="go">איך נקבע התזמון</a></p></details>`}
 function fillPatLine(){const el=document.getElementById('patline');if(!el||!SETO)return;
   const s0=sym.replace(/[^A-Z0-9.\-]/g,'');const c=PATS&&PATS.s===s0?PATS.c:null;
-  const S=setupOf(SETO,c);el.hidden=false;el.innerHTML=setupHtml(SETO,S);fillPreTrade(SETO,S);fillTiming(SETO,c);
+  const S=setupOf(SETO,c);el.hidden=false;el.innerHTML=setupHtml(SETO,S);fillPreTrade(SETO,S);fillTiming(SETO,c);drawMain();
   const w=PATS&&PATS.s===s0?PATS.w:null;if(w)el.insertAdjacentHTML('beforeend',`<p class="hot" style="margin-top:10px">${lt('r')}<span>שים לב: פסגה כפולה ליד ${usd(w.top)}.<br><button type="button" class="go" data-open="lv">לגרף ולהסבר</button></span></p>`);
   const ul=document.getElementById('setalerts');if(ul)ul.innerHTML=[['סטופ לוס (יציאה בהפסד)',S.st,'אם המחיר יורד לכאן, הרעיון נכשל'],['טייק פרופיט (יציאה ברווח)',S.t,'כאן לוקחים את הרווח']].map(([l,v,h])=>`<li><div><b>${l}</b><div class="hint">${h}</div></div><button class="copy" type="button" data-c="${fx(v).replace(/,/g,'')}">${fx(v).replace(/,/g,'')}</button></li>`).join('')}
 async function drawPattern(s,o){
@@ -2233,7 +2348,7 @@ async function renderMine(s){CO_MCAP='';SCAN_NOTE='';
   if(!ALL){el.innerHTML='<p class="note">טוען נתונים…</p>';try{ALL=await getJSON('data/all.json')}catch(e){ALL={d:{},cols:[],none:1}}}
   if(ALL.none||!ALL.cols||!ALL.cols.length){el.innerHTML='<div class="warn"><b>הסריקה הראשונה עדיין רצה.</b> בעוד כמה דקות יופיעו כאן הממוצעים, המומנטום והרמזור.<br>הגרפים למטה כבר עובדים.</div>';ALL=null;document.getElementById('sumbox').innerHTML='';document.getElementById('fundbox').innerHTML='';return}
   const r=ALL.d&&ALL.d[s];
-  if(!r){el.innerHTML=`<div class="warn"><b>${esc(s)} לא נמצאת בסריקה שלנו.</b> הסריקה כוללת מניות אמריקאיות מעל דולר ושווי שוק מעל 100 מיליון.<br>אם המניה קטנה מזה, היא בסיכון גבוה מאוד.<br>הגרפים למטה עדיין עובדים.</div>`;renderFund(s,null);return}
+  if(!r){el.innerHTML=`<div class="warn"><b>${esc(s)} לא נמצאת בסריקה שלנו.</b> הסריקה כוללת מניות אמריקאיות מעל דולר ושווי שוק מעל 100 מיליון.<br>אם המניה קטנה מזה, היא בסיכון גבוה מאוד.<br>הגרף המלא עדיין עובד.</div>`;renderFund(s,null);return}
   const o={};ALL.cols.forEach((c,i)=>o[c]=r[i]);SETO=o;
   const momL={2:'חיובי חזק',1:'חיובי',0:'מעורב','-1':'שלילי','-2':'שלילי חזק'}[o.mom];
   const momTxt={2:'המחיר מעל כל הממוצעים, והם מסודרים מהקצר לארוך.<br>זו המגמה העולה הכי ברורה.',1:'המחיר מעל ממוצע 50 וממוצע 200.<br>המגמה למעלה.',0:'תמונה לא ברורה: מעל חלק מהממוצעים ומתחת לאחרים.','-1':'המחיר מתחת לממוצע 50 ולממוצע 200.<br>המגמה למטה.','-2':'מתחת לכל הממוצעים.<br>מגמה יורדת ברורה, לא להיכנס "כי זול".'}[o.mom];
@@ -2258,13 +2373,12 @@ async function renderMine(s){CO_MCAP='';SCAN_NOTE='';
   fillSec('tr',`<div class="panel"><h3>המגמה <span class="badge ${momCls(o.mom)}">${momL}</span></h3>
     <p class="plain">${trendPlain}</p>
     ${hot?`<div class="hot">${lt('y')}<span>המניה עלתה הרבה ומהר.<br>המגמה חזקה, אבל יש גם סיכון לירידת תיקון.<br>חזקה זה לא אומר שזה זמן טוב להיכנס.</span></div>`:''}</div>
-    <h3 class="gap">המחיר והממוצעים</h3><div class="panel"><div class="magrid"><div id="machart"><p class="note">טוען את הגרף…</p></div><div>${maTable(o)}</div></div></div><h3 class="gap">מד חום ומומנטום</h3>${J('rsi','rs','range','hi')}<h3 class="gap">נפח מסחר</h3>${J('vr','ud')}`);
+    <h3 class="gap">המחיר והממוצעים</h3><div class="panel"><div class="magrid"><div id="machart"><p class="note">טוען את הגרף…</p></div><div>${maTable(o)}</div></div></div><h3 class="gap">מד חום ומומנטום</h3>${J('rsi','rs','range','hi')}<h3 class="gap">נפח מסחר</h3>${J('vr','ud')}<button type="button" class="shlink" data-open="ch">הגרף המלא והדוחות (TradingView)<span aria-hidden="true">‹</span></button>`);
   fillSec('lv',`<h3 class="gap" style="margin-top:0">התבנית בגרף עכשיו</h3><div class="panel" id="patbox"><p class="note">מחפש תבנית…</p></div><h3 class="gap">תמיכה והתנגדות</h3><div class="panel"><h3>${tw('sr','תמיכה והתנגדות')} על הגרף</h3><div id="srchart"><p class="note">טוען את הגרף…</p></div>${srWatch(o)}</div>
-    <h3 class="gap">התראה בטלפון כשהמחיר מגיע לרמה</h3>
-    <div class="panel"><ol class="steps"><li><span>לחץ על המספר שבחרת למטה.<br>הוא מועתק.</span></li><li><span>לחץ "פתח את IBKR".<br>באפליקציה: תפריט ☰ ← Alerts ← Create Alert.</span></li><li><span>לחץ + ← Price ← חפש <bdi>${esc(s)}</bdi> ← הדבק את המספר ← Done ← Done.</span></li></ol>
+    <details class="panel shdet"><summary>התראה בטלפון כשהמחיר מגיע לרמה</summary><ol class="steps"><li><span>לחץ על המספר שבחרת למטה.<br>הוא מועתק.</span></li><li><span>לחץ "פתח את IBKR".<br>באפליקציה: תפריט ☰ ← Alerts ← Create Alert.</span></li><li><span>לחץ + ← Price ← חפש <bdi>${esc(s)}</bdi> ← הדבק את המספר ← Done ← Done.</span></li></ol>
     <a class="ibk" href="https://www.interactivebrokers.com/sso/ibkr-mobile-launch" target="_blank" rel="noopener">פתח את IBKR</a>
     <ul class="alerts" id="setalerts"></ul><ul class="alerts">${lv.map(([l,v,h])=>`<li><div><b>${l}</b><div class="hint">${h}</div></div><button class="copy" type="button" data-c="${fx(v).replace(/,/g,'')}">${fx(v).replace(/,/g,'')}</button></li>`).join('')}</ul>
-    <p class="hint">המחיר היום: ${usd(o.p)}.<br>הפורטל רק מציג את הרמות.<br>את ההתראה אתה מגדיר בעצמך באפליקציה.</p></div>`);
+    <p class="hint">המחיר היום: ${usd(o.p)}.<br>הפורטל רק מציג את הרמות.<br>את ההתראה אתה מגדיר בעצמך באפליקציה.</p></details>`);
   drawSRChart(s,o);drawPattern(s,o);
   CO_MCAP=K.mcap||'';
   drawMAChart(s,o);
@@ -2290,7 +2404,7 @@ ud:['לחץ קנייה','Up/Down Volume','לחץ קנייה','נפח המסחר 
 vol:['נפח מסחר','RVOL = Relative Volume','נפח מסחר יחסי','כמה מניות נסחרו היום, לעומת יום רגיל.<br>1.0 = יום רגיל, 2.0 = פי שניים מהרגיל.<br>נפח חריג = משהו קורה, טוב או רע.<br>עלייה עם נפח גבוה חזקה יותר מעלייה עם נפח נמוך.'],
 sr:['תמיכה והתנגדות','Support / Resistance','תמיכה והתנגדות','תמיכה = מחיר שבו קונים נכנסו בעבר ועצרו ירידה.<br>התנגדות = מחיר שבו מוכרים יצאו בעבר ועצרו עלייה.<br>כמו רצפה ותקרה.<br>שבירה של רצפה = חולשה, פריצה של תקרה = חוזק.'],
 range:['טווח 52 שבועות','52-Week Range','טווח השנה','המחיר הכי נמוך והכי גבוה של המניה בשנה האחרונה.<br>מניות חזקות נמצאות בחלק העליון של הטווח.'],
-fund:['בריאות העסק','Fundamentals','בריאות העסק','בודקים את העסק עצמו ולא את המחיר.<br>8 מדדים: הכנסות וצמיחה, רווחיות, צמיחת הרווח, מכפיל רווח, מזומן מול חוב, תזרים מזומנים, הימורים נגד המניה וגופים מוסדיים.<br>כל מדד מקבל ירוק, צהוב או אדום.<br>הטבלה המלאה בלשונית "החברה ודוחות".'],
+fund:['בריאות העסק','Fundamentals','בריאות העסק','בודקים את העסק עצמו ולא את המחיר.<br>8 מדדים: הכנסות וצמיחה, רווחיות, צמיחת הרווח, מכפיל רווח, מזומן מול חוב, תזרים מזומנים, הימורים נגד המניה וגופים מוסדיים.<br>כל מדד מקבל ירוק, צהוב או אדום.<br>הטבלה המלאה באריח "העסק".'],
 pe:['מכפיל רווח','P/E = Price to Earnings','מחיר חלקי רווח','כמה דולר משלמים על כל דולר שהחברה מרוויחה בשנה.<br>מכפיל 20 = משלמים 20 דולר על כל דולר רווח.<br>מכפיל גבוה מחזיק רק כל עוד החברה ממשיכה לצמוח.'],
 an:['אנליסטים','Analyst Ratings','המלצות אנליסטים','אנליסטים הם עובדים של בנקים וחברות השקעה, שעוקבים אחרי החברה וממליצים לקנות, להחזיק או למכור.<br>הם לא תמיד צודקים, אבל רוב חיובי הוא סימן טוב.'],
 rr:['סיכון מול סיכוי','Risk/Reward','יחס סיכון לסיכוי','כמה אפשר להרוויח עד הטייק פרופיט, לעומת כמה אפשר להפסיד עד הסטופ לוס.<br>אצלנו: "כן" רק כשהרווח האפשרי גדול לפחות פי 2 מהסיכון.'],
@@ -2509,7 +2623,7 @@ const MAP=[[50,'#2563EB','כ- 10 שבועות'],[100,'#7C3AED','כ- 5 חודשי
 function maInfo(o){const L=MAP.map(([n])=>[n,o['ma'+n]]).filter(x=>x[1]!=null);const below=L.filter(x=>o.p<=x[1]);
   return{L,below,above:L.length-below.length,all:L.length===4&&!below.length,stack:L.length===4&&o.ma50>o.ma100&&o.ma100>o.ma150&&o.ma150>o.ma200}}
 function ktiles(o,f){if(!o||o.p==null)return '';const mi=maInfo(o);const T=[];
-  if(mi.L.length)T.push(['tr','ממוצעים',`${mi.above} מתוך ${mi.L.length}`,mi.all?'המחיר מעל כולם':'המחיר מעל',mi.all?'g':mi.above>=2?'y':'r']);
+  if(mi.L.length)T.push(['tr','ממוצעים',`${mi.above} מתוך ${mi.L.length}`,mi.all?'מעל כולם':'המחיר מעל',mi.all?'g':mi.above>=2?'y':'r']);
   if(o.rs!=null)T.push(['tr','חוזק מול השוק',`${o.rs}/99`,`חזקה מ- ${o.rs}% מהמניות`,o.rs>=80?'g':o.rs>=50?'y':'r']);
   const sp=(o.sup||[]).map(x=>x[0]).filter(v=>v<o.p).sort((a,b)=>b-a)[0];
   if(sp)T.push(['lv','תמיכה',usd(sp),`${fx((1-sp/o.p)*100,1)}% מתחת למחיר`,(1-sp/o.p)*100<=8?'g':'y']);
@@ -2668,10 +2782,11 @@ async function renderFund(s,o){
   const pNow=o?o.p:(f&&f.currentPrice);
   sum.innerHTML=`<div class="panel vbox"><div class="vs">${esc(s)}${BLS?`<span class="vtag ${BLS.yes?'g':BLS.chk?'y':'r'}">${BLS.yes?'כן':BLS.chk?'לבדוק':'לא'}</span>`:''}</div><div class="vn">${esc(shortName(name))}</div>${pNow?`<div class="vprice"><b><bdi>${usd(pNow)}</bdi></b><span>${o&&o.chg!=null?`<em class="${o.chg>=0?'up':'dn'}">${o.chg>=0?'▲':'▼'} ${pct(o.chg)}</em> · `:''}<i class="pxl">${pxLbl()}</i></span></div>`:''}${(()=>{const h=indHtml(f&&f.industry,(f&&f.sector)||(o&&o.sector));return h?`<p class="vind">${h}</p>`:''})()}
     <div class="vlabel">${lt(ov)}<span><span class="vlq">המניה:</span> ${lab}</span></div>${BLS?`<p class="vcount">${BLS.p} בעד · ${BLS.n} נגד${BLS.m?` · ${BLS.m} באמצע`:''}</p>`:''}${ktiles(o,f)}</div>`;
-  fillSec('sum',`<div class="panel tmg" id="timing" hidden></div>${dipBox(o)?`<div class="panel">${dipBox(o)}</div>`:''}
-   <div class="panel" id="patline" hidden></div><div class="panel" id="pretrade" hidden></div>${blHtml||''}${askBox()}`);PTF=f;PTB=BLS;fillPatLine();
+  fillSec('why',`<div class="shans" id="whyans"></div><div class="panel tmg" id="timing" hidden></div>${blHtml||''}<div class="panel" id="patline" hidden></div>${dipBox(o)?`<div class="panel">${dipBox(o)}</div>`:''}`);
+  fillSec('ck','<div class="panel" id="pretrade" hidden></div>');fillSec('ask',askBox());
+  PTF=f;PTB=BLS;if(o)fillPatLine();else drawMain();
   const ih=indHtml(f&&f.industry,(f&&f.sector)||(o&&o.sector));
-  document.getElementById('cobox').innerHTML=`<div class="panel"><h3>${esc(shortName(name))}</h3>${ih?`<p class="vind">${ih}</p>`:''}${f&&f.he?`<p>${sent(esc(f.he)).replace(/^([A-Za-z0-9][A-Za-z0-9 ,.&'()-]*?)(?=[,\s]*[\u0590-\u05FF])/,'<bdi>$1</bdi>')}</p>`:'<p class="hint">עדיין אין לנו תיאור של החברה.</p>'}</div>${CO_MCAP?`<div class="exg">${CO_MCAP}</div>`:''}`;
+  document.getElementById('coans').innerHTML=coAns(o,f);document.getElementById('cobox').innerHTML=`<div class="panel"><h3>${esc(shortName(name))}</h3>${ih?`<p class="vind">${ih}</p>`:''}${f&&f.he?`<p>${sent(esc(f.he)).replace(/^([A-Za-z0-9][A-Za-z0-9 ,.&'()-]*?)(?=[,\s]*[\u0590-\u05FF])/,'<bdi>$1</bdi>')}</p>`:'<p class="hint">עדיין אין לנו תיאור של החברה.</p>'}</div>${CO_MCAP?`<div class="exg">${CO_MCAP}</div>`:''}`;
   const fh=fhPanels(f);
   fillSec('an',fh||'<p class="note">עדיין אין לנו נתוני אנליסטים, מנהלים וחדשות למניה הזו.</p>');
   if(SCAN_NOTE)document.querySelectorAll('#secview .sec[data-sec="tr"],#secview .sec[data-sec="lv"]').forEach(el=>el.insertAdjacentHTML('beforeend',`<p class="note">${SCAN_NOTE}</p>`));
@@ -2752,7 +2867,7 @@ function route(){
   if(v.startsWith('learn-')){lpart=LPN[v.slice(6)]?v.slice(6):'rules';v='lpart';document.querySelectorAll('.lpart').forEach(d=>d.hidden=d.dataset.l!==lpart);document.getElementById('lptitle').textContent=LPN[lpart];drawLseq()}
   if(v==='more'||!views[v])v='home';
   for(const k in views){const el=document.getElementById('v-'+k);if(el)el.hidden=k!==v}
-  document.body.classList.toggle('onhome',v==='home');
+  document.body.classList.toggle('onhome',v==='home');document.body.classList.toggle('onstock',v==='stock');if(v!=='stock')document.body.classList.remove('shopen');
   setCrumbs(v);
   for(const a of document.querySelectorAll('nav:not(#tabbar) a')){if(a.getAttribute('href')==='#'+NAVOF[v])a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
   shell(v);
@@ -2813,7 +2928,7 @@ async function renderBB(s){
   if(!ALL){try{ALL=await getJSON('data/all.json')}catch(e){}}
   if(!SCAN){try{SCAN=await getJSON('data/scan.json')}catch(e){}}
   if(sym!==s)return;
-  BB=d;drawBB();
+  BB=d;drawBB();drawMain();
 }
 function bbLive(sy){
   try{if(ALL&&ALL.d&&ALL.d[sy]&&ALL.cols){const i=ALL.cols.indexOf('p');return {p:ALL.d[sy][i],u:ALL.updated}}}catch(e){}
@@ -2854,7 +2969,7 @@ function bbScore(){
 function bbPart(k){
   const d=BB,A=d.an||{};
   if(A[k]){const a=A[k],t=BBP.find(x=>x[0]===k)[1];
-    return `<div class="panel"><h3>${t}</h3><p style="font-weight:700;margin:0">${bbT(a.b)}</p><ul>${(a.x||[]).map(x=>`<li>${bbT(x)}</li>`).join('')}</ul>${k==='tech'?`<p class="hint">הממוצעים, מד החום והרמות המלאים ב<button type="button" class="go" data-open="tr">מגמה ומד חום</button> וב<button type="button" class="go" data-open="lv">תבנית ורמות</button>.</p>`:''}</div>`}
+    return `<div class="panel"><h3>${t}</h3><p style="font-weight:700;margin:0">${bbT(a.b)}</p><ul>${(a.x||[]).map(x=>`<li>${bbT(x)}</li>`).join('')}</ul>${k==='tech'?`<p class="hint">הממוצעים, מד החום והרמות המלאים ב<button type="button" class="go" data-open="tr">המגמה</button> וב<button type="button" class="go" data-open="lv">תבנית ורמות</button>.</p>`:''}</div>`}
   if(k==='deb'){const R=d.rounds||[],bw=R.filter(r=>r.win==='bull').length,rw=R.filter(r=>r.win==='bear').length;
     return `<div class="panel"><h3>הוויכוח</h3>${R.map((r,i)=>`<div class="bbround"><b>סבב ${i+1}: ${esc(r.t)}</b><div class="bbr"><div><b>${lt('g')}השור</b>${bbT(r.bull)}</div><div><b>${lt('r')}הדוב</b>${bbT(r.bear)}</div></div><p class="bbwin">${lt(r.win==='bull'?'g':'r')}<b>ניצח בסבב: ${r.win==='bull'?'השור':'הדוב'}.</b> ${bbT(r.why)}</p></div>`).join('')}
      <p class="hint" style="margin-top:20px">סופרים סבבים: השור ${bw}, הדוב ${rw}.<br>השור = מי שמאמין שהמחיר יעלה. הדוב = מי שמאמין שירד.</p></div>`}
