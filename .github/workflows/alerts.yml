@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "loop / dry / test / summary / digest"
+        description: "loop / dry / test / summary / digest / peek"
         default: loop
 permissions:
   contents: write
@@ -21,7 +21,7 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -q yfinance pandas requests
       - name: alerts
-        run: python scanner/alerts.py
+        run: python -u scanner/alerts.py
         env:
           MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'loop' }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC || 'tommy-alerts-a0a62c2394f5' }}  # market info only; holdings never go on this channel

@@ -28,8 +28,9 @@ LOG = "data/alerts.json"
 MEGA = ["NVDA", "AMD", "AVGO", "MSFT", "AMZN", "GOOGL", "META", "AAPL", "TSM", "ASML"]
 MKT = ["SPY", "QQQ"]
 NAMES = {"NVDA": "Nvidia", "AMD": "AMD", "AVGO": "Broadcom", "MSFT": "Microsoft", "AMZN": "Amazon", "GOOGL": "Google", "GOOG": "Google", "META": "Meta", "AAPL": "Apple", "TSM": "TSMC", "ASML": "ASML"}
+KEY = set()  # picks, Dark Pool tickers and mega caps go first
 WHO = {"d": "דוד אריאל", "b": "ברוך אקילוב", "s": "שילה כהן"}
-CAP = 8
+PER_SWEEP = 3
 KINDS = ("pre", "move", "lvl", "mkt")
 START = time.time()
 RUN_LIMIT = 5 * 3600 + 40 * 60
@@ -55,7 +56,7 @@ def radar():
     if tr:
         d = sorted(tr)[-1]
         for p in tr[d].get("picks", []):
-            s = p["s"]; names.setdefault(s, "")
+            s = p["s"]; names.setdefault(s, ""); KEY.add(s)
             if p.get("st"): levels.append((s, p["st"], f"הסטופ לוס בבחירות היומיות בפורטל ({f2(p['st'])}$)", "stop", -1))
             if p.get("t"): levels.append((s, p["t"], f"הטייק פרופיט בבחירות היומיות בפורטל ({f2(p['t'])}$)", "target", 1))
     dp = load("darkpool/data.json", {})
@@ -65,7 +66,7 @@ def radar():
         try:
             if dt.datetime.strptime(c["d"], "%d/%m/%Y").date() < cutoff: continue
         except Exception: pass
-        s = c["t"]; names.setdefault(s, "")
+        s = c["t"]; names.setdefault(s, ""); KEY.add(s)
         who = WHO[c["w"]]; said = (c.get("said") or "").strip()
         sg = {"L": 1, "S": -1}.get(c.get("dir"), 0)
         nums = {}  # level -> allowed crossing direction (+1 up, -1 down, 0 any)
@@ -82,6 +83,7 @@ def radar():
         for v, dr in nums.items():
             levels.append((s, v, f"{who} בדארק פול: \"{said}\"", "dp", dr))
     for s in MEGA + MKT: names.setdefault(s, "")
+    KEY.update(MEGA)
     return names, levels
 
 # ---------- prices ----------
@@ -212,17 +214,28 @@ def send(title, body, sym=None, prio=4, tags=None):
 class Day:
     def __init__(self, log):
         self.log = log
-        self.d = log["days"].setdefault(today(), {"a": []})
+        self.key = today()
+        self.d = log["days"].setdefault(self.key, {"a": []})
+        self.q = []
     def last(self, key):
-        xs = [a for a in self.d["a"] if a["k"] == key]
+        xs = [a for a in self.d["a"] + self.q if a["k"] == key]
         return xs[-1] if xs else None
-    def sent_count(self):
-        return sum(1 for a in self.d["a"] if a["k"].split(":")[0] in KINDS and not a.get("held"))
-    def add(self, key, s, title, body, p, ch, prio=4, tags=None):
-        held = self.sent_count() >= CAP
-        if not held:
-            if not send(title, body, s, prio, tags): return
-        self.d["a"].append({"k": key, "s": s, "t": title, "x": body, "p": round(p, 2), "c": round(ch, 2), "tm": now_et().astimezone(IL).strftime("%H:%M"), **({"held": True} if held else {})})
+    def add(self, key, s, title, body, p, ch, prio=4, tags=None, score=1.0):
+        self.q.append({"k": key, "s": s, "t": title, "x": body, "p": round(p, 2), "c": round(ch, 2), "prio": prio, "score": score})
+    def flush(self):
+        """per check: the 3 strongest go out one by one, the rest in one bundled message."""
+        if not self.q: return
+        q = sorted(self.q, key=lambda a: -a["score"]); self.q = []
+        tm = now_et().astimezone(IL).strftime("%H:%M")
+        top, rest = q[:PER_SWEEP], q[PER_SWEEP:]
+        for a in top:
+            if send(a["t"], a["x"], a["s"], a.pop("prio")):
+                a.pop("score"); a["tm"] = tm; self.d["a"].append(a)
+        if rest:
+            body = "\n".join(a["t"] for a in rest)
+            if send("ועוד התראה אחת" if len(rest) == 1 else f"ועוד {len(rest)} התראות", body, None, 3):
+                for a in rest:
+                    a.pop("prio"); a.pop("score"); a["tm"] = tm; a["bundle"] = True; self.d["a"].append(a)
         save_log(self.log)
 
 def check_moves(day, px, base, pre):
@@ -236,7 +249,7 @@ def check_moves(day, px, base, pre):
         c = chg(s)
         if c is not None and abs(c) >= 2 and not day.last("mkt"):
             lab = "S&P 500" if s == "SPY" else "נאסד\"ק 100"
-            day.add("mkt", s, f"השוק: {lab} {pct(c)}", f"{s} ב־{f2(px[s])}$, אתמול {f2(base[s]['pc'])}$.", px[s], c)
+            day.add("mkt", s, f"השוק: {lab} {pct(c)}", f"{s} ב־{f2(px[s])}$, אתמול {f2(base[s]['pc'])}$.", px[s], c, score=100)
     k = "pre" if pre else "move"
     cands = []
     for s, p in px.items():
@@ -247,13 +260,13 @@ def check_moves(day, px, base, pre):
         last = day.last(f"{k}:{s}")
         if last and abs(c) < 2 * abs(last["c"]): continue
         cands.append((abs(ex) / med, s, p, c, ex, med))
-    for _, s, p, c, ex, med in sorted(cands, reverse=True):
+    for sc, s, p, c, ex, med in sorted(cands, reverse=True):
         b = base[s]
         body = f"{f2(p)}$, אתמול {f2(b['pc'])}$.\n{'עלתה' if ex > 0 else 'ירדה'} {abs(ex):.2f}% יותר מהשוק (נאסד\"ק 100 {pct(mk)}). התנועה הרגילה שלה ביום: {med:.2f}%."
         if pre: body += "\nהמסחר נפתח ב־16:30."
         h = headline(s)
         if h: body += f"\nכותרת: {h}"
-        day.add(f"{k}:{s}", s, f"{s} {pct(c)} {'לפני הפתיחה' if pre else 'תנועה חריגה'}", body, p, c, prio=5 if abs(ex) >= 3 * med else 4)
+        day.add(f"{k}:{s}", s, f"{s} {pct(c)} {'לפני הפתיחה' if pre else 'תנועה חריגה'}", body, p, c, prio=5 if abs(ex) >= 3 * med else 4, score=sc + (50 if s in KEY else 0))
 
 def check_levels(day, px, levels, ref):
     for s, lv, why, kind, dr in levels:
@@ -269,7 +282,7 @@ def check_levels(day, px, levels, ref):
         elif up: title = f"{s} עברה את {f2(lv)}$ כלפי מעלה"
         else: title = f"{s} ירדה מתחת ל־{f2(lv)}$"
         body = f"עכשיו {f2(p)}$.\n{why}"
-        day.add(key, s, title, body, p, 0.0)
+        day.add(key, s, title, body, p, 0.0, score=1.5)
 
 # ---------- modes ----------
 def phase(t=None):
@@ -291,14 +304,13 @@ def summary(day, base, names):
         b = base.get(s)
         if not b or s in MKT or ts.astimezone(ET).date() != now_et().date(): continue
         rows.append((abs(p / b["pc"] - 1) * 100, s, p, (p / b["pc"] - 1) * 100))
-    if not rows: print("no trading today, no summary"); return
+    if not rows:
+        print("no trading today, no summary"); day.d["sum"] = "none"; return
     rows.sort(reverse=True)
     lines = [f"{s} {pct(ch)} · {f2(p)}$" for _, s, p, ch in rows[:3]]
     al = [a for a in day.d["a"] if a["k"].split(":")[0] in KINDS]
-    held = [a for a in al if a.get("held")]
     body = "הכי חזקות ברדאר היום:\n" + "\n".join(lines)
-    body += f"\n\nהתראות היום: {len(al) - len(held)}."
-    if held: body += f"\nעוד {len(held)} לא נשלחו (מעל {CAP} ביום): " + ", ".join(a["t"] for a in held)
+    body += f"\n\nהתראות היום: {len(al)}."
     if send("סיכום היום", body, None, 3):
         day.d["sum"] = now_et().astimezone(IL).strftime("%H:%M"); save_log(day.log)
 
@@ -321,6 +333,13 @@ def night_digest(day, base, names):
     save_log(day.log)
 
 def main():
+    if MODE == "peek":  # what the ntfy server holds for the channel (last 12 hours)
+        r = requests.get(f"https://ntfy.sh/{TOPIC}/json", params={"poll": "1", "since": "12h"}, timeout=20)
+        for line in r.text.splitlines():
+            m = json.loads(line)
+            if m.get("event") == "message":
+                print(dt.datetime.fromtimestamp(m["time"], IL).strftime("%d/%m %H:%M"), "|", m.get("title", ""))
+        return
     if MODE == "test":
         send("בדיקה: מערכת ההתראות מחוברת", "מכאן יגיעו התראות על מניות ברדאר.\nלחיצה פותחת את הפורטל.", None, 3, ["white_check_mark"]); return
     names, levels = radar()
@@ -343,30 +362,55 @@ def main():
     if MODE == "dry":  # one pass at the latest prices, whatever the hour, printing instead of sending
         px = {s: p for s, (p, _) in yf_last(tickers).items()}
         print(f"prices ok for {len(px)}")
-        check_moves(day, px, base, phase() in ("pre", "night")); check_levels(day, px, levels, ref)
+        check_moves(day, px, base, phase() in ("pre", "night")); check_levels(day, px, levels, ref); day.flush()
         day.d.pop("sum", None); summary(day, base, names); return
+    run_loop(names, levels, tickers, base, log, day)
+
+def refresh():
+    """new trading day: newest radar files from main, fresh prev closes."""
+    subprocess.run(["git", "fetch", "-q", "origin", "main"])
+    subprocess.run(["git", "checkout", "-q", "origin/main", "--", "data/scan.json", "data/track.json", "darkpool/data.json"])
+    names, levels = radar()
+    for k, v in names.items(): NAMES.setdefault(k, v)
+    tickers = sorted(names)
+    base = daily(tickers)
+    print(f"{now_et():%F %H:%M} ET new day: radar {len(tickers)}, levels {len(levels)}, history {len(base)}")
+    return names, levels, tickers, base
+
+def run_loop(names, levels, tickers, base, log, day):
+    """runs around the clock; hands over to a fresh run before GitHub's 6-hour job limit."""
+    ref = {s: b["pc"] for s, b in base.items()}
     pre_at = 0
     while True:
+        if day.key != today():
+            names, levels, tickers, base = refresh()
+            log = fresh_log(); log.setdefault("days", {}); day = Day(log)
+            ref = {s: b["pc"] for s, b in base.items()}
         ph = phase()
         if ph in ("off", "night"):
             if ph == "night" and dt.datetime.now(IL).hour >= 8: night_digest(day, base, names)
-            if ph == "off": print("outside hours"); break
-            time.sleep(600)
+            if ph == "off" and now_et().weekday() < 5 and now_et().hour >= 16 and len(base): summary(day, base, names)
+            time.sleep(300)
         elif ph == "pre":
             if time.time() - pre_at >= 900:
                 pre_at = time.time()
                 try: px = {s: p for s, (p, _) in yf_last(tickers).items()}
                 except Exception as e: px = {}; print("premarket fetch failed:", type(e).__name__)
                 check_moves(day, px, base, True); check_levels(day, px, levels, ref); ref.update(px)
+                print(f"{now_et():%H:%M} ET pre: prices {len(px)}, queued {len(day.q)}")
+                day.flush()
             time.sleep(60)
         elif ph == "open":
             t0 = time.time()
             px = session_prices(tickers)
             check_moves(day, px, base, False); check_levels(day, px, levels, ref); ref.update(px)
+            print(f"{now_et():%H:%M} ET open: prices {len(px)}, queued {len(day.q)}")
+            day.flush()
             time.sleep(max(30, 300 - (time.time() - t0)))
         elif ph == "close":
             time.sleep(max(0, (16 * 60 + 5) - (now_et().hour * 60 + now_et().minute)) * 60)
-            summary(day, base, names); break
+            summary(day, base, names)
+            time.sleep(300)
         if time.time() - START > RUN_LIMIT:
             print("handing over to a fresh run")
             subprocess.run(["gh", "workflow", "run", "alerts.yml", "-R", os.environ.get("GITHUB_REPOSITORY", "")])
