@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-22-0200">
+<meta name="build" content="2026-12-22-0215">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>שוק ההון שלי</title>
 <link rel="manifest" href="manifest.json">
@@ -2020,8 +2020,8 @@ function coAns(o,f){const b=bizFacts(f,o&&o.p);if(!b||!b.L.length)return'';const
 /* mini price chart that fills the free height under the main screen (22/12): last 3 months + stop and target lines */
 let STCH=null;
 function fitStock(){const b=document.getElementById('stchart');if(!b||!STCH||location.hash!=='#stock')return;
-  b.style.height='0px';b.style.display='block';const sq=document.getElementById('seqnav'),last=sq&&!sq.hidden?sq:document.getElementById('stmain'),free=innerHeight-last.getBoundingClientRect().bottom-scrollY-14,h=Math.min(300,free);
-  if(h<72){b.style.display='none';return}b.style.height=h+'px';const over=document.documentElement.scrollHeight-innerHeight;if(over>0){const h2=h-over;if(h2<72){b.style.display='none';return}b.style.height=h2+'px'}drawStChart(b)}
+  b.style.height='0px';b.style.display='block';const sq=document.getElementById('seqnav'),last=sq&&!sq.hidden?sq:document.getElementById('stmain'),free=innerHeight-last.getBoundingClientRect().bottom-scrollY-22,h=Math.min(300,free);
+  if(h<72){b.style.display='none';return}b.style.height=h+'px';const over=document.documentElement.scrollHeight-innerHeight+4;if(over>0){const h2=h-over;if(h2<72){b.style.display='none';return}b.style.height=h2+'px'}drawStChart(b)}
 function drawStChart(b){const {c,S,p}=STCH,w=b.clientWidth,h=b.clientHeight;if(w<50||h<50)return;
   const all=c.concat([S.st,S.t]),lo=Math.min(...all),hi=Math.max(...all),pad=(hi-lo)*.06||1,L=lo-pad,H=hi+pad,n=c.length;
   const X=i=>(8+i/(n-1)*(w-84)).toFixed(1),Y=v=>(10+(H-v)/(H-L)*(h-34)).toFixed(1);
@@ -2033,7 +2033,12 @@ function drawStChart(b){const {c,S,p}=STCH,w=b.clientWidth,h=b.clientHeight;if(w
    ${ln(S.t,'#1f8a50','$'+fx(S.t))}${ln(S.st,'#C52238','$'+fx(S.st))}
    <polyline points="${pts}" fill="none" stroke="#1D2742" stroke-width="2.2" stroke-linejoin="round"/>
    <circle cx="${X(n-1)}" cy="${Y(c[n-1])}" r="4" fill="#1D2742"/></svg>`}
-addEventListener('resize',()=>{if(curTab==='sum')fitStock()});
+/* refit whenever anything above or below the chart changes size (late fonts, tiles that load later, prev/next), so prev/next always stays on screen (22/12) */
+let fitQ=0;const refit=()=>{if(fitQ)return;fitQ=requestAnimationFrame(()=>{fitQ=0;if(curTab==='sum')fitStock()})};
+addEventListener('resize',refit);if(window.visualViewport)visualViewport.addEventListener('resize',refit);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(refit);if(document.fonts)document.fonts.addEventListener?.('loadingdone',refit);
+const fitRO=window.ResizeObserver?new ResizeObserver(refit):null;
+function watchFit(){if(!fitRO)return;fitRO.disconnect();['sumbox','seqnav'].forEach(id=>{const e=document.getElementById(id);if(e)fitRO.observe(e)});document.querySelectorAll('#stmain>*:not(#stchart)').forEach(e=>fitRO.observe(e))}
 function drawMain(){
   const el=document.getElementById('stmain');if(!el)return;const s0=sym.replace(/[^A-Z0-9.\-]/g,''),o=ALL&&ALL.d&&ALL.d[s0]?SETO:null,f=PTF;
   const c=PATS&&PATS.s===s0?PATS.c:null;
@@ -2061,7 +2066,7 @@ function drawMain(){
   if(PTC)tile('ck','לפני שקונים',`${PTC.ok} מתוך ${PTC.tot}`,'בדיקות עברו',PTC.red?'r':PTC.ok===PTC.tot?'g':'y');
   else tile('ch','הגרף המלא','TradingView','גרף ודוחות','n');
   el.innerHTML=`${top}${c&&S0?'<button type="button" class="stchart" id="stchart" data-open="tr" aria-label="גרף המחיר, 3 חודשים. לפירוט המגמה"></button>':''}<div class="stiles">${tiles.join('')}</div>`;
-  STCH=c&&S0?{c:c.slice(-66),S:S0,p:o.p}:null;fitStock();
+  STCH=c&&S0?{c:c.slice(-66),S:S0,p:o.p}:null;fitStock();watchFit();
 }
 /* "לפני שקונים": the portal checks what it can by itself; the rest Tommy ticks. Saved per stock per day on this device only. Not an order ticket. */
 function fillPreTrade(o,S){const el=document.getElementById('pretrade');if(!el||!o)return;
