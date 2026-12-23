@@ -1,0 +1,28 @@
+name: setup-test
+# One-off analysis (research/PLAN-EVENTS.md). Runs only on its own branch; never touches the portal's data.
+on:
+  push:
+    branches: [claude/project-thread-lcqyga]
+    paths: ["research/events.py", ".github/workflows/setup-test.yml"]
+permissions:
+  contents: write
+concurrency: { group: setup-test, cancel-in-progress: true }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q yfinance pandas numpy requests numba
+      - uses: actions/cache/restore@v4
+        with: { path: px.npz, key: px-2026-12-22, fail-on-cache-miss: true }
+      - id: ev
+        uses: actions/cache/restore@v4
+        with: { path: ev.pkl, key: ev-2026-12-23 }
+      - if: steps.ev.outputs.cache-hit != 'true'
+        run: python -u research/events.py fetch
+      - if: steps.ev.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with: { path: ev.pkl, key: ev-2026-12-23 }
