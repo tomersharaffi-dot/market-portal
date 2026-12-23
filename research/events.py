@@ -1,12 +1,12 @@
 """Do insider purchases or strong reports beat S&P 500? Plan, fixed in advance: PLAN-EVENTS.md. Analysis only.
-python events.py fetch -> ev.pkl (and coverage, no returns)      python events.py run -> events-results.json / .txt"""
+python events.py fetch -> ev-*.csv.gz (SEC data, no returns; SEC asks for a contact address: env SEC_CONTACT_EMAIL)      python events.py run -> events-results.json / .txt"""
 import sys, os, io, re, json, time, zipfile, warnings
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from setups import trade, sma, rmax, lag
 warnings.simplefilter("ignore")
-UA = {"User-Agent": "setup-research/1.0", "Accept-Encoding": "gzip, deflate"}
+UA = {"User-Agent": ("setup-research/1.0 " + os.environ.get("SEC_CONTACT_EMAIL", "")).strip(), "Accept-Encoding": "gzip, deflate"}
 BASE = "https://www.sec.gov"
 NI = ["NetIncomeLoss", "ProfitLoss"]
 REV = ["RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "SalesRevenueNet", "RevenueFromContractWithCustomerIncludingAssessedTax", "RevenuesNetOfInterestExpense"]
@@ -70,20 +70,27 @@ def fetch():
     with ProcessPoolExecutor(3) as ex:
         I = pd.concat(list(ex.map(insider, sorted(A.items())))); print("insider purchases", len(I), flush=True)
         F = pd.concat(list(ex.map(report, sorted(B.items())))); print("10-Q reports", len(F), flush=True)
-    j = json.loads(get(BASE + "/files/company_tickers.json")); M = {}
-    for r in j.values(): M.setdefault(int(r["cik_str"]), []).append(r["ticker"].upper().replace(".", "-"))
-    cols = set(np.load("px.npz")["cols"]); pick = {c: next((t for t in L if t in cols), None) for c, L in M.items()}
-    I["t"] = [pick.get(int(c)) if c == c else None for c in I.cik]; s = I.sym.str.replace(".", "-", regex=False).str.replace("/", "-", regex=False)
-    known = {c for c in M}; I["t"] = I.t.where(I.t.notna(), s.where(s.isin(cols) & ~I.cik.isin(known)))   # a company with no ticker today: the symbol it reported then
-    F["t"] = [pick.get(c) for c in F.cik]
-    pd.to_pickle((I, F), "ev.pkl")
-    y = lambda d: d.filed.dt.year; print("\ncoverage by filing year (share matched to a price series)")
+    j = json.loads(get(BASE + "/files/company_tickers.json"))
+    I.to_csv("ev-insider.csv.gz", index=False); F.to_csv("ev-reports.csv.gz", index=False)
+    pd.DataFrame([(int(r["cik_str"]), r["ticker"].upper().replace(".", "-")) for r in j.values()], columns=["cik", "t"]).to_csv("ev-tickers.csv.gz", index=False)
+
+def load(cols):
+    """SEC data matched to the price series: by the company's SEC number, else by the symbol it reported then."""
+    p = os.path.dirname(os.path.abspath(__file__)) + "/data/ev-"; cols = set(cols)
+    I = pd.read_csv(p + "insider.csv.gz", dtype={"sym": str, "who": str}, parse_dates=["filed"], keep_default_na=False, na_values=[""]); F = pd.read_csv(p + "reports.csv.gz", dtype={"period": str}, parse_dates=["filed"])
+    K = pd.read_csv(p + "tickers.csv.gz", keep_default_na=False); M = K.groupby("cik").t.agg(list); pick = {c: next((t for t in L if t in cols), None) for c, L in M.items()}
+    I["t"] = I.cik.map(pick); s = I.sym.fillna("").str.replace(".", "-", regex=False).str.replace("/", "-", regex=False)
+    I["t"] = I.t.where(I.t.notna(), s.where(s.isin(cols) & ~I.cik.isin(set(M.index)))); F["t"] = F.cik.map(pick)
+    return I, F
+
+def cover():
+    I, F = load(np.load("px.npz")["cols"]); y = lambda d: d.filed.dt.year; print("coverage by filing year (matched = share matched to a price series)")
     print(pd.DataFrame({"insider": I.groupby(y(I)).size(), "matched": I.t.notna().groupby(y(I)).mean().round(3), "reports": F.groupby(y(F)).size(), "matched_r": F.t.notna().groupby(y(F)).mean().round(3),
                         "profit_both": (F.ni_now.notna() & F.ni_old.notna()).groupby(y(F)).mean().round(3), "revenue_both": (F.rev_now.notna() & F.rev_old.notna()).groupby(y(F)).mean().round(3)}).to_string())
 
 def signals(D, cols, raw, el):
     """score matrices per setup (nan = no signal), on the filing day (or the next trading day)."""
-    I, F = pd.read_pickle("ev.pkl"); T, N = raw.shape; ix = {s: i for i, s in enumerate(cols)}; days = pd.to_datetime(D)
+    I, F = load(cols); T, N = raw.shape; ix = {s: i for i, s in enumerate(cols)}; days = pd.to_datetime(D)
     at = lambda d: np.searchsorted(days, d.to_numpy(), "left")
     new = lambda: np.full((T, N), np.nan); Z = {k: new() for k in ("I1", "I2", "I3", "F1", "F2")}
     def put(k, t, j, v): Z[k][t, j] = np.fmax(Z[k][t, j], v)
@@ -164,4 +171,4 @@ def run():
     json.dump(res, open("research/events-results.json", "w"), indent=1); open("research/events-results.txt", "w").write("\n".join(out) + "\n")
 
 if __name__ == "__main__":
-    {"fetch": fetch, "run": run}[sys.argv[1]]()
+    {"fetch": fetch, "cover": cover, "run": run}[sys.argv[1]]()

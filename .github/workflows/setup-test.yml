@@ -18,11 +18,10 @@ jobs:
       - run: pip install -q yfinance pandas numpy requests numba
       - uses: actions/cache/restore@v4
         with: { path: px.npz, key: px-2026-12-22, fail-on-cache-miss: true }
-      - id: ev
-        uses: actions/cache/restore@v4
-        with: { path: ev.pkl, key: ev-2026-12-23 }
-      - if: steps.ev.outputs.cache-hit != 'true'
-        run: python -u research/events.py fetch
-      - if: steps.ev.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
-        with: { path: ev.pkl, key: ev-2026-12-23 }
+      - run: python -u research/events.py cover
+      - run: python -u research/events.py run
+      - name: save results on this branch
+        run: |
+          git config user.name "market-scan-bot"; git config user.email "actions@users.noreply.github.com"
+          git add research/events-results.json research/events-results.txt
+          git commit -q -m "event test results" && git push -q origin HEAD:${GITHUB_REF_NAME}
