@@ -24,6 +24,12 @@ push_hist(){  # price history for the charts: one orphan commit, force-pushed, s
   ( cd hist && rm -rf .git && git init -q -b hist && git add -A && git -c user.name=market-scan-bot -c user.email=actions@users.noreply.github.com commit -q -m "hist $(date -u +%F_%H%M)" \
     && git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" hist ) || echo "hist push failed"
 }
+# watchdog: the push-alerts loop must always be running; restart it if GitHub dropped it
+alerts_up(){
+  local n; n=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/alerts.yml/runs?status=in_progress" --jq '.total_count' 2>/dev/null || echo 1)
+  local q; q=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/alerts.yml/runs?status=queued" --jq '.total_count' 2>/dev/null || echo 1)
+  [ "${n:-1}" = "0" ] && [ "${q:-1}" = "0" ] && { echo "alerts loop down, restarting"; gh workflow run alerts.yml -f mode=loop -R "$GITHUB_REPOSITORY" || true; }
+}
 full(){ python scanner/fund.py || true; python scanner/finn.py || true; }
 # a failed scan (e.g. a data site timing out) is retried twice, 5 minutes apart, instead of waiting a whole round
 scan(){ local i; for i in 1 2 3; do python scanner/scan.py && break; echo "scan failed (try $i)"; [ $i -lt 3 ] && inwin && sleep 300 || break; done; track; }
@@ -41,6 +47,7 @@ while inwin; do
   [ $first = 1 ] && [ "${FULL:-true}" = "true" ] && full
   first=0
   push
+  alerts_up
   nxt=$(( ( $(date +%s) / 1800 + 1 ) * 1800 ))
   if [ $nxt -ge $LIMIT ]; then
     echo "handing over to a fresh run"; gh workflow run scan.yml -f full=false -R "$GITHUB_REPOSITORY" || true
