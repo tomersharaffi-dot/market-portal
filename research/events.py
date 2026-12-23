@@ -1,5 +1,6 @@
 """Do insider purchases or strong reports beat S&P 500? Plan, fixed in advance: PLAN-EVENTS.md. Analysis only.
-python events.py fetch -> ev-*.csv.gz (SEC data, no returns; SEC asks for a contact address: env SEC_CONTACT_EMAIL)      python events.py run -> events-results.json / .txt"""
+python events.py fetch -> ev-*.csv.gz (SEC data, no returns; SEC asks for a contact address: env SEC_CONTACT_EMAIL)      python events.py run -> events-results.json / .txt
+python events.py final -> insiders-final.json / .txt (one setup on 2023+, plan: PLAN-INSIDERS-FINAL.md)"""
 import sys, os, io, re, json, time, zipfile, warnings
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np, pandas as pd
@@ -119,7 +120,7 @@ def holm(ps, m):
     for r, i in enumerate(o): c = max(c, min(1, ps[i] * (m - r))); a[i] = c
     return a
 
-def run():
+def run(final=False):
     z = np.load("px.npz"); D = z["D"]; cols = z["cols"]; O, H, L, C, V, S = (z[k] for k in "OHLCVS"); T, N = C.shape
     O = np.where(np.isnan(O), C, O); H = np.fmax(H, np.fmax(O, C)); L = np.fmin(L, np.fmin(O, C)); ix = {s: i for i, s in enumerate(cols)}; spy = ix["SPY"]
     stock = np.ones(N, bool); stock[[ix[s] for s in ("SPY", "QQQ", "IWM") if s in ix]] = False
@@ -153,6 +154,23 @@ def run():
         return dict(n=len(R), stocks=int(R.j.nunique()), win=round(100 * len(W) / len(R), 1), avgwin=round(W.mean(), 2), avgloss=round(X.mean(), 2), net=round(r.mean(), 2), median=round(r.median(), 2), spy=round(R.spy.mean(), 2), avgstock=round(R["avg"].mean(), 2),
                     vs_spy=round((r - R.spy).mean(), 3), p_spy=round(ps, 5), ci_spy=ci, vs_avg=round((r - R["avg"]).mean(), 3), p_avg=round(pa, 5), ci_avg=ca, days=round(R.n.mean(), 1), streak=m, best=round(r.max(), 1), worst=round(r.min(), 1),
                     years={k: [round(v["mean"], 2), int(v["size"])] for k, v in ye.iterrows()}, why=R.why.map({0: "stop", 1: "target", 2: "time", 3: "open"}).value_counts(normalize=True).round(2).to_dict())
+    if final:
+        old = stats(sim("I1", "H", y0, cut - 121)); say("check, 2016-2022 again:", old["n"], old["net"], old["spy"])
+        R = sim("I1", "H", cut, T - 121); s = stats(R); r = R.g - R.cost; s["p_zero"], s["ci_zero"] = pv(R, r)
+        s["own_years"] = {k: dict(n=int(len(v)), win=round(100 * float((v > 0).mean()), 1), net=round(float(v.mean()), 2)) for k, v in r.groupby([D[t][:4] for t in R.t])}
+        s["spy_years"] = {k: round(float(v), 2) for k, v in R.spy.groupby([D[t][:4] for t in R.t]).mean().items()}
+        s["first"], s["last"] = D[R.t.min()], D[R.t.max()]; s["vs_spy_double_cost"] = round(float((R.g - 2 * R.cost - R.spy).mean()), 3); M = sim("I1", "H", cut, T - 121, True); s["liquid_only"] = {k: v for k, v in stats(M).items() if k in ("n", "win", "net", "spy", "vs_spy", "p_spy")}
+        base = {}
+        for j in R.j.unique():
+            b = [t for t in range(cut, T - 121, 5) if el[t, j] and np.isfinite(O[t + 1, j])]
+            x = [(trade(O[:, j], H[:, j], L[:, j], C[:, j], t, O[t + 1, j] - 5 * atr[t, j], np.inf, atr[t, j], 120, 0, m5)[1] / O[t + 1, j] - 1) * 100 for t in b]
+            if x: base[j] = float(np.mean(x))
+        q = R.j.map(base); ok = q.notna(); d = (R.g - q)[ok]; pb, cb = pv(R[ok], d); s["same_stock_ordinary_day"] = dict(trades=int(ok.sum()), avg=round(float((q - R.cost)[ok].mean()), 2), diff=round(float(d.mean()), 2), p=round(pb, 4), ci=cb)
+        s["marks"] = {"1 trades": len(R) >= 200, "2 above zero": s["net"] > 0 and s["p_zero"] < .05, "3 years": sum(v["net"] > 0 for v in s["own_years"].values()) >= 3, "4 above S&P": s["vs_spy"] > 0 and s["p_spy"] < .05,
+                      "5 above average stock": s["vs_avg"] > 0, "6 double cost": s["vs_spy_double_cost"] > 0, "7 liquid only": s["liquid_only"]["vs_spy"] > 0}
+        s["marks"] = {k: bool(v) for k, v in s["marks"].items()}; s["pass"] = all(s["marks"].values())
+        for k, v in s.items(): say(k, json.dumps(v))
+        json.dump(s, open("research/insiders-final.json", "w"), indent=1); open("research/insiders-final.txt", "w").write("\n".join(out) + "\n"); return
     tests = [(s, x) for s in ("I1", "I2", "I3", "F1", "F2", "F3") for x in "BH"]; res = {"stage1": {}, "stage2": {}}; rows = []
     say("prices", D[0], D[-1], "tradable per day:", {y: int(el[min(np.searchsorted(D, y + "-06-01"), T - 1)].sum()) for y in ("2016", "2019", "2022")}); say("STAGE 1 (2016-2022)")
     for nm, ex in tests:
@@ -171,4 +189,4 @@ def run():
     json.dump(res, open("research/events-results.json", "w"), indent=1); open("research/events-results.txt", "w").write("\n".join(out) + "\n")
 
 if __name__ == "__main__":
-    {"fetch": fetch, "cover": cover, "run": run}[sys.argv[1]]()
+    {"fetch": fetch, "cover": cover, "run": run, "final": lambda: run(True)}[sys.argv[1]]()

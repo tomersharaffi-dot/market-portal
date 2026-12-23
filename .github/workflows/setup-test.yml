@@ -1,0 +1,26 @@
+name: setup-test
+# One-off analysis (research/PLAN-INSIDERS-FINAL.md). Runs only on its own branch; never touches the portal's data.
+on:
+  push:
+    branches: [claude/project-thread-lcqyga]
+    paths: ["research/events.py", ".github/workflows/setup-test.yml"]
+permissions:
+  contents: write
+concurrency: { group: setup-test, cancel-in-progress: true }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q yfinance pandas numpy requests numba
+      - uses: actions/cache/restore@v4
+        with: { path: px.npz, key: px-2026-12-22, fail-on-cache-miss: true }
+      - run: python -u research/events.py final
+      - name: save results on this branch
+        run: |
+          git config user.name "market-scan-bot"; git config user.email "actions@users.noreply.github.com"
+          git add research/insiders-final.json research/insiders-final.txt
+          git commit -q -m "insider check on 2023+: result" && git push -q origin HEAD:${GITHUB_REF_NAME}
