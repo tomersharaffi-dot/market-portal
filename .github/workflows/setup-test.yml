@@ -1,0 +1,22 @@
+name: setup-test
+# One-off analysis (research/PLAN-TREND.md). Runs only on its own branch; never touches the portal's data.
+on:
+  push:
+    branches: [claude/project-thread-lcqyga]
+    paths: ["research/trend.py", ".github/workflows/setup-test.yml"]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q yfinance pandas numpy requests
+      - run: python -u research/trend.py
+      - run: |
+          git config user.name "market-scan-bot"; git config user.email "actions@users.noreply.github.com"
+          git add research/trend-results.*
+          git commit -q -m "trend rule results" && git push -q origin HEAD:${GITHUB_REF_NAME}
