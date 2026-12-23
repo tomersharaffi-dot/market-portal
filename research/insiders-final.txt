@@ -1,0 +1,33 @@
+check, 2016-2022 again: 846 7.69 6.73
+n 692
+stocks 468
+win 54.8
+avgwin 25.91
+avgloss -16.91
+net 6.54
+median 2.24
+spy 7.67
+avgstock 6.36
+vs_spy -1.126
+p_spy 0.80716
+ci_spy [-3.62, 1.28]
+vs_avg 0.189
+p_avg 0.40807
+ci_avg [-1.6, 1.97]
+days 102.7
+streak 14
+best 164.6
+worst -63.7
+years {"2023": [-3.88, 197], "2024": [-3.92, 135], "2025": [1.62, 229], "2026": [1.09, 131]}
+why {"time": 0.73, "stop": 0.27}
+p_zero 3.999920001599968e-05
+ci_zero [3.19, 9.72]
+own_years {"2023": {"n": 197, "win": 52.3, "net": 4.43}, "2024": {"n": 135, "win": 49.6, "net": 2.05}, "2025": {"n": 229, "win": 58.5, "net": 10.23}, "2026": {"n": 131, "win": 57.3, "net": 7.92}}
+spy_years {"2023": 8.31, "2024": 5.97, "2025": 8.61, "2026": 6.83}
+first "2023-01-03"
+last "2026-06-29"
+vs_spy_double_cost -1.394
+liquid_only {"n": 466, "win": 55.8, "net": 7.48, "spy": 7.8, "vs_spy": -0.317, "p_spy": 0.57339}
+same_stock_ordinary_day {"trades": 692, "avg": 2.15, "diff": 4.4, "p": 0.0017, "ci": [1.21, 7.41]}
+marks {"1 trades": true, "2 above zero": true, "3 years": true, "4 above S&P": false, "5 above average stock": true, "6 double cost": false, "7 liquid only": false}
+pass false
