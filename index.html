@@ -690,8 +690,8 @@ body.onhome footer{font-size:15px!important;line-height:1.45!important}
 
 /* timing card (21/12) */
 .vlq{font-weight:500;color:var(--muted)}
-.tmg{text-align:center;border-top:6px solid var(--line)}.tmg.g{border-top-color:#087D38}.tmg.y{border-top-color:#A45B00}.tmg.r{border-top-color:#C52238}
-.tml{font-size:16px;color:var(--muted)}.tmt{font:900 28px/1.2 var(--font);margin:2px 0 8px}.tmg.g .tmt{color:#087D38}.tmg.y .tmt{color:#A45B00}.tmg.r .tmt{color:#C52238}
+.tmg{text-align:center;border-top:6px solid var(--line)}.tmg.g{border-top-color:#1D2742}.tmg.y{border-top-color:#A45B00}.tmg.r{border-top-color:#C52238}
+.tml{font-size:16px;color:var(--muted)}.tmt{font:900 28px/1.2 var(--font);margin:2px 0 8px}.tmg.g .tmt{color:var(--ink)}.tmg.y .tmt{color:#A45B00}.tmg.r .tmt{color:#C52238}
 .tmw{margin:0 0 8px}.tmpx{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:8px 0 0}
 .tmwhy{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 @media(min-width:701px){.scg{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -703,7 +703,7 @@ body.onhome footer{font-size:15px!important;line-height:1.45!important}
 @media(max-width:700px){#sumbox .panel.vbox{padding:8px 14px!important}#sumbox .vbox .vn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}}
 #stmain,#v-stock #sumbox,#v-stock #mine,#v-stock #seqnav{max-width:640px;margin-left:auto;margin-right:auto}
 .svd{display:block;width:100%;border:0;border-top:5px solid var(--line);background:#F7EEDF;border-radius:16px;padding:8px 14px 10px;text-align:center;font:inherit;color:var(--ink);cursor:pointer}
-.svd.g{border-top-color:#1f8a50}.svd.y{border-top-color:#c8611c}.svd.r{border-top-color:#C52238}
+.svd.g{border-top-color:#1f8a50}.svd.rec{border-top-color:#1D2742}.svd.y{border-top-color:#c8611c}.svd.r{border-top-color:#C52238}
 .svq{display:block;font-size:15px;color:var(--muted);line-height:1.3}
 .svd strong{display:block;font:900 28px/1.25 var(--font)}
 .svd.g strong{color:#1f8a50}.svd.y strong{color:#c8611c}.svd.r strong{color:#C52238}
@@ -1112,7 +1112,7 @@ body.onstock #abask{display:grid}
   <p><b>4. רווח מול סיכון.</b> הרווח האפשרי לפחות פי 2 מההפסד האפשרי.<br>כשכל השוק חלש: לפחות פי 3.</p>
   <p><b>5. דוחות.</b> דוחות בתוך 5 ימי מסחר = לא נכנסים. דוח יכול להזיז מניה חזק בלילה אחד.</p></div>
   <div class="panel lp"><h3>שלוש תשובות</h3>
-  <p><b style="color:#087D38">עכשיו זמן טוב:</b> כל 5 הבדיקות עברו.<br>הכרטיס מראה את הסטופ לוס, עם כפתור העתקה.</p>
+  <p><b>עומדת בכללי התזמון:</b> כל 5 הבדיקות עברו.<br>זה לא סימן שהמניה תעלה.<br>הכרטיס מראה מה קרה בעבר לעסקאות שעמדו בכל הכללים, ומה עשה <bdi>S&amp;P 500</bdi> באותם ימים.</p>
   <p><b style="color:#A45B00">לחכות:</b> המניה עלתה רחוק מהרצפה, או התחממה, או שהרווח האפשרי קטן מדי.<br>הכרטיס מראה את המחיר לחכות לו. אפשר להעתיק אותו ולהגדיר התראה ב- IBKR.</p>
   <p><b style="color:#C52238">לא עכשיו:</b> המחיר יורד מתחת לממוצע 20, או שיש דוחות בקרוב.</p></div>
   <div class="panel lp"><h3>מה זה אומר בשבילך</h3>
@@ -1689,12 +1689,12 @@ async function loadHome(){
   {const ix=top.map((_,k)=>k).filter(k=>YES[k]&&TMK[k]==='g').slice(0,6);const t2=ix.map(k=>top[k]),f2=ix.map(k=>FS[k]),y2=ix.map(k=>YES[k]);top.length=0;top.push(...t2);FS.length=0;FS.push(...f2);YES=y2}
   {const n=top.length;const rg=pr?` · מחיר ${PR[pr][2]||PR[pr][0]+'-'+PR[pr][1]}`:'';{const tb=document.querySelector('#v-home .homegrid a[href="#top"]');if(tb)tb.classList.toggle('breathe',n>0)}
    TOPS=top.map(x=>x.s);if(typeof drawNow==='function')drawNow();TOPT=n>1?`${n} מניות לבדיקה היום`:n===1?'מניה אחת לבדיקה היום':'אין היום מניה לבדיקה';document.getElementById('toptitle').textContent=TOPT;document.getElementById('toph2').textContent=TOPT;if(lastV==='top'||lastV==='stock'){setCrumbs(lastV);shell(lastV)}
-   document.getElementById('topcount').textContent=(n?`כל אחת קיבלה "כן" וגם "עכשיו"`:'אף מניה לא קיבלה היום "כן" וגם "עכשיו"')+rg;}
+   document.getElementById('topcount').textContent=(n?'כל אחת עומדת בכל הכללים':'אף מניה לא עומדת היום בכל הכללים')+rg;}
   {const AL=new Set();SCAN.buckets.forEach(b=>b.items.forEach(x=>AL.add(x.s)));document.getElementById('oppcount').textContent=`${AL.size} מניות, עם חיפוש`;}
   document.getElementById('top5').innerHTML=top.length?top.map((x,k)=>{
     const c=YES[k]?'g':'y';
     return `<button type="button" class="pick" data-go="${esc(x.s)}">${lt(c)}<span class="pv ${c}">${YES[k]?'כן':'לבדוק'}</span><span class="pc ${x.chg>=0?'up':'dn'}">${x.chg!=null?`${x.chg>=0?'▲':'▼'} ${pct(x.chg)}`:''}</span><span class="ps">${esc(x.s)}</span><span class="pq"><bdi>${usd(x.p)}</bdi></span><span class="pn">${esc(shortName(x.name))}</span><span class="pp">מחיר היום: <bdi>${usd(x.p)}</bdi></span>${(()=>{const r=indOf(FS[k]&&FS[k].industry,(FS[k]&&FS[k].sector)||x.sector);return r?`<span class="pt"><b>${r[0]}:</b> ${r[1].split('<br>')[0]}</span>`:''})()}<span class="pw">${pickWhy(x,FS[k]).map(t=>`<span>${t}</span>`).join('')}</span><span class="pgo">להסבר המלא ←</span></button>`}).join('')
-    :(pr?'<p class="note">היום אף מניה בטווח המחיר הזה לא קיבלה "כן" וגם "עכשיו".<br>נסה טווח אחר, או "הכול".</p>':'<p class="note">היום אף מניה לא קיבלה "כן" וגם "עכשיו".<br>זה תקין: עדיף לחכות לרגע טוב מאשר להיכנס ברגע רע.</p>');
+    :(pr?'<p class="note">היום אף מניה בטווח המחיר הזה לא עומדת בכל הכללים.<br>נסה טווח אחר, או "הכול".</p>':'<p class="note">היום אף מניה לא עומדת בכל הכללים.<br>זה תקין. הרשימה מתעדכנת בכל סריקה.</p>');
   drawStale();drawTrk();drawScore();
 }
 
@@ -1735,14 +1735,14 @@ async function drawScore(){const el=document.getElementById('score');if(!el)retu
       if(T.px[k].spy&&r.spy)o.sp.push((T.px[k].spy/r.spy-1)*100);for(const g of ['g','y','r'])for(const x of r.tm[g]){const v=T.px[k].c[x.s];if(v!=null)o[g].push((v/x.p-1)*100)}}return o};
   const t5=tmw(5),t20=tmw(20),cell=a=>a.length?`<bdi>${sg(av(a))}</bdi><div class="hint">${a.length} מניות</div>`:'—';
   const firstTm=T&&T.days?Object.keys(T.days).sort().find(d=>T.days[d].tm):null;
-  det.tm=`<div class="panel"><h3>התזמון: האם "עכשיו" באמת עדיף</h3><p class="hint" style="margin-top:0">בכל יום נרשמות עד 30 חברות גדולות מכל תשובה.<br>בודקים כמה עלו או ירדו אחרי 5 ואחרי 20 ימי מסחר, מול <bdi>S&amp;P 500</bdi>.<br>אם "עכשיו" לא עושה יותר מ"לחכות" ומ- <bdi>S&amp;P 500</bdi>, צריך לשנות את הכללים.</p>
+  det.tm=`<div class="panel"><h3>התזמון: האם הכללים באמת עוזרים</h3><p class="hint" style="margin-top:0">בכל יום נרשמות עד 30 חברות גדולות מכל תשובה.<br>בודקים כמה עלו או ירדו אחרי 5 ואחרי 20 ימי מסחר, מול <bdi>S&amp;P 500</bdi>.<br>אם "עומדת בכללים" לא עושה יותר מ"לחכות" ומ- <bdi>S&amp;P 500</bdi>, צריך לשנות את הכללים.</p>
      <table class="ma"><thead><tr><th></th><th>אחרי 5 ימים</th><th>אחרי 20 ימים</th></tr></thead><tbody>
-     <tr><td>${lt('g')}עכשיו זמן טוב</td><td class="n">${cell(t5.g)}</td><td class="n">${cell(t20.g)}</td></tr>
+     <tr><td>${lt('g')}עומדת בכללים</td><td class="n">${cell(t5.g)}</td><td class="n">${cell(t20.g)}</td></tr>
      <tr><td>${lt('y')}לחכות</td><td class="n">${cell(t5.y)}</td><td class="n">${cell(t20.y)}</td></tr>
      <tr><td>${lt('r')}לא עכשיו</td><td class="n">${cell(t5.r)}</td><td class="n">${cell(t20.r)}</td></tr>
      <tr><td><bdi>S&amp;P 500</bdi></td><td class="n">${t5.sp.length?`<bdi>${sg(av(t5.sp))}</bdi>`:'—'}</td><td class="n">${t20.sp.length?`<bdi>${sg(av(t20.sp))}</bdi>`:'—'}</td></tr></tbody></table>
      ${firstTm?(t5.g.length?few(t5.g.length):`<p class="hint" style="margin:6px 0 0">תוצאה ראשונה ב- ${ymd(tdAfter(firstTm,5))}.</p>`):'<p class="hint" style="margin:6px 0 0">המעקב מתחיל בסריקה הבאה.</p>'}</div>`;
-  const tmBig=t5.g.length?`<bdi>${sg(av(t5.g))}</bdi>`:'—',tmSub=t5.g.length?`"עכשיו", אחרי 5 ימים`:'עוד אין תוצאות';
+  const tmBig=t5.g.length?`<bdi>${sg(av(t5.g))}</bdi>`:'—',tmSub=t5.g.length?'עומדת בכללים, אחרי 5 ימים':'עוד אין תוצאות';
   el.innerHTML=`<h3 class="gap">כמה זה עובד</h3><p class="hint" style="margin-top:0;text-align:center">ארבע בדיקות, כל אחת בנפרד.<br>לחיצה פותחת את הפירוט.</p>
    <div class="scg">${tile('scan','הסורק',ev==null?'—':`<bdi>${sg(ev)}</bdi>`,R.length?`בממוצע לעסקה, ${R.length} נסגרו`:'עוד אין תוצאות')}${tile('bb','שור מול דוב',SCB.n5?pc(SCB.h5,SCB.n5):'—',SCB.n5?`צדק, ${SCB.n5} בדיקות`:`בדיקה ראשונה ב- ${esc(SCB.first5||'—')}`)}${tile('dp','אדמינים Dark Pool',dpN?pc(dpH,dpN):'—',dpN?`הגיעו ליעד, ${dpN} הוכרעו`:'עוד אין תוצאות')}${tile('tm','התזמון',tmBig,tmSub)}</div>
    <div id="scdet">${scOpen?det[scOpen]:''}</div>`;
@@ -1796,7 +1796,7 @@ function drawFunnel(F){const el=document.getElementById('funnel');if(!el)return;
    <li><a class="lnk fn" href="#picks"><b>${n(F.opp)}</b></a><div><h4>הזדמנויות: עברו לפחות קבוצה אחת</h4><p><b>חזקות ובריאות:</b> מעל כל הממוצעים, עד 15% מהשיא, חזקות מ- 80% מהמניות, מחיר מעל 10 דולר, שווי מעל 2 מיליארד, והעסק צומח ומרוויח.<br><b>קרובות לשיא חדש:</b> עד 3% מהשיא, נפח מסחר פי 1.5 מהרגיל לפחות.<br><b>דוחות בשבועיים הקרובים:</b> במגמה עולה, חזקות מ- 70% מהמניות, שווי מעל מיליארד.<br><b>קטנות ומסוכנות:</b> מניות קטנות עם תנועה ונפח חריגים. הן לא נכנסות לרשימה היומית.</p></div></li>
    <li><a class="lnk fn" href="#picks"><b>${n(F.cand)}</b></a><div><h4>מועמדות לרשימה היומית</h4><p>${pr?`בטווח המחיר שבחרת (${PR[pr][2]||PR[pr][0]+'-'+PR[pr][1]} דולר), `:''}מתוך שלוש הקבוצות הראשונות, בלי מניות בסיכון גבוה, בלי RSI של 75 ומעלה, ובלי מניות שגבוהות ביותר מ- 50% מממוצע 200.</p></div></li>
    <li><a class="lnk fn" href="#top"><b>${n(F.yes)}</b></a><div><h4>קיבלו "כן": כל 7 התנאים</h4><ol class="cond"><li>המחיר מעל כל ארבעת הממוצעים: 50, 100, 150 ו- 200 יום.</li><li>לפחות 2 סימנים בעד יותר מנגד.</li><li>המניה לא עלתה מהר מדי: RSI מתחת ל- 75, ולא יותר מ- 50% מעל ממוצע 200.</li><li>הסיכון לא גבוה: מחיר מעל 5 דולר, שווי מעל 300 מיליון דולר, ומסחר של לפחות 2 מיליון דולר ביום.</li><li>אין סימני אזהרה בדוחות של החברה.</li><li>הרווח האפשרי עד הטייק פרופיט גדול לפחות פי 2 מהסיכון עד הסטופ לוס.</li><li>אין דוחות בתוך 5 ימי המסחר הקרובים.</li></ol></div></li>
-   <li><a class="lnk fn" href="#top"><b>${n(F.now)}</b></a><div><h4>וגם התזמון: "עכשיו זמן טוב"</h4><p>מניה טובה ברגע לא טוב לא נכנסת.<br>"עכשיו" = קרובה לרצפה, מעל ממוצע 10 ו- 20, מד חום עד 70, ורווח אפשרי לפחות פי 2 מהסיכון (פי 3 כשהשוק חלש).<br><a href="#learn-timing" class="go">איך נקבע התזמון</a></p></div></li>
+   <li><a class="lnk fn" href="#top"><b>${n(F.now)}</b></a><div><h4>וגם עומדות בכללי התזמון</h4><p>כלומר: קרובה לרצפה, מעל ממוצע 10 ו- 20, מד חום עד 70, ורווח אפשרי לפחות פי 2 מהסיכון (פי 3 כשהשוק חלש).<br><a href="#learn-timing" class="go">איך נקבע התזמון</a></p></div></li>
    <li><a class="lnk fn" href="#top"><b>${n(Math.min(F.now,6))}</b></a><div><h4>מוצגות כאן</h4><p>עד 6, הכי חזקות קודם.<br>לכן המספר משתנה מיום ליום, וביום שאין "כן" הרשימה ריקה.</p></div></li></ol>
   <div class="panel" style="margin-top:12px"><h4 style="margin:0 0 6px">מאיפה הסטאפים?</h4><p style="margin:0">הסטופ לוס והטייק פרופיט כאן מחושבים על ידי הסורק שלנו, מהתמיכה וההתנגדות של כל מניה.<br>הסטאפים של דוד, שילה וברוך מהדארק פול מופיעים רק בפורטל הדארק פול.<br>אין קשר בין השניים: הדארק פול לא משפיע על הרשימה כאן.</p></div>
   <p class="hint">המספרים מהסריקה האחרונה.<br>זה סיכום של הנתונים, לא המלצה.</p>`}
@@ -2006,12 +2006,27 @@ const PATN={'breakout':['פריצה','Breakout'],'cup-handle':['ספל וידי�
 let PATS=null;
 let SETO=null,PTF=null,PTB=null,PTC=null;
 /* one answer for "now?": the timing rules + the stock rules, so the page never says two different things (21/12) */
+/* past results of trades that met all the rules (23/12/2026): research/results.json, P1-own, 2016-2022, after costs. One fixed record for every stock, not a forecast. */
+const PASTR={n:10147,win:35.7,aw:5.66,al:3.32,net:-0.11,spy:0.26,streak:81};
+const recP=v=>`<bdi dir="ltr">${v<0?'−':'+'}${fx(Math.abs(v),2)}%</bdi>`;
+function recHtml(){const m=v=>`$${fx(Math.abs(v)*10,2)}`;
+  return `<h3 style="margin:0 0 4px;text-align:center">מה קרה בעבר כשכל הכללים התקיימו</h3>
+  <p class="hint" style="margin:0 0 10px;text-align:center">${PASTR.n.toLocaleString('en-US')} עסקאות, מ- 2016 עד 2022.<br>בכל המניות שעמדו באותם כללים, לא רק במניה הזו.</p>
+  <table class="ma mat"><tbody>
+  <tr><td class="l">עסקאות שהרוויחו</td><td class="n"><bdi>${PASTR.win}%</bdi></td></tr>
+  <tr><td class="l">רווח ממוצע בעסקה טובה</td><td class="n up">${recP(PASTR.aw)}</td></tr>
+  <tr><td class="l">הפסד ממוצע בעסקה רעה</td><td class="n dn">${recP(-PASTR.al)}</td></tr>
+  <tr><td class="l">הפסדים ברצף, המקרה הכי גרוע</td><td class="n">${PASTR.streak}</td></tr>
+  <tr class="now"><td class="l"><b>ממוצע לכל עסקה</b><div class="hint">אחרי עמלות</div></td><td class="n"><b>${recP(PASTR.net)}</b></td></tr>
+  <tr><td class="l"><bdi>S&amp;P 500</bdi><div class="hint">באותם ימים בדיוק</div></td><td class="n">${recP(PASTR.spy)}</td></tr></tbody></table>
+  <p style="margin:12px 0 0"><b>מה זה אומר בשבילך:</b> על כל $1,000 בעסקה, ${PASTR.net<0?'הפסד':'רווח'} ממוצע של ${m(PASTR.net)}.<br>ב- <bdi>S&amp;P 500</bdi>, באותם ימים, רווח ממוצע של ${m(PASTR.spy)}.<br>לעמוד בכללים זה לא סימן שהמניה תעלה.</p>
+  <details class="blgrp"><summary>איך זה נבדק</summary><p class="hint" style="margin:8px 0 0">קנייה בפתיחה של היום הבא, עד 6 מניות חדשות ביום.<br>יציאה בסטופ לוס, בטייק פרופיט, או אחרי 20 ימי מסחר.<br>מצב העסק ומועדי הדוחות לא נכללו, כי אין לנו נתוני עבר שלהם.<br>רוב החברות שנמחקו מהבורסה חסרות בנתונים, וזה מייפה את התוצאה.</p></details>`}
 function verdictOf(o,c){
   if(!o||o.p==null)return null;const T=timingOf(o,c),B=PTB||BLS,q=!!(B&&(B.yes||B.chk));
   if(T&&T.k==='r')return{k:'r',t:'לא עכשיו',why:T.why,px:T.px,pxl:T.pxl,T};
   if(B&&!q)return{k:'r',t:'לא עכשיו',why:['המניה לא עומדת בכללים.',`הסיבה: ${B.why}.`],T};
   if(!T)return{k:'n',t:'אין מספיק נתונים',why:['אין מספיק היסטוריה כדי לבדוק תזמון.'],T};
-  if(T.k==='g')return{k:'g',t:'עכשיו זמן טוב',why:['המניה עומדת בכללים.',...T.why],px:null,T};
+  if(T.k==='g')return{k:'g',t:'עומדת בכל הכללים',why:T.why,px:null,T};
   return{k:'y',t:'לחכות',why:['המניה עומדת בכללים, אבל הזמן עוד לא.',...T.why],px:T.px,pxl:T.pxl,T};
 }
 function coAns(o,f){const b=bizFacts(f,o&&o.p);if(!b||!b.L.length)return'';const R=flagRows(o,f).filter(r=>r.c==='r');
@@ -2046,10 +2061,10 @@ function drawMain(){
   let top='',S0=null;
   if(o&&o.p!=null){
     const V=verdictOf(o,c),S=setupOf(o,c);S0=S;const dp=v=>`${v>=o.p?'+':'−'}${fx(Math.abs((v/o.p-1)*100),2)}%`;
-    const whyAll=V.why.join('<br>'),why=V.k==='y'&&V.px?`${V.pxl} <b>${usd(V.px)}</b>`:V.k==='r'&&V.why[0]==='המניה לא עומדת בכללים.'?`המניה לא עומדת בכללים: ${(PTB||BLS).why}.`:V.k==='g'?V.why[1]:V.why[0];
-    const ans=document.getElementById('whyans');if(ans)ans.innerHTML=`${lt(V.k)}<span><b>${V.t}.</b><br>${whyAll}</span>`;
+    const whyAll=V.why.join('<br>'),why=V.k==='y'&&V.px?`${V.pxl} <b>${usd(V.px)}</b>`:V.k==='r'&&V.why[0]==='המניה לא עומדת בכללים.'?`המניה לא עומדת בכללים: ${(PTB||BLS).why}.`:V.k==='g'?`בעבר ${B_(PASTR.win+'%')} מהעסקאות כאלה הרוויחו.<br>ממוצע לעסקה: ${recP(PASTR.net)}. <bdi>S&amp;P 500</bdi>: ${recP(PASTR.spy)}.`:V.why[0];const vk=V.k==='g'?'rec':V.k;const rb=document.getElementById('recbox');if(rb){rb.hidden=V.k!=='g';rb.innerHTML=V.k==='g'?recHtml():''}
+    const ans=document.getElementById('whyans');if(ans)ans.innerHTML=`${lt(V.k==='g'?'n':V.k)}<span><b>${V.t}.</b><br>${whyAll}</span>`;
     const B=PTB||BLS;
-    top=`${whyMoved(o,f)}<button type="button" class="svd ${V.k}" data-open="why" aria-label="אם נכנסים עכשיו: ${V.t}. לפירוט"><strong>${V.t}</strong><span class="svw">${why}</span><span class="svm">למה?${B?` ${B.p} בעד · ${B.n} נגד${B.m?` · ${B.m} באמצע`:''}`:''}</span></button>
+    top=`${whyMoved(o,f)}<button type="button" class="svd ${vk}" data-open="why" aria-label="${V.t}. לפירוט"><strong>${V.t}</strong><span class="svw">${why}</span><span class="svm">${V.k==='g'?'התוצאות המלאות':'למה?'}${B&&V.k!=='g'?` ${B.p} בעד · ${B.n} נגד${B.m?` · ${B.m} באמצע`:''}`:''}</span></button>
     <div class="ss3"><div><button class="copy dn" type="button" data-c="${fx(S.st).replace(/,/g,'')}" aria-label="העתק את הסטופ לוס">${usd(S.st)}</button><span>סטופ לוס<br><bdi dir="ltr">${dp(S.st)}</bdi></span></div><div><b>${usd(S.e)}</b><span>כניסה<br>${S.e===o.p?'המחיר עכשיו':'רמת כניסה'}</span></div><div><b class="up">${usd(S.t)}</b><span>טייק פרופיט<br><bdi dir="ltr">${dp(S.t)}</bdi></span></div></div>`;
     const mi=maInfo(o);
     if(mi.L.length)tile('tr','המגמה',`${mi.above} מתוך ${mi.L.length}`,mi.all?'מעל כולם':'המחיר מעל',mi.all?'g':mi.above>=2?'y':'r');
@@ -2146,7 +2161,7 @@ function timingOf(o,c){
   if(rsi>70||(dist!=null&&dist>8))return{...base,k:'y',t:'לחכות',why:[rsi>70?`מד החום (RSI) ${fx(rsi,1)}: מעל 70, המניה התחממה מדי.`:`המחיר ${pcs(dist)} מעל הרצפה (${usd(floor)}). רחוק מדי.`,'כניסה רחוק מהרצפה = סטופ רחוק והפסד אפשרי גדול.'],px:floor,pxl:'כניסה טובה יותר סביב'};
   if(p<m10||p<m20){const A=[[10,m10],[20,m20]].filter(x=>p<x[1]).sort((a,b)=>b[1]-a[1]),top=A[0];return{...base,k:'y',t:'לחכות',why:[`המחיר (${usd(p)}) עוד מתחת ל${A.map(x=>`ממוצע ${x[0]} (${usd(x[1])})`).join(' ול')}.`,'המניה עוד לא התחילה לעלות מהרצפה.'],px:top[1],pxl:'חכה שתעבור את'}}
   if(S.rr<need&&S.tsrc!=='2r'){const e=Math.round((S.t+need*S.st)/(1+need)*100)/100;return{...base,k:'y',t:'לחכות',why:[`על כל דולר בסיכון, רווח אפשרי של ${fx(S.rr,2)} דולר בלבד. צריך לפחות ${need}${weak?', כי השוק חלש':''}.`,`ב- ${usd(e)} היחס כבר מספיק.`],px:e,pxl:'כניסה טובה יותר סביב'}}
-  if(up20&&dist!=null&&dist<=5)return{...base,k:'g',t:'עכשיו זמן טוב',why:[`המחיר ${pcs(dist)} מעל הרצפה (${usd(floor)}), מעל ממוצע 10 ו- 20.`,S.tsrc==='2r'?'אין תקרה ברורה מעל המחיר, כי המניה קרובה לשיא.':`על כל דולר בסיכון, רווח אפשרי של ${fx(S.rr,2)} דולר.`],px:S.st,pxl:'סטופ לוס (יציאה בהפסד)'};
+  if(up20&&dist!=null&&dist<=5)return{...base,k:'g',t:'עומדת בכללי התזמון',why:[`המחיר ${pcs(dist)} מעל הרצפה (${usd(floor)}), מעל ממוצע 10 ו- 20.`,S.tsrc==='2r'?'אין תקרה ברורה מעל המחיר, כי המניה קרובה לשיא.':`על כל דולר בסיכון, רווח אפשרי של ${fx(S.rr,2)} דולר.`],px:S.st,pxl:'סטופ לוס (יציאה בהפסד)'};
   return{...base,k:'y',t:'לחכות',why:[dist!=null?`המחיר ${pcs(dist)} מעל הרצפה (${usd(floor)}): לא קרוב ולא רחוק.`:'אין רצפה ברורה מתחת למחיר.','עדיף לחכות שיתקרב לרצפה.'],px:floor,pxl:'כניסה טובה יותר סביב'};
 }
 function whyMoved(o,f){if(!o||o.chg==null||Math.abs(o.chg)<3)return'';
@@ -2744,7 +2759,7 @@ function bottomLine(o,f,bizC){
   const li=a=>a.map(x=>`<li>${x}</li>`).join('');
   return `<div class="bl ${yes?'yes':'no'}">
    <h2>השורה התחתונה לפי הנתונים</h2>
-   <div class="blv">${lt(yes?'g':chk?'y':'r')}<b>${yes?'כן':chk?'לבדוק':'לא'}</b><span>${yes?'הנתונים תומכים בכניסה עכשיו.':chk?(earnSoon?`הנתונים טובים, אבל החברה מפרסמת דוחות ב- ${ymd(o.earn)}, בתוך 5 ימי מסחר.<br>סביב דוחות המחיר יכול לקפוץ או לצנוח, והסטופ לוס לא תמיד מגן.`:'הנתונים טובים, אבל הרווח האפשרי קטן מדי ביחס לסיכון.'):'הנתונים לא תומכים בכניסה עכשיו.'}</span></div>
+   <div class="blv">${lt(yes?'g':chk?'y':'r')}<b>${yes?'כן':chk?'לבדוק':'לא'}</b><span>${yes?'המניה עומדת בכללים.':chk?(earnSoon?`הנתונים טובים, אבל החברה מפרסמת דוחות ב- ${ymd(o.earn)}, בתוך 5 ימי מסחר.<br>סביב דוחות המחיר יכול לקפוץ או לצנוח, והסטופ לוס לא תמיד מגן.`:'הנתונים טובים, אבל הרווח האפשרי קטן מדי ביחס לסיכון.'):'המניה לא עומדת בכללים.'}</span></div>
    ${yes||chk?'':`<p class="blwhy"><b>הסיבה:</b> ${[!mi.all&&mi.below.length?`המחיר (${usd(o.p)}) מתחת ל${maList(mi.below)}`:'',mi.L.length<4?'אין מספיק היסטוריה לכל ארבעת הממוצעים':'',hot?'המניה עלתה מהר מדי':'',o.risk>=3?'סיכון גבוה':'',weakBiz?'סימני אזהרה בעסק':'',mi.all&&!hot&&o.risk<3&&!weakBiz?`אין מספיק סימנים בעד (${P.length} בעד, ${N.length} נגד)`:''].filter(Boolean).join('.<br>')}.</p>`}
    <div class="blg">${P.length?`<details class="blgrp"><summary>${lt('g')}${P.length===1?'סיבה אחת':P.length+' סיבות'} בעד</summary><ul>${li(P)}</ul></details>`:''}${N.length?`<details class="blgrp"><summary>${lt('r')}${N.length===1?'סיבה אחת':N.length+' סיבות'} נגד</summary><ul>${li(N)}</ul></details>`:''}${M.length?`<details class="blgrp"><summary>${lt('y')}${M.length===1?'נתון אחד':M.length+' נתונים'} באמצע</summary><ul>${li(M)}</ul></details>`:''}${flip.length?`<details class="blgrp"><summary>${yes?'מה יהפוך את התשובה ל"לא"':'מה ישפר את התמונה'}</summary><ul>${li(flip)}</ul></details>`:''}<details class="blgrp"><summary>איך נקבעת התשובה</summary><p class="hint"> "כן" רק כשהמחיר מעל כל ארבעת הממוצעים, יש לפחות 2 סימנים בעד יותר מנגד, המניה לא עלתה מהר מדי, אין סימני אזהרה בעסק, והרווח האפשרי עד הטייק פרופיט גדול לפחות פי 2 מהסיכון עד הסטופ לוס.<br>"באמצע" לא נספר לשום צד.<br>זה סיכום של הנתונים, לא המלצה.<br>ההחלטה שלך.</p></details></div>
    ${W.length?`<p class="blw">${lt('y')}${W.join('<br>')}</p>`:''}
@@ -2809,7 +2824,7 @@ async function renderFund(s,o){
   const pNow=o?o.p:(f&&f.currentPrice);
   sum.innerHTML=`<div class="panel vbox"><div class="vs">${esc(s)}${BLS?`<span class="vtag ${BLS.yes?'g':BLS.chk?'y':'r'}">${BLS.yes?'כן':BLS.chk?'לבדוק':'לא'}</span>`:''}</div><div class="vn">${esc(shortName(name))}</div>${pNow?`<div class="vprice"><b><bdi>${usd(pNow)}</bdi></b><span>${o&&o.chg!=null?`<em class="${o.chg>=0?'up':'dn'}">${o.chg>=0?'▲':'▼'} ${pct(o.chg)}</em> · `:''}<i class="pxl">${pxLbl()}</i></span></div>`:''}${(()=>{const h=indHtml(f&&f.industry,(f&&f.sector)||(o&&o.sector));return h?`<p class="vind">${h}</p>`:''})()}
     <div class="vlabel">${lt(ov)}<span><span class="vlq">המניה:</span> ${lab}</span></div>${BLS?`<p class="vcount">${BLS.p} בעד · ${BLS.n} נגד${BLS.m?` · ${BLS.m} באמצע`:''}</p>`:''}${ktiles(o,f)}</div>`;
-  fillSec('why',`<div class="shans" id="whyans"></div><div class="panel tmg" id="timing" hidden></div>${blHtml||''}<div class="panel" id="patline" hidden></div>${dipBox(o)?`<div class="panel">${dipBox(o)}</div>`:''}`);
+  fillSec('why',`<div class="shans" id="whyans"></div><div class="panel" id="recbox" hidden></div><div class="panel tmg" id="timing" hidden></div>${blHtml||''}<div class="panel" id="patline" hidden></div>${dipBox(o)?`<div class="panel">${dipBox(o)}</div>`:''}`);
   fillSec('ck','<div class="panel" id="pretrade" hidden></div>');fillSec('ask',askBox());
   PTF=f;PTB=BLS;if(o)fillPatLine();else drawMain();
   const ih=indHtml(f&&f.industry,(f&&f.sector)||(o&&o.sector));
