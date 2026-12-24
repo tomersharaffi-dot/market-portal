@@ -96,6 +96,10 @@ def main():
         except Exception: return ""
     rest = sorted((s for s in idx if s not in picks), key=fdate)[:EXTRA]
     today = dt.date.today()
+    if "hot" in sys.argv[1:]:  # after every scan: only hot stocks that had no news round today, so a new name gets its reason right away
+        try: hot = [x["s"] for x in json.load(open("data/patterns.json"))["hot"]]
+        except Exception: hot = []
+        picks, rest = [s for s in hot if fdate(s) != today.isoformat()], []
     os.makedirs(DIR, exist_ok=True)
     bad = 0
     for s in picks + rest:
