@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="build" content="2026-12-24-1745">
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="build" content="2026-12-24-1800">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#EFE5D3"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <!-- the simple portal (24/12/2026). The previous portal is full.html; to go back: git mv full.html index.html -->
@@ -25,9 +25,10 @@ h1,h2,h3,p{margin:0}[hidden]{display:none!important}bdi{unicode-bidi:isolate}
 .lead{text-wrap:balance}.t{font-weight:900;font-size:26px;line-height:1.2}
 /* home */
 .find{flex:none;display:flex;align-items:center;gap:12px;width:100%;min-height:52px;border-radius:999px;border:1px solid var(--line);background:var(--card);padding:0 20px;color:var(--muted)}.find svg{width:22px;height:22px;fill:none;stroke:var(--acc);stroke-width:2.2;stroke-linecap:round}
-.three{display:grid;gap:24px}
-.big{border:0;border-radius:24px;background:var(--card);box-shadow:var(--sh);padding:28px 16px;text-align:center}
-.big svg{display:block;width:84px;height:42px;margin:0 auto 18px;fill:none;stroke:var(--acc);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.big p{margin-top:10px}
+.three{display:grid;gap:20px}
+.big{border:0;border-radius:24px;background:var(--card);box-shadow:var(--sh);padding:22px 16px;text-align:center}
+.big svg{display:block;width:84px;height:42px;margin:0 auto 14px;fill:none;stroke:var(--acc);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.big p{margin-top:10px}
+.cdn{border:0;background:none;align-self:center;justify-self:center;min-height:44px;margin:-12px 0;padding:0 16px;font-size:18px;color:var(--ink)}.cdn bdi{font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
 .foot{font-size:16px;color:var(--muted)}.btn{align-self:center;display:grid;place-items:center;text-decoration:none;min-height:52px;min-width:180px;padding:0 32px;text-align:center;border-radius:999px;border:2px solid var(--acc);background:none;color:var(--acc);font-weight:700}
 /* rows */
 .rows{display:grid;gap:12px;text-align:start}.sec{font-weight:700;font-size:20px;line-height:1.3}.rows+.sec{margin-top:16px}
@@ -137,9 +138,9 @@ const G3=['2,38 16,18 24,28 40,4 56,28 64,18 78,38','4,34 26,22 42,28 76,6|58,5 
 const stamp=u=>{const d=new Date(u),z={timeZone:'Asia/Jerusalem'};return ymd(d.toLocaleDateString('en-CA',z))+', '+d.toLocaleTimeString('en-GB',{...z,hour:'2-digit',minute:'2-digit'})};
 function home(){bar('<span class="br"><span class="mk">TS</span>שוק ההון שלי</span>');
  const B=(go,t,l,g)=>`<button class="big press" data-go="${go}"><svg viewBox="0 0 80 42" aria-hidden="true">${g.split('|').map(p=>`<polyline points="${p}"/>`).join('')}</svg><h2 class="t">${t}</h2><p>${l}</p></button>`;
- V.innerHTML=`<button class="find press" data-find>${svg(I.find)}חיפוש מניה</button>
+ V.innerHTML=`<button class="find press" data-find>${svg(I.find)}חיפוש מניה</button><button class="cdn press" data-go="#today" id="cd"></button>
  <div class="three">${B('#setups','סטאפים','מניות עם תבנית בגרף',G3[0])}${B('#trends','מגמות','תחומים שעולים ויורדים',G3[1])}${B('#hot','מניות חמות','מניות שעלו חזק, ולמה',G3[2])}</div>
- <a class="btn press" href="#more">עוד</a><p class="foot">עודכן ב- ${stamp(P.updated)}</p>`}
+ <a class="btn press" href="#more">עוד</a><p class="foot">עודכן ב- ${stamp(P.updated)}</p>`;tick()}
 function setups(){bar('סטאפים','#home');const R=k=>{const n=pats(k).length;return `<button class="row ty press" data-go="#p-${k}" ${n?'':'disabled'}>${glyph(k)}<b>${K[k].n}</b><em>${n}</em></button>`};
  V.innerHTML=`<p class="lead">כמה מניות יש היום בכל תבנית</p><p class="sec up">סימן לעלייה</p><div class="rows w">${UP.map(R).join('')}</div><p class="sec dn">סימן לירידה</p><div class="rows w">${DN.map(R).join('')}</div>`}
 const pager=(i,n,a)=>n>1?`<div class="pg"><button class="press" data-${a}="-1" ${i?'':'disabled'}>הקודם</button><span>${i+1} מתוך ${n}</span><button class="press" data-${a}="1" ${i<n-1?'':'disabled'}>הבא</button></div>`:'';
@@ -207,13 +208,18 @@ const HOL=['2026-12-25','2027-01-01','2027-01-18','2027-02-15','2027-03-26','202
 function market(){const NY='America/New_York',IL='Asia/Jerusalem',day=d=>d.toLocaleDateString('en-CA',{timeZone:NY});
  const at=(d,h,m)=>{const g=new Date(`${d}T${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:00Z`),o=new Date(g.toLocaleString('en-US',{timeZone:NY})+' UTC')-g;return new Date(g-o)};
  const t=d=>d.toLocaleTimeString('en-GB',{timeZone:IL,hour:'2-digit',minute:'2-digit'}),now=new Date(),ok=d=>![0,6].includes(new Date(d+'T12:00Z').getUTCDay())&&!HOL.includes(d);
- let d=day(now);if(ok(d)){const o=at(d,9,30),c=at(d,EARLY.includes(d)?13:16,0);if(now>=o&&now<c)return ['השוק פתוח',`נסגר היום ב- ${t(c)}`];if(now<o)return ['השוק סגור',`נפתח היום ב- ${t(o)}`]}
- for(let i=1;i<9;i++){const e=day(new Date(+now+i*864e5));if(ok(e)&&e>d){const o=at(e,9,30);return ['השוק סגור',`נפתח ביום ${o.toLocaleDateString('he-IL',{timeZone:IL,weekday:'long'}).replace('יום ','')}, ${ymd(e)}, ב- ${t(o)}`]}}return ['השוק סגור','']}
+ let d=day(now);if(ok(d)){const o=at(d,9,30),c=at(d,EARLY.includes(d)?13:16,0);if(now>=o&&now<c)return ['השוק פתוח',`נסגר היום ב- ${t(c)}`,c,1];if(now<o)return ['השוק סגור',`נפתח היום ב- ${t(o)}`,o]}
+ for(let i=1;i<9;i++){const e=day(new Date(+now+i*864e5));if(ok(e)&&e>d){const o=at(e,9,30);return ['השוק סגור',`נפתח ביום ${o.toLocaleDateString('he-IL',{timeZone:IL,weekday:'long'}).replace('יום ','')}, ${ymd(e)}, ב- ${t(o)}`,o]}}return ['השוק סגור','']}
+/* home: time left until the market opens or closes */
+let mk=null;const tick=()=>{const e=$('cd');if(!e)return;if(!mk||!mk[2]||new Date()>=mk[2])mk=market();if(!mk[2]){e.textContent=mk[0];return}
+ let n=Math.max(0,Math.ceil((mk[2]-new Date())/1000));const D=Math.floor(n/86400),z=v=>String(v).padStart(2,'0');n%=86400;
+ e.innerHTML=`${mk[3]?'השוק נסגר':'השוק נפתח'} בעוד ${D?(D>2?D+' ימים':D>1?'יומיים':'יום')+' ו- ':''}<bdi>${z(Math.floor(n/3600))}:${z(Math.floor(n/60)%60)}:${z(n%60)}</bdi>`};
+setInterval(()=>{if(!document.hidden)tick()},1000);
 /* the brief says "futures"; here it says what it means */
 const plain=t=>String(t||'').replace(/ה?חוזה (?:על )?(S&P 500|נאסד"ק 100|דאו ג'ונס|ראסל 2000)/g,'$1 לפני הפתיחה').replace(/ה?חוזים העתידיים|חוזים עתידיים/g,'המדדים לפני הפתיחה').replace(/ה(ווליום|נפח)(?= |:)/g,'כמות המסחר').replace(/ווליום/g,'כמות מסחר').replace(/([\d,]*\d) חוזים/g,'$1').replace(/ברדאר/g,'ברשימה');
 const rich=t=>esc(plain(t)).replace(/&lt;br&gt;/g,'<br>').replace(/&lt;(\/?)b&gt;/g,'<$1b>').replace(/([\d.,]+)\$/g,'<bdi dir="ltr">$$$1</bdi>');
 const sent=t=>rich(t).split(/(?:<br>|(?<=[^\d]\.)\s+(?=[^\d]))/).map(z=>`<p>${z}</p>`).join('');
-function more(){bar('עוד','#home');V.innerHTML=`<div class="rows">${[['#today','השוק היום','מה קרה, ומה צפוי היום'],['#map','מפת השוק','החברות הגדולות, ומי עולה או יורד'],['#learn','למידה','הסברים קצרים ופשוטים'],['#dp','דארק פול','מה המנהלים כתבו, ומה קרה אחר כך']].map(([g,t,l])=>line(`data-go="${g}"`,t,l)).join('')}</div><a class="link" href="full.html">לגרסה הקודמת של הפורטל</a>`}
+function more(){bar('עוד','#home');V.innerHTML=`<div class="rows">${[['#today','השוק היום','מה קרה, ומה צפוי היום'],['#map','מפת השוק','החברות הגדולות, ומי עולה או יורד'],['#learn','למידה','הסברים קצרים ופשוטים'],['#dp','דארק פול','מה המנהלים כתבו, ומה קרה אחר כך']].map(([g,t,l])=>line(`data-go="${g}"`,t,l)).join('')}</div>`}
 let BR=null;
 async function todayS(){bar('השוק היום','#more');V.innerHTML='<p class="lead">טוען…</p>';const [S,B]=await Promise.all([once('scan','data/scan.json').catch(()=>null),J(GH?'https://raw.githubusercontent.com/tomersharaffi-dot/market-portal/main/brief/today.json':'brief/today.json').catch(()=>null)]);if(location.hash!=='#today')return;BR=B;
  const [a,b]=market(),cur1=B&&B.d===today(),L={SPY:'S&P 500',QQQ:'נאסד"ק',IWM:'חברות קטנות'},NM={night:'מה קרה בלילה',cal:'מה קורה היום',earn:'דוחות קרובים',sig:'תנועות חריגות',watch:'מה לבדוק היום'};
