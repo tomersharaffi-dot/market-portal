@@ -318,6 +318,7 @@ def main():
     r5 = {o["s"]: x for x, o in enumerate(sorted(big, key=lambda o: ret(o["c"], 5)))}
     r21 = {o["s"]: x for x, o in enumerate(sorted(big, key=lambda o: ret(o["c"], 21)))}
     hot = sorted((o for o in big if ret(o["c"], 5) >= 5), key=lambda o: -(r5[o["s"]] * .6 + r21[o["s"]] * .4))[:HOT_N]
+    hot.sort(key=lambda o: -r5[o["s"]])      # listed by the number the page shows
     hot = [{**row(o), "vr": o["vr"], "rsi": o["rsi"], "c": [round(x, 2) for x in o["c"][-64:]]} for o in hot]
     # industries: the middle stock's change over a month
     g = {}

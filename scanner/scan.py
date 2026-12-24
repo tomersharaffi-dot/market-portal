@@ -134,13 +134,13 @@ def fill_gaps(frames):
         frames[s] = pd.concat([f, add]).sort_index(); n += 1
     if n: print(f"put back a missing day for {n} stocks", file=sys.stderr)
 
-def save_closes(frames):
+def save_closes(frames, least=100):
     """After the close, remember today's closes for fill_gaps (last 5 sessions)."""
     now = dt.datetime.now(dt.timezone.utc)
     today = now.date().isoformat()
     if now.hour < 21: return
     px = {s: round(float(f["Close"].iloc[-1]), 4) for s, f in frames.items() if f.index[-1].date().isoformat() == today}
-    if len(px) < 100: return  # no session today
+    if len(px) < least: return  # no session today
     try:
         prev = json.load(open("data/prev.json"))
     except Exception:
@@ -299,7 +299,7 @@ def main():
     market = []
     try:
         ih = history_idx()
-        fill_gaps(ih); save_closes(ih)
+        fill_gaps(ih); save_closes(ih, 1)
         for t, label in (("SPY", "S&P 500"), ("QQQ", "נאסד\"ק 100"), ("IWM", "ראסל 2000 (חברות קטנות)")):
             if t in ih:
                 m = metrics(ih[t]); mk, ml = momentum(m)
