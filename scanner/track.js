@@ -16,7 +16,7 @@ const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.
   if(!f.startsWith(ROOT)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);return r.end()}
   r.writeHead(200,{'content-type':TYPES[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r)});
 (async()=>{
-  await new Promise(ok=>srv.listen(0,ok));const U=`http://127.0.0.1:${srv.address().port}/index.html`;
+  await new Promise(ok=>srv.listen(0,ok));const U=`http://127.0.0.1:${srv.address().port}/full.html`;
   const b=await chromium.launch();const p=await b.newPage();
   await p.route(/tradingview|googleapis|gstatic/,r=>r.abort());
   if(fs.existsSync(path.join(ROOT,'hist/h')))await p.route(/raw\.githubusercontent\.com\/.*\/hist\/h\//,r=>{const f=path.join(ROOT,'hist/h',decodeURIComponent(r.request().url().split('/').pop()));fs.existsSync(f)?r.fulfill({path:f,contentType:'application/json'}):r.fulfill({status:404})});

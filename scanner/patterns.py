@@ -28,7 +28,7 @@ def universe():
             continue
         adv = (f.get("averageVolume") or 0) * o["p"]
         ok = o["p"] >= 5 and (o["mcapB"] or 0) >= 1 and adv >= 30e6      # at least $30M traded on an average day
-        o.update(s=s, adv=adv, ok=ok, ind=f.get("industry") or "", c=h["c"], t=h["t"])
+        o.update(s=s, adv=adv, ok=ok, ind=f.get("industry") or "", c=h["c"], t=h["t"], why=f.get("why"))
         last = max(last, h["t"])
         out[s] = o
     # two share classes of one company (GOOG/GOOGL): keep the more traded one
@@ -271,6 +271,10 @@ def trend(o):
         return None
     return 1 if o["p"] > o["ma50"] > o["ma200"] else -1 if o["p"] < o["ma50"] < o["ma200"] else 0
 
+def fresh(w):
+    """The news reason found by finn.py is shown for 10 days."""
+    return bool(w and w.get("ts") and dt.datetime.now().timestamp() - w["ts"] < 10 * 86400)
+
 def main():
     U, last = universe()
     found = {}
@@ -296,7 +300,7 @@ def main():
     def row(o):
         c = o["c"]
         return {"s": o["s"], "n": o["name"], "ind": o["ind"], "p": o["p"], "chg": o["chg"], "r5": ret(c, 5), "r21": ret(c, 21), "r63": ret(c, 63) if len(c) > 63 else None,
-                "tr": trend(o), "ma50": o["ma50"], "ma200": o["ma200"], "earn": o["earn"], "adv": round(o["adv"] / 1e6) or None, "sm": 0 if o["ok"] else 1}
+                "tr": trend(o), "ma50": o["ma50"], "ma200": o["ma200"], "earn": o["earn"], "adv": round(o["adv"] / 1e6) or None, "sm": 0 if o["ok"] else 1, "cap": o["mcapB"], **({"y": o["why"]} if fresh(o["why"]) else {})}
     pats, total = [], {}
     for k in rank:
         L = sorted(by[k], key=lambda x: (not U[x[0]]["ok"], -x[1]["q"]))
