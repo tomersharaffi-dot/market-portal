@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="build" content="2026-12-24-1800">
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="build" content="2026-12-24-1815">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#EFE5D3"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <!-- the simple portal (24/12/2026). The previous portal is full.html; to go back: git mv full.html index.html -->
@@ -281,8 +281,10 @@ old();at=location.hash||'#home';
 const get=()=>Promise.all([J('data/patterns.json'),J('data/why.json').catch(()=>null)]);
 Promise.all([get(),once('ind','app/industries.json').catch(()=>({}))]).then(([[a,b],c])=>{P=a;W=b;IND=c;draw(1);document.fonts?.ready.then(()=>{if(location.hash.startsWith('#s-')&&cur)draw()})}).catch(()=>{bar('<span class="br"><span class="mk">TS</span>שוק ההון שלי</span>');V.innerHTML='<p class="lead">הנתונים לא נטענו.<br>רענן את העמוד.</p>'});
 /* fresh data after each scan, and always the newest version of the page */
+const newest=()=>{if(GH)fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(x=>x.text()).then(t=>{const m=t.match(/<meta name="build" content="([^"]+)"/);if(m&&m[1]!==document.querySelector('meta[name=build]').content&&!location.search.includes('b='+m[1]))location.replace(location.pathname+'?b='+m[1]+location.hash)}).catch(()=>{})};
+newest();
 let seen=Date.now();const fresh=()=>{if(document.hidden||!P||Date.now()-seen<240000)return;seen=Date.now();
  get().then(([a,b])=>{if(b)W=b;if(a.updated===P.updated)return;P=a;ALL=allP=null;for(const k of ['scan','dp','dbl'])delete mem[k];if($('sh').hidden&&['','#home','#hot','#setups','#trends'].includes(location.hash))draw()}).catch(()=>{});
- if(GH)fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(x=>x.text()).then(t=>{const m=t.match(/<meta name="build" content="([^"]+)"/);if(m&&m[1]!==document.querySelector('meta[name=build]').content&&!location.search.includes('b='+m[1]))location.replace(location.pathname+'?b='+m[1]+location.hash)}).catch(()=>{})};
+ newest()};
 setInterval(fresh,300000);document.addEventListener('visibilitychange',fresh);
 }</script></body></html>
