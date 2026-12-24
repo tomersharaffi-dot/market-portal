@@ -44,7 +44,7 @@ inwin || { echo "outside market hours, nothing to do"; exit 0; }
 first=1
 while inwin; do
   scan
-  [ $first = 1 ] && [ "${FULL:-true}" = "true" ] && full
+  [ $first = 1 ] && [ "${FULL:-true}" = "true" ] && { push; full; }   # prices first, the news round takes about 20 minutes
   first=0
   push
   alerts_up
