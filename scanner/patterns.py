@@ -1,12 +1,13 @@
 """Chart patterns, hot stocks and industry trends for the whole market -> data/patterns.json.
 Runs after every scan (live.sh) on what scan.py just wrote: data/all.json + hist/h/<SYM>.json (daily closes).
-Free, no network. Rules are deliberately strict: a short list that looks right beats a long one full of false hits.
+Free, no network. The pattern rules are strict, but every stock that meets them is listed: nothing is cut off or hidden.
+Small, cheap or thinly traded companies are listed last and marked (sm), and are left out of the hot list and the trends.
 Usage: python scanner/patterns.py [hist/h dir]"""
-import datetime as dt, json, math, os, statistics as st, sys
+import datetime as dt, json, math, os, re, statistics as st, sys
 
 H = sys.argv[1] if len(sys.argv) > 1 else "hist/h"
-MAX_PER = 6      # shown per pattern type
 HOT_N = 12
+NOT_STOCK = re.compile(r"preferred|depositary shares?,? (each )?represent|notes? due|debenture|warrant|\bunits?\b|\brights?\b|\d%|acquisition corp", re.I)
 BEAR = {"hs", "dt"}
 
 def load(p):
@@ -20,15 +21,14 @@ def universe():
     out, last = {}, ""
     for s, r in A["d"].items():
         o = dict(zip(A["cols"], r))
-        if not o["p"] or o["p"] < 5 or (o["mcapB"] or 0) < 1:
+        if not o["p"] or NOT_STOCK.search(o["name"] or ""):
             continue
         f, h = load(f"data/f/{s}.json") or {}, load(f"{H}/{s}.json")
         if not h or len(h["c"]) < 64:
             continue
         adv = (f.get("averageVolume") or 0) * o["p"]
-        if adv < 30e6:          # at least $30M traded on an average day
-            continue
-        o.update(s=s, adv=adv, ind=f.get("industry") or "", c=h["c"], t=h["t"])
+        ok = o["p"] >= 5 and (o["mcapB"] or 0) >= 1 and adv >= 30e6      # at least $30M traded on an average day
+        o.update(s=s, adv=adv, ok=ok, ind=f.get("industry") or "", c=h["c"], t=h["t"])
         last = max(last, h["t"])
         out[s] = o
     # two share classes of one company (GOOG/GOOGL): keep the more traded one
@@ -296,12 +296,12 @@ def main():
     def row(o):
         c = o["c"]
         return {"s": o["s"], "n": o["name"], "ind": o["ind"], "p": o["p"], "chg": o["chg"], "r5": ret(c, 5), "r21": ret(c, 21), "r63": ret(c, 63) if len(c) > 63 else None,
-                "tr": trend(o), "ma50": o["ma50"], "ma200": o["ma200"], "earn": o["earn"], "adv": round(o["adv"] / 1e6)}
+                "tr": trend(o), "ma50": o["ma50"], "ma200": o["ma200"], "earn": o["earn"], "adv": round(o["adv"] / 1e6) or None, "sm": 0 if o["ok"] else 1}
     pats, total = [], {}
     for k in rank:
-        L = sorted(by[k], key=lambda x: -x[1]["q"])
+        L = sorted(by[k], key=lambda x: (not U[x[0]]["ok"], -x[1]["q"]))
         total[k] = len(L)
-        for s, r in L[:MAX_PER]:
+        for s, r in L:
             c = U[s]["c"]
             i0 = r["i"][0]
             f = max(0, min(len(c) - 80, i0 - max(25, round((len(c) - i0) * .6))))   # the slice of closes the chart draws
@@ -310,7 +310,7 @@ def main():
                 r["box"] = [r["box"][0] - f, r["box"][1] - f, *r["box"][2:]]
             pats.append({**row(U[s]), "k": k, **r, "c": [round(x, 2) for x in c[f:]]})
     # hot = rose the most over 5 days and a month together, big enough to trade
-    big = [o for o in U.values() if o["mcapB"] >= 2 and o["adv"] >= 50e6]
+    big = [o for o in U.values() if o["ok"] and o["mcapB"] >= 2 and o["adv"] >= 50e6]
     r5 = {o["s"]: x for x, o in enumerate(sorted(big, key=lambda o: ret(o["c"], 5)))}
     r21 = {o["s"]: x for x, o in enumerate(sorted(big, key=lambda o: ret(o["c"], 21)))}
     hot = sorted((o for o in big if ret(o["c"], 5) >= 5), key=lambda o: -(r5[o["s"]] * .6 + r21[o["s"]] * .4))[:HOT_N]
@@ -318,7 +318,7 @@ def main():
     # industries: the middle stock's change over a month
     g = {}
     for o in U.values():
-        if o["ind"]:
+        if o["ind"] and o["ok"]:
             g.setdefault(o["ind"], []).append(o)
     T = []
     for ind, L in g.items():
