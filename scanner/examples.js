@@ -3,7 +3,7 @@
 // Usage: node scanner/examples.js <histDir> [repoDir]
 const fs=require('fs'),path=require('path');
 const HD=process.argv[2]||'hist/h',ROOT=process.argv[3]||'.';
-const src=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
+const src=fs.readFileSync(path.join(ROOT,'full.html'),'utf8');
 eval(src.slice(src.indexOf('function detectPattern('),src.indexOf('const PATN=')));
 const ALL=JSON.parse(fs.readFileSync(path.join(ROOT,'data/all.json'),'utf8'));
 const row=s=>{const r=ALL.d[s];if(!r)return null;const o={s};ALL.cols.forEach((c,i)=>o[c]=r[i]);return o};

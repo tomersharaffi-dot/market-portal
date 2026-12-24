@@ -116,6 +116,38 @@ def history_idx():
     df = yf.download(["SPY", "QQQ", "IWM"], start=start, auto_adjust=True, group_by="ticker", progress=False)
     return {t: df[t].dropna(subset=["Close"]) for t in ("SPY", "QQQ", "IWM")}
 
+def fill_gaps(frames):
+    """Yahoo sometimes leaves out yesterday's daily bar during the session (23/12/2026: the daily change of 3,356 stocks was wrong).
+    data/prev.json keeps the closes of the last few sessions, and a missing day is put back from it."""
+    try:
+        prev = json.load(open("data/prev.json"))
+    except Exception:
+        return
+    n = 0
+    for s, f in frames.items():
+        have, last = {d.date().isoformat() for d in f.index}, f.index[-1].date().isoformat()
+        miss = [d for d in sorted(prev) if d < last and d not in have and prev[d].get(s)]
+        if not miss: continue
+        add = pd.DataFrame(index=pd.DatetimeIndex(miss, tz=f.index.tz), columns=f.columns, dtype="float64")
+        for col in ("Open", "High", "Low", "Close"):
+            if col in add: add[col] = [prev[d][s] for d in miss]
+        frames[s] = pd.concat([f, add]).sort_index(); n += 1
+    if n: print(f"put back a missing day for {n} stocks", file=sys.stderr)
+
+def save_closes(frames, least=100):
+    """After the close, remember today's closes for fill_gaps (last 5 sessions)."""
+    now = dt.datetime.now(dt.timezone.utc)
+    today = now.date().isoformat()
+    if now.hour < 21: return
+    px = {s: round(float(f["Close"].iloc[-1]), 4) for s, f in frames.items() if f.index[-1].date().isoformat() == today}
+    if len(px) < least: return  # no session today
+    try:
+        prev = json.load(open("data/prev.json"))
+    except Exception:
+        prev = {}
+    prev[today] = {**prev.get(today, {}), **px}
+    json.dump({d: prev[d] for d in sorted(prev)[-5:]}, open("data/prev.json", "w"), separators=(",", ":"))
+
 def r2(x, n=2):
     return None if x is None or (isinstance(x, float) and (math.isnan(x) or math.isinf(x))) else round(float(x), n)
 
@@ -192,6 +224,7 @@ def main():
     print("universe", len(uni), file=sys.stderr)
     ern = earnings()
     hist = history(sorted(uni))
+    fill_gaps(hist); save_closes(hist)
     # price history for the stock-page chart (price + 4 moving averages, drawn in the browser).
     # Written to hist/, which live.sh force-pushes to the orphan branch "hist" so main never grows.
     os.makedirs("hist/h", exist_ok=True)
@@ -266,6 +299,7 @@ def main():
     market = []
     try:
         ih = history_idx()
+        fill_gaps(ih); save_closes(ih, 1)
         for t, label in (("SPY", "S&P 500"), ("QQQ", "נאסד\"ק 100"), ("IWM", "ראסל 2000 (חברות קטנות)")):
             if t in ih:
                 m = metrics(ih[t]); mk, ml = momentum(m)

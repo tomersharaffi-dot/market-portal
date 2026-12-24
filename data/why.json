@@ -1,0 +1,169 @@
+{
+ "note": "Checked by hand, with a source for each. h = one line for the list, t = the full reason (one sentence per line, <br>). Shown until the date in 'until'; after that the portal uses the news headline picked by scanner/finn.py.",
+ "checked": "2026-12-24",
+ "until": "2027-01-08",
+ "d": {
+  "CRWV": {
+   "h": "החברה גייסה 4.3 מיליארד דולר",
+   "t": "החברה סגרה מימון של 4.3 מיליארד דולר.\nזה הרגיע את החשש שייגמר לה הכסף.\nב- 16/12/2026 עלו איתה עוד מניות טכנולוגיה.",
+   "src": "Benzinga",
+   "url": "https://www.benzinga.com/markets/tech/26/12/64217251/coreweave-stock-is-surging-wednesday-whats-going-on"
+  },
+  "FRVO": {
+   "h": "הממשלה הבטיחה לה הלוואה",
+   "t": "ב- 16/12/2026 ממשלת ארה\"ב הבטיחה לה הלוואה של עד 4.8 מיליארד דולר לתחנת כוח ביוטה.\nההלוואה עוד לא סופית, ויש תנאים שצריך לעמוד בהם.",
+   "src": "24/7 Wall St.",
+   "url": "https://247wallst.com/investing/2026/12/17/fervo-energy-stock-soars-23-on-a-government-loan-of-up-to-4-8-billion/"
+  },
+  "P": {
+   "h": "הדוח היה טוב מהצפוי",
+   "t": "הדוח הרבעוני היה טוב מהצפוי, והחברה העלתה את תחזית ההכנסות.\nב- 16/12/2026 עלו איתה גם מניות אחסון אחרות.",
+   "src": "GuruFocus",
+   "url": "https://www.gurufocus.com/news/9260161/why-is-everpure-p-stock-up-today-q3-beat-and-raised-revenue-outlook"
+  },
+  "ALKS": {
+   "h": "תרופה שלה הצליחה בניסוי",
+   "t": "ב- 16/12/2026 פורסם שתרופה שלה להפרעת שינה הצליחה בניסוי עם 141 משתתפים.\nזה שלב 2 מתוך 3, כלומר התרופה עוד לא מאושרת.",
+   "src": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/healthcare/articles/alkermes-shares-climb-12-positive-132229588.html"
+  },
+  "ATEN": {
+   "h": "אין סיבה אחת ברורה",
+   "t": "אין סיבה אחת ברורה לעלייה של השבוע.\nברקע: בדוח מ- 05/11/2026 ההכנסות עלו ב- 22.6% והיו גבוהות מהצפוי.\nב- 18/12/2026 בית ההשקעות Mizuho העלה את מחיר היעד שלו.",
+   "src": "Defense World",
+   "url": "https://www.defenseworld.net/2026/12/18/a10-networks-nyseaten-reaches-new-1-year-high-after-analyst-upgrade.html"
+  },
+  "BE": {
+   "h": "משקיעים חזרו למניות חשמל ל- AI",
+   "t": "ב- 16/12/2026 משקיעים חזרו למניות שמספקות חשמל למרכזי נתונים של AI.\nברקע: דיווח ש- SpaceX מתכננת להשתמש בתאי הדלק שלה.\nשום חברה לא אישרה חוזה סופי.",
+   "src": "Benzinga",
+   "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64225093/bloom-energy-stock-surges-as-ai-power-trade-heats-up-again-whats-going-on"
+  },
+  "XENE": {
+   "h": "תרופה שלה הצליחה בניסוי",
+   "t": "ב- 16/12/2026 פורסם שתרופה שלה לדיכאון הצליחה בניסוי שלב 3 עם 357 משתתפים.\nשלב 3 הוא השלב האחרון לפני בקשת אישור.",
+   "src": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/healthcare/articles/xenon-pharmaceuticals-stocks-soar-23-190111399.html"
+  },
+  "AGX": {
+   "h": "היא קונה בחזרה מניות של עצמה",
+   "t": "החברה הגדילה את הסכום לקניית המניות של עצמה מ- 200 ל- 300 מיליון דולר.\nהיא גם הכריזה על דיבידנד של 0.70 דולר למניה.",
+   "src": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/argan-stock-rises-buyback-boost-233252864.html"
+  },
+  "CBRS": {
+   "h": "עלתה יחד עם מניות ה- AI",
+   "t": "המניה עלתה בערך 17% ב- 16/12/2026 ועוד 11% ב- 17/12/2026.\nלא נמצאה סיבה שקשורה לחברה עצמה.\nב- 22/12/2026 היא ירדה 9.5%, יחד עם רוב מניות השבבים.",
+   "src": "Trefis",
+   "url": "https://www.trefis.com/stock/cbrs/articles/638070/what-is-driving-cerebras-stock/2026-12-23"
+  },
+  "LUMN": {
+   "h": "משקיעים מקווים לעסקה בתחום",
+   "t": "מנכ\"ל AT&T אמר שהוא מצפה לעסקה גדולה אחת או שתיים בתחום התקשורת.\nמשקיעים מקווים ש- Lumen תהיה חלק מזה.\nזו ציפייה, לא עסקה.",
+   "src": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/lumen-technologies-lumn-stock-gets-023703456.html"
+  },
+  "BB": {
+   "h": "הדוח היה טוב מהצפוי",
+   "t": "ב- 18/12/2026 פורסם דוח טוב מהצפוי, והמניה עלתה 15%.\nההכנסות מהתוכנה שלה למכוניות עלו ב- 35%.",
+   "src": "GuruFocus",
+   "url": "https://www.gurufocus.com/news/9264378/bb-stock-jumps-15-on-q3-beat-qnx-revenue-surges"
+  },
+  "JBL": {
+   "h": "הדוח היה חזק",
+   "t": "ב- 16/12/2026 פורסם דוח חזק: ההכנסות עלו ב- 51%, ל- 12.5 מיליארד דולר.\nהחברה גם העלתה את התחזית לשנה כולה ל- 50.4 מיליארד דולר.",
+   "src": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/jabil-stock-surges-strong-q1-130856239.html"
+  },
+  "OC": {
+   "h": "קרן לוחצת למכור את החברה",
+   "t": "ב- 08/12/2026 פורסם שקרן בשם Ancora לוחצת על החברה למכור את עצמה.\nהמניה עלתה באותו יום 9.52%.\nאין כרגע עסקה.",
+   "src": "24/7 Wall St.",
+   "url": "https://247wallst.com/investing/2026/12/09/owens-corning-stock-pops-9-5-as-an-activist-pushes-a-sale/"
+  },
+  "DKNG": {
+   "h": "תחרות חדשה בהימורים",
+   "t": "המניה איבדה בערך 54% מתחילת השנה.\nהסיבה: מתחרות חדשות, Kalshi ו- Polymarket, לוקחות ממנה הימורי ספורט.",
+   "src": "The Boston Globe",
+   "url": "https://www.bostonglobe.com/2026/12/16/business/draftkings-prediction-markets-investors/"
+  },
+  "GKOS": {
+   "h": "מכירות שיא",
+   "t": "בדוח מסוף אוקטובר 2026 המכירות עלו ב- 58%, לשיא של 211 מיליון דולר.\nהחברה גם העלתה את התחזית לשנה.",
+   "src": "IBTimes",
+   "url": "https://www.ibtimes.com.au/glaukos-shares-jump-record-sales-raised-forecast-1877578"
+  },
+  "AXGN": {
+   "h": "הכנסות עלו ב- 26.2%",
+   "t": "בדוח מ- 28/10/2026 ההכנסות עלו ב- 26.2%, והחברה העלתה את התחזית לשנה.",
+   "src": "Quiver Quantitative",
+   "url": "https://www.quiverquant.com/news/Axogen+Reports+Third+Quarter+2026+Financial+Results%2C+Raises+Full-Year+Revenue+Guidance+and+Completes+BioCircuit+Acquisition"
+  },
+  "FIGS": {
+   "h": "הכנסות עלו ב- 25.7%",
+   "t": "בדוח מ- 05/11/2026 ההכנסות עלו ב- 25.7%, והחברה העלתה את התחזית לשנה.",
+   "src": "TIKR",
+   "url": "https://www.tikr.com/blog/figs-is-up-12-in-a-month-on-a-raised-outlook-its-ceo-sees-sustainable-top-and-bottom-line-momentum-ahead"
+  },
+  "TTE": {
+   "h": "מחיר הנפט ירד",
+   "t": "TotalEnergies מוכרת נפט, ומחיר הנפט ירד בחדות סביב 11/12/2026.\nהשוק מצפה שהעימות עם איראן יירגע.\nאם המתיחות תחזור, הנפט יכול לעלות שוב.",
+   "src": "Idéal Investisseur",
+   "url": "https://www.ideal-investisseur.fr/en/economy/oil-falls-more-than-5-as-markets-anticipate-easing-of-conflict-with-iran-34236.html"
+  },
+  "VRDN": {
+   "h": "שמועה על רכישה, לא מאושרת",
+   "t": "ב- 22/12/2026 הסתובבה ברשת X שמועה שרוצים לקנות את החברה.\nהשמועה לא אושרה.\nאם יכחישו אותה, המניה עלולה לרדת מהר.",
+   "src": "Newsquawk",
+   "url": "https://www.newsquawk.com/headlines/recent-upside-in-viridian-therapeutics-vrdn-attributed-to-chatter-regarding-takeover-speculation-on-x---unconfirmed"
+  },
+  "LFTO": {
+   "h": "אין סיבה אחת ברורה",
+   "t": "לא נמצאה ידיעה שמסבירה את העלייה של השבוע.\nב- 18/12/2026 עלו גם רוב מניות התוכנה.",
+   "src": "Trefis",
+   "url": "https://www.trefis.com/stock/rbrk/articles/637129/what-sent-rubrik-stock-higher-on-friday/2026-12-21"
+  },
+  "QNT": {
+   "h": "עלתה יחד עם מניות השבבים",
+   "t": "ב- 18/12/2026 עלו מניות השבבים, אחרי דיווח שארה\"ב תאפשר למכור יותר שבבים לסין.\nהעלייה נמשכה גם למניות המחשוב הקוונטי.\nזו לא הייתה חדשה על החברה עצמה.",
+   "src": "IBTimes",
+   "url": "https://www.ibtimes.com.au/quantinuum-shares-quantum-computing-stocks-rally-1880964"
+  },
+  "FTNT": {
+   "h": "בנק גדול העלה את מחיר היעד",
+   "t": "ב- 18/12/2026 העלה Wells Fargo את מחיר היעד לכמה חברות אבטחת מידע.\nהבנק מצפה שהתחום יצמח חזק ב- 2027.",
+   "src": "Journalarta",
+   "url": "https://journalarta.com/en/2026/12/19/fortinet-shares-jump-8-76-as-wells-fargos-outlook-lifts-cybersecurity-stocks/"
+  },
+  "RDDT": {
+   "h": "ההסכם שלה עם Google ממשיך",
+   "t": "ב- 18/12/2026 התברר שתנאי ההסכם עם Google נשמרים בזמן המשא ומתן.\nזה הרגיע את החשש שההסכם ייגמר.",
+   "src": "TradingKey",
+   "url": "https://www.tradingkey.com/news/market-movers/262354842-market-movers-rddt-20261218"
+  },
+  "RBRK": {
+   "h": "עלתה יחד עם מניות התוכנה",
+   "t": "ב- 18/12/2026 עלו 34 מתוך 36 חברות תוכנה דומות.\nלא הייתה חדשה על החברה עצמה.",
+   "src": "Trefis",
+   "url": "https://www.trefis.com/stock/rbrk/articles/637129/what-sent-rubrik-stock-higher-on-friday/2026-12-21"
+  },
+  "NET": {
+   "h": "עסקה של 8.6 מיליארד דולר",
+   "t": "החברה חתמה על עסקה לשבע שנים עם חברת AI, ביותר מ- 8.6 מיליארד דולר.\nהיא גם העלתה את תחזית ההכנסות והרווח.",
+   "src": "Finviz",
+   "url": "https://finviz.com/news/433760/cloudflare-stock-surges-on-86-billion-ai-deal"
+  },
+  "SAIL": {
+   "h": "אין סיבה אחת ברורה",
+   "t": "לא נמצאה ידיעה שמסבירה את העלייה של השבוע.\nב- 18/12/2026 עלו חזק גם מניות אבטחת מידע אחרות.",
+   "src": "ROIC",
+   "url": "https://www.roic.ai/news/cybersecurity-stocks-surge-as-investors-bet-on-ai-driven-security-spending-12-18-2026"
+  },
+  "PLTR": {
+   "h": "עלתה יחד עם מניות ה- AI",
+   "t": "ב- 17/12/2026 עלו מניות הטכנולוגיה, ו- Nvidia הובילה.\nלא הייתה חדשה אחת על החברה שמסבירה את העלייה.",
+   "src": "Journalarta",
+   "url": "https://journalarta.com/en/2026/12/19/palantir-jumps-6-47-as-ai-stocks-rally-nearing-its-annual-high/"
+  }
+ }
+}
