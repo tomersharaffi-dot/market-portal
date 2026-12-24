@@ -1,7 +1,7 @@
 """Finnhub (free tier) enrichment: analyst trend, insider transactions, company news.
 Runs only when FINNHUB_API_KEY is set. Key stays in GitHub Actions secrets, never in the site.
 Free tier allows 60 calls/min: we space calls ~1.1s apart and cap the tickers per run."""
-import json, os, sys, time, datetime as dt
+import json, os, re, sys, time, datetime as dt
 import requests
 sys.path.insert(0, os.path.dirname(__file__))
 from fund import he
@@ -23,11 +23,35 @@ def get(path, **params):
         return None
     return None
 
+MOVE = re.compile(r"\b(why|jump|surge|soar|rall|climb|gain|rise|rose|pop|spike|drop|fall|fell|sink|slide|tumble|plunge|upgrade|downgrade|beat|raises? (guidance|outlook|forecast)|buyout|acquir|takeover|approv|trial)\w*", re.I)
+SKIP = re.compile(r"\b(vs\.?|versus|top \d+|\d+ (best|stocks?|top)|stocks to|should you|is it too late|here's what|how much|etf)\b", re.I)
+
+def reason(news, sym, name):
+    """The headline that best explains the move: names this company, has a movement word, is not a list. None if there is no such headline."""
+    first = re.sub(r"[^A-Za-z0-9&-].*", "", name or "") if name else ""
+    best, bs = None, 0
+    for n in news:
+        t = n.get("headline", "")
+        if not (re.search(rf"\b{re.escape(sym)}\b", t) if len(sym) > 2 else False) and not (len(first) > 3 and re.search(rf"\b{re.escape(first)}\b", t, re.I)):
+            continue
+        m = MOVE.search(t)
+        if not m or SKIP.search(t):
+            continue
+        sc = 2 + (len(first) > 3 and t.lower().startswith(first.lower())) + bool(re.search(r"\b(after|on|as|following)\b", t[m.end():], re.I))
+        if sc > bs or (sc == bs and n.get("datetime", 0) > best.get("datetime", 0)):
+            best, bs = n, sc
+    return best
+
 def main():
     if not KEY:
         print("finnhub: no key, skipping", file=sys.stderr); return
     scan = json.load(open("data/scan.json"))
     picks = list(dict.fromkeys(x["s"] for b in scan["buckets"] for x in b["items"]))
+    try:  # the hot stocks and the chart patterns need their news too
+        P = json.load(open("data/patterns.json"))
+        picks = list(dict.fromkeys([x["s"] for x in P["hot"] + P["pats"]] + picks))
+    except Exception:
+        pass
     idx = json.load(open("data/fund_index.json")).get("d", {}) if os.path.exists("data/fund_index.json") else {}
     # rotate through the rest by oldest Finnhub refresh
     def fdate(s):
@@ -61,6 +85,10 @@ def main():
             items.append({"t": n.get("headline", "")[:200], "he": old_news.get(url) or he(n.get("headline", "")),
                           "src": n.get("source", ""), "url": url, "ts": n.get("datetime")})
         rec["news"] = items
+        w = reason(news, s, rec.get("longName"))
+        old = rec.get("why") or {}
+        rec["why"] = {"t": w["headline"][:200], "he": old.get("he") if old.get("url") == w.get("url") else he(w["headline"]),
+                      "src": w.get("source", ""), "url": w.get("url", ""), "ts": w.get("datetime")} if w else None
         rec["fh_asof"] = today.isoformat()
         json.dump(rec, open(fp, "w"), ensure_ascii=False, separators=(",", ":"))
     print("finnhub done", len(picks) + len(rest), file=sys.stderr)
