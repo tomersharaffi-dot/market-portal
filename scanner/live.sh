@@ -12,7 +12,7 @@ push(){
   git config user.name "market-scan-bot"; git config user.email "actions@users.noreply.github.com"
   for i in 1 2 3; do
     git fetch -q origin main && git reset -q --soft origin/main && git reset -q
-    git add data/ ':(exclude)data/alerts.json' ':(exclude)data/why.json' ':(exclude)data/deals.json'   # alerts.json belongs to the alerts loop, why.json and deals.json are written by hand; never overwrite them
+    git add data/ ':(exclude)data/alerts.json' ':(exclude)data/why.json'   # alerts.json belongs to the alerts loop, why.json is written by hand; never overwrite them
     git diff --cached --quiet && { push_hist; return 0; }
     git commit -q -m "scan $(date -u +%F_%H%M)" && git push -q origin HEAD:main && { push_hist; return 0; }
     sleep 10

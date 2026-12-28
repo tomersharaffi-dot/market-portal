@@ -1,7 +1,7 @@
 """The nearest high of the last two years above each bullish pattern, and stocks that are being bought or merged -> added to data/patterns.json.
 Runs after patterns.py (live.sh). One Yahoo download, only for the stocks in the pattern list (daily highs and lows, not adjusted for dividends).
 Per pattern: hi = [price, date] of the nearest such high, 0 = none, missing = Yahoo did not answer (the page then says nothing).
-Per pattern and hot stock: deal = {k: buy/merge, h, url, src}, from data/deals.json (checked by hand, first) or from a news headline.
+Per pattern and hot stock: deal = {k: buy/merge, h, url, src}, from app/deals.json (checked by hand, first) or from a news headline.
 Usage: python scanner/highs.py"""
 import datetime as dt, json, re, sys
 
@@ -47,7 +47,7 @@ def headline_deal(title, name):
     return None
 
 def deals(rows, today):
-    hand, auto = (load("data/deals.json", {}) or {}).get("d", {}), load("data/deals_auto.json", {}) or {}
+    hand, auto = (load("app/deals.json", {}) or {}).get("d", {}), load("data/deals_auto.json", {}) or {}
     for s in {x["s"] for x in rows}:
         f = load(f"data/f/{s}.json", {}) or {}
         name = f.get("longName") or next(x["n"] for x in rows if x["s"] == s)
