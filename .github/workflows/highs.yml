@@ -16,4 +16,4 @@ jobs:
       - run: python research/highs/highs.py
       - run: |
           git config user.name "market-scan-bot"; git config user.email "actions@users.noreply.github.com"
-          git add research/highs/highs.json && git commit -qm "research: older highs data" && git push -q
+          git add research/highs/ && git commit -qm "research: older highs data" && git push -q
