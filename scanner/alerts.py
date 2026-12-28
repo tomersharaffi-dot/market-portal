@@ -268,6 +268,25 @@ def check_moves(day, px, base, pre):
         if h: body += f"\nכותרת: {h}"
         day.add(f"{k}:{s}", s, f"{s} {pct(c)} {'לפני הפתיחה' if pre else 'תנועה חריגה'}", body, p, c, prio=5 if abs(ex) >= 3 * med else 4, score=sc + (50 if s in KEY else 0))
 
+def watch_levels():
+    """extra price levels from config/watch.json, read from main on every check so edits apply at once."""
+    r = subprocess.run(["git", "show", "origin/main:config/watch.json"], capture_output=True, text=True)
+    try: items = json.loads(r.stdout)
+    except Exception: items = load("config/watch.json", [])
+    td = today()
+    return [w for w in items if w.get("until", "9999") >= td]
+
+def check_watch(day, px, ref):
+    for w in watch_levels():
+        s, lv, dr = w["s"], float(w["lv"]), int(w.get("dir", 0))
+        p = px.get(s); r = ref.get(s)
+        if p is None or r is None: continue
+        up = r < lv <= p; down = r > lv >= p
+        if not (up or down) or (dr == 1 and not up) or (dr == -1 and not down): continue
+        key = f"lvl:{s}:{lv:g}"
+        if day.last(key): continue
+        day.add(key, s, w.get("t") or f"{s} עברה את {f2(lv)}$", f"עכשיו {f2(p)}$.\n{w.get('x', '')}".strip(), p, 0.0, prio=5, score=200)
+
 def check_levels(day, px, levels, ref):
     for s, lv, why, kind, dr in levels:
         p = px.get(s); r = ref.get(s)
@@ -377,6 +396,10 @@ def refresh():
     print(f"{now_et():%F %H:%M} ET new day: radar {len(tickers)}, levels {len(levels)}, history {len(base)}")
     return names, levels, tickers, base
 
+def seed_ref(ref, px):
+    """a ticker seen for the first time (e.g. a new watch level) starts from its current price."""
+    for s, p in px.items(): ref.setdefault(s, p)
+
 def run_loop(names, levels, tickers, base, log, day):
     """runs around the clock; hands over to a fresh run before GitHub's 6-hour job limit."""
     ref = {s: b["pc"] for s, b in base.items()}
@@ -394,16 +417,21 @@ def run_loop(names, levels, tickers, base, log, day):
         elif ph == "pre":
             if time.time() - pre_at >= 900:
                 pre_at = time.time()
-                try: px = {s: p for s, (p, _) in yf_last(tickers).items()}
+                subprocess.run(["git", "fetch", "-q", "origin", "main"])
+                tk = sorted(set(tickers) | {w["s"] for w in watch_levels()})
+                try: px = {s: p for s, (p, _) in yf_last(tk).items()}
                 except Exception as e: px = {}; print("premarket fetch failed:", type(e).__name__)
-                check_moves(day, px, base, True); check_levels(day, px, levels, ref); ref.update(px)
+                seed_ref(ref, px)
+                check_moves(day, px, base, True); check_levels(day, px, levels, ref); check_watch(day, px, ref); ref.update(px)
                 print(f"{now_et():%H:%M} ET pre: prices {len(px)}, queued {len(day.q)}")
                 day.flush()
             time.sleep(60)
         elif ph == "open":
             t0 = time.time()
-            px = session_prices(tickers)
-            check_moves(day, px, base, False); check_levels(day, px, levels, ref); ref.update(px)
+            subprocess.run(["git", "fetch", "-q", "origin", "main"])
+            px = session_prices(sorted(set(tickers) | {w["s"] for w in watch_levels()}))
+            seed_ref(ref, px)
+            check_moves(day, px, base, False); check_levels(day, px, levels, ref); check_watch(day, px, ref); ref.update(px)
             print(f"{now_et():%H:%M} ET open: prices {len(px)}, queued {len(day.q)}")
             day.flush()
             time.sleep(max(30, 300 - (time.time() - t0)))
