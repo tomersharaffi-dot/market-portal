@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="build" content="2026-12-24-1815">
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="build" content="2026-12-28-1710">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#EFE5D3"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <!-- the simple portal (24/12/2026). The previous portal is full.html; to go back: git mv full.html index.html -->
@@ -111,7 +111,8 @@ const facts=s=>SIM?SIM.facts(s):J('data/f/'+encodeURIComponent(s)+'.json');
 const arrow='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
 const line=(a,t,l,x='')=>`<button class="row one press" ${a}><span><b>${t}</b>${l?`<small>${l}</small>`:''}${x}</span>${arrow}</button>`;
 const glyph=k=>`<svg viewBox="0 0 78 36" aria-hidden="true"><polyline points="${K[k].g}" fill="none" stroke="${K[k].d>0?'#087D38':'#C52238'}" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
-const state=x=>x.br!=null?`<span class="${K[x.k].d>0?'up':'dn'}">${K[x.k].d>0?'פרצה למעלה':'שברה למטה'}</span>`:Math.abs(x.d)<.05?`על קו ה${K[x.k].d>0?'פריצה':'שבירה'}`:`עוד <bdi dir="ltr">${num(Math.abs(x.d),1)}%</bdi> ל${K[x.k].d>0?'פריצה':'שבירה'}`;
+const dl=x=>x.deal?(x.deal.k==='merge'?'באמצע מיזוג':'באמצע רכישה'):'';
+const state=x=>x.deal?`<b>${dl(x)}</b>`:x.br!=null?`<span class="${K[x.k].d>0?'up':'dn'}">${K[x.k].d>0?'פרצה למעלה':'שברה למטה'}</span>`:Math.abs(x.d)<.05?`על קו ה${K[x.k].d>0?'פריצה':'שבירה'}`:`עוד <bdi dir="ltr">${num(Math.abs(x.d),1)}%</bdi> ל${K[x.k].d>0?'פריצה':'שבירה'}`;
 /* small chart: price, the pattern and its line */
 function mini(x,w=160,h=80){const c=x.c,a=Math.min(...c),b=Math.max(...c),n=c.length,k=x.k&&K[x.k],X=i=>(3+i/(n-1)*(w-6)).toFixed(1),Y=v=>(h-5-(v-a)/(b-a||1)*(h-10)).toFixed(1),col=k?(k.d>0?'#087D38':'#C52238'):'#1D2742';
  const line=(A,s,q,e='')=>`<polyline points="${A}" fill="none" stroke="${s}" stroke-width="${q}" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" ${e}/>`;
@@ -154,6 +155,8 @@ function trends(){bar('מגמות','#home');const n=6,M=Math.max(...[...P.up,...
 function hot(){bar('מניות חמות','#home');seq=P.hot.map(x=>x.s);from='#hot';
  V.innerHTML=`<p class="lead">כמה כל מניה עלתה בשבוע האחרון, ולמה</p><div class="rows w">${P.hot.map(x=>{const w=why(x);return `<button class="row hotr press" data-go="${id(x.s)}"><span><b><bdi>${esc(x.s)}</bdi></b><small>${w?esc(w.h):'אין סיבה ברורה בחדשות'}</small></span><em>${pc(x.r5)}</em></button>`}).join('')}</div>`}
 let cur=null;
+/* the nearest high of the last two years, beside the target (scanner/highs.py). No data = nothing is said */
+const high=x=>x.hi==null?'':x.hi&&x.hi[0]<x.t?bx(`שיא קרוב בדרך: ${usd(x.hi[0])}`,`<span>מ- ${ymd(x.hi[1])}. המחיר צריך לעבור אותו קודם.</span>`):bx('אין שיא בדרך ליעד',x.hi?`<span>השיא הקרוב, ${usd(x.hi[0])}, נמצא מעל היעד.</span>`:'<span>לא נמצא שיא משמעותי מהשנתיים האחרונות.</span>');
 const sym=h=>a=>a.s.replace(/[./]/g,'_')===h;
 async function stock(h){let x=P.pats.find(sym(h)),q=P.hot.find(sym(h));
  if(!x&&!q){try{await loadAll()}catch(e){}if(location.hash!=='#s-'+h)return;x=ALL&&[...ALL.values()].find(sym(h));
@@ -161,10 +164,10 @@ async function stock(h){let x=P.pats.find(sym(h)),q=P.hot.find(sym(h));
   if(!x.c){let c=null;try{c=await closes(x.s)}catch(e){}if(location.hash!=='#s-'+h)return;if(c&&c.length>5){x.c=c;const g=k=>c.length>k?(c[c.length-1]/c[c.length-1-k]-1)*100:null;if(x.r5==null){x.r5=g(5);x.r21=g(21)}}}}
  x=x||q;cur=x;const s=x.s,k=x.k&&K[x.k],up=k&&k.d>0,br=x.br!=null;if(!seq.includes(s))seq=[];const i=seq.indexOf(s);
  bar(`<bdi>${esc(s)}</bdi>${nm(x.n)===s?'':`<small dir="ltr">${nm(x.n)}</small>`}`,from);
- const [t,l]=!k?(q?['מניה חמה','עלתה חזק בשבוע האחרון']:['אין היום תבנית',x.tr>0?'המגמה עולה':x.tr<0?'המגמה יורדת':'אין מגמה ברורה']):[k.n,up?(br?'סימן לעלייה, והמחיר כבר עבר את הקו':`סימן לעלייה, רק אם תעבור את ${usd(x.lv)}`):(br?'סימן לירידה, והמחיר כבר ירד מתחת לקו':`סימן לירידה, אם תרד מתחת ל- ${usd(x.lv)}`)];
+ const [t,l]=x.deal&&k?[k.n,`${dl(x)}, ולכן התבנית פחות חשובה`]:!k?(q?['מניה חמה','עלתה חזק בשבוע האחרון']:['אין היום תבנית',x.tr>0?'המגמה עולה':x.tr<0?'המגמה יורדת':'אין מגמה ברורה']):[k.n,up?(br?'סימן לעלייה, והמחיר כבר עבר את הקו':`סימן לעלייה, רק אם תעבור את ${usd(x.lv)}`):(br?'סימן לירידה, והמחיר כבר ירד מתחת לקו':`סימן לירידה, אם תרד מתחת ל- ${usd(x.lv)}`)];
  const R=v=>v!=null?pc(v):'אין נתון',N=k?[['מחיר',usd(x.p)],[up?'סטופ':'ביטול',usd(x.st)],['יעד',usd(x.t)]]:[['מחיר',usd(x.p)],['שבוע',R(x.r5)],['חודש',R(x.r21)]];
  const D=L=>line(`data-in="${L[0]}"`,L[1],L[2]);
- V.innerHTML=`<div class="hd"><h2 class="t">${t}</h2><p>${l}</p></div>${x.c?'<div class="ch"></div>':'<p class="foot">הגרף לא נטען כרגע.</p>'}<div class="nums">${N.map(([a,v])=>`<div>${a}<b>${v}</b></div>`).join('')}</div><div id="why"></div>
+ V.innerHTML=`<div class="hd"><h2 class="t">${t}</h2><p>${l}</p></div>${x.c?'<div class="ch"></div>':'<p class="foot">הגרף לא נטען כרגע.</p>'}<div class="nums">${N.map(([a,v])=>`<div>${a}<b>${v}</b></div>`).join('')}</div>${x.deal?bx(dl(x),`<span>${esc(x.deal.h)}</span><span>המחיר הולך לפי העסקה, לא לפי הגרף.</span><span><a href="${/^https:/.test(x.deal.url)?esc(x.deal.url):'#'}" target="_blank" rel="noopener">מקור: <bdi dir="ltr">${esc(x.deal.src)}</bdi></a></span>`):up?high(x):''}<div id="why"></div>
  <div class="rows">${[...(k?[['pat','התבנית','מה היא אומרת, ומתי היא נכשלת']]:[]),['tr','המגמה','לאן המחיר הולך כבר כמה חודשים'],['co','החברה והכסף','מה היא עושה, וכמה היא מרוויחה'],['an','אנליסטים ומנהלים','מי ממליץ, ומי קונה או מוכר'],['nw','חדשות','הכותרות האחרונות עליה']].map(D).join('')}<div id="dbt" hidden></div></div>${pager(i,seq.length,'sq')}`;
  const C=V.querySelector('.ch');if(C)C.innerHTML=chart(x,C.clientWidth,C.clientHeight);
  const w=why(x);if(w)$('why').outerHTML=reason(w);else{$('why').remove()}

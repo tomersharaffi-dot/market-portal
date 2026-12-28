@@ -1,0 +1,9 @@
+{
+ "note": "Checked by hand: stocks that are being bought or merged, so their price follows the deal and not the chart. k = buy/merge, h = one plain sentence. Shown until the date in 'until'. scanner/highs.py also adds deals it finds in headlines (deals_auto.json).",
+ "checked": "2026-12-28",
+ "d": {
+  "RYTM": {"k": "buy", "h": "חברת AstraZeneca קונה אותה ב-128 דולר למניה.", "src": "pharmaphorum", "url": "https://pharmaphorum.com/news/astrazenecas-rhythm-takeover-confirmed-101bn", "until": "2027-07-31"},
+  "AXTA": {"k": "merge", "h": "היא מתמזגת עם חברת AkzoNobel.", "src": "AkzoNobel", "url": "https://www.akzonobel.com/en/merger-information", "until": "2027-06-30"},
+  "VLRS": {"k": "merge", "h": "היא מתמזגת עם חברת התעופה Viva.", "src": "GlobeNewswire", "url": "https://www.globenewswire.com/news-release/2026/12/22/3426198/0/en/viva-and-volaris-receive-approval-from-mexico-s-national-antitrust-commission-to-form-new-airline-group.html", "until": "2027-06-30"}
+ }
+}

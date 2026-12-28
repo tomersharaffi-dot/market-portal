@@ -12,7 +12,7 @@ push(){
   git config user.name "market-scan-bot"; git config user.email "actions@users.noreply.github.com"
   for i in 1 2 3; do
     git fetch -q origin main && git reset -q --soft origin/main && git reset -q
-    git add data/ ':(exclude)data/alerts.json' ':(exclude)data/why.json'   # alerts.json belongs to the alerts loop, why.json is written by hand; never overwrite them
+    git add data/ ':(exclude)data/alerts.json' ':(exclude)data/why.json' ':(exclude)data/deals.json'   # alerts.json belongs to the alerts loop, why.json and deals.json are written by hand; never overwrite them
     git diff --cached --quiet && { push_hist; return 0; }
     git commit -q -m "scan $(date -u +%F_%H%M)" && git push -q origin HEAD:main && { push_hist; return 0; }
     sleep 10
@@ -32,8 +32,10 @@ alerts_up(){
 }
 full(){ python scanner/fund.py || true; python scanner/finn.py || true; }
 # a failed scan (e.g. a data site timing out) is retried twice, 5 minutes apart, instead of waiting a whole round
-scan(){ local i; for i in 1 2 3; do python scanner/scan.py && break; echo "scan failed (try $i)"; [ $i -lt 3 ] && inwin && sleep 300 || break; done; python scanner/patterns.py || echo "patterns failed"; hotnews; track; }
+scan(){ local i; for i in 1 2 3; do python scanner/scan.py && break; echo "scan failed (try $i)"; [ $i -lt 3 ] && inwin && sleep 300 || break; done; python scanner/patterns.py || echo "patterns failed"; hotnews; highs; track; }
 hotnews(){ timeout 240 python scanner/finn.py hot && python scanner/patterns.py || echo "hot news failed"; }
+# the nearest high of the last two years above each pattern, and stocks in a takeover (last, because hotnews writes the pattern list again)
+highs(){ timeout 240 python scanner/highs.py || echo "highs failed"; }
 # paper tracking of the picks and the 20 weakest stocks: start from the newest copy on main, then add this scan
 track(){ git fetch -q origin main && git show origin/main:data/track.json > /tmp/track.json 2>/dev/null && mv /tmp/track.json data/track.json; timeout 300 node scanner/track.js . || echo "track failed"; }
 
