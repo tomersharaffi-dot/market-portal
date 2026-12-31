@@ -50,7 +50,6 @@ while inwin; do
   [ $first = 1 ] && [ "${FULL:-true}" = "true" ] && { push; full; }   # prices first, the news round takes about 20 minutes
   first=0
   push
-  alerts_up
   nxt=$(( ( $(date +%s) / 1800 + 1 ) * 1800 ))
   if [ $nxt -ge $LIMIT ]; then
     echo "handing over to a fresh run"; gh workflow run scan.yml -f full=false -R "$GITHUB_REPOSITORY" || true
