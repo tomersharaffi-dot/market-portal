@@ -5,5 +5,12 @@
   "src": "Benzinga",
   "url": "https://finnhub.io/api/news?id=82532a99c3aa3feb38437cd05c3574fc30a50bc07b3bb93740d3dbe94ad70873",
   "seen": "2026-12-29"
+ },
+ "SPWH": {
+  "k": "buy",
+  "h": "Great Outdoors Group מכריזה על תחילת הצעת הרכש לרכישת Sportsman's Warehouse Holdings, Inc.",
+  "src": "Yahoo",
+  "url": "https://finnhub.io/api/news?id=476483bd2a98cc2959b88f5e7300fdb408908869e42a6dbd6c247e8c4df5d275",
+  "seen": "2026-12-31"
  }
 }
